@@ -51,3 +51,12 @@
 - 想启用「→ 机会」解读：在仓库 Secrets 加 `LLM_API_KEY`（DeepSeek，默认 `deepseek-flash` / `https://api.deepseek.com/chat/completions`，可用 Variables `LLM_URL`、`LLM_MODEL` 改）
 - 外部代写（无 key 时）：`python3 scripts/update_money_notes.py --candidates cands.json` 导出候选 → 写草稿 `draft.json`（`lead` / `hot[{src,title,detail,chance}]` / `plays[{src,level,title,body,cost}]`，`src` 是候选编号）→ `python3 scripts/update_money_notes.py --draft draft.json cands.json ai-money-notes.json` 写回
 - 想改筛选规则、来源或提示词，只改脚本即可，页面不用动
+
+
+## HUNT BUG 生命系统（八只猎虫 + 情报虫）
+
+- 八只猎虫：保留原「猎虫 HUNT BUG」区块；`侦察虫` 仍打开设计实验室 `#living-lab`，其余七只点击会滚到各自对应的内容区并在上方显示一句职责说明
+- 第九只「情报虫」：`index.html` 里的 `<script id="bugs-js">` 用 Canvas 程序化绘制（分节身体、六足交替步态、触角/眼睛独立运动），按 `dormant → observe → patrol / curious / hide / sleep / alert` 状态机在 section 顶部留白处活动，不遮挡正文
+- 状态数据：读取 `ai-money-notes.json` 渲染出的 `#notes` 区块；有当日情报时体型 +12%、触角微光、带「第 N 期 · 点开看」徽标
+- 点击情报虫（或「评论虫」）打开 `#intel-center`（AI营 商业情报中心），把 `#notes-box` 临时移入弹层，关闭后还原；`index.html` 里的 `#pro-dialog` 仍为 AI营 Pro 产品入口
+- 降级：`prefers-reduced-motion` / `save-data` 下不生成情报虫，页面保持原日报折叠条与「评论虫」入口可用
