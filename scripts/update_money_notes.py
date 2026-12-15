@@ -12,7 +12,7 @@
 
 只用标准库。LLM 走 GitHub Models（Actions 内置 GITHUB_TOKEN，permissions: models: read）。
 """
-import json, os, re, sys, time, html, urllib.request, urllib.parse
+import json, os, re, sys, time, html, urllib.request, urllib.parse, urllib.error
 from datetime import datetime, timezone, timedelta
 
 UA = "Mozilla/5.0 (compatible; ShimingNotesBot/1.0; +https://shiming-ai.github.io/shiming/)"
@@ -102,7 +102,7 @@ def parse_feed(raw):
         if not m:
             m = re.search(r"<link[^>]*href=[\"']([^\"']+)[\"']", b)
         if m:
-            link = html.unescape(m.group(1))
+            link = html.unescape(html.unescape(m.group(1)))
         else:
             m = re.search(r"<link[^>]*>\s*(https?://[^<\s]+)\s*</link>", b)
             if m:
@@ -298,10 +298,22 @@ def call_llm(cands, today, slot):
         "Content-Type": "application/json",
         "Accept": "application/json",
     })
-    with urllib.request.urlopen(req, timeout=90) as r:
-        raw = r.read().decode("utf-8", "ignore")
-    resp = json.loads(raw)
-    txt = resp["choices"][0]["message"]["content"]
+    try:
+        with urllib.request.urlopen(req, timeout=90) as r:
+            ctype = r.headers.get("Content-Type", "")
+            raw = r.read().decode("utf-8", "ignore")
+            status = getattr(r, "status", 200)
+    except urllib.error.HTTPError as e:
+        detail = e.read().decode("utf-8", "ignore")[:160]
+        raise RuntimeError("llm http %s: %s" % (e.code, detail))
+    preview = re.sub(r"\s+", " ", raw)[:120]
+    if "json" not in ctype.lower():
+        raise RuntimeError("llm non-JSON response: http=%s content-type=%s preview=%r" % (status, ctype, preview))
+    try:
+        resp = json.loads(raw)
+        txt = resp["choices"][0]["message"]["content"]
+    except Exception as e:  # noqa: BLE001
+        raise RuntimeError("llm invalid JSON body: content-type=%s preview=%r (%s)" % (ctype, preview, e))
     return parse_json_block(txt)
 
 
@@ -535,10 +547,10 @@ def main():
         lead, hot, plays = rules_fallback(cands, today, slot)
     # 保护：今天已有完整版（llm / draft），LLM 又临时不可用时，不用降级版覆盖
     if mode == "rules" and old.get("mode") in ("llm", "draft") and old.get("date") == today:
-        print("llm unavailable, keep earlier brief of today; errors", errors)
+        print("llm unavailable, keep earlier brief of today; mode=%s issue=%s errors=%s" % (old.get("mode"), old.get("issue"), errors))
         return
     save_doc(out_path, old, lead, hot, plays, mode, now_bj)
-    print("cands", len(cands), "errors", errors)
+    print("cands", len(cands), "mode", mode, "errors", errors)
 
 
 if __name__ == "__main__":

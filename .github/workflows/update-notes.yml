@@ -36,6 +36,19 @@ jobs:
           LLM_MODEL: ${{ vars.LLM_MODEL }}
         run: python3 scripts/update_money_notes.py ai-money-notes.json
 
+      - name: Summarize generated brief
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json, os
+          p = 'ai-money-notes.json'
+          if not os.path.exists(p):
+              print('no ai-money-notes.json'); raise SystemExit(0)
+          d = json.load(open(p, encoding='utf-8'))
+          print('BRIEF SUMMARY: issue=%s slot=%s mode=%s date=%s updated_at=%s hot=%d plays=%d' % (
+              d.get('issue'), d.get('slot'), d.get('mode'), d.get('date'), d.get('updated_at'),
+              len(d.get('hot') or []), len(d.get('plays') or [])))
+
       - name: Commit if changed
         run: |
           set -e
@@ -48,5 +61,10 @@ jobs:
             echo "no change"
           else
             git commit -m "chore: update AI notes $(TZ=Asia/Shanghai date +%F)"
-            git push
+            for i in 1 2 3; do
+              git pull --rebase --autostash origin "$(git rev-parse --abbrev-ref HEAD)" || true
+              if git push; then echo "pushed on attempt $i"; exit 0; fi
+              sleep 4
+            done
+            echo "push failed after 3 attempts"; exit 1
           fi

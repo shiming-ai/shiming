@@ -204,7 +204,7 @@ footer a{color:#8e9b91;text-decoration:none;border-bottom:1px solid #2f3b33}
             <li><span data-pstat="chapters">232</span> 章课程</li>
             <li><span data-pstat="plays">100</span> 个变现玩法（T0–T3 分级）</li>
             <li><span data-pstat="tools">300</span> 个 AI 工具</li>
-            <li><span data-pstat="cases" data-fmt="sep">10,000</span> 条可检索案例</li>
+            <li><span data-pstat="cases" data-fmt="sep">10,000</span> 条可检索案例（含 251 条精选 + 9,749 条结构化范式）</li>
           </ul>
           <p class="note" id="pro-updated">数据截至 2026-12-15 · 内容追加后自动同步</p>
           <p class="note">方法教学与工具导航；玩法标注的月收入区间为常见反馈，不构成收益承诺。</p>
@@ -259,9 +259,9 @@ footer a{color:#8e9b91;text-decoration:none;border-bottom:1px solid #2f3b33}
     <div class="stats">
       <div class="stat"><b>1<small>人 + AI</small></b><span>团队规模，协作完成产品、内容与运维</span></div>
       <div class="stat"><b>3<small>条产品线</small></b><span>2 条已上线 / 可购买 · 1 条研发中</span></div>
-      <div class="stat"><b>3<small>次 / 天</small></b><span>AI 变现日报自动更新并上线</span></div>
+      <div class="stat"><b>3<small>次 / 天</small></b><span>AI 变现日报定时更新目标（以官网实际发布为准）</span></div>
       <div class="stat"><b>9<small>只</small></b><span>官网生命体：8 只猎虫 + 1 只情报虫</span></div>
-      <div class="stat"><b><span data-pstat="cases" data-fmt="sep">10,000</span><small>条</small></b><span>AI营 可检索案例库 · 持续增加</span></div>
+      <div class="stat"><b><span data-pstat="cases" data-fmt="sep">10,000</span><small>条</small></b><span>AI营 可检索案例库 · 251 条精选 + 结构化范式</span></div>
       <div class="stat"><b>8<small>个</small></b><span>日报信息源，附原始链接</span></div>
     </div>
     <blockquote class="creed">
@@ -361,12 +361,13 @@ footer a{color:#8e9b91;text-decoration:none;border-bottom:1px solid #2f3b33}
         if(d.stats[k]!=null)el.textContent=fmt(d.stats[k],el.getAttribute('data-fmt')==='sep');
       }
     }
-    if(d.updated){var u=document.getElementById('pro-updated');if(u)u.textContent='数据截至 '+d.updated+' · 内容追加后自动同步';}
+    if(d.updated){var u=document.getElementById('pro-updated');var extra=(d.stats&&d.stats.cases_real!=null)?' · 案例含 '+d.stats.cases_real+' 条精选 + '+fmt(d.stats.cases_structured,true)+' 条结构化范式':'';if(u)u.textContent='数据截至 '+d.updated+' · 内容追加后自动同步'+extra;}
     if(d.roadmap){
       ['rnd','co','invest','global'].forEach(function(k){var el=document.getElementById('next-'+k);if(el&&d.roadmap[k])el.textContent=d.roadmap[k];});
     }
   }
   try{fetch('./aiy-pro-stats.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){if(d)apply(d);}).catch(function(){});}catch(e){}
 })();</script>
+<script id="life-memory-bridge">(function(){var KEY="shiming_life_v2";var egg=document.querySelector(".egg");if(!egg)return;egg.addEventListener("toggle",function(){if(!egg.open)return;try{var m=JSON.parse(localStorage.getItem(KEY)||"null")||{};m.eggs=Array.isArray(m.eggs)?m.eggs:[];if(m.eggs.indexOf("intro-egg")<0){m.eggs.push("intro-egg");localStorage.setItem(KEY,JSON.stringify(m));}}catch(e){}});})();</script>
 </body>
 </html>

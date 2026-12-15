@@ -36,7 +36,8 @@
 ## AI 变现日报（每日 3 次自动更新）
 
 页面「精选作品」和「我的事业品牌」之间的折叠条 `AI 变现日报` 读取根目录的 `ai-money-notes.json`。
-该文件由 GitHub Actions 每天 07:00 / 12:00 / 19:00（北京时间）自动重新生成并提交，不需要人工操作。
+目标是由 GitHub Actions 每天 07:00 / 12:00 / 19:00（北京时间）自动生成并提交。
+**2026-12-15 核验记录**：当日 3 期内容为 WorkBuddy 定时任务生成的 `mode: draft`（AI 辅助整理）；GitHub Actions 的 `schedule` 事件截至核验时尚未产生运行记录；手动触发（workflow_dispatch）验证了生成 → 降级 → 保护/提交 → Pages 部署链路；GitHub Models 返回 `text/plain OK`（非 JSON），脚本已改为明确识别并记录该错误、按设计降级为规则摘要。定时触发可靠性与可用 LLM 密钥仍需上线后继续观察（见交付文档《自动更新运行日志》）。
 
 - 工作流：`.github/workflows/update-notes.yml`（支持在 Actions 页手动点 Run workflow）
 - 脚本：`scripts/update_money_notes.py`（仅用 Python 标准库）
@@ -53,34 +54,50 @@
 - 想改筛选规则、来源或提示词，只改脚本即可，页面不用动
 
 
-## HUNT BUG 生命系统（八只猎虫 + 情报虫）
+## HUNT BUG 生命系统 · SHIMING. LIFE 2.0（八只猎虫 + 情报虫）
 
-- 八只猎虫：保留原「猎虫 HUNT BUG」区块；`侦察虫` 仍打开设计实验室 `#living-lab`，其余七只点击会滚到各自对应的内容区并在上方显示一句职责说明
-- 第九只「情报虫」：`index.html` 里的 `<script id="bugs-js">` 用 Canvas 程序化绘制（分节身体、六足交替步态、触角/眼睛独立运动），按 `dormant → observe → patrol / curious / hide / sleep / alert` 状态机在 section 顶部留白处活动，不遮挡正文
-- 状态数据：读取 `ai-money-notes.json` 渲染出的 `#notes` 区块；有当日情报时体型 +12%、触角微光、带「第 N 期 · 点开看」徽标
-- 点击情报虫（或「评论虫」）打开 `#intel-center`（AI营 商业情报中心），把 `#notes-box` 临时移入弹层，关闭后还原；`index.html` 里的 `#pro-dialog` 仍为 AI营 Pro 产品入口
-- 降级：`prefers-reduced-motion` / `save-data` 下不生成情报虫，页面保持原日报折叠条与「评论虫」入口可用
+### 八只猎虫（独立行为 + 页面事件职责）
 
-### 虫群通讯网 HUNT NET
+- 保留原「猎虫 HUNT BUG」区块与 8 个角色；`侦察虫` 仍打开设计实验室 `#living-lab`
+- 每只猎虫有独立运动签名与工作姿态（侦察扫描 / 分析摆头 / 鉴真点头 / 渠道起伏 / 评论倾听 / 电商轻跳 / 销售前倾 / 跟进摆动），由同一 rAF 驱动，低干扰
+- 页面事件驱动：分区在岗（滚动）、日报到达、公开产品更新、复制联系方式、悬停/点击合作与体验入口、隐藏实验等，会触发对应猎虫响应
+- 移动端暂停（`暂停动画`）会同时冻结猎虫与 HUNT NET 调度；`prefers-reduced-motion` 下保持静态展示
 
-- 统一事件总线 `window.__huntNet`：`emit('call'|'intel:new', …)`，单个监听失败不影响其它虫
-- 分区在岗：滚动到内容区时，负责该区的猎虫标签亮起（`bug-on`，同一时刻只亮一只）
-- 虫间传讯：点击一只虫，左右相邻两只收到一次信号（`bug-echo`）；日报情报更新时从侦察虫依次传到评论虫（`bug-signal`，130ms 间隔）
-- 产品更新：`public-products.json` 的 `updated` 晚于上次访问记录时，对应产品虫提醒一次（`localStorage.shiming_pro_seen`）
-- 图片去重：两处预览图改为复用项目卡片图（`img[data-copy]` + `<script id="img-alias">`），首页体积约 −345KB
-- 入口栏「我在做什么？」指向 `#now`
+### HUNT NET 2.0（官网行为模拟）
+
+- 状态行 + 可展开「协作记录」：展示任务事件、虫间消息、职责匹配、协同反馈、活动调度与冲突避免（同一时刻仅 1 个任务；角色忙 / 冷却中不会被重复派单；同类型任务去重）
+- 任务文案读取真实页面事实（内容区块数、公开外链数、日报条数、作品卡片数、联系入口数），但**明确标注为官网行为模拟，不代表真实获客系统在运行或真实获客效果**
+- 事件入口：`window.__huntNet.snapshot()` 可查看当前任务、队列、忙碌状态与最近日志；`enqueue(task)` 可挂新任务
+
+### 第九只情报虫（独立物种）
+
+- 俯视 Canvas 软体：9 节连续显现的躯干、交替三足步态与足部世界落点、惯性转向、触角感知指针、试探轻触、躲藏、休眠、夜间更安静
+- 二维活动带：只在 section 顶部留白区域内取二维目标点，不再沿固定横线来回；当「猎虫」区块在视口内时不出现，避免 9 只虫同时占屏
+- 连续成长：`0.2 → 0.42 → 0.64 → 0.86 → 1.0`，幼虫（浅色、5 节、无翅）→ 若虫（翅芽）→ 成虫（鞘翅、背纹、更大体型）；新情报到来触发蜕壳动画
+- 点击转场：虫体蜷缩成种子 → 商业情报中心面板从种子形变展开（FLIP 缩放 + 圆角 + 内容淡入）；关闭时面板收拢回原位，虫体反向舒展恢复，随后离开
+- 本地匿名记忆（`localStorage.shiming_life_v2`）：已发现彩蛋、已读日报期号、未读 key、上次访问版本、访问次数；无账号、无上报
+- **仅在真正未读新情报时**触发成长与「第 N 期 · 新情报」徽标；已读后刷新不再提示、不再成长
+- 降级：`prefers-reduced-motion` 下显示静态情报虫（可点击打开情报中心）；`save-data` 下关闭主动画
+
+### 公开数字口径（2026-12-15 核对）
+
+- 已核对：AI营 Pro v7.0 源码中 40 个模块目录 / 232 章 Markdown / 100 个 playbook 玩法 / 300 个工具条目 / 300 条提示词
+- 案例库 `10,000` 的构成为 `251` 条精选条目 + `9,749` 条结构化范式（`caselib.json.meta`），页面已标注「含范式」及构成，不再作为 10,000 条真实经营样本宣传
+- 日报来源为公开 RSS / Hacker News / GitHub Trending / Product Hunt，每条热点与玩法均带来源与原始链接；每日 3 次「自动更新并上线」口径已在 `intro.html` 改为「定时更新目标（以官网实际发布为准）」，`#notes-mode` 会按实际 `mode` 显示（草稿 / 规则降级 / 模型生成）
+
+### 图片去重
+
+- 首页两处预览图改为复用项目卡片图（`img[data-copy]` + `<script id="img-alias">`），首页体积约 −345KB
 
 ### 产品数字单一数据源
 
-- `aiy-pro-stats.json`：AI营 Pro 的模块 / 课程 / 玩法 / 工具 / 案例数量与 `updated` 日期、`roadmap` 三条预告文案
-- 首页 `#pro` 产品条、`#pro-dialog` 弹层、`intro.html` 一页介绍在打开时读取该文件并同步数字；读取失败时保留 HTML 里的默认值
-- 内容增加时只改这一个 JSON（`stats` / `updated`），两处页面会自动跟上
-- `intro.html` 页脚有折叠彩蛋（下一步：在研 / 共创 / 投资），PDF 版仅保留 NEXT 预告条
+- `aiy-pro-stats.json`：数量、`updated` 日期、`roadmap` 预告文案与案例口径说明
+- 首页 `#pro` 产品条、`#pro-dialog` 弹层、`intro.html` 一页介绍打开时读取并同步；读取失败时保留 HTML 默认值
 
 ### 海外合作入口
 
-- 首页联系区新增邮箱 `shim16506@gmail.com`（海外业务 / 全球发行），点击可 `mailto:`，带复制按钮；文案标注 `OVERSEAS`
-- 首页「渠道与出海」入口点击后，联系区提示改为走邮箱；`intro.html` 的联系区、NEXT 预告（GLOBAL）与彩蛋同步露出海外业务
+- 首页联系区邮箱 `shim16506@gmail.com`（海外业务 / 全球发行），`mailto:` + 复制按钮，标注 `OVERSEAS`
+- `intro.html` 联系区、NEXT 预告（GLOBAL）与彩蛋同步露出海外业务
 - `aiy-pro-stats.json` 的 `roadmap.global` 控制 `intro.html` 的 GLOBAL 文案
 
 ### 开发工作台（dev.html）
