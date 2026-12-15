@@ -96,6 +96,9 @@ section:last-of-type{border-bottom:0}
 .wx{display:grid;gap:8px;margin:0 0 14px}
 .wx div{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;font-size:12.5px;color:var(--mut)}
 .wx code{font-family:ui-monospace,Menlo,monospace;font-size:13.5px;color:var(--ink);letter-spacing:.03em;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:3px 9px}
+.wx code a{color:var(--lime);text-decoration:none}
+.wx code a:hover{text-decoration:underline}
+.wx p{margin:0 0 10px;font-size:12.5px;line-height:1.8;color:var(--ink2)}
 .qr{width:132px;text-align:center}
 .qr img{display:block;width:132px;height:132px;border-radius:10px;background:#fff;padding:6px}
 .qr span{display:block;margin-top:7px;font-size:10.5px;color:var(--mut);font-family:ui-monospace,Menlo,monospace;letter-spacing:.04em}
@@ -111,7 +114,7 @@ footer a{color:#8e9b91;text-decoration:none;border-bottom:1px solid #2f3b33}
 /* NEXT 预告与彩蛋 */
 .next{margin:16px 0 6px;padding:16px 18px;border:1px dashed var(--line2);border-radius:12px;background:#0c110d}
 .next-k{display:block;margin-bottom:12px;font-size:10px;letter-spacing:.14em;color:#8e9b91}
-.next-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.next-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .next-grid .mono{display:block;margin-bottom:5px;font-size:9.5px;color:var(--lime-dim);letter-spacing:.12em}
 .next-grid p{margin:0;font-size:12px;line-height:1.75;color:#95a297}
 .egg{margin:22px 0 0;padding-top:14px;border-top:1px solid var(--line)}
@@ -148,6 +151,8 @@ footer a{color:#8e9b91;text-decoration:none;border-bottom:1px solid #2f3b33}
   .btn{display:none}
   #s02{break-before:page}
   #s04{break-before:page}
+  .next-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}
+  .next p{font-size:10.5px;line-height:1.55}
   .sec-head,.sec-sub{break-after:avoid}
   .rows,.stats,.cards,.aud{break-inside:avoid}
   .row .tags{vertical-align:1px}
@@ -295,7 +300,7 @@ footer a{color:#8e9b91;text-decoration:none;border-bottom:1px solid #2f3b33}
         <ul>
           <li>阶段：早期。一个人 + AI 协作，已有可付费产品与在线体验入口，正在验证获客、复购与规模化。</li>
           <li>可公开验证：官网、每日日报、两个产品的体验 / 购买入口全部在线，随时可看，不用听我讲。</li>
-          <li>想聊的：AI 应用、一人公司 / 极小团队的组织方式、内容与工具的订阅生意，以及渠道与资本合作。</li>
+          <li>想聊的：AI 应用、一人公司 / 极小团队的组织方式、内容与工具的订阅生意，以及渠道、海外发行与资本合作。</li>
           <li>在研的产品线、共创的席位、投资交流的方式，都还没写进这一页——想听可以约时间。</li>
           <li>我不给未经验证的增长数字；能给的是一手过程数据，和踩过的坑。</li>
         </ul>
@@ -308,6 +313,7 @@ footer a{color:#8e9b91;text-decoration:none;border-bottom:1px solid #2f3b33}
         <div><span class="mono">R&amp;D</span><p id="next-rnd">猎虫 HUNT BUG V1.6.0，后面还有没公开的产品线</p></div>
         <div><span class="mono">CO-CREATE</span><p id="next-co">共创席位开放：产品、渠道、内容，三种伙伴</p></div>
         <div><span class="mono">INVEST</span><p id="next-invest">项目层面的投资交流，也看别人的好项目</p></div>
+        <div><span class="mono">GLOBAL</span><p id="next-global">海外业务筹备中：产品发行与本地渠道合作，合作邮箱见下方联系区</p></div>
       </div>
     </div>
   </section>
@@ -316,9 +322,10 @@ footer a{color:#8e9b91;text-decoration:none;border-bottom:1px solid #2f3b33}
     <div class="contact">
       <div>
         <h2>联系时铭</h2>
-        <p>产品购买、定制报价、合作与投资，都从微信开始。第一次聊，直接说你的身份和目的就行。</p>
+        <p>产品购买、定制报价、合作与投资，都从微信开始。第一次聊，直接说你的身份和目的就行；<b>海外业务与全球发行合作，请发邮件。</b></p>
         <div class="wx">
           <div><span>微信</span><code>R26184352Y</code><span>或</span><code>Yshim16506</code></div>
+          <div><span>海外合作</span><code style="letter-spacing:0"><a href="mailto:shim16506@gmail.com">shim16506@gmail.com</a></code></div>
           <div><span>官网</span><code style="letter-spacing:0">shiming-ai.github.io/shiming</code></div>
         </div>
         <a class="inline-link" href="https://shiming-ai.github.io/shiming/?v=20261215-1502#contact" target="_blank" rel="noopener">带一份沟通提纲去聊 ↗</a>
@@ -329,14 +336,14 @@ footer a{color:#8e9b91;text-decoration:none;border-bottom:1px solid #2f3b33}
       </div>
     </div>
     <footer>
-      <span>更新于 2026-12-15 · 版本 55f5c0b · 探索项目处于原型阶段，产品与数据以官网当期展示为准。</span>
+      <span>更新于 2026-12-15 · 探索项目处于原型阶段，产品与数据以官网当期展示为准。</span>
       <a href="https://shiming-ai.github.io/shiming/?v=20261215-1502" target="_blank" rel="noopener">shiming-ai.github.io/shiming</a>
     </footer>
     <details class="egg">
       <summary class="mono">· 还有一个彩蛋（点开）</summary>
       <div class="egg-body">
         <p>这页上的数字还会长。</p>
-        <p>新模块、新玩法、新案例一直在往里加，新的产品线也在后面排着。下一步：把猎虫做完，找几个共创的人一起做产品，也愿意和看得懂这件事的投资人认真聊聊。</p>
+        <p>新模块、新玩法、新案例一直在往里加，新的产品线也在后面排着。下一步：把猎虫做完，找几个共创的人一起做产品，也愿意和看得懂这件事的投资人认真聊聊。海外那边，发行和渠道也在准备。</p>
         <p>如果你也是这种人，微信上说一句「<b>彩蛋</b>」，我们就从这儿开始。</p>
       </div>
     </details>
@@ -356,7 +363,7 @@ footer a{color:#8e9b91;text-decoration:none;border-bottom:1px solid #2f3b33}
     }
     if(d.updated){var u=document.getElementById('pro-updated');if(u)u.textContent='数据截至 '+d.updated+' · 内容追加后自动同步';}
     if(d.roadmap){
-      ['rnd','co','invest'].forEach(function(k){var el=document.getElementById('next-'+k);if(el&&d.roadmap[k])el.textContent=d.roadmap[k];});
+      ['rnd','co','invest','global'].forEach(function(k){var el=document.getElementById('next-'+k);if(el&&d.roadmap[k])el.textContent=d.roadmap[k];});
     }
   }
   try{fetch('./aiy-pro-stats.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){if(d)apply(d);}).catch(function(){});}catch(e){}

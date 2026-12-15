@@ -76,3 +76,9 @@
 - 首页 `#pro` 产品条、`#pro-dialog` 弹层、`intro.html` 一页介绍在打开时读取该文件并同步数字；读取失败时保留 HTML 里的默认值
 - 内容增加时只改这一个 JSON（`stats` / `updated`），两处页面会自动跟上
 - `intro.html` 页脚有折叠彩蛋（下一步：在研 / 共创 / 投资），PDF 版仅保留 NEXT 预告条
+
+### 海外合作入口
+
+- 首页联系区新增邮箱 `shim16506@gmail.com`（海外业务 / 全球发行），点击可 `mailto:`，带复制按钮；文案标注 `OVERSEAS`
+- 首页「渠道与出海」入口点击后，联系区提示改为走邮箱；`intro.html` 的联系区、NEXT 预告（GLOBAL）与彩蛋同步露出海外业务
+- `aiy-pro-stats.json` 的 `roadmap.global` 控制 `intro.html` 的 GLOBAL 文案
