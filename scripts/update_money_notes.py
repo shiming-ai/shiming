@@ -272,11 +272,17 @@ def build_prompt(cands, today, slot):
 
 
 def call_llm(cands, today, slot):
-    token = os.environ.get("LLM_TOKEN") or os.environ.get("GITHUB_TOKEN") or ""
-    if not token:
-        raise RuntimeError("no LLM_TOKEN / GITHUB_TOKEN")
-    url = os.environ.get("LLM_URL", "https://models.github.ai/inference/chat/completions")
-    model = os.environ.get("LLM_MODEL", "openai/gpt-4o-mini")
+    token = os.environ.get("LLM_TOKEN") or ""
+    if token:
+        # 通用 OpenAI 兼容接口：默认 DeepSeek
+        url = os.environ.get("LLM_URL") or "https://api.deepseek.com/chat/completions"
+        model = os.environ.get("LLM_MODEL") or "deepseek-flash"
+    else:
+        token = os.environ.get("GITHUB_TOKEN") or ""
+        if not token:
+            raise RuntimeError("no LLM_TOKEN / GITHUB_TOKEN")
+        url = os.environ.get("LLM_URL") or "https://models.github.ai/inference/chat/completions"
+        model = os.environ.get("LLM_MODEL") or "openai/gpt-4o-mini"
     payload = {
         "model": model,
         "temperature": 0.4,
@@ -396,21 +402,9 @@ def slot_of(dt):
     return "晚报"
 
 
-def main():
-    out_path = sys.argv[1] if len(sys.argv) > 1 else "ai-money-notes.json"
+def gather_candidates(seen):
     now = datetime.now(timezone.utc)
-    now_bj = now.astimezone(BJ)
     since = int(now.timestamp()) - WINDOW_H * 3600
-
-    old = {}
-    try:
-        with open(out_path, encoding="utf-8") as f:
-            old = json.load(f) or {}
-    except Exception:  # noqa: BLE001
-        old = {}
-    seen = set(x for x in (old.get("seen") or []) if isinstance(x, str))
-    issue = int(old.get("issue") or 0) + 1
-
     errors, cands = [], []
     for fn in (lambda: source_feeds(since, seen, errors),
                lambda: source_hn(since, seen, errors),
@@ -420,7 +414,6 @@ def main():
             cands.extend(fn())
         except Exception as e:  # noqa: BLE001
             errors.append("source: %s" % e)
-
     # 同一标题只留一条
     uniq, titles = [], set()
     for c in sorted(cands, key=lambda x: -x["ts"]):
@@ -429,43 +422,34 @@ def main():
             continue
         titles.add(k)
         uniq.append(c)
-    cands = pick_candidates(uniq)
-    if len(cands) < 3:
-        print("not enough candidates", len(cands), errors, file=sys.stderr)
-        sys.exit(1)
+    return pick_candidates(uniq), errors
 
-    today = now_bj.strftime("%Y-%m-%d")
-    slot = slot_of(now_bj)
-    mode = "llm"
+
+def load_json(path, default):
     try:
-        res = call_llm(cands, today, slot)
-        lead, hot, plays = build_from_llm(res, cands)
-    except Exception as e:  # noqa: BLE001
-        errors.append("llm: %s" % e)
-        mode = "rules"
-        lead, hot, plays = rules_fallback(cands, today, slot)
+        with open(path, encoding="utf-8") as f:
+            return json.load(f) or default
+    except Exception:  # noqa: BLE001
+        return default
 
+
+def save_doc(out_path, old, lead, hot, plays, mode, now_bj):
     for i, h in enumerate(hot, 1):
         h["no"] = "%02d" % i
     for i, p in enumerate(plays, 1):
         p["no"] = "%02d" % i
-
     used_urls = [h["url"] for h in hot] + [p["url"] for p in plays]
-    seen_list = (list(old.get("seen") or []) + used_urls)[-160:]
-    # dedupe keep order
-    seen_list = list(dict.fromkeys(seen_list))
-
+    seen_list = list(dict.fromkeys(list(old.get("seen") or []) + used_urls))[-160:]
     sources = []
     for h in hot + plays:
         if h["source"] not in sources:
             sources.append(h["source"])
-
     doc = {
         "schema": 2,
-        "issue": issue,
-        "slot": slot,
+        "issue": int(old.get("issue") or 0) + 1,
+        "slot": slot_of(now_bj),
         "mode": mode,
-        "date": today,
+        "date": now_bj.strftime("%Y-%m-%d"),
         "updated_at": now_bj.strftime("%Y-%m-%d %H:%M"),
         "lead": lead,
         "hot": hot,
@@ -478,8 +462,79 @@ def main():
         json.dump(doc, f, ensure_ascii=False, indent=2)
         f.write("\n")
     os.replace(tmp, out_path)
-    print("wrote", out_path, "issue", issue, slot, "mode", mode,
-          "hot", len(hot), "plays", len(plays), "cands", len(cands), "errors", errors)
+    print("wrote", out_path, "issue", doc["issue"], doc["slot"], "mode", mode,
+          "hot", len(hot), "plays", len(plays))
+    return doc
+
+
+def cmd_candidates(out):
+    now_bj = datetime.now(timezone.utc).astimezone(BJ)
+    cands, errors = gather_candidates(set())
+    if len(cands) < 3:
+        print("not enough candidates", len(cands), errors, file=sys.stderr)
+        sys.exit(1)
+    data = {
+        "date": now_bj.strftime("%Y-%m-%d"),
+        "slot": slot_of(now_bj),
+        "candidates": [{
+            "i": i, "source": c["source"], "title": c["title"],
+            "summary": c["summary"][:160], "url": c["url"], "metric": c.get("metric", ""),
+        } for i, c in enumerate(cands, 1)],
+    }
+    with open(out, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+    print("wrote", out, "candidates", len(cands), "errors", errors)
+
+
+def cmd_draft(draft_path, cands_path, out_path):
+    draft = load_json(draft_path, None)
+    cdata = load_json(cands_path, None)
+    if not draft or not cdata:
+        print("missing draft or candidates", file=sys.stderr)
+        sys.exit(1)
+    cands = [{"source": c.get("source", ""), "title": c.get("title", ""),
+              "summary": c.get("summary", ""), "url": c.get("url", ""),
+              "ts": 0, "metric": c.get("metric", "")}
+             for c in cdata.get("candidates", [])]
+    lead, hot, plays = build_from_llm(draft, cands)
+    old = load_json(out_path, {})
+    now_bj = datetime.now(timezone.utc).astimezone(BJ)
+    save_doc(out_path, old, lead, hot, plays, "draft", now_bj)
+
+
+def main():
+    args = sys.argv[1:]
+    if args and args[0] == "--candidates":
+        cmd_candidates(args[1] if len(args) > 1 else "candidates.json")
+        return
+    if args and args[0] == "--draft":
+        if len(args) < 3:
+            print("usage: --draft draft.json candidates.json [ai-money-notes.json]", file=sys.stderr)
+            sys.exit(2)
+        cmd_draft(args[1], args[2], args[3] if len(args) > 3 else "ai-money-notes.json")
+        return
+
+    out_path = args[0] if args else "ai-money-notes.json"
+    now_bj = datetime.now(timezone.utc).astimezone(BJ)
+    old = load_json(out_path, {})
+    seen = set(x for x in (old.get("seen") or []) if isinstance(x, str))
+    cands, errors = gather_candidates(seen)
+    if len(cands) < 3:
+        print("not enough candidates", len(cands), errors, file=sys.stderr)
+        sys.exit(1)
+    today = now_bj.strftime("%Y-%m-%d")
+    slot = slot_of(now_bj)
+    mode = "llm"
+    try:
+        res = call_llm(cands, today, slot)
+        lead, hot, plays = build_from_llm(res, cands)
+    except Exception as e:  # noqa: BLE001
+        errors.append("llm: %s" % e)
+        mode = "rules"
+        lead, hot, plays = rules_fallback(cands, today, slot)
+    save_doc(out_path, old, lead, hot, plays, mode, now_bj)
+    print("cands", len(cands), "errors", errors)
 
 
 if __name__ == "__main__":

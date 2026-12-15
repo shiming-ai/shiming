@@ -1,66 +1,116 @@
 {
   "schema": 2,
-  "issue": 1,
+  "issue": 2,
   "slot": "午报",
-  "mode": "rules",
+  "mode": "draft",
   "date": "2026-12-15",
-  "updated_at": "2026-12-15 13:34",
-  "lead": "今日 AI 一线动态（午报，自动抓取）",
+  "updated_at": "2026-12-15 13:43",
+  "lead": "AI 视频卷到 45 秒后，战场从时长转向「真演技」和「大场面」",
   "hot": [
     {
       "no": "01",
-      "title": "腾讯 WorkBuddy 接入近 50 款 AI 创作工具，号称一个工作台走完创作全链路",
-      "detail": "IT之家 12 月 15 日消息，今天（15 日）午间，腾讯 WorkBuddy 官方宣布：截至目前，近 50 家头部 AI 创作工具已通过",
-      "chance": "",
-      "source": "IT之家",
-      "url": "https://www.ithome.com/1/041/982.htm"
+      "title": "可灵 4.5 Preview：把 AI 视频卷到 45 秒",
+      "detail": "年初单次生成还在 10-15 秒，年底各家已齐刷刷卷到 45 秒；可灵 4.5 Preview 这次先拼「真演技」和「大场面」。",
+      "chance": "短剧/漫剧一镜到底的门槛再降，先拿 45 秒做一条完整反转。",
+      "source": "爱范儿",
+      "url": "https://www.ifanr.com/1701381?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
     },
     {
       "no": "02",
-      "title": "GPT-6.3 Astra 有多「惨绝人寰」，让《黑神话》制作人都「怀疑人生」？",
-      "detail": "过去两年，我们无疑很熟悉大模型的发布节奏了。 先是灰测负责引发揣测，随后发布当天冒出大量提前准备好的测试用例，鹈鹕骑车、火箭发射，网友轮番惊",
-      "chance": "",
-      "source": "爱范儿",
-      "url": "https://www.ifanr.com/1701500?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
-    },
-    {
-      "no": "03",
-      "title": "hyperframes",
-      "detail": "Open-source AI video editor: edit your own footage, or create and rema",
-      "chance": "",
-      "source": "GitHub Trending",
-      "url": "https://github.com/heygen-com/hyperframes"
-    },
-    {
-      "no": "04",
-      "title": "DeepSeek V4.1 Flash 新版本发布，跑分不输 M4、K3.1 Pro；贾",
-      "detail": "DeepSeek 发布 V4.1 Flash 新版本，可自主操作电脑完成复杂任务，API 价格不变 12 月 14 日晚，DeepSeek ",
-      "chance": "",
+      "title": "DeepSeek V4.1 Flash 新版本：API 价格不变",
+      "detail": "12 月 14 日晚发布 V4.1-Flash-1214，重点提升 Agent 能力、可自主操作电脑，API 价格不变。",
+      "chance": "办公自动化类智能体现在换它，成本不涨还能多干一截活。",
       "source": "极客公园",
       "url": "http://www.geekpark.net/news/375375"
     },
     {
+      "no": "03",
+      "title": "腾讯 WorkBuddy 接入近 50 款 AI 创作工具",
+      "detail": "近 50 家头部 AI 创作工具已通过「Buddy 应用」上线，覆盖漫剧、短视频、有声播客、音乐等近 20 个内容品类。",
+      "chance": "做漫剧/短视频的可以在一个工作台里串完全流程，省掉来回切工具。",
+      "source": "IT之家",
+      "url": "https://www.ithome.com/1/041/982.htm"
+    },
+    {
+      "no": "04",
+      "title": "GPT-6.3 实测：1.75 美元出一只 3D 霸王龙",
+      "detail": "开发者实测只花 1.75 美元、等 10 分 13 秒，得到一只解剖结构完整、表面肌理细腻的 3D 霸王龙。",
+      "chance": "3D 资产外包先别签长约，能用 1.75 美元试出来的活先自己跑。",
+      "source": "极客公园",
+      "url": "http://www.geekpark.net/news/375371"
+    },
+    {
       "no": "05",
-      "title": "GPT-6.3 Astra is a beast at video creation a",
-      "detail": "",
-      "chance": "",
-      "source": "Hacker News",
-      "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/"
+      "title": "AI 短剧《持械入宋》全网播放破 180 亿",
+      "detail": "8 月上线的《持械入宋》播放量突破 180 亿，创作者是 6 个分散在全国、从没见过面的非科班创作者。",
+      "chance": "素人组队做 AI 短剧已跑通，缺的是能写剧本的搭子。",
+      "source": "极客公园",
+      "url": "http://www.geekpark.net/news/375370"
     }
   ],
-  "plays": [],
+  "plays": [
+    {
+      "no": "01",
+      "level": "轻量 · 当天可做",
+      "title": "用可灵 4.5 重拍一条 45 秒漫剧",
+      "body": "写一条 0-10 秒钩子 / 10-30 秒推进 / 30-45 秒反转的剧本 → 用可灵 4.5 Preview 单次生成 45 秒 → 剪竖版发快手/抖音。",
+      "cost": "先用免费额度跑样片，有效再追投。",
+      "source": "爱范儿",
+      "url": "https://www.ifanr.com/1701381?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
+    },
+    {
+      "no": "02",
+      "level": "轻量 · 当天可做",
+      "title": "用 HTML 写脚本做 AI 视频",
+      "body": "用开源 AI 视频编辑器 hyperframes，配合 Claude Code、Codex 或免费 Studio 生成和重剪视频。",
+      "cost": "开源免费，今日 +1,514 stars。",
+      "source": "GitHub Trending",
+      "url": "https://github.com/heygen-com/hyperframes"
+    },
+    {
+      "no": "03",
+      "level": "轻量 · 当天可做",
+      "title": "白嫖 Claude Code 等 11 种编程工",
+      "body": "开源项目 free-claude-code 支持 Claude Code、Codex、Antigravity、VSCode、Pi、OpenCode 等 11 个 harness。",
+      "cost": "1.3B+ free tokens，先拿额度练手。",
+      "source": "GitHub Trending",
+      "url": "https://github.com/Alishahryar1/free-claude-code"
+    },
+    {
+      "no": "04",
+      "level": "需要一点积累",
+      "title": "1.75 美元先试一单 3D 建模",
+      "body": "把客户要的 3D 小件丢给 GPT-6.3，用同一套提示词跑一遍，再对比外包报价。",
+      "cost": "1.75 美元、约 10 分钟出一个。",
+      "source": "极客公园",
+      "url": "http://www.geekpark.net/news/375371"
+    },
+    {
+      "no": "05",
+      "level": "有门槛",
+      "title": "用开源 Clef 2 给工作流做路由",
+      "body": "Cloudflare 的决策模型 Clef 2 基于 Qwen4，权重以 Apache 2.0 开放，适合做分类和工具调用。",
+      "cost": "权重免费，自托管即可；典型请求 100ms。",
+      "source": "IT之家",
+      "url": "https://www.ithome.com/1/041/981.htm"
+    }
+  ],
   "sources": [
-    "IT之家",
     "爱范儿",
-    "GitHub Trending",
     "极客公园",
-    "Hacker News"
+    "IT之家",
+    "GitHub Trending"
   ],
   "seen": [
     "https://www.ithome.com/1/041/982.htm",
     "https://www.ifanr.com/1701500?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
     "https://github.com/heygen-com/hyperframes",
     "http://www.geekpark.net/news/375375",
-    "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/"
+    "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
+    "https://www.ifanr.com/1701381?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
+    "http://www.geekpark.net/news/375371",
+    "http://www.geekpark.net/news/375370",
+    "https://github.com/Alishahryar1/free-claude-code",
+    "https://www.ithome.com/1/041/981.htm"
   ]
 }

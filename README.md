@@ -47,5 +47,7 @@
 - 数据：`ai-money-notes.json`（schema 2：`issue`、`slot`、`date`、`updated_at`、`lead`、`hot[]`、`plays[]`、`sources[]`、`seen[]`）
   - `issue` 每次运行 +1；`seen` 记录最近用过的链接，避免同一篇在早/午/晚重复出现
   - 前端同时兼容旧的 schema 1（`items[]`）
-- 降级：JSON 缺失或格式错误时页面隐藏整个折叠条
+- 降级：LLM 不可用时输出规则摘要（`mode: rules`）；JSON 缺失或格式错误时页面隐藏整个折叠条
+- 想启用「→ 机会」解读：在仓库 Secrets 加 `LLM_API_KEY`（DeepSeek，默认 `deepseek-flash` / `https://api.deepseek.com/chat/completions`，可用 Variables `LLM_URL`、`LLM_MODEL` 改）
+- 外部代写（无 key 时）：`python3 scripts/update_money_notes.py --candidates cands.json` 导出候选 → 写草稿 `draft.json`（`lead` / `hot[{src,title,detail,chance}]` / `plays[{src,level,title,body,cost}]`，`src` 是候选编号）→ `python3 scripts/update_money_notes.py --draft draft.json cands.json ai-money-notes.json` 写回
 - 想改筛选规则、来源或提示词，只改脚本即可，页面不用动

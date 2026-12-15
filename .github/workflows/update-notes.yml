@@ -30,6 +30,10 @@ jobs:
       - name: Generate ai-money-notes.json
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # 可选：在仓库 Secrets 里配 LLM_API_KEY（DeepSeek 等 OpenAI 兼容接口），不配则尝试 GitHub Models，再失败走规则降级
+          LLM_TOKEN: ${{ secrets.LLM_API_KEY }}
+          LLM_URL: ${{ vars.LLM_URL }}
+          LLM_MODEL: ${{ vars.LLM_MODEL }}
         run: python3 scripts/update_money_notes.py ai-money-notes.json
 
       - name: Commit if changed
