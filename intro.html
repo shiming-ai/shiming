@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>时铭 · SHIMING — 一个人，一群 AI，一家科技公司</title>
+<style>
+:root{
+  --bg:#0b0f0c; --panel:#111712; --panel2:#0e130f; --line:#232e26; --line2:#2f3b33;
+  --ink:#eef3ee; --ink2:#c2cec4; --mut:#8e9b91; --lime:#c5f94a; --lime-dim:#9fca3a;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  font-size:15px; line-height:1.75; -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+.wrap{max-width:880px;margin:0 auto;padding:44px 30px 56px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.12em;font-size:11px;color:var(--mut)}
+
+/* 顶部 */
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.top b{font-weight:700;letter-spacing:.06em;font-size:14px}
+.top .date{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--mut);letter-spacing:.08em}
+.hero{padding:38px 0 34px;border-bottom:1px solid var(--line)}
+.kicker{display:inline-block;margin-bottom:14px;padding:4px 9px;border:1px solid var(--line2);border-radius:999px;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:.1em;color:var(--lime)}
+h1{margin:0 0 16px;font-size:clamp(30px,5.6vw,46px);line-height:1.24;letter-spacing:-.035em;font-weight:700}
+h1 em{font-style:normal;color:var(--lime)}
+.lead{margin:0;max-width:640px;font-size:15.5px;color:var(--ink2);line-height:1.85}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:12px;color:var(--mut)}
+.hero-meta span b{color:var(--ink2);font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:8px;border:1px solid var(--lime);background:transparent;color:var(--lime);text-decoration:none;font-size:13px;font-weight:700;letter-spacing:.01em;transition:background .18s,color .18s}
+.btn:hover{background:var(--lime);color:#0b0f0c}
+.btn.ghost{border-color:var(--line2);color:var(--ink);font-weight:600}
+.btn.ghost:hover{background:var(--panel);color:var(--ink)}
+
+/* 章节 */
+section{padding:40px 0 6px;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:8px}
+.sec-head h2{margin:0;font-size:clamp(21px,3.4vw,27px);line-height:1.35;letter-spacing:-.025em;font-weight:700}
+.sec-sub{margin:0 0 26px;color:var(--mut);font-size:13.5px;max-width:640px;line-height:1.8}
+
+/* 产品行 */
+.rows{display:grid;gap:0;margin-bottom:6px}
+.row{display:grid;grid-template-columns:48px minmax(0,1fr);gap:6px 14px;padding:20px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0;padding-top:4px}
+.row .idx{padding-top:5px}
+.row h3{margin:0;font-size:17.5px;letter-spacing:-.015em;font-weight:650;line-height:1.45}
+.row .tags{display:inline-flex;flex-wrap:wrap;gap:6px;margin-left:8px;vertical-align:2px}
+.tag{display:inline-block;padding:2px 7px;border:1px solid var(--line2);border-radius:5px;font-family:ui-monospace,Menlo,monospace;font-size:10px;letter-spacing:.06em;color:var(--mut);white-space:nowrap}
+.tag.on{color:var(--lime);border-color:#3d4d2c}
+.row p{margin:7px 0 0;color:var(--ink2);font-size:13.5px;line-height:1.8;max-width:660px}
+.row ul{display:flex;flex-wrap:wrap;gap:6px 8px;margin:11px 0 0;padding:0;list-style:none}
+.row ul li{font-size:12px;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:3px 8px;background:var(--panel2)}
+.row .note{margin-top:9px;font-size:11.5px;color:#7f8c82;line-height:1.7}
+.row .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
+.inline-link{font-size:12.5px;color:var(--lime);text-decoration:none;border-bottom:1px solid rgba(197,249,74,.28);padding-bottom:1px}
+.inline-link:hover{border-color:var(--lime)}
+.explore{margin:16px 0 0;padding:14px 16px;border:1px dashed var(--line2);border-radius:10px;background:var(--panel2);font-size:12.5px;color:var(--mut);line-height:1.85}
+.explore b{color:var(--ink2);font-weight:600}
+
+/* 三卡 */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:12px}
+.card{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:18px 17px 16px}
+.card .c-k{font-family:ui-monospace,Menlo,monospace;font-size:10px;letter-spacing:.12em;color:var(--lime);margin-bottom:8px}
+.card h3{margin:0 0 8px;font-size:15px;letter-spacing:-.01em;line-height:1.5;font-weight:650}
+.card p{margin:0;font-size:12.5px;color:var(--ink2);line-height:1.8}
+
+/* 数字 */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:14px}
+.stat{background:var(--panel2);padding:16px 16px 14px;min-width:0}
+.stat b{display:block;font-size:26px;line-height:1.15;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.stat b small{font-size:12px;letter-spacing:0;color:var(--mut);font-weight:500;margin-left:4px}
+.stat span{display:block;margin-top:6px;font-size:11.5px;color:var(--mut);line-height:1.5}
+
+/* 给谁 */
+.aud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:14px}
+.aud .card{display:flex;flex-direction:column;padding:20px 18px 18px}
+.aud .for{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.aud .for .dot{width:6px;height:6px;border-radius:50%;background:var(--lime);display:inline-block}
+.aud h3{margin:0 0 10px;font-size:16px}
+.aud ul{margin:0 0 14px;padding:0;list-style:none;display:grid;gap:9px}
+.aud ul li{position:relative;padding-left:14px;font-size:12.5px;color:var(--ink2);line-height:1.75}
+.aud ul li::before{content:"";position:absolute;left:0;top:9px;width:5px;height:1px;background:#4d5e50}
+.aud .foot{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--mut);line-height:1.7}
+.aud .foot b{color:var(--lime);font-weight:600}
+
+/* 联系 */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;margin-top:6px;padding:24px 26px;border:1px solid var(--line2);border-radius:14px;background:var(--panel)}
+.contact h2{margin:0 0 10px;font-size:clamp(19px,3vw,23px);letter-spacing:-.02em;line-height:1.4}
+.contact p{margin:0 0 14px;color:var(--ink2);font-size:13px;line-height:1.8}
+.wx{display:grid;gap:8px;margin:0 0 14px}
+.wx div{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;font-size:12.5px;color:var(--mut)}
+.wx code{font-family:ui-monospace,Menlo,monospace;font-size:13.5px;color:var(--ink);letter-spacing:.03em;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:3px 9px}
+.qr{width:132px;text-align:center}
+.qr img{display:block;width:132px;height:132px;border-radius:10px;background:#fff;padding:6px}
+.qr span{display:block;margin-top:7px;font-size:10.5px;color:var(--mut);font-family:ui-monospace,Menlo,monospace;letter-spacing:.04em}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;padding-top:22px;font-size:11px;color:#6f7d73;line-height:1.8}
+footer a{color:#8e9b91;text-decoration:none;border-bottom:1px solid #2f3b33}
+
+
+/* 一句工作原则 */
+.creed{margin:26px 0 18px;padding:20px 22px;border-left:2px solid var(--lime-dim);background:linear-gradient(90deg,rgba(197,249,74,.05),rgba(197,249,74,0) 70%);border-radius:0 10px 10px 0}
+.creed p{margin:0 0 10px;font-size:clamp(15px,2.1vw,18px);line-height:1.8;letter-spacing:-.01em;color:var(--ink)}
+.creed .mono{font-size:10px}
+@media(max-width:720px){
+  .wrap{padding:26px 18px 40px}
+  .cards,.aud,.stats{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .contact{grid-template-columns:1fr;padding:20px 18px}
+  .qr{width:auto;display:flex;align-items:center;gap:14px;text-align:left}
+  .qr img{width:104px;height:104px}
+  .qr span{margin-top:0}
+  .row{grid-template-columns:36px minmax(0,1fr)}
+  .hero{padding:26px 0 26px}
+  section{padding:30px 0 4px}
+}
+@media print{
+  @page{size:A4;margin:0}
+  body{background:#0b0f0c;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:12px}
+  .wrap{max-width:none;padding:22px 26px 18px}
+  .row,.card,.stat,.contact,.aud{break-inside:avoid}
+  section{padding:20px 0 2px}
+  .hero{padding:20px 0 16px}
+  h1{font-size:32px}
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cards,.aud{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .btn{display:none}
+  #s02{break-before:page}
+  #s04{break-before:page}
+  .sec-head,.sec-sub{break-after:avoid}
+  .rows,.stats,.cards,.aud{break-inside:avoid}
+  .row .tags{vertical-align:1px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <b>SHIMING.</b>
+    <span class="date">2026 · 12 · 15</span>
+  </div>
+
+  <header class="hero">
+    <span class="kicker">ONE PERSON · MANY AI · ONE COMPANY</span>
+    <h1>一个人，一群 AI，<br>一家科技公司。</h1>
+    <p class="lead">我是时铭。2019–2025 做互联网创业与电商内容服务，2026 年起把重心放到自己的 AI 产品上：<em>不追概念，先把「有人愿意付钱」的小闭环跑通</em>，并把过程公开在官网上——包括每天自动更新的 AI 变现日报，和页面上那九只自己写的虫子。</p>
+    <div class="hero-meta">
+      <span><b>时铭</b> · 互联网创业者 / AI 商业化</span>
+      <span>事业品牌：<b>世界变量</b> · <b>Crazy Friday 疯狂星期五</b></span>
+      <span>坐标：<b>中国 · 线上业务</b></span>
+    </div>
+    <div class="btns">
+      <a class="btn" href="https://shiming-ai.github.io/shiming/?v=20261215-1502" target="_blank" rel="noopener">打开官网 ↗</a>
+      <a class="btn ghost" href="https://shiming-ai.github.io/shiming/?v=20261215-1502#contact" target="_blank" rel="noopener">合作与联系</a>
+    </div>
+  </header>
+
+  <section>
+    <div class="sec-head"><span class="mono">01</span><h2>我在做什么</h2></div>
+    <p class="sec-sub">三条产品线：一条已经能付费，一条已上线可试用，一条在研发。另有五个方向在小步验证。</p>
+    <div class="rows">
+      <div class="row">
+        <span class="idx mono">01</span>
+        <div>
+          <h3>AI营 Pro <span class="tags"><span class="tag on">付费产品</span><span class="tag">v7.0</span><span class="tag">¥299 / 年</span></span></h3>
+          <p>面向个人的 AI 变现工作台：课程、玩法、工具、提示词和案例库装进同一个入口，把「看到一个机会」推进到「做出第一单」。年度订阅，一人一码，订阅期内持续更新。</p>
+          <ul>
+            <li>40 个实战模块</li>
+            <li>232 章课程</li>
+            <li>100 个变现玩法（T0–T3 分级）</li>
+            <li>300 个 AI 工具</li>
+            <li>10,000 条可检索案例</li>
+          </ul>
+          <p class="note">方法教学与工具导航；玩法标注的月收入区间为常见反馈，不构成收益承诺。</p>
+        </div>
+      </div>
+      <div class="row">
+        <span class="idx mono">02</span>
+        <div>
+          <h3>小红书 AI 运营工作台 <span class="tags"><span class="tag on">已上线</span><span class="tag">V7.9.6</span></span></h3>
+          <p>面向内容创作者与商家，覆盖选题雷达、爆款拆解、AI 创作、发布计划、数据复盘与变现管理。可以先免费体验，觉得适合再开通。</p>
+          <div class="links">
+            <a class="inline-link" href="https://af3da2f9900991ade.app.workbuddy.link/?demo=1&from=lp" target="_blank" rel="noopener">免费体验 ↗</a>
+            <a class="inline-link" href="https://af3da2f9900991ade.app.workbuddy.link/buy.html" target="_blank" rel="noopener">咨询购买 ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <span class="idx mono">03</span>
+        <div>
+          <h3>猎虫 HUNT BUG <span class="tags"><span class="tag">研发中</span><span class="tag">V1.6.0</span></span></h3>
+          <p>面向商家与企业的自主获客产品：主动寻找潜在客户、发现公开商机、识别需求、核验线索、辅助跟进。目前处于研发阶段，尚未开放体验。</p>
+        </div>
+      </div>
+    </div>
+    <p class="explore"><b>同时在小步验证：</b>YOLLA、Friday X、牛马出逃 BREAKOUT X、LIPPO 离谱、CURE LAB 破癌计划。都还在原型 / 内测阶段，不夸大进展；有能公开的版本会直接放到官网上。</p>
+  </section>
+
+  <section id="s02">
+    <div class="sec-head"><span class="mono">02</span><h2>官网不是名片，是一个每天自己运转的入口</h2></div>
+    <p class="sec-sub">三件打开就能验证的事。</p>
+    <div class="cards">
+      <div class="card">
+        <div class="c-k">DAILY · 3× / DAY</div>
+        <h3>AI 变现日报</h3>
+        <p>每天 07:05 / 12:05 / 19:05 自动运行：抓取量子位、IT之家、极客公园、爱范儿、少数派、Hacker News、GitHub Trending、Product Hunt 的近 30 小时内容，筛成「5 条热点 → 机会」和「4–5 个玩法 → 成本账」。每条带原始链接，可点开核对。</p>
+      </div>
+      <div class="card">
+        <div class="c-k">HUNT BUG · 9 LIFE FORMS</div>
+        <h3>页面上的九只活物</h3>
+        <p>八只猎虫，加第九只「情报虫」：纯 Canvas 程序化绘制，分节身体、六足交替步态、触角与眨眼、状态机（巡游 / 观察 / 好奇 / 躲藏 / 休眠 / 警觉），还有一套虫群通讯网。它读真实日报数据——有新情报就长大一圈、触角变亮、贴着「第 N 期」徽标；点开就是从虫身展开的 AI营 情报中心。</p>
+      </div>
+      <div class="card">
+        <div class="c-k">QUIET BY DEFAULT</div>
+        <h3>克制，也尊重隐私</h3>
+        <p>不挡正文、不弹窗、不强制营销；情报虫只在区块留白处活动，尊重「减少动态效果」与省流量模式。没有第三方追踪脚本，所有判断在本地完成，匿名、不识别访客。关掉动效，信息流照常可用。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="mono">03</span><h2>几个能被核对的事实</h2></div>
+    <div class="stats">
+      <div class="stat"><b>1<small>人 + AI</small></b><span>团队规模，协作完成产品、内容与运维</span></div>
+      <div class="stat"><b>3<small>条产品线</small></b><span>2 条已上线 / 可购买 · 1 条研发中</span></div>
+      <div class="stat"><b>3<small>次 / 天</small></b><span>AI 变现日报自动更新并上线</span></div>
+      <div class="stat"><b>9<small>只</small></b><span>官网生命体：8 只猎虫 + 1 只情报虫</span></div>
+      <div class="stat"><b>10,000<small>条</small></b><span>AI营 可检索案例库</span></div>
+      <div class="stat"><b>8<small>个</small></b><span>日报信息源，附原始链接</span></div>
+    </div>
+    <blockquote class="creed">
+      <p>“官网不该是一张静态名片。它应该每天都在动——日报在更新，虫在活动，产品每个版本变好一点。你随时来，都能看到我此刻做到哪一步。”</p>
+      <span class="mono">WORKING PRINCIPLE</span>
+    </blockquote>
+  </section>
+
+  <section id="s04">
+    <div class="sec-head"><span class="mono">04</span><h2>如果你是被转发的这一份</h2></div>
+    <p class="sec-sub">按你的身份挑一栏看就行。</p>
+    <div class="aud">
+      <div class="card">
+        <div class="for"><i class="dot"></i><span class="mono">FOR FRIENDS</span></div>
+        <h3>朋友</h3>
+        <ul>
+          <li>官网五分钟能看完，彩蛋藏在那只侦察虫里，点它会开一个小实验室。</li>
+          <li>哪个方向有意思、哪里看不懂，直接微信告诉我——现在最缺的是真实反馈。</li>
+          <li>身边有做内容、做电商、想用 AI 赚钱的人，把这份转给他就行。</li>
+        </ul>
+        <div class="foot">一句话：<b>来看看我在干嘛</b></div>
+      </div>
+      <div class="card">
+        <div class="for"><i class="dot"></i><span class="mono">FOR CLIENTS</span></div>
+        <h3>客户</h3>
+        <ul>
+          <li>想系统学 AI 变现：<b>AI营 Pro</b>，¥299 / 年，微信咨询开通，一人一码。</li>
+          <li>想先把内容运营跑顺：<b>小红书 AI 运营工作台</b>，先免费体验，合适再买。</li>
+          <li>有具体业务问题：AI 应用搭建、业务系统、自动化流程，可以按需求给方案和报价。</li>
+        </ul>
+        <div class="foot">一句话：<b>先试用，再决定要不要花钱</b></div>
+      </div>
+      <div class="card">
+        <div class="for"><i class="dot"></i><span class="mono">FOR INVESTORS</span></div>
+        <h3>投资人</h3>
+        <ul>
+          <li>阶段：早期。一个人 + AI 协作，已有可付费产品与在线体验入口，正在验证获客、复购与规模化。</li>
+          <li>可公开验证：官网、每日日报、两个产品的体验 / 购买入口全部在线，随时可看，不用听我讲。</li>
+          <li>想聊的：AI 应用、一人公司 / 极小团队的组织方式、内容与工具的订阅生意，以及渠道与资本合作。</li>
+          <li>我不给未经验证的增长数字；能给的是一手过程数据，和踩过的坑。</li>
+        </ul>
+        <div class="foot">一句话：<b>先看东西，再聊判断</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="border-bottom:0;padding-bottom:0">
+    <div class="contact">
+      <div>
+        <h2>联系时铭</h2>
+        <p>产品购买、定制报价、合作与投资，都从微信开始。第一次聊，直接说你的身份和目的就行。</p>
+        <div class="wx">
+          <div><span>微信</span><code>R26184352Y</code><span>或</span><code>Yshim16506</code></div>
+          <div><span>官网</span><code style="letter-spacing:0">shiming-ai.github.io/shiming</code></div>
+        </div>
+        <a class="inline-link" href="https://shiming-ai.github.io/shiming/?v=20261215-1502#contact" target="_blank" rel="noopener">带一份沟通提纲去聊 ↗</a>
+      </div>
+      <div class="qr">
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAFoAQAAAABSnlx4AAAC9klEQVR4nO2bQa7iOhBFzyVIYebsIOwk7CxhZ7CTZAfJLEjA7YEN3fR/k9Z/SujGNYrwQbqK5apyVUXmD2zzJ3CmM53pTGf6c+hB0ToYqmmHBZz3TNritLZbREmmv6CDbceIP1VppTmr4rYB2/a4kJJMf0FfpMf/wnzbgHSo7RmAo7RfTMln0efG46W0oT0NFeV1NSWZ/pKedoCsA5O0XVNJphNd2nfgeIDgywbDeR/G0negtfvFlGT6P/QkSQKacxXPDjQ9EIOKpGohJZl+Mb/YiTCWV9m09kh51cvy++j+W2lsuw+eizu0HfX48+cxzCDT5ve9Jl0POwDLPtdjme4nMQuzAIZ8Y1yDjmeH0ikbrp0uj+2pHoNj+G/6tGfvo/sz6F93x13rPkYSaO0x+Irsjtp5d76ZLmx1UI9Q3GR3wKTSN8knhnpeTEmmf6PDzE2yJametiA47wm+eoN1GPZTjiQr0M8sDD26jSnONz0hVrda96k6+T66P4NOdd/Stt21J6C8gomP9h13jfu8O+vRYb5sQVbbB89FKuGnIvGiSj6Htiyf6kHSBlmtRy5bZPm4X1RJpp8W7yAzRayZpNNgd00fxtJ3xbSYnPWuQD/ivK8pLwaKe1oLc3HXY9Py7qxIFzfJXdMH+9nomsJVcadSPeYNdf/T9MOzlbbdQT0SWyk0MTm7xxw5e7bvoXkEiqtMGyslV7B9So88X31+36vQ9VhO5U2WfVYFsjgeBlXEkH/eL6Uk068W4/z8s+CYRibiJf5xdvrsq9agX3uMXdMTYo7sUz0Ccq4Mfyf9iCQAtCl8yDxz4TvuIFe3VqRDal0d236qLnGA6NwM2oEcfdVCSjL9YimSPBvxKZLE/vyz85hvjG9AH7UPnoHUn6dw9GxpqOJddX8G3bqfKgo7zgwPybORZiffVvffQz+rW3YaGnoOO/YEx9mtU5qSyL5qFfox93g8MFXcCmOpGblssTgeGKqFlGT6V1P+yjTTmc50pjP9v+gfGKxePJQw+b8AAAAASUVORK5CYII=" alt="扫码打开 SHIMING 官网">
+        <span>扫码打开官网</span>
+      </div>
+    </div>
+    <footer>
+      <span>更新于 2026-12-15 · 版本 55f5c0b · 探索项目处于原型阶段，产品与数据以官网当期展示为准。</span>
+      <a href="https://shiming-ai.github.io/shiming/?v=20261215-1502" target="_blank" rel="noopener">shiming-ai.github.io/shiming</a>
+    </footer>
+  </section>
+
+</div>
+</body>
+</html>
