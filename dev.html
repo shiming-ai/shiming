@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>开发工作台 · SHIMING</title>
+<meta name="description" content="SHIMING 的公开开发工作台：整体进度、正在做、下一步和最近上线。">
+<style>
+  :root{
+    --bg:#0a0e0b; --panel:#101611; --panel2:#0d130f; --ink:#eef4e2; --ink2:#c9d3c6;
+    --muted:#8b998f; --dim:#647168; --lime:#c5f94a; --lime-d:#93c02e; --line:#232c25; --line2:#2c3a2e;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Noto Sans CJK SC","Source Han Sans SC","PingFang SC",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(900px 600px at 88% -10%, rgba(197,249,74,.075), transparent 62%),
+      radial-gradient(700px 480px at -10% 108%, rgba(197,249,74,.04), transparent 60%);
+  }
+  .mono{font-family:"Noto Sans Mono CJK SC",ui-monospace,SFMono-Regular,Menlo,monospace}
+  a{color:inherit;text-decoration:none}
+
+  .wrap{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:26px 28px 56px}
+
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:6px 0 0}
+  .brand{font-size:20px;letter-spacing:.22em;font-weight:500}
+  .brand i{font-style:normal;color:var(--lime)}
+  .nav-r{display:flex;gap:22px;font-size:12.5px;color:var(--muted)}
+  .nav-r a{transition:color .18s}
+  .nav-r a:hover{color:var(--lime)}
+
+  .hero{padding:72px 0 44px;border-bottom:1px solid var(--line)}
+  .eyebrow{display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.18em;color:var(--lime-d)}
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--lime);animation:pulse 2.6s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  h1{margin:22px 0 0;font-size:clamp(42px,7.4vw,78px);line-height:1.14;letter-spacing:-.03em;font-weight:700}
+  h1 em{font-style:normal;color:var(--lime)}
+  .sub{margin:22px 0 0;max-width:620px;font-size:15px;line-height:1.85;color:var(--ink2)}
+  .meta{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:28px;font-size:10.5px;letter-spacing:.09em;color:var(--dim)}
+  .meta b{color:var(--ink2);font-weight:500}
+
+  section{padding:40px 0 6px}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:18px}
+  .sec-head h2{margin:0;font-size:18px;font-weight:600;letter-spacing:-.01em}
+  .sec-head span{font-size:10px;letter-spacing:.16em;color:var(--dim)}
+
+  /* 整体进度 */
+  .streams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .stream{padding:17px 18px 15px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+  .stream-top{display:flex;align-items:baseline;justify-content:space-between;gap:14px}
+  .stream .name{font-size:14.5px;font-weight:600;letter-spacing:-.01em}
+  .stream .pct{font-size:12px;color:var(--lime);letter-spacing:.02em}
+  .stream .note{margin-top:10px;font-size:11.5px;line-height:1.6;color:var(--muted)}
+  .bar{height:4px;border-radius:999px;background:#1a231c;overflow:hidden;margin-top:12px}
+  .bar i{display:block;height:100%;width:0;border-radius:999px;background:var(--lime);transition:width .9s cubic-bezier(.2,.7,.2,1)}
+
+  /* 正在做 */
+  .now{display:grid;gap:12px}
+  .job{padding:20px 20px 18px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}
+  .job-top{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+  .job h3{margin:0;font-size:16px;font-weight:600;letter-spacing:-.01em}
+  .job .eta{flex:none;font-size:10.5px;color:var(--muted);letter-spacing:.06em;border:1px solid var(--line2);border-radius:999px;padding:3px 10px}
+  .job p{margin:8px 0 0;font-size:12.5px;line-height:1.75;color:var(--muted)}
+  .job-foot{display:flex;align-items:center;gap:14px;margin-top:14px}
+  .job-foot .bar{flex:1;margin:0}
+  .job-foot .pct{font-size:11px;color:var(--lime);min-width:34px;text-align:right}
+
+  /* 接下来 */
+  .next{border-top:1px solid var(--line)}
+  .nrow{display:flex;gap:18px;padding:16px 2px;border-bottom:1px solid var(--line)}
+  .nrow .no{flex:none;min-width:24px;padding-top:3px;font-size:10.5px;color:var(--lime-d);letter-spacing:.06em}
+  .nrow h3{margin:0;font-size:14.5px;font-weight:600}
+  .nrow p{margin:4px 0 0;font-size:12px;line-height:1.65;color:var(--muted)}
+
+  /* 最近上线 */
+  .shipped{border-top:1px solid var(--line)}
+  .srow{display:flex;gap:22px;padding:15px 2px;border-bottom:1px solid var(--line);align-items:baseline}
+  .srow .date{flex:none;min-width:46px;font-size:11px;color:var(--lime-d);letter-spacing:.05em}
+  .srow h3{margin:0;font-size:14px;font-weight:600}
+  .srow p{margin:4px 0 0;font-size:11.5px;line-height:1.6;color:var(--muted)}
+
+  .err{padding:18px;border:1px solid var(--line2);border-radius:12px;font-size:13px;color:var(--muted)}
+
+  footer{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:26px 28px 44px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;font-size:11.5px;color:var(--dim)}
+  footer .fl{display:flex;flex-wrap:wrap;gap:18px}
+  footer a{color:var(--muted);transition:color .18s}
+  footer a:hover{color:var(--lime)}
+
+  @media(max-width:720px){
+    .wrap{padding:20px 18px 40px}
+    .hero{padding:52px 0 34px}
+    .streams{grid-template-columns:1fr}
+    .job{padding:17px 16px 15px}
+    .job-top{flex-wrap:wrap;gap:8px}
+    .srow{gap:14px}
+    footer{padding:22px 18px 34px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .eyebrow .dot{animation:none}
+    .bar i{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="nav">
+    <a class="brand mono" href="./">SHIMING<i>.</i></a>
+    <nav class="nav-r">
+      <a href="./">官网 ↗</a>
+      <a href="./intro.html">一页介绍 ↗</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow mono"><span class="dot"></span>DEVELOPMENT WORKBENCH</div>
+    <h1>做到哪一步了，<br><em>都写在这儿。</em></h1>
+    <p class="sub">一个人 + 一群 AI 的公开开发日志：整体进度、正在做、下一步和最近上线，都在这一页。每次更新完，改一个文件，这里就跟着变。</p>
+    <div class="meta mono">
+      <span>VERSION <b id="m-ver">—</b></span>
+      <span>UPDATED <b id="m-upd">—</b></span>
+      <span>进度为内部估算，只作方向参考</span>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>整体进度</h2><span class="mono">STREAMS</span></div>
+    <div class="streams" id="streams"></div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>正在做</h2><span class="mono">NOW</span></div>
+    <div class="now" id="now"></div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>接下来</h2><span class="mono">NEXT</span></div>
+    <div class="next" id="next"></div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>最近上线</h2><span class="mono">SHIPPED</span></div>
+    <div class="shipped" id="shipped"></div>
+  </section>
+</div>
+
+<footer>
+  <div class="fl">
+    <a href="./">← 回到官网</a>
+    <a href="./intro.html">对外介绍</a>
+    <a href="mailto:shim16506@gmail.com">海外合作</a>
+  </div>
+  <span class="mono" id="foot-upd">UPDATED —</span>
+</footer>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function pct(v) {
+    v = Number(v);
+    if (!isFinite(v)) v = 0;
+    return Math.max(0, Math.min(100, Math.round(v)));
+  }
+  function bar(v) {
+    var b = el('div', 'bar'), i = document.createElement('i');
+    b.appendChild(i);
+    var p = pct(v);
+    if (reduce) { i.style.width = p + '%'; }
+    else { setTimeout(function () { i.style.width = p + '%'; }, 40); }
+    return b;
+  }
+
+  function render(d) {
+    if (!d) return;
+    var mv = document.getElementById('m-ver'), mu = document.getElementById('m-upd'), fu = document.getElementById('foot-upd');
+    if (d.version) mv.textContent = d.version;
+    if (d.updated) { mu.textContent = d.updated; fu.textContent = 'UPDATED ' + d.updated; }
+
+    var st = document.getElementById('streams');
+    st.textContent = '';
+    (d.streams || []).forEach(function (s) {
+      var c = el('div', 'stream');
+      var top = el('div', 'stream-top');
+      top.appendChild(el('span', 'name', s.name));
+      top.appendChild(el('span', 'pct mono', pct(s.pct) + '%'));
+      c.appendChild(top);
+      c.appendChild(bar(s.pct));
+      if (s.note) c.appendChild(el('div', 'note', s.note));
+      st.appendChild(c);
+    });
+
+    var nw = document.getElementById('now');
+    nw.textContent = '';
+    (d.now || []).forEach(function (j) {
+      var c = el('article', 'job');
+      var top = el('div', 'job-top');
+      top.appendChild(el('h3', null, j.title));
+      if (j.eta) top.appendChild(el('span', 'eta mono', j.eta));
+      c.appendChild(top);
+      if (j.desc) c.appendChild(el('p', null, j.desc));
+      var foot = el('div', 'job-foot');
+      foot.appendChild(bar(j.pct));
+      foot.appendChild(el('span', 'pct mono', pct(j.pct) + '%'));
+      c.appendChild(foot);
+      nw.appendChild(c);
+    });
+
+    var nx = document.getElementById('next');
+    nx.textContent = '';
+    (d.next || []).forEach(function (n, idx) {
+      var r = el('div', 'nrow');
+      r.appendChild(el('span', 'no mono', ('0' + (idx + 1)).slice(-2)));
+      var body = document.createElement('div');
+      body.appendChild(el('h3', null, n.title));
+      if (n.desc) body.appendChild(el('p', null, n.desc));
+      r.appendChild(body);
+      nx.appendChild(r);
+    });
+
+    var sh = document.getElementById('shipped');
+    sh.textContent = '';
+    (d.shipped || []).forEach(function (s) {
+      var r = el('div', 'srow');
+      r.appendChild(el('span', 'date mono', s.date || ''));
+      var body = document.createElement('div');
+      body.appendChild(el('h3', null, s.title));
+      if (s.desc) body.appendChild(el('p', null, s.desc));
+      r.appendChild(body);
+      sh.appendChild(r);
+    });
+  }
+
+  fetch('./dev-status.json', { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+    .then(render)
+    .catch(function () {
+      var box = el('div', 'err', '开发进度数据暂时读取失败，刷新一次试试。');
+      document.getElementById('streams').appendChild(box);
+    });
+})();
+</script>
+</body>
+</html>

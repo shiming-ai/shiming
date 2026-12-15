@@ -82,3 +82,15 @@
 - 首页联系区新增邮箱 `shim16506@gmail.com`（海外业务 / 全球发行），点击可 `mailto:`，带复制按钮；文案标注 `OVERSEAS`
 - 首页「渠道与出海」入口点击后，联系区提示改为走邮箱；`intro.html` 的联系区、NEXT 预告（GLOBAL）与彩蛋同步露出海外业务
 - `aiy-pro-stats.json` 的 `roadmap.global` 控制 `intro.html` 的 GLOBAL 文案
+
+### 开发工作台（dev.html）
+
+- 地址：`/dev.html`（首页页脚有「开发工作台」入口）
+- 数据单一来源：`dev-status.json`
+  - `version` / `updated`：版本号与更新时间
+  - `streams[]`：整体进度条（`name` / `pct` / `note`）
+  - `now[]`：正在做（`title` / `desc` / `pct` / `eta`）
+  - `next[]`：接下来（`title` / `desc`）
+  - `shipped[]`：最近上线（`date` / `title` / `desc`）
+- 更新方式：改 `dev-status.json` → 提交推送；页面打开时自动读取，进度条宽度按 `pct` 渲染
+- 页面只读该 JSON，无后端、无统计、无第三方依赖
