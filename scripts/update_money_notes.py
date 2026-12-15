@@ -25,6 +25,7 @@ def get(url, timeout=25):
 def clean(s):
     s = re.sub(r"<[^>]+>", " ", s or "")
     s = html.unescape(s)
+    s = re.sub(r"\s*查看全文\s*$", "", s)
     return re.sub(r"\s+", " ", s).strip()
 
 def translate(text):
