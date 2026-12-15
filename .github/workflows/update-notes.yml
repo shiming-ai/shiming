@@ -36,6 +36,9 @@ jobs:
           LLM_MODEL: ${{ vars.LLM_MODEL }}
         run: python3 scripts/update_money_notes.py ai-money-notes.json
 
+      - name: Update AI营 fresh feed
+        run: python3 scripts/update_aiy_feed.py
+
       - name: Update AI营 daily snapshot
         run: python3 scripts/update_aiy_daily.py
 
@@ -51,6 +54,11 @@ jobs:
           print('BRIEF SUMMARY: issue=%s slot=%s mode=%s date=%s updated_at=%s hot=%d plays=%d' % (
               d.get('issue'), d.get('slot'), d.get('mode'), d.get('date'), d.get('updated_at'),
               len(d.get('hot') or []), len(d.get('plays') or [])))
+          import json as _j
+          _d = _j.load(open('aiy-pro-daily.json', encoding='utf-8'))
+          print('AIY SUMMARY: date=%s new_today=%s feed_total=%s sources=%s play=%s' % (
+              _d.get('date'), (_d.get('live') or {}).get('today_added'), (_d.get('live') or {}).get('total'),
+              (_d.get('live') or {}).get('sources_count'), (_d.get('play') or {}).get('name')))
 
       - name: Commit if changed
         run: |
@@ -58,9 +66,10 @@ jobs:
           if [ ! -s ai-money-notes.json ]; then echo "empty output, skip"; exit 1; fi
           python3 -c "import json;d=json.load(open('ai-money-notes.json',encoding='utf-8'));assert d.get('hot'),'no items'"
           python3 -c "import json;d=json.load(open('aiy-pro-daily.json',encoding='utf-8'));assert d.get('play') and d.get('date'),'bad daily'"
+          python3 -c "import json;d=json.load(open('aiy-pro-feed.json',encoding='utf-8'));assert isinstance(d.get('items'),list),'bad feed'"
           git config user.name "notes-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add ai-money-notes.json aiy-pro-daily.json
+          git add ai-money-notes.json aiy-pro-feed.json aiy-pro-daily.json
           if git diff --cached --quiet; then
             echo "no change"
           else
