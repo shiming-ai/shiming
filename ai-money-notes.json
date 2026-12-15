@@ -1,105 +1,106 @@
 {
   "schema": 2,
-  "issue": 3,
-  "slot": "晚报",
+  "issue": 4,
+  "slot": "早报",
   "mode": "draft",
-  "date": "2026-12-15",
-  "updated_at": "2026-12-15 19:06",
-  "lead": "AI 从云端卷到手里：消费级硬件与电脑操控 Agent 同期落地，硬件周边与教程内容先受益。",
+  "date": "2026-12-16",
+  "updated_at": "2026-12-16 07:02",
+  "lead": "AI 集体上手操控电脑，桌面自动化与视频、音乐生成工具同日落地，个体创作者变现入口前移。",
   "hot": [
     {
       "no": "01",
-      "title": "郭明錤：OpenAI 首款消费级 AI 硬件 2027 年 Q2 量产",
-      "detail": "天风国际分析师郭明錤称，OpenAI 首款消费级 AI 硬件量产从 2027 年 Q1 推迟到 Q2，2027 年出货 600 万~700 万台，目标发售一年后累计 1000 万台。",
-      "chance": "→做 AI 硬件配件、开箱评测的，可提前卡位 2027 Q2 量产窗口。",
-      "source": "IT之家",
-      "url": "https://www.ithome.com/1/042/393.htm"
-    },
-    {
-      "no": "02",
-      "title": "Gartner：2027 年全球智能机器人收入将达 540 亿美元",
-      "detail": "Gartner 预计 2027 年全球企业级智能机器人软件、硬件及服务营收 540 亿美元（约 3618.92 亿元），较 2026 年的 420 亿美元增长 28.6%。",
-      "chance": "→机器人内容与服务需求上涨，做垂直行业解析、选型指南能吃到红利。",
-      "source": "IT之家",
-      "url": "https://www.ithome.com/1/042/392.htm"
-    },
-    {
-      "no": "03",
-      "title": "OpenAI 发布 Skydive：动嘴即可实时操控电脑",
-      "detail": "OpenAI 发布新功能 Skydive（高空跳伞），用户只管开口，ChatGPT 就能实时操控电脑、开软件、改图、处理文件，甚至没说完就已开始执行任务。",
-      "chance": "→做办公自动化教程或代搭建智能体的，可拿 Skydive 做新选题。",
+      "title": "OpenAI 发布 Skydive：ChatGPT 开口说话即可实时操控电脑",
+      "detail": "OpenAI 发布新功能 Skydive（高空跳伞）：开口说话，ChatGPT 就能实时操控电脑，替你打开软件、修改图片、处理文件，甚至没说完就开始执行；距《钢铁侠》上映 18 年。",
+      "chance": "→桌面自动化从演示变日常，帮中小企业把重复电脑流程做成自动化交付，是最快接单的方向。",
       "source": "爱范儿",
       "url": "https://www.ifanr.com/1701296?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
     },
     {
+      "no": "02",
+      "title": "开源 AI 视频编辑器 hyperframes：写 HTML 渲染 MP4",
+      "detail": "HeyGen 开源的 hyperframes 登上 GitHub 趋势榜，今日新增 3,188 stars；可用 Claude Code、Codex 或免费 Studio 剪辑素材、翻做视频，写 HTML 即可渲染 MP4。",
+      "chance": "→视频创作门槛降到会写网页，独立开发者可做模板或代做短视频，直接卖成品。",
+      "source": "GitHub Trending",
+      "url": "https://github.com/heygen-com/hyperframes"
+    },
+    {
+      "no": "03",
+      "title": "阿里世界模型 HappyOyster 1.5：实时文本指令，画面 1 秒响应",
+      "detail": "12 月 15 日，阿里巴巴发布新一代世界模型 HappyOyster 1.5（快乐生蚝 1.5），新增实时文本指令控制，画面 1 秒响应。",
+      "chance": "→实时可控场景适合做互动内容与游戏素材，创作者可先做演示视频引流。",
+      "source": "量子位",
+      "url": "https://www.qbitai.com/2026/12/517377.html"
+    },
+    {
       "no": "04",
-      "title": "国行苹果 AI 正式版落地，用户等了两年半",
-      "detail": "从 2024 年夏首次亮相到 2026 年冬正式落地，国行用户等了两年半；苹果凌晨推送 iOS 27.3、iPadOS 27.3 与 macOS Golden Gate 27.3，开放首批 Apple 智能功能。",
-      "chance": "→国行 AI 功能刚开放，做设置教程、用法测评的内容号有第一波流量。",
-      "source": "爱范儿",
-      "url": "https://www.ifanr.com/1701630?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
+      "title": "谷歌 Lyria 4 音乐模型：可生成最长 5 分钟音频",
+      "detail": "谷歌发布音乐生成模型 Lyria 4，能生成最长 5 分钟音频并支持定向编辑；DeepMind 团队希望借此扭转大众对 AI 音乐的观感。",
+      "chance": "→5 分钟配乐够用，短剧、播客创作者可用它批量做 BGM，省下版权采购。",
+      "source": "IT之家",
+      "url": "https://www.ithome.com/1/042/525.htm"
     },
     {
       "no": "05",
-      "title": "B站 AI 创造公开赛第二赛季：00 后占比过半",
-      "detail": "12 月 14 日，B站「build in bilibili·AI 创造公开赛」第二赛季公布首期入围黑马榜，00 后占比过半，近九成参赛者是新面孔。",
-      "chance": "→新人占九成，普通人用 AI 做短片参赛曝光，是低成本起号机会。",
-      "source": "量子位",
-      "url": "https://www.qbitai.com/2026/12/517224.html"
+      "title": "ChatGPT、Work 与 Codex 共享使用额度",
+      "detail": "OpenAI 更新说明：ChatGPT、Work 与 Codex 现在共享使用额度；该消息在 Hacker News 获 134 分、90 条评论。",
+      "chance": "→额度合并后要算总账，重度用户需权衡聊天与编码的用量分配，避免订阅浪费。",
+      "source": "Hacker News",
+      "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
     }
   ],
   "plays": [
     {
       "no": "01",
       "level": "轻量 · 当天可做",
-      "title": "装 context-mode 省上下文",
-      "body": "本地装免费插件 context-mode，把工具输出移出编码 agent 的上下文窗口，配合沙箱与 SQLite FTS5 检索，上下文字节可少 99%。",
-      "cost": "免费、本地运行，零成本。",
-      "source": "GitHub Trending",
-      "url": "https://github.com/mksglu/context-mode"
+      "title": "用 Gemini 自动跑桌面任务",
+      "body": "在 macOS 版 Gemini 应用开启「电脑操作」，把繁琐重复的桌面任务交给它；后台窗口可实时预览，先拿最常做的流程试跑并录屏。",
+      "cost": "该功能免费开放，只需一台 macOS 设备。",
+      "source": "IT之家",
+      "url": "https://www.ithome.com/1/042/527.htm"
     },
     {
       "no": "02",
       "level": "轻量 · 当天可做",
-      "title": "让 Claude 做主屏组件",
-      "body": "用 Claude Widgets，直接向 Claude 提需求，让它为手机生成一个自定义 Home Screen widget，把常用 AI 入口摆上桌面。",
-      "cost": "Product Hunt 今日发布，素材未给价格。",
+      "title": "给编码 Agent 装 context-mode",
+      "body": "给编码 Agent 装上 context-mode 本地插件，把工具输出放进沙箱并用 SQLite FTS5 搜索，让上下文占用减少约 99%。",
+      "cost": "免费本地插件，省下的是上下文与 token 开销。",
+      "source": "GitHub Trending",
+      "url": "https://github.com/mksglu/context-mode"
+    },
+    {
+      "no": "03",
+      "level": "轻量 · 当天可做",
+      "title": "做 Claude 手机小组件引流",
+      "body": "用 Claude Widgets 让 Claude 为手机生成自定义主屏小组件，做成几套模板发到社交平台，收集需求后再接定制。",
+      "cost": "Product Hunt 今日发布，尝鲜成本主要是订阅费。",
       "source": "Product Hunt",
       "url": "https://www.producthunt.com/products/claude"
     },
     {
-      "no": "03",
-      "level": "需要一点积累",
-      "title": "AI 爆改菜品图接外卖",
-      "body": "学小作坊借 AI 把普通菜品图升级成米其林质感，再挂到外卖软件引流，靠视觉升级做「外卖刺客」。",
-      "cost": "素材未给具体成本，主要投入是做图时间。",
-      "source": "爱范儿",
-      "url": "https://www.ifanr.com/1701474?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
-    },
-    {
       "no": "04",
-      "level": "有门槛",
-      "title": "用 superpowers 沉淀技能",
-      "body": "装 agentic skills 框架 superpowers，把软件开发方法论固化成可复用 skills，让 agent 按规范流程干活。",
-      "cost": "GitHub 今日 +589 stars，开源自取。",
-      "source": "GitHub Trending",
-      "url": "https://github.com/obra/superpowers"
+      "level": "需要一点积累",
+      "title": "用多工作区浏览器做账号矩阵",
+      "body": "用 Stoic Browser 给每个 Agent 单独登录工作区，把多账号内容分发、运营任务并行跑起来，避免串号。",
+      "cost": "Product Hunt 今日发布，需搭配已有账号资源。",
+      "source": "Product Hunt",
+      "url": "https://www.producthunt.com/products/stoic-browser"
     },
     {
       "no": "05",
-      "level": "有门槛",
-      "title": "DIY 口袋 AI 伴侣",
-      "body": "按 Nuv1 方案自制一个能随身带、有自己性格的口袋 AI 伴侣，切入硬件周边或定制改装。",
-      "cost": "Product Hunt 今日发布，DIY 需硬件投入，素材未给金额。",
-      "source": "Product Hunt",
-      "url": "https://www.producthunt.com/products/nuv1"
+      "level": "需要一点积累",
+      "title": "用国产 Flash 模型做场景页",
+      "body": "试用商汤 SenseNova 6.9 Flash，用代码生成 3D 场景页面（类似其重建卢浮宫的方式），做成可分享的互动作品引流。",
+      "cost": "能力来自 Flash 版本，成本看调用额度与调试时间。",
+      "source": "量子位",
+      "url": "https://www.qbitai.com/2026/12/517454.html"
     }
   ],
   "sources": [
-    "IT之家",
     "爱范儿",
-    "量子位",
     "GitHub Trending",
+    "量子位",
+    "IT之家",
+    "Hacker News",
     "Product Hunt"
   ],
   "seen": [
@@ -122,6 +123,12 @@
     "https://www.producthunt.com/products/claude",
     "https://www.ifanr.com/1701474?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
     "https://github.com/obra/superpowers",
-    "https://www.producthunt.com/products/nuv1"
+    "https://www.producthunt.com/products/nuv1",
+    "https://www.qbitai.com/2026/12/517377.html",
+    "https://www.ithome.com/1/042/525.htm",
+    "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+    "https://www.ithome.com/1/042/527.htm",
+    "https://www.producthunt.com/products/stoic-browser",
+    "https://www.qbitai.com/2026/12/517454.html"
   ]
 }
