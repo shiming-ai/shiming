@@ -6,19 +6,27 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: probe models endpoint
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: probe pollinations
         run: |
-          echo "--- chat completions ---"
-          curl -s -i -m 30 https://models.github.ai/inference/chat/completions \
-            -H "Authorization: Bearer $GITHUB_TOKEN" \
+          echo "--- models ---"
+          curl -s -m 30 https://text.pollinations.ai/models | head -c 400
+          echo
+          echo "--- post attempt 1 ---"
+          curl -s -m 60 -o /tmp/p1.json -w "%{http_code}\n" -X POST https://text.pollinations.ai/openai \
+            -H "Content-Type: application/json" -H "Referer: https://shiming-ai.github.io/shiming/" \
+            -d '{"model":"openai-fast","messages":[{"role":"user","content":"只输出 JSON: {\"lead\":\"ok\"}"}],"max_tokens":100}'
+          head -c 600 /tmp/p1.json
+          echo
+          echo "--- post attempt 2 ---"
+          curl -s -m 60 -o /tmp/p2.json -w "%{http_code}\n" -X POST https://text.pollinations.ai/openai \
             -H "Content-Type: application/json" \
-            -H "Accept: application/json" \
-            -d '{"model":"openai/gpt-4o-mini","messages":[{"role":"user","content":"hi"}],"max_tokens":20}' | head -c 1200
+            -d '{"model":"openai","messages":[{"role":"user","content":"只输出 JSON: {\"lead\":\"ok\"}"}],"max_tokens":100}'
+          head -c 600 /tmp/p2.json
           echo
-          echo "--- catalog ---"
-          curl -s -i -m 30 https://models.github.ai/catalog/models -H "Authorization: Bearer $GITHUB_TOKEN" | head -c 600
+          echo "--- get ---"
+          curl -s -m 60 -w "\n%{http_code}\n" "https://text.pollinations.ai/%E5%8F%AA%E8%BE%93%E5%87%BAJSON%3A%20%7B%22lead%22%3A%22ok%22%7D?model=openai-fast" | head -c 400
           echo
-          echo "--- models.github.com ---"
-          curl -s -o /dev/null -w "%{http_code}\n" -m 20 https://models.github.ai/
+          echo "--- pollinations gen endpoint ---"
+          curl -s -m 60 -o /tmp/p3.json -w "%{http_code}\n" -X POST https://gen.pollinations.ai/text \
+            -H "Content-Type: application/json" -d '{"model":"openai-fast","prompt":"只输出JSON: {\"lead\":\"ok\"}"}'
+          head -c 400 /tmp/p3.json
