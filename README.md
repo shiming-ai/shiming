@@ -60,3 +60,12 @@
 - 状态数据：读取 `ai-money-notes.json` 渲染出的 `#notes` 区块；有当日情报时体型 +12%、触角微光、带「第 N 期 · 点开看」徽标
 - 点击情报虫（或「评论虫」）打开 `#intel-center`（AI营 商业情报中心），把 `#notes-box` 临时移入弹层，关闭后还原；`index.html` 里的 `#pro-dialog` 仍为 AI营 Pro 产品入口
 - 降级：`prefers-reduced-motion` / `save-data` 下不生成情报虫，页面保持原日报折叠条与「评论虫」入口可用
+
+### 虫群通讯网 HUNT NET
+
+- 统一事件总线 `window.__huntNet`：`emit('call'|'intel:new', …)`，单个监听失败不影响其它虫
+- 分区在岗：滚动到内容区时，负责该区的猎虫标签亮起（`bug-on`，同一时刻只亮一只）
+- 虫间传讯：点击一只虫，左右相邻两只收到一次信号（`bug-echo`）；日报情报更新时从侦察虫依次传到评论虫（`bug-signal`，130ms 间隔）
+- 产品更新：`public-products.json` 的 `updated` 晚于上次访问记录时，对应产品虫提醒一次（`localStorage.shiming_pro_seen`）
+- 图片去重：两处预览图改为复用项目卡片图（`img[data-copy]` + `<script id="img-alias">`），首页体积约 −345KB
+- 入口栏「我在做什么？」指向 `#now`
