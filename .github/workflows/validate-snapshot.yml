@@ -1,0 +1,31 @@
+name: validate-snapshot
+on:
+  push:
+    paths:
+      - "public-products.json"
+  workflow_dispatch:
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate public-products.json
+        run: |
+          python3 - <<'PY'
+          import json,re,sys
+          d=json.load(open("public-products.json",encoding="utf-8"))
+          assert d.get("schema")==1, "schema must be 1"
+          ps=d.get("products"); assert isinstance(ps,list) and len(ps)<=200, "products must be a list"
+          ids=set()
+          for p in ps:
+              assert re.fullmatch(r"[a-z0-9][a-z0-9-]{0,47}", p.get("id","")), f"bad id: {p.get('id')}"
+              assert p["id"] not in ids, f"duplicate id: {p['id']}"; ids.add(p["id"])
+              assert p.get("status") in {"concept","research","beta","live","paused"}, f"bad status: {p.get('status')}"
+              assert isinstance(p.get("title"),str) and 0<len(p["title"])<=100
+              assert isinstance(p.get("summary"),str) and len(p["summary"])<=240
+              assert isinstance(p.get("detail"),str) and len(p["detail"])<=2000
+              for k in ("demo_url","buy_url","site_url"):
+                  if p.get(k): assert p[k].startswith("https://"), f"{k} must be https"
+              if p.get("image"): assert re.fullmatch(r"assets/[a-zA-Z0-9_-]+\.(png|jpe?g|webp|avif)", p["image"]), "bad image path"
+          print("OK:", len(ps), "products")
+          PY
