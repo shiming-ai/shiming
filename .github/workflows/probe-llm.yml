@@ -1,0 +1,24 @@
+name: probe-llm
+on: workflow_dispatch
+permissions:
+  models: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: probe models endpoint
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "--- chat completions ---"
+          curl -s -i -m 30 https://models.github.ai/inference/chat/completions \
+            -H "Authorization: Bearer $GITHUB_TOKEN" \
+            -H "Content-Type: application/json" \
+            -H "Accept: application/json" \
+            -d '{"model":"openai/gpt-4o-mini","messages":[{"role":"user","content":"hi"}],"max_tokens":20}' | head -c 1200
+          echo
+          echo "--- catalog ---"
+          curl -s -i -m 30 https://models.github.ai/catalog/models -H "Authorization: Bearer $GITHUB_TOKEN" | head -c 600
+          echo
+          echo "--- models.github.com ---"
+          curl -s -o /dev/null -w "%{http_code}\n" -m 20 https://models.github.ai/
