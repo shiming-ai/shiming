@@ -6,27 +6,17 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: probe pollinations
+      - name: probe github models variants
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          echo "--- models ---"
-          curl -s -m 30 https://text.pollinations.ai/models | head -c 400
-          echo
-          echo "--- post attempt 1 ---"
-          curl -s -m 60 -o /tmp/p1.json -w "%{http_code}\n" -X POST https://text.pollinations.ai/openai \
-            -H "Content-Type: application/json" -H "Referer: https://shiming-ai.github.io/shiming/" \
-            -d '{"model":"openai-fast","messages":[{"role":"user","content":"只输出 JSON: {\"lead\":\"ok\"}"}],"max_tokens":100}'
-          head -c 600 /tmp/p1.json
-          echo
-          echo "--- post attempt 2 ---"
-          curl -s -m 60 -o /tmp/p2.json -w "%{http_code}\n" -X POST https://text.pollinations.ai/openai \
-            -H "Content-Type: application/json" \
-            -d '{"model":"openai","messages":[{"role":"user","content":"只输出 JSON: {\"lead\":\"ok\"}"}],"max_tokens":100}'
-          head -c 600 /tmp/p2.json
-          echo
-          echo "--- get ---"
-          curl -s -m 60 -w "\n%{http_code}\n" "https://text.pollinations.ai/%E5%8F%AA%E8%BE%93%E5%87%BAJSON%3A%20%7B%22lead%22%3A%22ok%22%7D?model=openai-fast" | head -c 400
-          echo
-          echo "--- pollinations gen endpoint ---"
-          curl -s -m 60 -o /tmp/p3.json -w "%{http_code}\n" -X POST https://gen.pollinations.ai/text \
-            -H "Content-Type: application/json" -d '{"model":"openai-fast","prompt":"只输出JSON: {\"lead\":\"ok\"}"}'
-          head -c 400 /tmp/p3.json
+          echo "== 1 no auth =="
+          curl -s -m 20 -D - -o /tmp/a.txt https://models.github.ai/inference/chat/completions -H "Content-Type: application/json" -d '{"model":"openai/gpt-4o-mini","messages":[{"role":"user","content":"hi"}]}' | head -20; head -c 300 /tmp/a.txt; echo
+          echo "== 2 with accept & api-version =="
+          curl -s -m 20 -D - -o /tmp/b.txt https://models.github.ai/inference/chat/completions -H "Authorization: Bearer $GITHUB_TOKEN" -H "Content-Type: application/json" -H "Accept: application/vnd.github+json" -H "X-GitHub-Api-Version: 2022-11-28" -d '{"model":"openai/gpt-4.1-mini","messages":[{"role":"user","content":"hi"}],"max_tokens":10}' | head -20; head -c 500 /tmp/b.txt; echo
+          echo "== 3 old azure endpoint =="
+          curl -s -m 20 -D - -o /tmp/c.txt https://models.inference.ai.azure.com/chat/completions -H "Authorization: Bearer $GITHUB_TOKEN" -H "Content-Type: application/json" -d '{"model":"gpt-4o-mini","messages":[{"role":"user","content":"hi"}],"max_tokens":10}' | head -20; head -c 400 /tmp/c.txt; echo
+          echo "== 4 catalog accept =="
+          curl -s -m 20 -D - -o /tmp/d.txt "https://models.github.ai/catalog/models" -H "Authorization: Bearer $GITHUB_TOKEN" -H "Accept: application/vnd.github+json" | head -20; head -c 300 /tmp/d.txt; echo
+          echo "== 5 models list v2 =="
+          curl -s -m 20 -o /tmp/e.txt -w "%{http_code}\n" "https://models.github.ai/inference/models" -H "Authorization: Bearer $GITHUB_TOKEN"; head -c 300 /tmp/e.txt
