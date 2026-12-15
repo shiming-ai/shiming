@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "date": "2026-12-15",
-  "updated_at": "2026-12-15 13:18",
+  "updated_at": "2026-12-15 13:22",
   "items": [
     {
       "no": "01",
@@ -10,7 +10,7 @@
       "title_orig": "GPT-6.3 Astra is a beast at video creation and 3D modeling",
       "note": "",
       "source": "Hacker News",
-      "metric": "▲ 341 · 151 评论",
+      "metric": "▲ 348 · 152 评论",
       "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/"
     },
     {
@@ -38,7 +38,7 @@
       "tag": "AI Agent",
       "title": "context-mode",
       "title_orig": "context-mode",
-      "note": "Free, local plugin that keeps tool output out of your coding agent's c…",
+      "note": "免费的本地插件，可将工具输出保留在编码代理的上下文窗口之外。沙箱和 SQLite FTS5 搜索，上下文字节数减少 99%。可与 Claud…",
       "source": "GitHub Trending",
       "metric": "今日 +1,527 stars",
       "url": "https://github.com/mksglu/context-mode"
