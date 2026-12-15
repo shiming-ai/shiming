@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "product": "AI营 Pro",
+  "version": "v7.0",
+  "updated": "2026-12-15",
+  "stats": {
+    "modules": 40,
+    "chapters": 232,
+    "plays": 100,
+    "tools": 300,
+    "cases": 10000
+  },
+  "roadmap": {
+    "rnd": "猎虫 HUNT BUG V1.6.0，后面还有没公开的产品线",
+    "co": "共创席位开放：产品、渠道、内容，三种伙伴",
+    "invest": "项目层面的投资交流，也看别人的好项目"
+  }
+}

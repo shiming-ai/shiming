@@ -107,6 +107,21 @@ footer a{color:#8e9b91;text-decoration:none;border-bottom:1px solid #2f3b33}
 .creed{margin:26px 0 18px;padding:20px 22px;border-left:2px solid var(--lime-dim);background:linear-gradient(90deg,rgba(197,249,74,.05),rgba(197,249,74,0) 70%);border-radius:0 10px 10px 0}
 .creed p{margin:0 0 10px;font-size:clamp(15px,2.1vw,18px);line-height:1.8;letter-spacing:-.01em;color:var(--ink)}
 .creed .mono{font-size:10px}
+
+/* NEXT 预告与彩蛋 */
+.next{margin:16px 0 6px;padding:16px 18px;border:1px dashed var(--line2);border-radius:12px;background:#0c110d}
+.next-k{display:block;margin-bottom:12px;font-size:10px;letter-spacing:.14em;color:#8e9b91}
+.next-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.next-grid .mono{display:block;margin-bottom:5px;font-size:9.5px;color:var(--lime-dim);letter-spacing:.12em}
+.next-grid p{margin:0;font-size:12px;line-height:1.75;color:#95a297}
+.egg{margin:22px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.egg summary{cursor:pointer;list-style:none;font-size:10.5px;color:#6f7d73;letter-spacing:.06em;transition:color .18s}
+.egg summary::-webkit-details-marker{display:none}
+.egg summary:hover{color:var(--lime)}
+.egg-body{margin-top:12px;padding:14px 16px;border-left:2px solid var(--lime-dim);background:rgba(197,249,74,.04);border-radius:0 10px 10px 0;max-width:640px}
+.egg-body p{margin:0 0 9px;font-size:12.5px;line-height:1.85;color:var(--ink2)}
+.egg-body p:last-child{margin-bottom:0}
+.egg-body b{color:var(--lime);font-weight:600}
 @media(max-width:720px){
   .wrap{padding:26px 18px 40px}
   .cards,.aud,.stats{grid-template-columns:1fr}
@@ -116,6 +131,7 @@ footer a{color:#8e9b91;text-decoration:none;border-bottom:1px solid #2f3b33}
   .qr img{width:104px;height:104px}
   .qr span{margin-top:0}
   .row{grid-template-columns:36px minmax(0,1fr)}
+  .next-grid{grid-template-columns:1fr;gap:10px}
   .hero{padding:26px 0 26px}
   section{padding:30px 0 4px}
 }
@@ -135,6 +151,14 @@ footer a{color:#8e9b91;text-decoration:none;border-bottom:1px solid #2f3b33}
   .sec-head,.sec-sub{break-after:avoid}
   .rows,.stats,.cards,.aud{break-inside:avoid}
   .row .tags{vertical-align:1px}
+  .egg{display:none}
+  .contact{padding:16px 20px;margin-top:2px}
+  .aud .card{padding:14px 13px}
+  .aud ul{gap:6px}
+  .aud ul li{font-size:11px;line-height:1.65}
+  footer{padding-top:12px}
+  .next{margin:10px 0 2px;padding:11px 14px}
+  #s04{padding-top:16px}
 }
 </style>
 </head>
@@ -171,12 +195,13 @@ footer a{color:#8e9b91;text-decoration:none;border-bottom:1px solid #2f3b33}
           <h3>AI营 Pro <span class="tags"><span class="tag on">付费产品</span><span class="tag">v7.0</span><span class="tag">¥299 / 年</span></span></h3>
           <p>面向个人的 AI 变现工作台：课程、玩法、工具、提示词和案例库装进同一个入口，把「看到一个机会」推进到「做出第一单」。年度订阅，一人一码，订阅期内持续更新。</p>
           <ul>
-            <li>40 个实战模块</li>
-            <li>232 章课程</li>
-            <li>100 个变现玩法（T0–T3 分级）</li>
-            <li>300 个 AI 工具</li>
-            <li>10,000 条可检索案例</li>
+            <li><span data-pstat="modules">40</span> 个实战模块</li>
+            <li><span data-pstat="chapters">232</span> 章课程</li>
+            <li><span data-pstat="plays">100</span> 个变现玩法（T0–T3 分级）</li>
+            <li><span data-pstat="tools">300</span> 个 AI 工具</li>
+            <li><span data-pstat="cases" data-fmt="sep">10,000</span> 条可检索案例</li>
           </ul>
+          <p class="note" id="pro-updated">数据截至 2026-12-15 · 内容追加后自动同步</p>
           <p class="note">方法教学与工具导航；玩法标注的月收入区间为常见反馈，不构成收益承诺。</p>
         </div>
       </div>
@@ -231,7 +256,7 @@ footer a{color:#8e9b91;text-decoration:none;border-bottom:1px solid #2f3b33}
       <div class="stat"><b>3<small>条产品线</small></b><span>2 条已上线 / 可购买 · 1 条研发中</span></div>
       <div class="stat"><b>3<small>次 / 天</small></b><span>AI 变现日报自动更新并上线</span></div>
       <div class="stat"><b>9<small>只</small></b><span>官网生命体：8 只猎虫 + 1 只情报虫</span></div>
-      <div class="stat"><b>10,000<small>条</small></b><span>AI营 可检索案例库</span></div>
+      <div class="stat"><b><span data-pstat="cases" data-fmt="sep">10,000</span><small>条</small></b><span>AI营 可检索案例库 · 持续增加</span></div>
       <div class="stat"><b>8<small>个</small></b><span>日报信息源，附原始链接</span></div>
     </div>
     <blockquote class="creed">
@@ -271,9 +296,18 @@ footer a{color:#8e9b91;text-decoration:none;border-bottom:1px solid #2f3b33}
           <li>阶段：早期。一个人 + AI 协作，已有可付费产品与在线体验入口，正在验证获客、复购与规模化。</li>
           <li>可公开验证：官网、每日日报、两个产品的体验 / 购买入口全部在线，随时可看，不用听我讲。</li>
           <li>想聊的：AI 应用、一人公司 / 极小团队的组织方式、内容与工具的订阅生意，以及渠道与资本合作。</li>
+          <li>在研的产品线、共创的席位、投资交流的方式，都还没写进这一页——想听可以约时间。</li>
           <li>我不给未经验证的增长数字；能给的是一手过程数据，和踩过的坑。</li>
         </ul>
         <div class="foot">一句话：<b>先看东西，再聊判断</b></div>
+      </div>
+    </div>
+    <div class="next">
+      <span class="next-k mono">NEXT / 还没写进这页的部分</span>
+      <div class="next-grid">
+        <div><span class="mono">R&amp;D</span><p id="next-rnd">猎虫 HUNT BUG V1.6.0，后面还有没公开的产品线</p></div>
+        <div><span class="mono">CO-CREATE</span><p id="next-co">共创席位开放：产品、渠道、内容，三种伙伴</p></div>
+        <div><span class="mono">INVEST</span><p id="next-invest">项目层面的投资交流，也看别人的好项目</p></div>
       </div>
     </div>
   </section>
@@ -298,8 +332,34 @@ footer a{color:#8e9b91;text-decoration:none;border-bottom:1px solid #2f3b33}
       <span>更新于 2026-12-15 · 版本 55f5c0b · 探索项目处于原型阶段，产品与数据以官网当期展示为准。</span>
       <a href="https://shiming-ai.github.io/shiming/?v=20261215-1502" target="_blank" rel="noopener">shiming-ai.github.io/shiming</a>
     </footer>
+    <details class="egg">
+      <summary class="mono">· 还有一个彩蛋（点开）</summary>
+      <div class="egg-body">
+        <p>这页上的数字还会长。</p>
+        <p>新模块、新玩法、新案例一直在往里加，新的产品线也在后面排着。下一步：把猎虫做完，找几个共创的人一起做产品，也愿意和看得懂这件事的投资人认真聊聊。</p>
+        <p>如果你也是这种人，微信上说一句「<b>彩蛋</b>」，我们就从这儿开始。</p>
+      </div>
+    </details>
   </section>
 
 </div>
+<script id="intro-live">(function(){
+  function fmt(v,sep){v=String(v);if(!sep)return v;var p=v.split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,',');return p.join('.');}
+  function apply(d){
+    if(!d)return;
+    if(d.stats){
+      var els=document.querySelectorAll('[data-pstat]');
+      for(var i=0;i<els.length;i++){
+        var el=els[i],k=el.getAttribute('data-pstat');
+        if(d.stats[k]!=null)el.textContent=fmt(d.stats[k],el.getAttribute('data-fmt')==='sep');
+      }
+    }
+    if(d.updated){var u=document.getElementById('pro-updated');if(u)u.textContent='数据截至 '+d.updated+' · 内容追加后自动同步';}
+    if(d.roadmap){
+      ['rnd','co','invest'].forEach(function(k){var el=document.getElementById('next-'+k);if(el&&d.roadmap[k])el.textContent=d.roadmap[k];});
+    }
+  }
+  try{fetch('./aiy-pro-stats.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){if(d)apply(d);}).catch(function(){});}catch(e){}
+})();</script>
 </body>
 </html>

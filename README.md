@@ -69,3 +69,10 @@
 - 产品更新：`public-products.json` 的 `updated` 晚于上次访问记录时，对应产品虫提醒一次（`localStorage.shiming_pro_seen`）
 - 图片去重：两处预览图改为复用项目卡片图（`img[data-copy]` + `<script id="img-alias">`），首页体积约 −345KB
 - 入口栏「我在做什么？」指向 `#now`
+
+### 产品数字单一数据源
+
+- `aiy-pro-stats.json`：AI营 Pro 的模块 / 课程 / 玩法 / 工具 / 案例数量与 `updated` 日期、`roadmap` 三条预告文案
+- 首页 `#pro` 产品条、`#pro-dialog` 弹层、`intro.html` 一页介绍在打开时读取该文件并同步数字；读取失败时保留 HTML 里的默认值
+- 内容增加时只改这一个 JSON（`stats` / `updated`），两处页面会自动跟上
+- `intro.html` 页脚有折叠彩蛋（下一步：在研 / 共创 / 投资），PDF 版仅保留 NEXT 预告条
