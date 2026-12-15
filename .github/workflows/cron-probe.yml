@@ -2,7 +2,7 @@ name: Cron probe
 
 on:
   schedule:
-    - cron: '40 13 * * *' # TEMP: 极简 schedule 触发探针，验证后删除
+    - cron: '*/5 * * * *' # TEMP: 极简 schedule 触发探针（每 5 分钟），验证后删除
   workflow_dispatch:
 
 jobs:
