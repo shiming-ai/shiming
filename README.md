@@ -37,7 +37,9 @@
 
 页面「精选作品」和「我的事业品牌」之间的折叠条 `AI 变现日报` 读取根目录的 `ai-money-notes.json`。
 目标是由 GitHub Actions 每天 07:00 / 12:00 / 19:00（北京时间）自动生成并提交。
-**2026-12-15 核验记录**：当日 3 期内容为 WorkBuddy 定时任务生成的 `mode: draft`（AI 辅助整理）；GitHub Actions 的 `schedule` 事件截至核验时尚未产生运行记录；手动触发（workflow_dispatch）验证了生成 → 降级 → 保护/提交 → Pages 部署链路；GitHub Models 返回 `text/plain OK`（非 JSON），脚本已改为明确识别并记录该错误、按设计降级为规则摘要。定时触发可靠性与可用 LLM 密钥仍需上线后继续观察（见交付文档《自动更新运行日志》）。
+**2026-12-15 核验记录**：当日 3 期内容为 WorkBuddy 定时任务生成的 `mode: draft`（AI 辅助整理）；手动触发（workflow_dispatch）验证了生成 → 降级 → 保护/提交 → Pages 部署链路；GitHub Models 返回 `text/plain OK`（非 JSON），脚本已改为明确识别并记录该错误、按设计降级为规则摘要。
+
+**GitHub Actions `schedule` 实测结论（2026-12-15 21:16–22:04 北京时间）**：在默认分支 main 临时加入 13:23 UTC 一次性 cron + 极简探针（13:40 UTC 一次性，再改每 5 分钟），共等待约 48 分钟，`schedule` 事件运行记录始终为 0（13:50 / 13:55 / 14:00 三个周期均未触发）。已确认仓库非 fork、未归档、Actions enabled、workflow state=active、YAML 有效、手动 dispatch 正常、GitHub Status 全绿，因此属于平台调度侧未投递，不可依赖。临时 cron 与 `cron-probe.yml` 已清理（提交 `143974d`）；当前自动更新主方案为 WorkBuddy 06/07:00、12:05、19:05 定时任务，Actions 仅作为手动触发兜底。
 
 - 工作流：`.github/workflows/update-notes.yml`（支持在 Actions 页手动点 Run workflow）
 - 脚本：`scripts/update_money_notes.py`（仅用 Python 标准库）
