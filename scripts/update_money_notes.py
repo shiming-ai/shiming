@@ -1,202 +1,486 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""每天抓取公开来源，生成 ai-money-notes.json（AI 商业化纪要）。
-只用标准库；任一来源失败不影响其它来源；全部失败则退出非零、不覆盖旧文件。
+"""AI 变现日报生成器（schema 2）
+
+抓取中文 + 英文一手信息源（近 30 小时），交给 LLM 归纳为：
+  - lead  今日主赛道一句话
+  - hot   今日热点 5 条（事件 + 事实 + 「→ 机会」）
+  - plays 变现玩法 4-6 条（难度 / 怎么做 / 成本账）
+
+每天 3 次（早 / 午 / 晚）。任一来源失败不影响其它来源；LLM 失败则降级为
+规则摘要（仍可发布，仅缺「机会」解读）。全部候选为空则退出非零，不覆盖旧文件。
+
+只用标准库。LLM 走 GitHub Models（Actions 内置 GITHUB_TOKEN，permissions: models: read）。
 """
-import json, re, sys, time, html, urllib.request, urllib.parse
-import xml.etree.ElementTree as ET
+import json, os, re, sys, time, html, urllib.request, urllib.parse
 from datetime import datetime, timezone, timedelta
 
 UA = "Mozilla/5.0 (compatible; ShimingNotesBot/1.0; +https://shiming-ai.github.io/shiming/)"
 BJ = timezone(timedelta(hours=8))
-AI_KW = re.compile(r"(?i)(\bai\b|llm|gpt|claude|gemini|agent|deepseek|openai|anthropic|model|inference|vibe|copilot|cursor|generative|robot)")
-AI_KW_ZH = re.compile(r"(AI|人工智能|智能|大模型|智能体|Agent|GPT|Claude|Gemini|DeepSeek|通义|豆包|Kimi|文心|模型|算力)")
-BIZ_KW = re.compile(r"(?i)(revenue|pricing|business|startup|saas|funding|raise|launch|maker|indie|side project|monetiz|profit|customer|market|growth)")
-CODE_KW = re.compile(r"(?i)(code|coding|develop|cli|sdk|api|framework|library|compiler|terminal|ide\b)")
-CREATE_KW = re.compile(r"(?i)(video|image|photo|design|art|music|voice|audio|film|animation|3d)")
-MODEL_KW = re.compile(r"(?i)(deepseek|openai|anthropic|gpt|claude|gemini|llama|qwen|mistral|weights|llm|model)")
-POLICY_KW = re.compile(r"(?i)(congress|senate|bill\b|policy|lawsuit|court|regulation|act\b|vietnam)")
+WINDOW_H = 30
+MAX_CAND = 30
+PER_SRC = 5
 
-def get(url, timeout=25):
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read().decode("utf-8", "ignore")
+AI_ZH = re.compile(r"(?i)(?<![A-Za-z])(?:AI|Agent|GPT|Claude|Gemini|DeepSeek|Kimi|Sora|Midjourney|Cursor|Copilot|OpenAI|Anthropic|NVIDIA|MiniMax)(?![A-Za-z])|人工智能|大模型|智能体|通义|豆包|文心|模型|算力|机器人|具身|多模态|生成式|可灵|即梦|智谱|月之暗面|阶跃|开源|提示词|数字人|短剧|漫剧")
+AI_EN = re.compile(r"(?i)(\bai\b|llm|gpt|claude|gemini|agent|deepseek|openai|anthropic|cursor|copilot|generative|robot|model|vibe|sora|midjourney|nvidia)")
+BIZ_EN = re.compile(r"(?i)(revenue|pricing|business|startup|saas|funding|raise|launch|maker|indie|side project|monetiz|profit|customer|market|growth|pricing|api|cli|sdk)")
+POLICY_EN = re.compile(r"(?i)(congress|senate|bill\b|policy|lawsuit|court|regulation|act\b)")
 
-def clean(s):
-    s = re.sub(r"<[^>]+>", " ", s or "")
-    s = html.unescape(s)
-    s = re.sub(r"\s*查看全文\s*$", "", s)
-    return re.sub(r"\s+", " ", s).strip()
+FEEDS = [
+    ("量子位", "https://www.qbitai.com/feed", lambda t: True),
+    ("IT之家", "https://www.ithome.com/rss/", lambda t: bool(AI_ZH.search(t))),
+    ("极客公园", "https://www.geekpark.net/rss", lambda t: bool(AI_ZH.search(t))),
+    ("爱范儿", "https://www.ifanr.com/feed", lambda t: bool(AI_ZH.search(t))),
+    ("少数派", "https://sspai.com/feed", lambda t: bool(AI_ZH.search(t))),
+]
 
-def translate(text):
-    """免费翻译接口；失败重试一次，仍失败原样返回。"""
-    if not text or not re.search(r"[A-Za-z]", text):
-        return text
-    for attempt in range(2):
+
+# ---------------------------------------------------------------- 基础工具
+def get(url, timeout=20, retries=2):
+    last = None
+    for i in range(retries + 1):
         try:
-            q = urllib.parse.quote(text[:380])
-            raw = get("https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=zh-CN&dt=t&q=" + q, timeout=15)
-            data = json.loads(raw)
-            out = "".join(seg[0] for seg in data[0] if seg and seg[0]).strip()
-            if out and re.search(r"[\u4e00-\u9fff]", out):
-                return out.replace("您", "你")
-        except Exception:
-            time.sleep(0.8)
-    return text
+            req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read().decode("utf-8", "ignore")
+        except Exception as e:  # noqa: BLE001
+            last = e
+            time.sleep(1 + i)
+    raise last
 
-def classify(*texts):
-    t = " ".join(x or "" for x in texts)
-    if re.search(r"(?i)agent", t): return "AI Agent"
-    if CREATE_KW.search(t): return "内容生成"
-    if CODE_KW.search(t): return "开发工具"
-    if BIZ_KW.search(t): return "商业化"
-    if re.search(r"(?i)(model|llm|gpt|claude|gemini|deepseek|openai|benchmark)", t): return "模型"
-    return "AI 产品"
 
-def source_hn(since):
-    url = ("https://hn.algolia.com/api/v1/search?tags=story"
-           "&numericFilters=created_at_i%%3E%d,points%%3E60&hitsPerPage=60" % since)
-    d = json.loads(get(url))
+def clean(s, limit=None):
+    s = s or ""
+    s = re.sub(r"<!\[CDATA\[|\]\]>", "", s)
+    s = html.unescape(s)
+    s = re.sub(r"<script.*?</script>|<style.*?</style>", " ", s, flags=re.S)
+    s = re.sub(r"<[^>]+>", " ", s)
+    s = html.unescape(s)
+    s = re.sub(r"\s+", " ", s).strip()
+    if limit and len(s) > limit:
+        s = s[:limit].rstrip(" ,，。.") + "…"
+    return s
+
+
+def parse_ts(s):
+    s = (s or "").strip()
+    if not s:
+        return None
+    try:
+        from email.utils import parsedate_to_datetime
+        d = parsedate_to_datetime(s)
+        if d.tzinfo is None:
+            d = d.replace(tzinfo=BJ)
+        return d.timestamp()
+    except Exception:  # noqa: BLE001
+        pass
+    try:
+        d = datetime.fromisoformat(s.replace("Z", "+00:00"))
+        if d.tzinfo is None:
+            d = d.replace(tzinfo=BJ)
+        return d.timestamp()
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def norm_url(u):
+    u = (u or "").split("#")[0]
+    u = re.sub(r"[?&](utm_[^=&]+|spm|from)=[^&]*", "", u)
+    return u.rstrip("/").lower()
+
+
+def parse_feed(raw):
+    blocks = re.findall(r"<item[\s>].*?</item>", raw, re.S) + re.findall(r"<entry[\s>].*?</entry>", raw, re.S)
     out = []
-    for h in d.get("hits", []):
-        title = h.get("title") or ""
-        if len(title.split()) < 3:
+    for b in blocks:
+        mt = re.search(r"<title[^>]*>(.*?)</title>", b, re.S)
+        title = clean(mt.group(1)) if mt else ""
+        if not title:
             continue
-        if title.startswith("Ask HN"):
+        link = ""
+        m = re.search(r"<link[^>]*rel=[\"']alternate[\"'][^>]*href=[\"']([^\"']+)[\"']", b)
+        if not m:
+            m = re.search(r"<link[^>]*href=[\"']([^\"']+)[\"']", b)
+        if m:
+            link = html.unescape(m.group(1))
+        else:
+            m = re.search(r"<link[^>]*>\s*(https?://[^<\s]+)\s*</link>", b)
+            if m:
+                link = m.group(1)
+        if not link.startswith("http"):
             continue
-        if POLICY_KW.search(title):
-            continue
-        if not AI_KW.search(title) and not AI_KW.search(h.get("url") or ""):
-            continue
-        if not (BIZ_KW.search(title) or CREATE_KW.search(title) or CODE_KW.search(title)
-                or MODEL_KW.search(title) or re.search(r"(?i)^(show|launch) hn", title)):
-            continue
-        if not h.get("url"):
-            continue
-        out.append({
-            "title_orig": title,
-            "url": h["url"],
-            "source": "Hacker News",
-            "metric": "▲ %d · %d 评论" % (h.get("points") or 0, h.get("num_comments") or 0),
-            "note_orig": "",
-            "score": (h.get("points") or 0),
-        })
+        parts = []
+        for tag in ("description", "summary", "content", "content:encoded"):
+            m2 = re.search(r"<%s[^>]*>(.*?)</%s>" % (re.escape(tag), re.escape(tag)), b, re.S)
+            if m2:
+                t = clean(m2.group(1))
+                if t:
+                    parts.append(t)
+        summary = max(parts, key=len) if parts else ""
+        mtm = re.search(r"<(?:pubDate|published|updated)[^>]*>([^<]+)<", b)
+        ts = parse_ts(mtm.group(1)) if mtm else None
+        out.append({"title": title, "url": link, "summary": summary, "ts": ts or 0})
     return out
 
-def source_github():
-    raw = get("https://github.com/trending?since=daily")
-    arts = re.findall(r'<article class="Box-row">(.*?)</article>', raw, re.S)
+
+# ---------------------------------------------------------------- 各信息源
+def source_feeds(since, seen, errors):
     out = []
-    for a in arts:
+    for name, url, keep in FEEDS:
+        try:
+            items = parse_feed(get(url, timeout=25))
+        except Exception as e:  # noqa: BLE001
+            errors.append("%s: %s" % (name, e))
+            continue
+        for it in items:
+            if it["ts"] < since:
+                continue
+            if norm_url(it["url"]) in seen:
+                continue
+            if not keep(it["title"] + " " + it["summary"]):
+                continue
+            out.append({"source": name, "title": it["title"], "summary": it["summary"][:200],
+                        "url": it["url"], "ts": it["ts"], "metric": ""})
+    return out
+
+
+def source_hn(since, seen, errors):
+    url = ("https://hn.algolia.com/api/v1/search?tags=story"
+           "&numericFilters=created_at_i%%3E%d,points%%3E80&hitsPerPage=40" % since)
+    out = []
+    try:
+        d = json.loads(get(url))
+    except Exception as e:  # noqa: BLE001
+        errors.append("Hacker News: %s" % e)
+        return out
+    for h in d.get("hits", []):
+        title = h.get("title") or ""
+        u = h.get("url") or ""
+        if len(title.split()) < 3 or title.startswith("Ask HN") or not u.startswith("http"):
+            continue
+        if POLICY_EN.search(title) or norm_url(u) in seen:
+            continue
+        if not (AI_EN.search(title) or AI_EN.search(u)):
+            continue
+        if not (BIZ_EN.search(title) or AI_EN.search(title)):
+            continue
+        out.append({"source": "Hacker News", "title": title, "summary": "",
+                    "url": u, "ts": h.get("created_at_i") or 0,
+                    "metric": "▲ %d · %d 评论" % (h.get("points") or 0, h.get("num_comments") or 0)})
+    return out
+
+
+def source_github(since, seen, errors):
+    out = []
+    try:
+        raw = get("https://github.com/trending?since=daily", timeout=25)
+    except Exception as e:  # noqa: BLE001
+        errors.append("GitHub Trending: %s" % e)
+        return out
+    # 趋势榜没有时间，按 4 小时前计，避免把它顶到最前面挤掉中文源
+    now = time.time() - 4 * 3600
+    for a in re.findall(r'<article class="Box-row">(.*?)</article>', raw, re.S):
         m = re.search(r'<h2[^>]*>.*?href="/([^"/]+/[^"/]+)"', a, re.S)
-        if not m: continue
+        if not m:
+            continue
         repo = m.group(1)
         d = re.search(r'<p class="col-9[^"]*">(.*?)</p>', a, re.S)
         desc = clean(d.group(1)) if d else ""
-        if not AI_KW.search(repo) and not AI_KW.search(desc):
+        if not AI_EN.search(repo) and not AI_EN.search(desc):
+            continue
+        u = "https://github.com/" + repo
+        if norm_url(u) in seen:
             continue
         stars = re.search(r'([\d,]+)\s*stars today', a)
-        out.append({
-            "title_orig": repo.split("/")[1],
-            "repo": repo,
-            "url": "https://github.com/" + repo,
-            "source": "GitHub Trending",
-            "metric": ("今日 +%s stars" % stars.group(1)) if stars else "今日趋势项目",
-            "note_orig": desc,
-            "score": 300,
-        })
+        out.append({"source": "GitHub Trending", "title": repo.split("/")[1],
+                    "summary": desc[:200], "url": u, "ts": now,
+                    "metric": ("今日 +%s stars" % stars.group(1)) if stars else "今日趋势项目"})
     return out
 
-def source_sspai(since):
-    raw = get("https://sspai.com/feed")
-    root = ET.fromstring(raw)
+
+def source_ph(since, seen, errors):
     out = []
-    for it in root.findall("./channel/item")[:25]:
-        title = clean(it.findtext("title"))
-        desc = clean(it.findtext("description"))
-        pub = it.findtext("pubDate") or ""
-        try:
-            ts = datetime.strptime(pub[:25].strip(), "%a, %d %b %Y %H:%M:%S").replace(tzinfo=timezone(timedelta(hours=8))).timestamp()
-        except Exception:
-            ts = since
-        if ts < since: continue
-        if not AI_KW_ZH.search(title + " " + desc): continue
-        out.append({
-            "title_orig": title,
-            "url": it.findtext("link") or "",
-            "source": "少数派",
-            "metric": "今日更新",
-            "note_orig": desc[:120],
-            "zh": True,
-            "score": 200,
-        })
+    try:
+        items = parse_feed(get("https://www.producthunt.com/feed", timeout=25))
+    except Exception as e:  # noqa: BLE001
+        errors.append("Product Hunt: %s" % e)
+        return out
+    for it in items:
+        if it["ts"] < since or norm_url(it["url"]) in seen:
+            continue
+        if not AI_EN.search(it["title"] + " " + it["summary"]):
+            continue
+        out.append({"source": "Product Hunt", "title": it["title"], "summary": it["summary"][:200],
+                    "url": it["url"], "ts": it["ts"], "metric": "今日发布"})
     return out
+
+
+def pick_candidates(cands):
+    cnt, out = {}, []
+    for c in sorted(cands, key=lambda x: -x["ts"]):
+        n = cnt.get(c["source"], 0)
+        if n >= PER_SRC:
+            continue
+        cnt[c["source"]] = n + 1
+        out.append(c)
+        if len(out) >= MAX_CAND:
+            break
+    return out
+
+
+# ---------------------------------------------------------------- LLM 归纳
+SYS_PROMPT = (
+    "你是「AI 变现日报」的主笔，读者是一人公司老板、独立开发者、内容创作者。"
+    "你的写作要求：判断具体、动作可执行、账算得清。"
+    "绝对不许编造任何事实或数字：只能使用给定素材中的信息，素材里没有出现的价格、时长、比例一律不写。"
+    "你只输出一个 JSON 对象，不输出 markdown、不输出解释。"
+)
+
+
+def build_prompt(cands, today, slot):
+    lines = []
+    for i, c in enumerate(cands, 1):
+        s = c["summary"][:110]
+        extra = (" " + c["metric"]) if c.get("metric") else ""
+        lines.append("[%d] %s｜%s%s%s" % (i, c["source"], c["title"], ("｜" + s) if s else "", extra))
+    material = "\n".join(lines)
+    return (
+        "今天是 %s（北京时间，%s）。\n"
+        "以下是过去 30 小时抓到的素材，每条带编号、来源、标题、摘要：\n\n%s\n\n"
+        "请据此写一份《AI 变现日报》，只输出一个 JSON 对象，结构如下：\n"
+        "{\n"
+        "  \"lead\": \"今日主赛道一句话，不超过 38 字，要有判断（例：AI 视频从「生成片段」进化到「一条 prompt 成片」）\",\n"
+        "  \"hot\": [\n"
+        "    {\"src\": 素材编号, \"title\": \"事件标题，不超过 26 字，保留主体和关键数字\", "
+        "\"detail\": \"具体事实，1-2 句，必须用上素材里的关键数字或日期，不超过 60 字\", "
+        "\"chance\": \"对想用 AI 赚钱的个体意味着什么，不超过 42 字，要落到具体人群和动作，不要空话\"}\n"
+        "  ],\n"
+        "  \"plays\": [\n"
+        "    {\"src\": 素材编号, \"level\": \"轻量 · 当天可做\" 或 \"需要一点积累\" 或 \"有门槛\", "
+        "\"title\": \"玩法标题，动词开头，不超过 18 字\", "
+        "\"body\": \"怎么做：2-3 步，具体到工具和动作，不超过 68 字\", "
+        "\"cost\": \"成本或账怎么算，不超过 28 字；素材没有数字就写需要什么，不许编数字\"}\n"
+        "  ]\n"
+        "}\n\n"
+        "规则：\n"
+        "1. hot 恰好 5 条，来自不同素材，选与「AI 赚钱 / 内容生产 / 工具落地」最相关的。\n"
+        "2. plays 4-6 条，必须基于素材里真实出现的新工具、新功能、新价格或新政策；玩法之间不许重复。\n"
+        "3. 所有数字（价格、时长、分数、比例、日期）必须原样来自素材；没出现过的数字一个都不许写。\n"
+        "4. 中文表述，不要出现「据悉」「值得一提」这类套话。\n"
+        "5. 只输出 JSON。"
+    ) % (today, slot, material)
+
+
+def call_llm(cands, today, slot):
+    token = os.environ.get("LLM_TOKEN") or os.environ.get("GITHUB_TOKEN") or ""
+    if not token:
+        raise RuntimeError("no LLM_TOKEN / GITHUB_TOKEN")
+    url = os.environ.get("LLM_URL", "https://models.github.ai/inference/chat/completions")
+    model = os.environ.get("LLM_MODEL", "openai/gpt-4o-mini")
+    payload = {
+        "model": model,
+        "temperature": 0.4,
+        "max_tokens": 1700,
+        "messages": [
+            {"role": "system", "content": SYS_PROMPT},
+            {"role": "user", "content": build_prompt(cands, today, slot)},
+        ],
+    }
+    body = json.dumps(payload).encode("utf-8")
+    req = urllib.request.Request(url, data=body, headers={
+        "Authorization": "Bearer " + token,
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+    })
+    with urllib.request.urlopen(req, timeout=90) as r:
+        raw = r.read().decode("utf-8", "ignore")
+    resp = json.loads(raw)
+    txt = resp["choices"][0]["message"]["content"]
+    return parse_json_block(txt)
+
+
+def parse_json_block(txt):
+    txt = (txt or "").strip()
+    m = re.search(r"```(?:json)?\s*(.*?)```", txt, re.S)
+    if m:
+        txt = m.group(1).strip()
+    i, j = txt.find("{"), txt.rfind("}")
+    if i < 0 or j <= i:
+        raise ValueError("no json in llm output")
+    return json.loads(txt[i:j + 1])
+
+
+def ref_idx(v, n):
+    try:
+        k = int(v)
+        return k if 1 <= k <= n else None
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def norm_level(v):
+    s = str(v or "").strip()
+    if "轻" in s or "当天" in s:
+        return "轻量 · 当天可做"
+    if "门槛" in s and "一点" not in s:
+        return "有门槛"
+    if "积累" in s:
+        return "需要一点积累"
+    return s[:12] or "轻量 · 当天可做"
+
+
+def build_from_llm(res, cands):
+    hot, plays = [], []
+    for h in (res.get("hot") or [])[:5]:
+        if not isinstance(h, dict):
+            continue
+        i = ref_idx(h.get("src"), len(cands))
+        if i is None:
+            continue
+        c = cands[i - 1]
+        chance = str(h.get("chance") or "").strip()
+        chance = re.sub(r"^(→\s*)?(机会|机会点)\s*[:：]\s*", "", chance)
+        hot.append({
+            "no": "", "title": str(h.get("title") or c["title"]).strip()[:44],
+            "detail": str(h.get("detail") or "").strip()[:130],
+            "chance": chance[:80],
+            "source": c["source"], "url": c["url"],
+        })
+    for p in (res.get("plays") or [])[:6]:
+        if not isinstance(p, dict):
+            continue
+        i = ref_idx(p.get("src"), len(cands))
+        if i is None:
+            continue
+        c = cands[i - 1]
+        plays.append({
+            "no": "", "level": norm_level(p.get("level")),
+            "title": str(p.get("title") or "").strip()[:24],
+            "body": str(p.get("body") or "").strip()[:100],
+            "cost": str(p.get("cost") or "").strip()[:50],
+            "source": c["source"], "url": c["url"],
+        })
+    lead = str(res.get("lead") or "").strip()[:60]
+    if not hot:
+        raise ValueError("llm output has no valid hot items")
+    return lead, hot, plays
+
+
+def rules_fallback(cands, today, slot):
+    """LLM 不可用时的降级：仍然输出结构化热点，但没有「机会」与玩法。"""
+    seen_src, picked = set(), []
+    for c in cands:
+        if c["source"] in seen_src:
+            continue
+        seen_src.add(c["source"])
+        picked.append(c)
+    for c in cands:
+        if len(picked) >= 5:
+            break
+        if c not in picked:
+            picked.append(c)
+    hot = [{
+        "no": "", "title": c["title"][:44], "detail": c["summary"][:70],
+        "chance": "", "source": c["source"], "url": c["url"],
+    } for c in picked[:5]]
+    return ("今日 AI 一线动态（%s，自动抓取）" % slot), hot, []
+
+
+# ---------------------------------------------------------------- 主流程
+def slot_of(dt):
+    h = dt.hour
+    if h < 11:
+        return "早报"
+    if h < 16:
+        return "午报"
+    return "晚报"
+
 
 def main():
+    out_path = sys.argv[1] if len(sys.argv) > 1 else "ai-money-notes.json"
     now = datetime.now(timezone.utc)
-    since = int(now.timestamp()) - 86400
-    cands, errors = [], []
-    for fn in (lambda: source_hn(since), source_github, lambda: source_sspai(since)):
+    now_bj = now.astimezone(BJ)
+    since = int(now.timestamp()) - WINDOW_H * 3600
+
+    old = {}
+    try:
+        with open(out_path, encoding="utf-8") as f:
+            old = json.load(f) or {}
+    except Exception:  # noqa: BLE001
+        old = {}
+    seen = set(x for x in (old.get("seen") or []) if isinstance(x, str))
+    issue = int(old.get("issue") or 0) + 1
+
+    errors, cands = [], []
+    for fn in (lambda: source_feeds(since, seen, errors),
+               lambda: source_hn(since, seen, errors),
+               lambda: source_github(since, seen, errors),
+               lambda: source_ph(since, seen, errors)):
         try:
             cands.extend(fn())
-        except Exception as e:
-            errors.append("%s: %s" % (getattr(fn, "__name__", "src"), e))
-    # 去重
-    seen, uniq = set(), []
-    for c in sorted(cands, key=lambda x: -x["score"]):
-        k = (c["url"].split("?")[0].rstrip("/")).lower()
-        if k in seen or not c["url"].startswith("http"):
-            continue
-        seen.add(k); uniq.append(c)
+        except Exception as e:  # noqa: BLE001
+            errors.append("source: %s" % e)
 
-    # 配额：HN 2 · GitHub 2 · 少数派 1；不足按序补齐
-    picks = []
-    for src, n in (("Hacker News", 2), ("GitHub Trending", 2), ("少数派", 1)):
-        got = 0
-        for c in uniq:
-            if c["source"] == src and c not in picks and got < n:
-                picks.append(c); got += 1
-    for c in uniq:
-        if len(picks) >= 5: break
-        if c not in picks: picks.append(c)
-    picks = picks[:5]
-    if not picks:
-        print("no items", errors, file=sys.stderr)
+    # 同一标题只留一条
+    uniq, titles = [], set()
+    for c in sorted(cands, key=lambda x: -x["ts"]):
+        k = re.sub(r"\W+", "", c["title"])[:20]
+        if k in titles:
+            continue
+        titles.add(k)
+        uniq.append(c)
+    cands = pick_candidates(uniq)
+    if len(cands) < 3:
+        print("not enough candidates", len(cands), errors, file=sys.stderr)
         sys.exit(1)
 
-    items = []
-    for i, c in enumerate(picks, 1):
-        if c.get("zh"):
-            title = c["title_orig"]; note = c["note_orig"]
-        elif c.get("repo"):
-            title = c["repo"].split("/")[-1]; note = translate(c["note_orig"]) if c.get("note_orig") else ""
-        else:
-            title = translate(c["title_orig"])
-            note = translate(c["note_orig"]) if c.get("note_orig") else ""
-        if len(note) > 72:
-            note = note[:70].rstrip(" ,，。.") + "…"
-        items.append({
-            "no": "%02d" % i,
-            "tag": classify(c["title_orig"], c.get("note_orig", "")),
-            "title": title,
-            "title_orig": c["title_orig"],
-            "note": note,
-            "source": c["source"],
-            "metric": c["metric"],
-            "url": c["url"],
-        })
+    today = now_bj.strftime("%Y-%m-%d")
+    slot = slot_of(now_bj)
+    mode = "llm"
+    try:
+        res = call_llm(cands, today, slot)
+        lead, hot, plays = build_from_llm(res, cands)
+    except Exception as e:  # noqa: BLE001
+        errors.append("llm: %s" % e)
+        mode = "rules"
+        lead, hot, plays = rules_fallback(cands, today, slot)
 
-    data = {
-        "schema": 1,
-        "date": now.astimezone(BJ).strftime("%Y-%m-%d"),
-        "updated_at": now.astimezone(BJ).strftime("%Y-%m-%d %H:%M"),
-        "items": items,
+    for i, h in enumerate(hot, 1):
+        h["no"] = "%02d" % i
+    for i, p in enumerate(plays, 1):
+        p["no"] = "%02d" % i
+
+    used_urls = [h["url"] for h in hot] + [p["url"] for p in plays]
+    seen_list = (list(old.get("seen") or []) + used_urls)[-160:]
+    # dedupe keep order
+    seen_list = list(dict.fromkeys(seen_list))
+
+    sources = []
+    for h in hot + plays:
+        if h["source"] not in sources:
+            sources.append(h["source"])
+
+    doc = {
+        "schema": 2,
+        "issue": issue,
+        "slot": slot,
+        "mode": mode,
+        "date": today,
+        "updated_at": now_bj.strftime("%Y-%m-%d %H:%M"),
+        "lead": lead,
+        "hot": hot,
+        "plays": plays,
+        "sources": sources,
+        "seen": seen_list,
     }
-    out = sys.argv[1] if len(sys.argv) > 1 else "ai-money-notes.json"
-    with open(out, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
+    tmp = out_path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(doc, f, ensure_ascii=False, indent=2)
         f.write("\n")
-    print("wrote", out, "items", len(items), "errors", errors)
+    os.replace(tmp, out_path)
+    print("wrote", out_path, "issue", issue, slot, "mode", mode,
+          "hot", len(hot), "plays", len(plays), "cands", len(cands), "errors", errors)
+
 
 if __name__ == "__main__":
     main()

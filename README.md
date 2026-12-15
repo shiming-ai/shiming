@@ -33,13 +33,19 @@
 - JSON 写错（字段缺失、长度超限、非 https 链接）会导致整份快照被忽略，页面退回内置版本；改完可在页面顶部看"最近更新"日期是否变化来确认。
 - 不要直接删掉 `schema: 1`。
 
-## AI 商业化纪要（每日自动更新）
+## AI 变现日报（每日 3 次自动更新）
 
-页面「精选作品」和「我的事业品牌」之间的折叠条 `AI 商业化纪要` 读取根目录的 `ai-money-notes.json`。
-该文件由 GitHub Actions 每天 07:00（北京时间）自动重新生成并提交，不需要人工操作。
+页面「精选作品」和「我的事业品牌」之间的折叠条 `AI 变现日报` 读取根目录的 `ai-money-notes.json`。
+该文件由 GitHub Actions 每天 07:00 / 12:00 / 19:00（北京时间）自动重新生成并提交，不需要人工操作。
 
 - 工作流：`.github/workflows/update-notes.yml`（支持在 Actions 页手动点 Run workflow）
-- 脚本：`scripts/update_money_notes.py`（仅用 Python 标准库，抓取 Hacker News、GitHub Trending、少数派，翻译并挑选 5 条）
-- 数据：`ai-money-notes.json`（`date`、`updated_at`、`items[{no,tag,title,title_orig,note,source,metric,url}]`）
-- 降级：抓取失败时脚本以非零状态退出、不覆盖旧文件；JSON 缺失或为空时页面隐藏整个折叠条
-- 想改筛选规则或来源，只改脚本即可，页面不用动
+- 脚本：`scripts/update_money_notes.py`（仅用 Python 标准库）
+  - 抓取近 30 小时：量子位、IT之家、极客公园、爱范儿、少数派（RSS）＋ Hacker News、GitHub Trending、Product Hunt
+  - 交给 GitHub Models（`openai/gpt-4o-mini`，Actions 内置 `GITHUB_TOKEN`，需 `permissions: models: read`）归纳成：主赛道一句 + 热点 5 条（事件 / 事实 / → 机会）+ 玩法 4-6 条（难度 / 怎么做 / 成本账）
+  - LLM 不可用时降级为规则摘要（仍有 5 条热点，但没有「机会」和玩法），不中断更新
+  - 全部候选为空时以非零状态退出、不覆盖旧文件
+- 数据：`ai-money-notes.json`（schema 2：`issue`、`slot`、`date`、`updated_at`、`lead`、`hot[]`、`plays[]`、`sources[]`、`seen[]`）
+  - `issue` 每次运行 +1；`seen` 记录最近用过的链接，避免同一篇在早/午/晚重复出现
+  - 前端同时兼容旧的 schema 1（`items[]`）
+- 降级：JSON 缺失或格式错误时页面隐藏整个折叠条
+- 想改筛选规则、来源或提示词，只改脚本即可，页面不用动
