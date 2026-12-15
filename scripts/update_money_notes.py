@@ -533,6 +533,10 @@ def main():
         errors.append("llm: %s" % e)
         mode = "rules"
         lead, hot, plays = rules_fallback(cands, today, slot)
+    # 保护：今天已有完整版（llm / draft），LLM 又临时不可用时，不用降级版覆盖
+    if mode == "rules" and old.get("mode") in ("llm", "draft") and old.get("date") == today:
+        print("llm unavailable, keep earlier brief of today; errors", errors)
+        return
     save_doc(out_path, old, lead, hot, plays, mode, now_bj)
     print("cands", len(cands), "errors", errors)
 
