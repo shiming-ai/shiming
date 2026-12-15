@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "products": [
+    {
+      "id": "hunt",
+      "status": "research",
+      "title": "猎虫 HUNT BUG",
+      "summary": "面向商家与企业，探索主动寻找潜在客户、发现商机、核验需求与跟进辅助。",
+      "detail": "面向商家及企业的自主获客产品，研发方向包括寻找潜在客户、公开商机发现、需求识别、线索核验与跟进辅助。目前为研发项目，尚未正式开放体验。",
+      "version": "V1.6.0",
+      "updated": "2026-12-15"
+    },
+    {
+      "id": "xhs",
+      "status": "live",
+      "selected": true,
+      "title": "小红书 AI 运营工作台",
+      "summary": "面向内容创作者与商家，覆盖选题、创作、发布计划及数据复盘。",
+      "detail": "Crazy Friday 内容运营产品。本地 V7.9.6 源码包含选题雷达、爆款拆解、AI 创作、发布计划、数据复盘、素材与变现管理等模块。截图为本地演示，数据为模拟示例；线上版本以实际体验页面为准。可先免费体验，再按需购买开通。",
+      "version": "V7.9.6",
+      "updated": "2026-12-15",
+      "demo_url": "https://af3da2f9900991ade.app.workbuddy.link/?demo=1&from=lp",
+      "buy_url": "https://af3da2f9900991ade.app.workbuddy.link/buy.html"
+    }
+  ]
+}
