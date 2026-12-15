@@ -12,7 +12,7 @@
 | 字段 | 说明 |
 |---|---|
 | `id` | 已有卡片：`hunt`（猎虫）、`xhs`（小红书工作台）；新产品用小写字母+连字符 |
-| `status` | `research` 研发中 / `beta` 公开测试 / `live` 已上线 / `paused` 暂停开放 / `concept` 概念设计 |
+| `status` | `research` 研发中 / `beta` 公开测试 / `live` 已上线 / `paused` 暂停开放 / `concept` 探索中 |
 | `title` | 标题（≤100 字） |
 | `summary` | 卡片一句话说明（≤240 字） |
 | `detail` | 点开弹窗里的详细说明（≤2000 字） |
