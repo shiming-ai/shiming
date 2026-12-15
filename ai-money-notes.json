@@ -1,105 +1,106 @@
 {
   "schema": 2,
-  "issue": 2,
-  "slot": "午报",
+  "issue": 3,
+  "slot": "晚报",
   "mode": "draft",
   "date": "2026-12-15",
-  "updated_at": "2026-12-15 13:43",
-  "lead": "AI 视频卷到 45 秒后，战场从时长转向「真演技」和「大场面」",
+  "updated_at": "2026-12-15 19:06",
+  "lead": "AI 从云端卷到手里：消费级硬件与电脑操控 Agent 同期落地，硬件周边与教程内容先受益。",
   "hot": [
     {
       "no": "01",
-      "title": "可灵 4.5 Preview：把 AI 视频卷到 45 秒",
-      "detail": "年初单次生成还在 10-15 秒，年底各家已齐刷刷卷到 45 秒；可灵 4.5 Preview 这次先拼「真演技」和「大场面」。",
-      "chance": "短剧/漫剧一镜到底的门槛再降，先拿 45 秒做一条完整反转。",
-      "source": "爱范儿",
-      "url": "https://www.ifanr.com/1701381?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
+      "title": "郭明錤：OpenAI 首款消费级 AI 硬件 2027 年 Q2 量产",
+      "detail": "天风国际分析师郭明錤称，OpenAI 首款消费级 AI 硬件量产从 2027 年 Q1 推迟到 Q2，2027 年出货 600 万~700 万台，目标发售一年后累计 1000 万台。",
+      "chance": "→做 AI 硬件配件、开箱评测的，可提前卡位 2027 Q2 量产窗口。",
+      "source": "IT之家",
+      "url": "https://www.ithome.com/1/042/393.htm"
     },
     {
       "no": "02",
-      "title": "DeepSeek V4.1 Flash 新版本：API 价格不变",
-      "detail": "12 月 14 日晚发布 V4.1-Flash-1214，重点提升 Agent 能力、可自主操作电脑，API 价格不变。",
-      "chance": "办公自动化类智能体现在换它，成本不涨还能多干一截活。",
-      "source": "极客公园",
-      "url": "http://www.geekpark.net/news/375375"
+      "title": "Gartner：2027 年全球智能机器人收入将达 540 亿美元",
+      "detail": "Gartner 预计 2027 年全球企业级智能机器人软件、硬件及服务营收 540 亿美元（约 3618.92 亿元），较 2026 年的 420 亿美元增长 28.6%。",
+      "chance": "→机器人内容与服务需求上涨，做垂直行业解析、选型指南能吃到红利。",
+      "source": "IT之家",
+      "url": "https://www.ithome.com/1/042/392.htm"
     },
     {
       "no": "03",
-      "title": "腾讯 WorkBuddy 接入近 50 款 AI 创作工具",
-      "detail": "近 50 家头部 AI 创作工具已通过「Buddy 应用」上线，覆盖漫剧、短视频、有声播客、音乐等近 20 个内容品类。",
-      "chance": "做漫剧/短视频的可以在一个工作台里串完全流程，省掉来回切工具。",
-      "source": "IT之家",
-      "url": "https://www.ithome.com/1/041/982.htm"
+      "title": "OpenAI 发布 Skydive：动嘴即可实时操控电脑",
+      "detail": "OpenAI 发布新功能 Skydive（高空跳伞），用户只管开口，ChatGPT 就能实时操控电脑、开软件、改图、处理文件，甚至没说完就已开始执行任务。",
+      "chance": "→做办公自动化教程或代搭建智能体的，可拿 Skydive 做新选题。",
+      "source": "爱范儿",
+      "url": "https://www.ifanr.com/1701296?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
     },
     {
       "no": "04",
-      "title": "GPT-6.3 实测：1.75 美元出一只 3D 霸王龙",
-      "detail": "开发者实测只花 1.75 美元、等 10 分 13 秒，得到一只解剖结构完整、表面肌理细腻的 3D 霸王龙。",
-      "chance": "3D 资产外包先别签长约，能用 1.75 美元试出来的活先自己跑。",
-      "source": "极客公园",
-      "url": "http://www.geekpark.net/news/375371"
+      "title": "国行苹果 AI 正式版落地，用户等了两年半",
+      "detail": "从 2024 年夏首次亮相到 2026 年冬正式落地，国行用户等了两年半；苹果凌晨推送 iOS 27.3、iPadOS 27.3 与 macOS Golden Gate 27.3，开放首批 Apple 智能功能。",
+      "chance": "→国行 AI 功能刚开放，做设置教程、用法测评的内容号有第一波流量。",
+      "source": "爱范儿",
+      "url": "https://www.ifanr.com/1701630?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
     },
     {
       "no": "05",
-      "title": "AI 短剧《持械入宋》全网播放破 180 亿",
-      "detail": "8 月上线的《持械入宋》播放量突破 180 亿，创作者是 6 个分散在全国、从没见过面的非科班创作者。",
-      "chance": "素人组队做 AI 短剧已跑通，缺的是能写剧本的搭子。",
-      "source": "极客公园",
-      "url": "http://www.geekpark.net/news/375370"
+      "title": "B站 AI 创造公开赛第二赛季：00 后占比过半",
+      "detail": "12 月 14 日，B站「build in bilibili·AI 创造公开赛」第二赛季公布首期入围黑马榜，00 后占比过半，近九成参赛者是新面孔。",
+      "chance": "→新人占九成，普通人用 AI 做短片参赛曝光，是低成本起号机会。",
+      "source": "量子位",
+      "url": "https://www.qbitai.com/2026/12/517224.html"
     }
   ],
   "plays": [
     {
       "no": "01",
       "level": "轻量 · 当天可做",
-      "title": "用可灵 4.5 重拍一条 45 秒漫剧",
-      "body": "写一条 0-10 秒钩子 / 10-30 秒推进 / 30-45 秒反转的剧本 → 用可灵 4.5 Preview 单次生成 45 秒 → 剪竖版发快手/抖音。",
-      "cost": "先用免费额度跑样片，有效再追投。",
-      "source": "爱范儿",
-      "url": "https://www.ifanr.com/1701381?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
+      "title": "装 context-mode 省上下文",
+      "body": "本地装免费插件 context-mode，把工具输出移出编码 agent 的上下文窗口，配合沙箱与 SQLite FTS5 检索，上下文字节可少 99%。",
+      "cost": "免费、本地运行，零成本。",
+      "source": "GitHub Trending",
+      "url": "https://github.com/mksglu/context-mode"
     },
     {
       "no": "02",
       "level": "轻量 · 当天可做",
-      "title": "用 HTML 写脚本做 AI 视频",
-      "body": "用开源 AI 视频编辑器 hyperframes，配合 Claude Code、Codex 或免费 Studio 生成和重剪视频。",
-      "cost": "开源免费，今日 +1,514 stars。",
-      "source": "GitHub Trending",
-      "url": "https://github.com/heygen-com/hyperframes"
+      "title": "让 Claude 做主屏组件",
+      "body": "用 Claude Widgets，直接向 Claude 提需求，让它为手机生成一个自定义 Home Screen widget，把常用 AI 入口摆上桌面。",
+      "cost": "Product Hunt 今日发布，素材未给价格。",
+      "source": "Product Hunt",
+      "url": "https://www.producthunt.com/products/claude"
     },
     {
       "no": "03",
-      "level": "轻量 · 当天可做",
-      "title": "白嫖 Claude Code 等 11 种编程工",
-      "body": "开源项目 free-claude-code 支持 Claude Code、Codex、Antigravity、VSCode、Pi、OpenCode 等 11 个 harness。",
-      "cost": "1.3B+ free tokens，先拿额度练手。",
-      "source": "GitHub Trending",
-      "url": "https://github.com/Alishahryar1/free-claude-code"
+      "level": "需要一点积累",
+      "title": "AI 爆改菜品图接外卖",
+      "body": "学小作坊借 AI 把普通菜品图升级成米其林质感，再挂到外卖软件引流，靠视觉升级做「外卖刺客」。",
+      "cost": "素材未给具体成本，主要投入是做图时间。",
+      "source": "爱范儿",
+      "url": "https://www.ifanr.com/1701474?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
     },
     {
       "no": "04",
-      "level": "需要一点积累",
-      "title": "1.75 美元先试一单 3D 建模",
-      "body": "把客户要的 3D 小件丢给 GPT-6.3，用同一套提示词跑一遍，再对比外包报价。",
-      "cost": "1.75 美元、约 10 分钟出一个。",
-      "source": "极客公园",
-      "url": "http://www.geekpark.net/news/375371"
+      "level": "有门槛",
+      "title": "用 superpowers 沉淀技能",
+      "body": "装 agentic skills 框架 superpowers，把软件开发方法论固化成可复用 skills，让 agent 按规范流程干活。",
+      "cost": "GitHub 今日 +589 stars，开源自取。",
+      "source": "GitHub Trending",
+      "url": "https://github.com/obra/superpowers"
     },
     {
       "no": "05",
       "level": "有门槛",
-      "title": "用开源 Clef 2 给工作流做路由",
-      "body": "Cloudflare 的决策模型 Clef 2 基于 Qwen4，权重以 Apache 2.0 开放，适合做分类和工具调用。",
-      "cost": "权重免费，自托管即可；典型请求 100ms。",
-      "source": "IT之家",
-      "url": "https://www.ithome.com/1/041/981.htm"
+      "title": "DIY 口袋 AI 伴侣",
+      "body": "按 Nuv1 方案自制一个能随身带、有自己性格的口袋 AI 伴侣，切入硬件周边或定制改装。",
+      "cost": "Product Hunt 今日发布，DIY 需硬件投入，素材未给金额。",
+      "source": "Product Hunt",
+      "url": "https://www.producthunt.com/products/nuv1"
     }
   ],
   "sources": [
-    "爱范儿",
-    "极客公园",
     "IT之家",
-    "GitHub Trending"
+    "爱范儿",
+    "量子位",
+    "GitHub Trending",
+    "Product Hunt"
   ],
   "seen": [
     "https://www.ithome.com/1/041/982.htm",
@@ -111,6 +112,16 @@
     "http://www.geekpark.net/news/375371",
     "http://www.geekpark.net/news/375370",
     "https://github.com/Alishahryar1/free-claude-code",
-    "https://www.ithome.com/1/041/981.htm"
+    "https://www.ithome.com/1/041/981.htm",
+    "https://www.ithome.com/1/042/393.htm",
+    "https://www.ithome.com/1/042/392.htm",
+    "https://www.ifanr.com/1701296?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
+    "https://www.ifanr.com/1701630?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
+    "https://www.qbitai.com/2026/12/517224.html",
+    "https://github.com/mksglu/context-mode",
+    "https://www.producthunt.com/products/claude",
+    "https://www.ifanr.com/1701474?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
+    "https://github.com/obra/superpowers",
+    "https://www.producthunt.com/products/nuv1"
   ]
 }
