@@ -1409,7 +1409,9 @@ copy.addEventListener('click',async()=>{try{if(navigator.clipboard&&window.isSec
 #ic-pro:hover{text-decoration:underline;text-underline-offset:3px}
 #intel-center :focus-visible{outline:2px solid rgba(197,249,74,.6);outline-offset:2px}
 @media(max-width:700px){#intel-center .ic-head{padding:13px 16px}#intel-center .ic-top{padding:16px 16px 2px}#intel-center .ic-mount{padding:4px 16px}#intel-center .ic-foot{padding:12px 16px 16px}}
-@media(prefers-reduced-motion:reduce){#intel-bug,#bug-say,#intel-bug .ib-badge{transition:none}}
+@media(prefers-reduced-motion:reduce){#intel-bug{transition:opacity .4s ease}
+#intel-bug .ib-badge{transition:opacity .3s ease}
+#bug-say{transition:none}}
 
 /* HUNT NET：虫群在岗 / 传讯（低干扰，无发光） */
 .hunt-unit.bug-on small{color:#c5f94a}
@@ -1736,7 +1738,8 @@ copy.addEventListener('click',async()=>{try{if(navigator.clipboard&&window.isSec
     blink: 0, nextBlink: 2, alert: 0, hover: false, resume: 'observe',
     ptr: { x: -999, y: -999, t: 0 },
     x0: 0, x1: 0, track: null, scrollHide: -1,
-    hasIntel: false, badgeUntil: 0, built: false
+    hasIntel: false, badgeUntil: 0, built: false,
+    spawns: 0, retired: false
   };
   window.__intelBug = B;
 
@@ -1773,10 +1776,12 @@ copy.addEventListener('click',async()=>{try{if(navigator.clipboard&&window.isSec
     B.hit.addEventListener('click', function () {
       var r = el.getBoundingClientRect();
       openIntel(r.left + r.width / 2, r.top + r.height * 0.45);
+      B.retired = true;              /* 打开过一次就退场，本期不再反复出现 */
+      B.hover = false;
       B.on = false;
       el.classList.remove('on');
+      B.badge.classList.remove('show');
       B.state = 'dormant';
-      B.timer = 1.2;
     });
     refreshIntel();
     B.built = true;
@@ -1797,6 +1802,7 @@ copy.addEventListener('click',async()=>{try{if(navigator.clipboard&&window.isSec
       if (mark !== NET._mark) {
         NET._mark = mark;
         NET.emit('intel:new');
+        B.retired = false; B.spawns = 0; B.timer = 0.9;
       }
     }
     if (has && B.badge) {
@@ -1831,6 +1837,10 @@ copy.addEventListener('click',async()=>{try{if(navigator.clipboard&&window.isSec
   }
 
   function appear() {
+    if (B.retired) return;
+    if (B.spawns >= 3) { B.retired = true; return; }     /* 单次访问最多出现 3 回 */
+    var docEl = document.documentElement;
+    if ((window.innerHeight + window.pageYOffset) >= (docEl.scrollHeight - 180)) { B.timer = 2.4; return; }
     var tr = findTrack();
     if (!tr || tr.x1 - tr.x0 < 120) { B.state = 'dormant'; B.timer = 1.2; return; }
     B.track = tr;
@@ -1843,11 +1853,13 @@ copy.addEventListener('click',async()=>{try{if(navigator.clipboard&&window.isSec
     B.scale = 0.35;
     B.scaleT = (B.hasIntel ? 1.12 : 1) * (window.innerWidth < 600 ? 0.82 : 1);
     B.phase = Math.random();
+    B.spawns++;
+    B.speed = 0;
+    B.el.style.transform = 'translate3d(' + (B.x - CX).toFixed(1) + 'px,' + (B.y - CY).toFixed(1) + 'px,0)';
     B.on = true;
     B.el.classList.add('on');
     B.state = 'observe';
     B.timer = 1.4 + Math.random() * 2.2;
-    B.speed = 0;
     /* 第一次出现时把徽标亮 6 秒，之后只在悬停时出现 */
     if (!B.badgeUntil) {
       B.badgeUntil = performance.now() + 6500;
@@ -2123,12 +2135,12 @@ copy.addEventListener('click',async()=>{try{if(navigator.clipboard&&window.isSec
 
   window.addEventListener('scroll', function () {
     if (!B.built) return;
-    B.scrollHide = B.t + 0.3;
+    B.scrollHide = B.t + 0.35;
+    B.timer = 1.3 + Math.random() * 0.5;   /* 停稳后至少静置 1.3s 才考虑露面 */
     if (B.on) {
       B.on = false;
       B.el.classList.remove('on');
       B.state = 'dormant';
-      B.timer = 0.5 + Math.random() * 0.3;
     }
   }, { passive: true });
 
