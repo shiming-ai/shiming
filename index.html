@@ -1344,4 +1344,672 @@ copy.addEventListener('click',async()=>{try{if(navigator.clipboard&&window.isSec
 <script id="lab-js">
 (()=>{const d=document.querySelector('#living-lab'),preview=document.querySelector('#ll-preview'),input=document.querySelector('#ll-name');let kind='person',theme='dark',opener=null;const types={person:{brand:'YOUR NAME.',label:'INDEPENDENT CREATOR',title:'创造自己的可能。',desc:'作品、想法与正在发生的故事。',cta:'探索作品 ↗',cards:['精选作品','个人故事','合作交流'],sub:['WORK','STORY','CONTACT']},company:{brand:'YOUR BRAND.',label:'BUILDING WHAT MATTERS',title:'让价值被看见。',desc:'关于品牌、专业服务与长期合作。',cta:'了解我们的业务 ↗',cards:['品牌介绍','专业服务','合作案例'],sub:['BRAND','SERVICE','CASES']},product:{brand:'YOUR PRODUCT.',label:'DESIGNED FOR REAL LIFE',title:'把好想法变成现实。',desc:'一个更简单、更有效的解决方式。',cta:'探索产品 ↗',cards:['核心体验','应用场景','产品动态'],sub:['FEATURES','USE CASES','UPDATES']}};function render(){const t=types[kind];preview.dataset.theme=theme;document.querySelector('#ll-brand').textContent=input.value.trim()||t.brand;for(const k of ['label','title','desc','cta'])document.querySelector('#ll-mini-'+k).textContent=t[k];const grid=document.querySelector('#ll-mini-grid');grid.replaceChildren(...t.cards.map((x,i)=>{const e=document.createElement('div'),b=document.createElement('b');b.textContent=x;e.append(b,document.createTextNode(t.sub[i]));return e}));d.querySelectorAll('[data-kind]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.kind===kind)));d.querySelectorAll('button[data-theme]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.theme===theme)))}document.querySelectorAll('[data-lab-open]').forEach(b=>b.addEventListener('click',e=>{opener=b;try{render();if(typeof d.showModal==='function'){if(!d.open)d.showModal();e.preventDefault();}}catch(err){/* Native hash link remains available. */}}));d.querySelectorAll('[data-kind]').forEach(b=>b.addEventListener('click',()=>{kind=b.dataset.kind;render()}));d.querySelectorAll('button[data-theme]').forEach(b=>b.addEventListener('click',()=>{theme=b.dataset.theme;render()}));input.addEventListener('input',render);document.querySelector('#ll-close').addEventListener('click',e=>{if(d.open&&typeof d.close==='function'){e.preventDefault();d.close();}});d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}});d.addEventListener('close',()=>{if(opener)opener.focus({preventScroll:true})});document.querySelector('#ll-contact').addEventListener('click',()=>{if(d.open&&typeof d.close==='function')d.close();document.querySelector('#cooperation-brief').open=true;setTimeout(()=>{document.querySelector('#contact').scrollIntoView({block:'start'});document.querySelector('#brief-text').focus({preventScroll:true})},50)});render()})();
 </script>
+
+
+
+
+
+<!-- 16. HUNT BUG 生命系统（八只猎虫栖息行为 + 第九只情报虫 + 情报中心弹层） -->
+<style id="bugs-css">
+.hunt-unit{transition:transform .55s cubic-bezier(.16,1,.3,1)}
+.hunt-unit.living{cursor:pointer;border-radius:8px}
+.hunt-unit.living:hover .hunt-character{filter:brightness(1.2)}
+.hunt-unit.living:focus-visible{outline:1px solid rgba(197,249,74,.55);outline-offset:3px}
+#hunt-motion.night .hunt-character{animation-duration:7.5s}
+#hunt-motion.has-intel .hunt-unit[data-bug="comment"] small{color:#c5f94a}
+#hunt-motion.has-intel .hunt-unit[data-bug="comment"] .hunt-character{filter:drop-shadow(0 0 5px rgba(197,249,74,.22))}
+#hunt-motion.has-intel .lab-scout small{color:#c5f94a}
+#bug-say{position:fixed;z-index:80;max-width:min(300px,80vw);padding:8px 11px;border-radius:9px;border:1px solid #3c4f3f;background:#0f1512;color:#dfe7e1;font-size:12px;line-height:1.55;letter-spacing:.01em;pointer-events:none;transform:translate(-50%,-100%) translateY(-4px);opacity:0;transition:opacity .25s ease,transform .25s ease;box-shadow:0 10px 30px #0008}
+#bug-say.on{opacity:1;transform:translate(-50%,-100%) translateY(-10px)}
+
+/* 情报虫（程序化绘制，画布 118x96 显示） */
+#intel-bug{position:fixed;left:0;top:0;width:118px;height:96px;z-index:70;pointer-events:none;opacity:0;transition:opacity .45s ease;will-change:transform;transform:translate3d(-300px,-300px,0)}
+#intel-bug.on{opacity:1}
+#intel-bug canvas{display:block;width:118px;height:96px}
+#intel-bug .ib-hit{position:absolute;left:14px;top:14px;width:90px;height:70px;border:0;padding:0;background:transparent;border-radius:50%;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#intel-bug .ib-hit:focus-visible{outline:2px solid rgba(197,249,74,.55);outline-offset:2px}
+#intel-bug .ib-badge{position:absolute;left:50%;bottom:-9px;font-size:10.5px;line-height:1.5;white-space:nowrap;color:#0f140c;background:#c5f94a;border-radius:20px;padding:2px 8px;font-weight:600;opacity:0;transform:translateX(-50%) translateY(3px);transition:opacity .3s ease,transform .3s ease;pointer-events:none;letter-spacing:.01em}
+#intel-bug .ib-badge.show{opacity:1;transform:translateX(-50%)}
+
+/* 情报中心（AI营 商业情报中心） */
+#intel-center{position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(880px,94vw);max-height:90dvh;padding:0;border:1px solid #344238;border-radius:18px;background:#111513;color:#eef2ed;overflow:auto;box-shadow:0 24px 90px #0008}
+#intel-center:not([open]){display:none}
+#intel-center::backdrop{background:#050807d9;backdrop-filter:blur(6px)}
+#intel-center *{box-sizing:border-box}
+#intel-center .ic-head{display:flex;justify-content:space-between;align-items:center;padding:16px 23px;border-bottom:1px solid #303a33;font-size:11px;letter-spacing:.12em;color:#a4b0a7}
+#ic-close{border:1px solid #39463c;border-radius:50%;width:32px;height:32px;background:transparent;color:#e8eee9;font:inherit;font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center;flex-shrink:0}
+#ic-close:hover{background:#1b231e}
+#intel-center .ic-top{padding:22px 26px 4px}
+#intel-center .ic-kicker{font-size:10px;letter-spacing:.18em;color:#c5f94a}
+#intel-center h2{margin:10px 0 8px;font-size:clamp(22px,3vw,30px);line-height:1.2;letter-spacing:-.04em}
+#intel-center .ic-sub{margin:0 0 4px;font-size:12px;color:#8f9d94;letter-spacing:.01em;min-height:1px}
+#intel-center .ic-mount{padding:6px 26px 4px}
+#intel-center .notes-box{border-top:0}
+#intel-center .notes-box>summary{display:none}
+#intel-center .ic-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:14px 26px 20px;border-top:1px solid #1a2022}
+#intel-center .ic-foot p{margin:0;font-size:11px;color:#6d7875;line-height:1.6;max-width:520px}
+#ic-pro{font-size:12.5px;font-weight:600;color:#c5f94a;text-decoration:none;white-space:nowrap}
+#ic-pro:hover{text-decoration:underline;text-underline-offset:3px}
+#intel-center :focus-visible{outline:2px solid rgba(197,249,74,.6);outline-offset:2px}
+@media(max-width:700px){#intel-center .ic-head{padding:13px 16px}#intel-center .ic-top{padding:16px 16px 2px}#intel-center .ic-mount{padding:4px 16px}#intel-center .ic-foot{padding:12px 16px 16px}}
+@media(prefers-reduced-motion:reduce){#intel-bug,#bug-say,#intel-bug .ib-badge{transition:none}}
+</style>
+<script id="bugs-js">
+(function () {
+  'use strict';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var conn = navigator.connection || navigator.mozConnection || null;
+  var saveData = !!(conn && conn.saveData);
+  var hunt = document.getElementById('hunt-motion');
+  var unitsBox = hunt ? hunt.querySelector('.hunt-units') : null;
+
+  /* ---------------------------------------------------------------
+     1. 八只猎虫的栖息行为：注视、回应、各自通往的内容入口
+     --------------------------------------------------------------- */
+  var ROLES = {
+    scout:   { say: '侦察虫：先找到人，再谈机会。' },
+    analyze: { say: '分析虫：先分清「这是需求」还是「这是噪音」。', go: '#studio-peek' },
+    verify:  { say: '鉴真虫：每条商机先查来源，再谈值不值得做。', go: '#journal' },
+    channel: { say: '渠道虫：看已经在赚钱的人缺什么。', go: '#ventures' },
+    comment: { say: '评论虫：真需求都写在评论区里。', intel: true },
+    ecom:    { say: '电商虫：商家的麻烦，就是可以卖的方案。', go: '#project-xhs' },
+    sales:   { say: '销售虫：不卖工具，卖能跑通的那一步。', go: '#cooperate' },
+    follow:  { say: '跟进虫：第一次不成交没关系，别断线。', go: '#contact' }
+  };
+  var ORDER = ['scout', 'analyze', 'verify', 'channel', 'comment', 'ecom', 'sales', 'follow'];
+  var units = unitsBox ? Array.prototype.slice.call(unitsBox.querySelectorAll('.hunt-unit')) : [];
+
+  var bubble = null;
+  function say(text, cx, top) {
+    if (!bubble) {
+      bubble = document.createElement('div');
+      bubble.id = 'bug-say';
+      bubble.setAttribute('role', 'status');
+      document.body.appendChild(bubble);
+    }
+    bubble.textContent = text;
+    bubble.style.left = Math.round(cx) + 'px';
+    bubble.style.top = Math.round(top) + 'px';
+    bubble.classList.add('on');
+    clearTimeout(say._t);
+    say._t = setTimeout(function () { bubble.classList.remove('on'); }, 2800);
+  }
+
+  units.forEach(function (u, i) {
+    var key = ORDER[i];
+    var role = key ? ROLES[key] : null;
+    if (!role) return;
+    u.setAttribute('data-bug', key);
+    if (key === 'scout') return; /* 侦察虫保留原设计实验室入口 */
+    u.classList.add('living');
+    u.setAttribute('role', 'button');
+    u.tabIndex = 0;
+    u.setAttribute('aria-label', role.say);
+    var act = function () {
+      var r = u.getBoundingClientRect();
+      say(role.say, r.left + r.width / 2, r.top - 6);
+      if (role.intel) { if (window.__intelOpen) window.__intelOpen(r.left + r.width / 2, r.top); return; }
+      var t = role.go ? document.querySelector(role.go) : null;
+      if (t) t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    };
+    u.addEventListener('click', act);
+    u.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); }
+    });
+  });
+
+  /* 注视：指针靠近猎虫这一行时，它们会微微转向指针（节流，避免抖动） */
+  if (!reduce && units.length) {
+    var gx = 0, gy = 0, gTimer = 0, gActive = false;
+    var applyGaze = function () {
+      gTimer = 0;
+      if (!hunt) return;
+      var hr = hunt.getBoundingClientRect();
+      if (hr.bottom < -120 || hr.top > window.innerHeight + 120) {
+        if (gActive) {
+          gActive = false;
+          units.forEach(function (u) { u.style.transform = ''; });
+        }
+        return;
+      }
+      gActive = true;
+      units.forEach(function (u) {
+        if (u.classList.contains('lab-scout')) { u.style.transform = ''; return; }
+        var r = u.getBoundingClientRect();
+        var cx = r.left + r.width / 2, cy = r.top + r.height * 0.36;
+        var dx = gx - cx, dy = gy - cy;
+        var d = Math.sqrt(dx * dx + dy * dy) || 1;
+        var k = Math.max(0, 1 - d / 320);
+        var tx = (dx / d) * 2.6 * k, ty = (dy / d) * 1.8 * k;
+        u.style.transform = 'translate(' + tx.toFixed(2) + 'px,' + ty.toFixed(2) + 'px)';
+      });
+    };
+    window.addEventListener('pointermove', function (e) {
+      gx = e.clientX; gy = e.clientY;
+      if (!gTimer) gTimer = setTimeout(applyGaze, 90);
+    }, { passive: true });
+  }
+
+  /* 深夜它们更安静 */
+  var hh = new Date().getHours();
+  if (hunt && (hh >= 23 || hh < 6)) hunt.classList.add('night');
+
+  /* ---------------------------------------------------------------
+     2. 情报中心弹层：把官网日报（唯一数据源）搬进 AI营 商业情报中心
+     --------------------------------------------------------------- */
+  var intelDlg = null, notesHome = null, notesWasOpen = false;
+
+  function buildIntel() {
+    var d = document.createElement('dialog');
+    d.id = 'intel-center';
+    d.setAttribute('aria-labelledby', 'intel-title');
+    d.innerHTML =
+      '<div class="ic-inner">' +
+        '<header class="ic-head"><span>SHIMING. / INTEL BUG · LITTLE EXPERIMENT 02</span>' +
+        '<button type="button" id="ic-close" aria-label="关闭情报中心">×</button></header>' +
+        '<div class="ic-top"><span class="ic-kicker">AI营 · 商业情报中心</span>' +
+        '<h2 id="intel-title">今天值得看的，<br>侦察虫替你挑好了。</h2>' +
+        '<p class="ic-sub" id="ic-sub"></p></div>' +
+        '<div class="ic-mount" id="ic-mount"></div>' +
+        '<footer class="ic-foot"><p>情报来自公开信源，每日 3 次自动更新；机会判断不构成收益承诺。</p>' +
+        '<a href="#pro" id="ic-pro">看看 AI营 Pro · 完整工作台 ↗</a></footer>' +
+      '</div>';
+    document.body.appendChild(d);
+    d.querySelector('#ic-close').addEventListener('click', function () { d.close(); });
+    d.addEventListener('click', function (e) {
+      if (e.target === d) {
+        var r = d.getBoundingClientRect();
+        if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close();
+      }
+    });
+    d.querySelector('#ic-pro').addEventListener('click', function (e) {
+      e.preventDefault();
+      d.close();
+      setTimeout(function () {
+        var po = document.getElementById('pro-open');
+        if (po) po.click();
+      }, 60);
+    });
+    d.addEventListener('close', function () {
+      var box = document.getElementById('notes-box');
+      if (notesHome && box && box.parentNode !== notesHome) {
+        notesHome.appendChild(box);
+        box.open = notesWasOpen;
+      }
+      if (B.el) { B.state = 'dormant'; B.timer = 1.1; }
+    });
+    intelDlg = d;
+    return d;
+  }
+
+  function openIntel(px, py) {
+    var notes = document.getElementById('notes');
+    var box = document.getElementById('notes-box');
+    if (!box) return;
+    if (notes && notes.hidden) { /* 当天没有可用情报：退回 AI营 Pro 入口 */
+      var po0 = document.getElementById('pro-open');
+      if (po0) po0.click();
+      return;
+    }
+    if (!intelDlg) buildIntel();
+    notesHome = notes;
+    notesWasOpen = box.open;
+    box.open = true;
+    intelDlg.querySelector('#ic-mount').appendChild(box);
+    var iss = document.getElementById('notes-issue');
+    var dat = document.getElementById('notes-date');
+    intelDlg.querySelector('#ic-sub').textContent =
+      [iss ? iss.textContent : '', dat ? dat.textContent : ''].filter(Boolean).join(' · ');
+    if (typeof intelDlg.showModal === 'function') {
+      if (!intelDlg.open) intelDlg.showModal();
+    } else {
+      intelDlg.setAttribute('open', '');
+    }
+    intelDlg.scrollTop = 0;
+    if (!reduce) {
+      try {
+        var r = intelDlg.getBoundingClientRect();
+        var cx = (px == null ? window.innerWidth / 2 : px) - r.left;
+        var cy = (py == null ? window.innerHeight / 2 : py) - r.top;
+        var rad = Math.sqrt(Math.pow(Math.max(cx, r.width - cx), 2) + Math.pow(Math.max(cy, r.height - cy), 2)) + 32;
+        intelDlg.animate(
+          [{ clipPath: 'circle(0px at ' + cx + 'px ' + cy + 'px)' },
+           { clipPath: 'circle(' + rad + 'px at ' + cx + 'px ' + cy + 'px)' }],
+          { duration: 640, easing: 'cubic-bezier(.16,1,.3,1)' }
+        );
+      } catch (err) { /* 老浏览器直接打开 */ }
+    }
+  }
+  window.__intelOpen = openIntel;
+
+  /* ---------------------------------------------------------------
+     3. 第九只：情报虫 INTEL BUG（程序化分节身体 + 交替步态 + 行为状态机）
+     --------------------------------------------------------------- */
+  if (reduce || saveData || !window.requestAnimationFrame) return;
+
+  var W = 118, H = 96, CX = 59, CY = 52, DPR = 2, STRIDE = 20;
+  var LEGS = [
+    { hx: 11, hy: 6, fx: 14, fy: 17, ph: 0.00 },
+    { hx: 2,  hy: 7, fx: 3,  fy: 20, ph: 0.50 },
+    { hx: -7, hy: 7, fx: -8, fy: 19, ph: 0.00 },
+    { hx: 11, hy: 5, fx: 8,  fy: 16, ph: 0.50 },
+    { hx: 2,  hy: 6, fx: -2, fy: 19, ph: 0.00 },
+    { hx: -12, hy: 6, fx: -14, fy: 17, ph: 0.50 }
+  ];
+
+  var B = {
+    el: null, cv: null, ctx: null, hit: null, badge: null,
+    on: false, state: 'dormant', timer: 1.6, t: 0, last: 0, raf: 0,
+    x: 0, y: 0, dir: 1, dirS: 1, speed: 0, moving: 0, phase: 0,
+    scale: 0.4, scaleT: 1, glow: 0, glowT: 0,
+    blink: 0, nextBlink: 2, alert: 0, hover: false, resume: 'observe',
+    ptr: { x: -999, y: -999, t: 0 },
+    x0: 0, x1: 0, track: null, scrollHide: -1,
+    hasIntel: false, badgeUntil: 0, built: false
+  };
+  window.__intelBug = B;
+
+  function buildBug() {
+    var el = document.createElement('div');
+    el.id = 'intel-bug';
+    el.innerHTML = '<canvas aria-hidden="true" width="' + (W * DPR) + '" height="' + (H * DPR) + '"></canvas>' +
+      '<button class="ib-hit" type="button" aria-label="情报虫：打开 AI营 商业情报中心"></button>' +
+      '<span class="ib-badge" aria-hidden="true"></span>';
+    document.body.appendChild(el);
+    B.el = el;
+    B.cv = el.querySelector('canvas');
+    B.ctx = B.cv.getContext('2d');
+    B.hit = el.querySelector('.ib-hit');
+    B.badge = el.querySelector('.ib-badge');
+
+    B.hit.addEventListener('pointerenter', function () {
+      if (!B.on) return;
+      B.hover = true;
+      if (B.state !== 'alert') { B.resume = B.state; B.state = 'alert'; B.timer = 0; }
+      B.badge.classList.add('show');
+    });
+    B.hit.addEventListener('pointerleave', function () {
+      B.hover = false;
+      if (B.state === 'alert') { B.state = 'observe'; B.timer = 1.6 + Math.random() * 2; }
+      if (performance.now() > B.badgeUntil) B.badge.classList.remove('show');
+    });
+    B.hit.addEventListener('focus', function () {
+      if (B.on) { B.badge.classList.add('show'); }
+    });
+    B.hit.addEventListener('blur', function () {
+      if (performance.now() > B.badgeUntil) B.badge.classList.remove('show');
+    });
+    B.hit.addEventListener('click', function () {
+      var r = el.getBoundingClientRect();
+      openIntel(r.left + r.width / 2, r.top + r.height * 0.45);
+      B.on = false;
+      el.classList.remove('on');
+      B.state = 'dormant';
+      B.timer = 1.2;
+    });
+    refreshIntel();
+    B.built = true;
+  }
+
+  function refreshIntel() {
+    var nb = document.getElementById('notes');
+    var has = !!(nb && !nb.hidden);
+    B.hasIntel = has;
+    B.scaleT = (has ? 1.12 : 1) * (window.innerWidth < 600 ? 0.82 : 1);
+    B.glowT = has ? 1 : 0;
+    if (hunt) hunt.classList.toggle('has-intel', has);
+    if (has && B.badge) {
+      var iss = document.getElementById('notes-issue');
+      var txt = (iss && iss.textContent) ? iss.textContent.trim() : '今日情报';
+      B.badge.textContent = txt + ' · 点开看';
+    } else if (B.badge) {
+      B.badge.textContent = '点我看今日情报';
+    }
+  }
+
+  /* ---------- 轨道：只停在 section 顶部的留白里，不挡正文 ---------- */
+  function findTrack() {
+    var list = document.querySelectorAll('#home > section');
+    var vh = window.innerHeight, best = null, bestTop = 1e9;
+    for (var i = 0; i < list.length; i++) {
+      var sec = list[i];
+      if (!sec.id) continue;                        /* 跳过首屏 hero */
+      if (sec.id === 'notes' && sec.hidden) continue;
+      var r = sec.getBoundingClientRect();
+      if (r.height < 140 || r.width < 320) continue;
+      var cs = window.getComputedStyle(sec);
+      if (parseFloat(cs.paddingTop) < 40) continue;  /* 只在 section 顶部留白里走 */
+      if (parseFloat(cs.opacity) < 0.5) continue;
+      if (r.top < 100 || r.top > vh - 170) continue;
+      if (r.top < bestTop) { bestTop = r.top; best = sec; }
+    }
+    if (!best) return null;
+    var r2 = best.getBoundingClientRect();
+    var pad = 58;
+    return { sec: best, y: r2.top + 26, x0: r2.left + pad, x1: r2.right - pad };
+  }
+
+  function appear() {
+    var tr = findTrack();
+    if (!tr || tr.x1 - tr.x0 < 120) { B.state = 'dormant'; B.timer = 1.2; return; }
+    B.track = tr;
+    B.y = tr.y;
+    B.x0 = tr.x0;
+    B.x1 = tr.x1;
+    B.x = tr.x0 + (tr.x1 - tr.x0) * (0.2 + Math.random() * 0.6);
+    B.dir = Math.random() < 0.5 ? -1 : 1;
+    B.dirS = B.dir * 0.2;
+    B.scale = 0.35;
+    B.scaleT = (B.hasIntel ? 1.12 : 1) * (window.innerWidth < 600 ? 0.82 : 1);
+    B.phase = Math.random();
+    B.on = true;
+    B.el.classList.add('on');
+    B.state = 'observe';
+    B.timer = 1.4 + Math.random() * 2.2;
+    B.speed = 0;
+    /* 第一次出现时把徽标亮 6 秒，之后只在悬停时出现 */
+    if (!B.badgeUntil) {
+      B.badgeUntil = performance.now() + 6500;
+      B.badge.classList.add('show');
+      setTimeout(function () { if (!B.hover) B.badge.classList.remove('show'); }, 6500);
+    }
+  }
+
+  function nextState() {
+    var idle = (performance.now() - B.ptr.t) / 1000;
+    var night = (new Date().getHours() >= 23 || new Date().getHours() < 6);
+    var r = Math.random();
+    if (idle > 16 && r < (night ? 0.62 : 0.38)) { B.state = 'sleep'; B.timer = 6 + Math.random() * 8; return; }
+    if (r < 0.30) { B.state = 'observe'; B.timer = 3 + Math.random() * 4; return; }
+    if (r < 0.46) { B.state = 'hide'; B.timer = 0; return; }
+    if (r < 0.68) { B.state = 'curious'; B.timer = 2.4 + Math.random() * 2.6; return; }
+    B.state = 'patrol';
+    B.timer = 7 + Math.random() * 8;
+  }
+
+  function update(dt) {
+    B.t += dt;
+    var now = performance.now();
+    B.alert += ((B.hover ? 1 : 0) - B.alert) * Math.min(1, dt * 6);
+    B.nextBlink -= dt;
+    if (B.nextBlink <= 0) { B.blink = 0.16; B.nextBlink = 1.8 + Math.random() * 4.5; }
+    if (B.blink > 0) B.blink -= dt;
+    B.scale += (B.scaleT - B.scale) * Math.min(1, dt * 4.5);
+    B.glow += (B.glowT - B.glow) * Math.min(1, dt * 3);
+    B.dirS += (B.dir - B.dirS) * Math.min(1, dt * 9);
+    if (Math.abs(B.dirS) < 0.08) B.dirS = 0.08 * (B.dirS >= 0 ? 1 : -1);
+
+    var scrolling = B.t < B.scrollHide;
+
+    if (B.state === 'dormant') {
+      if (!scrolling) {
+        B.timer -= dt;
+        if (B.timer <= 0) appear();
+      }
+      return;
+    }
+    if (scrolling) {  /* 滚动时钻回边缘，停下再出现 */
+      B.on = false;
+      B.el.classList.remove('on');
+      B.state = 'dormant';
+      B.timer = 0.5 + Math.random() * 0.3;
+      return;
+    }
+
+    var target = 0, slow = (new Date().getHours() >= 23 || new Date().getHours() < 6) ? 0.72 : 1;
+
+    if (B.state === 'alert') {
+      target = 0;
+    } else if (B.state === 'observe') {
+      B.timer -= dt;
+      if (B.timer <= 0) nextState();
+    } else if (B.state === 'sleep') {
+      B.timer -= dt;
+      if ((now - B.ptr.t) < 900) { B.state = 'observe'; B.timer = 1.6; }
+      else if (B.timer <= 0) nextState();
+    } else if (B.state === 'patrol') {
+      target = 26 * slow;
+      if (B.x <= B.x0 + 6 && B.dir < 0) B.dir = 1;
+      if (B.x >= B.x1 - 6 && B.dir > 0) B.dir = -1;
+      B.timer -= dt;
+      if (B.timer <= 0) nextState();
+    } else if (B.state === 'curious') {
+      var dxp = B.ptr.x - B.x;
+      if (B.ptr.x > -100 && Math.abs(B.ptr.y - B.y) < 280 && Math.abs(dxp) > 76) {
+        B.dir = dxp > 0 ? 1 : -1;
+        target = 24 * slow;
+      }
+      B.timer -= dt;
+      if (B.timer <= 0) nextState();
+    } else if (B.state === 'hide') {
+      var left = B.x - B.x0, right = B.x1 - B.x;
+      B.dir = left < right ? -1 : 1;
+      target = 76 * slow;
+      if (B.x < B.x0 - 34 || B.x > B.x1 + 34) {
+        B.on = false;
+        B.el.classList.remove('on');
+        B.state = 'dormant';
+        B.timer = 5 + Math.random() * 9;
+        return;
+      }
+    }
+
+    B.speed += (target - B.speed) * Math.min(1, dt * 5);
+    if (B.speed < 0.35) B.speed = 0;
+    var stepD = B.speed * dt;
+    if (stepD > 0) {
+      B.x += B.dir * stepD;
+      if (B.state !== 'hide') {
+        if (B.x < B.x0) { B.x = B.x0; B.dir = 1; }
+        if (B.x > B.x1) { B.x = B.x1; B.dir = -1; }
+      }
+      B.phase += stepD / STRIDE;
+    }
+    B.moving += ((B.speed > 4 ? 1 : 0) - B.moving) * Math.min(1, dt * 6);
+    B.el.style.transform = 'translate3d(' + (B.x - CX).toFixed(1) + 'px,' + (B.y - CY).toFixed(1) + 'px,0)';
+  }
+
+  function gait(ph) {
+    ph = ph - Math.floor(ph);
+    if (ph < 0.58) { return { dx: 5.4 - 10.8 * (ph / 0.58), lift: 0 }; }
+    var v = (ph - 0.58) / 0.42;
+    return { dx: -5.4 + 10.8 * v, lift: Math.sin(Math.PI * v) * 4.2 };
+  }
+
+  function draw() {
+    var c = B.ctx;
+    if (!c) return;
+    c.setTransform(DPR, 0, 0, DPR, 0, 0);
+    c.clearRect(0, 0, W, H);
+    if (!B.on) return;
+
+    var t = B.t, sc = B.scale;
+    var body = 1 + 0.022 * Math.sin(t * 2.35);          /* 呼吸 */
+    var wave = Math.sin(B.phase * Math.PI * 2) * B.moving * 1.8; /* 步态带动的身体摆动 */
+
+    /* 地面阴影 */
+    c.save();
+    c.translate(CX, CY + 26 * sc);
+    c.scale(sc, sc);
+    var sh = c.createRadialGradient(0, 0, 1, 0, 0, 30);
+    sh.addColorStop(0, 'rgba(0,0,0,.42)');
+    sh.addColorStop(1, 'rgba(0,0,0,0)');
+    c.fillStyle = sh;
+    c.beginPath();
+    c.ellipse(0, 0, 30, 7, 0, 0, 6.2832);
+    c.fill();
+    c.restore();
+
+    /* 情报携带时的微光 */
+    if (B.glow > 0.03) {
+      var gl = c.createRadialGradient(CX, CY + 2, 2, CX, CY + 2, 54);
+      gl.addColorStop(0, 'rgba(197,249,74,' + (0.16 * B.glow).toFixed(3) + ')');
+      gl.addColorStop(1, 'rgba(197,249,74,0)');
+      c.fillStyle = gl;
+      c.fillRect(0, 0, W, H);
+    }
+
+    c.save();
+    c.translate(CX, CY);
+    c.scale(B.dirS * sc * body, sc * body);
+    if (Math.abs(B.dirS) < 1) c.scale(Math.min(1, Math.max(1, 1)), 1);
+
+    /* 腿（在身体下面，先画） */
+    c.strokeStyle = 'rgba(112,172,58,.95)';
+    c.lineWidth = 1.7;
+    c.lineCap = 'round';
+    c.lineJoin = 'round';
+    for (var i = 0; i < LEGS.length; i++) {
+      var L = LEGS[i];
+      var g = gait(B.phase + L.ph);
+      var toeX = L.fx + g.dx, toeY = L.fy - g.lift;
+      var kneeX = (L.hx + toeX) / 2 + 1.6;
+      var kneeY = (L.hy + toeY) / 2 - 2.4 - g.lift * 0.35;
+      c.beginPath();
+      c.moveTo(L.hx, L.hy);
+      c.lineTo(kneeX, kneeY);
+      c.lineTo(toeX, toeY);
+      c.stroke();
+    }
+
+    /* 腹部 */
+    var abY = 4 + wave * 0.7;
+    var ag = c.createLinearGradient(-30, -8, -6, 16);
+    ag.addColorStop(0, '#b9f24b');
+    ag.addColorStop(1, '#6fbe36');
+    c.fillStyle = ag;
+    c.beginPath();
+    c.ellipse(-17, abY, 15.2, 11.4, 0, 0, 6.2832);
+    c.fill();
+    c.strokeStyle = 'rgba(52,108,26,.35)';
+    c.lineWidth = 1;
+    c.stroke();
+    c.fillStyle = 'rgba(84,146,40,.42)';
+    c.beginPath(); c.ellipse(-23, abY, 2.2, 9.4, 0.08, -1.2, 1.2); c.fill();
+    c.beginPath(); c.ellipse(-29, abY, 1.8, 8.2, 0.1, -1.1, 1.1); c.fill();
+
+    /* 胸节 */
+    var tg = c.createLinearGradient(-12, -12, 10, 12);
+    tg.addColorStop(0, '#c7f95c');
+    tg.addColorStop(1, '#78c93a');
+    c.fillStyle = tg;
+    c.beginPath();
+    c.arc(0, 0 + wave * 0.3, 10.6, 0, 6.2832);
+    c.fill();
+    c.strokeStyle = 'rgba(52,108,26,.3)';
+    c.lineWidth = 1;
+    c.stroke();
+
+    /* 头部 */
+    var hx = 16, hy = -3 + wave * 0.2;
+    var hg = c.createLinearGradient(hx - 12, hy - 12, hx + 12, hy + 12);
+    hg.addColorStop(0, '#d3ff6a');
+    hg.addColorStop(1, '#7fd03f');
+    c.fillStyle = hg;
+    c.beginPath();
+    c.arc(hx, hy, 12.4, 0, 6.2832);
+    c.fill();
+
+    /* 触角（两根独立摇摆） */
+    var swA = Math.sin(t * 3.1) * 1.6 + Math.sin(t * 6.7) * 0.5 + B.alert * Math.sin(t * 13) * 1.5;
+    var swB = Math.sin(t * 2.6 + 1.2) * 1.4 + Math.sin(t * 7.9) * 0.4 + B.alert * Math.sin(t * 11 + 1) * 1.2;
+    c.strokeStyle = 'rgba(190,240,110,.9)';
+    c.lineWidth = 1.35;
+    c.beginPath();
+    c.moveTo(hx - 4, hy - 10.5);
+    c.quadraticCurveTo(hx - 8 - swA * 0.5, hy - 21, hx - 7 + swA, hy - 29);
+    c.stroke();
+    c.beginPath();
+    c.moveTo(hx + 4, hy - 10.5);
+    c.quadraticCurveTo(hx + 3 - swB * 0.5, hy - 20, hx + 5 + swB, hy - 27);
+    c.stroke();
+    /* 触角尖 */
+    if (B.glow > 0.03) {
+      var tg1 = c.createRadialGradient(hx - 7 + swA, hy - 29, 0, hx - 7 + swA, hy - 29, 12);
+      tg1.addColorStop(0, 'rgba(197,249,74,' + (0.55 * B.glow).toFixed(3) + ')');
+      tg1.addColorStop(1, 'rgba(197,249,74,0)');
+      c.fillStyle = tg1;
+      c.beginPath(); c.arc(hx - 7 + swA, hy - 29, 12, 0, 6.2832); c.fill();
+    }
+    c.fillStyle = B.glow > 0.03 ? '#e2ff9a' : '#c5f94a';
+    c.beginPath(); c.arc(hx - 7 + swA, hy - 29, 2.6, 0, 6.2832); c.fill();
+    c.beginPath(); c.arc(hx + 5 + swB, hy - 27, 2.1, 0, 6.2832); c.fill();
+
+    /* 面罩 + 眼睛（会眨） */
+    c.fillStyle = '#16210f';
+    c.beginPath();
+    c.ellipse(hx + 2.6, hy + 0.6, 8.4, 7.0, -0.08, 0, 6.2832);
+    c.fill();
+    var open = B.blink > 0 ? 0.18 : (B.state === 'sleep' ? 0.22 : 1);
+    var lx = B.ptr.x, ly = B.ptr.y;
+    var lookX = 0, lookY = 0;
+    if (lx > -100) {
+      var bx = B.x, by = B.y;
+      var dd = Math.sqrt((lx - bx) * (lx - bx) + (ly - by) * (ly - by)) || 1;
+      lookX = Math.max(-0.8, Math.min(0.8, (lx - bx) / dd)) * 1.2 * (B.dirS >= 0 ? 1 : -1);
+      lookY = Math.max(-0.8, Math.min(0.8, (ly - by) / dd)) * 0.9;
+    } else {
+      lookX = Math.sin(t * 0.7) * 0.5;
+    }
+    c.strokeStyle = '#d6ff7a';
+    c.lineWidth = 2.5;
+    c.lineCap = 'round';
+    c.beginPath();
+    c.moveTo(hx - 1.2 + lookX, hy - 2.4 * open + lookY);
+    c.lineTo(hx - 1.2 + lookX, hy + 2.4 * open + lookY);
+    c.stroke();
+    c.beginPath();
+    c.moveTo(hx + 5.4 + lookX, hy - 2.4 * open + lookY);
+    c.lineTo(hx + 5.4 + lookX, hy + 2.4 * open + lookY);
+    c.stroke();
+
+    c.restore();
+  }
+
+  function loop(now) {
+    B.raf = 0;
+    if (document.hidden) return;
+    if (!B.last) B.last = now;
+    var dt = Math.min(0.05, Math.max(0.001, (now - B.last) / 1000));
+    B.last = now;
+    update(dt);
+    draw();
+    B.raf = window.requestAnimationFrame(loop);
+  }
+  function start() {
+    if (!B.raf) { B.last = 0; B.raf = window.requestAnimationFrame(loop); }
+  }
+
+  window.addEventListener('scroll', function () {
+    if (!B.built) return;
+    B.scrollHide = B.t + 0.3;
+    if (B.on) {
+      B.on = false;
+      B.el.classList.remove('on');
+      B.state = 'dormant';
+      B.timer = 0.5 + Math.random() * 0.3;
+    }
+  }, { passive: true });
+
+  window.addEventListener('pointermove', function (e) {
+    B.ptr.x = e.clientX;
+    B.ptr.y = e.clientY;
+    B.ptr.t = performance.now();
+  }, { passive: true });
+
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) start();
+  });
+
+  function boot() {
+    buildBug();
+    start();
+    /* 日报是异步拉取的，稍后再确认一次「有没有新情报」 */
+    setTimeout(refreshIntel, 2200);
+    setTimeout(refreshIntel, 6000);
+  }
+  if (document.readyState === 'complete') setTimeout(boot, 1400);
+  else window.addEventListener('load', function () { setTimeout(boot, 1400); });
+})();
+</script>
 </body></html>
