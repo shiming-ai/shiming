@@ -6,7 +6,6 @@ on:
     - cron: '0 23 * * *'
     - cron: '0 4 * * *'
     - cron: '0 11 * * *'
-    - cron: '54 12 * * *' # TEMP: 验证 schedule 触发，验证后删除
   workflow_dispatch:
 
 permissions:
