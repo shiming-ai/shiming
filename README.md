@@ -111,3 +111,10 @@
   - `shipped[]`：最近上线（`date` / `title` / `desc`）
 - 更新方式：改 `dev-status.json` → 提交推送；页面打开时自动读取，进度条宽度按 `pct` 渲染
 - 页面只读该 JSON，无后端、无统计、无第三方依赖
+
+## AI营 Pro · 每日动态（2026-12-15 上线）
+
+- `scripts/update_aiy_daily.py`：按北京时间日期确定性轮换「今日玩法 / 今日变现任务 / 今日机会雷达 / 今日热榜 / 今日案例 / 今日工具」，并同步当天 `ai-money-notes.json` 的头条情报，输出根目录 `aiy-pro-daily.json`（含近 7 天更新记录 `history`）
+- 内容池：`scripts/aiy_pro_pool.json`（来自 AI营 Pro v7.0 内容库：100 玩法 / 6 机会 / 10 热榜 / 16 案例 / 300 工具，另含 8 条每日变现任务）
+- 自动更新：`.github/workflows/update-notes.yml` 每天 3 个时段（北京 07:00 / 12:00 / 19:00）在生成日报后运行该脚本并一起提交；WorkBuddy 定时任务（早 07:00 / 午 12:05 / 晚 19:05）也会运行后提交
+- 页面：首页 AI营 Pro 产品条显示「今日已更新 · 今日推荐玩法 / 今日情报条数」；产品弹层新增「TODAY」动态面板（玩法、任务、机会、热榜、情报、案例、工具、更新历史）；`intro.html` 同步一行今日更新；`aiy-pro-stats.json` 仍是规模数字的唯一数据源
