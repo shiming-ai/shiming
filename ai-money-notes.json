@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "date": "2026-12-15",
+  "updated_at": "2026-12-15 13:18",
+  "items": [
+    {
+      "no": "01",
+      "tag": "内容生成",
+      "title": "GPT-6.3 Astra 是视频创作和 3D 建模领域的野兽",
+      "title_orig": "GPT-6.3 Astra is a beast at video creation and 3D modeling",
+      "note": "",
+      "source": "Hacker News",
+      "metric": "▲ 341 · 151 评论",
+      "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/"
+    },
+    {
+      "no": "02",
+      "tag": "模型",
+      "title": "DeepSeek v4.1 使用一小时后 Flash 1214",
+      "title_orig": "DeepSeek v4.1 Flash 1214 after an hour of use",
+      "note": "",
+      "source": "Hacker News",
+      "metric": "▲ 171 · 64 评论",
+      "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214"
+    },
+    {
+      "no": "03",
+      "tag": "内容生成",
+      "title": "hyperframes",
+      "title_orig": "hyperframes",
+      "note": "开源 AI 视频编辑器：编辑你自己的素材，或者使用 Claude Code、Codex 或免费的 Studio 应用程序创建和重新制作任何视…",
+      "source": "GitHub Trending",
+      "metric": "今日 +1,514 stars",
+      "url": "https://github.com/heygen-com/hyperframes"
+    },
+    {
+      "no": "04",
+      "tag": "AI Agent",
+      "title": "context-mode",
+      "title_orig": "context-mode",
+      "note": "Free, local plugin that keeps tool output out of your coding agent's c…",
+      "source": "GitHub Trending",
+      "metric": "今日 +1,527 stars",
+      "url": "https://github.com/mksglu/context-mode"
+    },
+    {
+      "no": "05",
+      "tag": "AI 产品",
+      "title": "国行 Apple 智能正式发布：这些功能已经准备好",
+      "title_orig": "国行 Apple 智能正式发布：这些功能已经准备好",
+      "note": "iOS 27.3 Beta 带来了姗姗来迟的国行版 Apple 智能，这些细节你值得了解。 查看全文",
+      "source": "少数派",
+      "metric": "今日更新",
+      "url": "https://sspai.com/post/118404"
+    }
+  ]
+}

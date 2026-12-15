@@ -32,3 +32,14 @@
 
 - JSON 写错（字段缺失、长度超限、非 https 链接）会导致整份快照被忽略，页面退回内置版本；改完可在页面顶部看"最近更新"日期是否变化来确认。
 - 不要直接删掉 `schema: 1`。
+
+## AI 商业化纪要（每日自动更新）
+
+页面「精选作品」和「我的事业品牌」之间的折叠条 `AI 商业化纪要` 读取根目录的 `ai-money-notes.json`。
+该文件由 GitHub Actions 每天 07:00（北京时间）自动重新生成并提交，不需要人工操作。
+
+- 工作流：`.github/workflows/update-notes.yml`（支持在 Actions 页手动点 Run workflow）
+- 脚本：`scripts/update_money_notes.py`（仅用 Python 标准库，抓取 Hacker News、GitHub Trending、少数派，翻译并挑选 5 条）
+- 数据：`ai-money-notes.json`（`date`、`updated_at`、`items[{no,tag,title,title_orig,note,source,metric,url}]`）
+- 降级：抓取失败时脚本以非零状态退出、不覆盖旧文件；JSON 缺失或为空时页面隐藏整个折叠条
+- 想改筛选规则或来源，只改脚本即可，页面不用动
