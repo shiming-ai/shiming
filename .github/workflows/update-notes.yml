@@ -6,6 +6,7 @@ on:
     - cron: '0 23 * * *'
     - cron: '0 4 * * *'
     - cron: '0 11 * * *'
+    - cron: '3 13 * * *' # TEMP: 验证 schedule 触发，验证后删除
   workflow_dispatch:
 
 permissions:
@@ -36,6 +37,9 @@ jobs:
           LLM_MODEL: ${{ vars.LLM_MODEL }}
         run: python3 scripts/update_money_notes.py ai-money-notes.json
 
+      - name: Update AI营 daily snapshot
+        run: python3 scripts/update_aiy_daily.py
+
       - name: Summarize generated brief
         if: always()
         run: |
@@ -54,9 +58,10 @@ jobs:
           set -e
           if [ ! -s ai-money-notes.json ]; then echo "empty output, skip"; exit 1; fi
           python3 -c "import json;d=json.load(open('ai-money-notes.json',encoding='utf-8'));assert d.get('hot'),'no items'"
+          python3 -c "import json;d=json.load(open('aiy-pro-daily.json',encoding='utf-8'));assert d.get('play') and d.get('date'),'bad daily'"
           git config user.name "notes-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add ai-money-notes.json
+          git add ai-money-notes.json aiy-pro-daily.json
           if git diff --cached --quiet; then
             echo "no change"
           else
