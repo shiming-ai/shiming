@@ -1,106 +1,60 @@
 {
   "schema": 2,
-  "issue": 6,
-  "slot": "晚报",
-  "mode": "draft",
-  "date": "2026-12-16",
-  "updated_at": "2026-12-16 19:06",
-  "lead": "AI 岗位同比增 173.1%，视频生成与决策 Agent 同日更新：变现重心从学提示词转向快速落地。",
+  "issue": 7,
+  "slot": "早报",
+  "mode": "rules",
+  "date": "2026-12-17",
+  "updated_at": "2026-12-17 04:08",
+  "lead": "今日 AI 一线动态（早报，自动抓取）",
   "hot": [
     {
       "no": "01",
-      "title": "脉脉：74.1% 职场人自费用 AI，AI 岗位同比增 173.1%",
-      "detail": "脉脉《2026 年度新经济人才趋势报告》显示，74.1% 职场人曾自费使用 AI；前十个月 AI 岗位同比增长 173.1%，占新发岗位比例从 19.2% 升至 41.6%，AI 科学家平均月薪 13.5 万元居首。",
-      "chance": "→AI 技能正成为职场标配，做 AI 求职辅导、技能课程的个体可借这份报告的数据做选题和定位。",
-      "source": "IT之家",
-      "url": "https://www.ithome.com/1/043/035.htm"
+      "title": "New DeepSeek Flash beats Sonnet 5.5 and GPT-",
+      "detail": "",
+      "chance": "",
+      "source": "Hacker News",
+      "url": "https://www.requesty.ai/blog/deepseek-v4-1-flash-1214-coding-benchmark"
     },
     {
       "no": "02",
-      "title": "Seedance 2.6 正式发布：Token 仅占 1.4%，用 30 美元旧芯片",
-      "detail": "爱范儿报道，Seedance 2.6 在火山引擎 FORCE 原动力大会正式发布，3.0 已在路上；梁汝波称其 Token 仅占字节全部推理 Token 的 1.4%，用的是一颗成本 30 美元、五年前为搜索推荐业务设计的芯片。",
-      "chance": "→视频生成的算力账被压到极低，做短剧、批量素材的个体可重算成本后再报价接单。",
-      "source": "爱范儿",
-      "url": "https://www.ifanr.com/1701883?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
+      "title": "谷歌发布 Gemini Titanium 前沿网络安全模型：Chrome 漏洞发现量达竞",
+      "detail": "IT之家 12 月 17 日消息，谷歌今日推出前沿网络安全模型 Gemini Titanium ，该模型专为网络防御打造，在多项安全基准测试",
+      "chance": "",
+      "source": "IT之家",
+      "url": "https://www.ithome.com/1/043/183.htm"
     },
     {
       "no": "03",
-      "title": "云深处发布山猫 P50：全地形负载 70kg、空载续航 40km",
-      "detail": "IT之家 12 月 16 日消息，云深处发布大型轮足机器人山猫 P50，可翻越 1m 高台；全地形负载达 70kg，空载续航 40km、时长 6h，70kg 有效负载下续航 30km、时长 4h。",
-      "chance": "→具身机器人开始扛实活，做机器人测评、巡检方案或操作培训的个体可提前卡位内容。",
-      "source": "IT之家",
-      "url": "https://www.ithome.com/1/043/078.htm"
+      "title": "plugins",
+      "detail": "OpenAI Plugins",
+      "chance": "",
+      "source": "GitHub Trending",
+      "url": "https://github.com/openai/plugins"
     },
     {
       "no": "04",
-      "title": "谷歌发布 Gemini Decision 2，Hacker News 获 444 分",
-      "detail": "Google 发布 Gemini Decision 2，相关帖子在 Hacker News 获 444 分、131 条评论，成为当日讨论热点。",
-      "chance": "→决策型模型成新热点，做 Agent 落地咨询的个体可拿它做方案对比内容引流。",
-      "source": "Hacker News",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/"
-    },
-    {
-      "no": "05",
-      "title": "「AI 贵到离不开」讨论走热：Hacker News 295 条评论",
-      "detail": "Hacker News 文章《AI was cheap until we couldn't work without it》获 257 分、295 条评论，讨论 AI 如何从便宜工具变成离不开的成本项。",
-      "chance": "→企业对 AI 投入产出更敏感，帮团队算清订阅与调用账、做选型优化的咨询有需求。",
-      "source": "Hacker News",
-      "url": "https://www.thepricer.org/ai-was-cheap-until-we-couldnt-work-without-it/"
-    }
-  ],
-  "plays": [
-    {
-      "no": "01",
-      "level": "需要一点积累",
-      "title": "用 Crustdata 给获客 Agent 接实",
-      "body": "Product Hunt 今日发布的 Crustdata 是面向 AI Agent 的实时 B2B 数据源，把它接进销售或获客 Agent，让线索查询实时化。",
-      "cost": "今日发布，成本主要是接入与调试时间。",
-      "source": "Product Hunt",
-      "url": "https://www.producthunt.com/products/crustdata-2"
-    },
-    {
-      "no": "02",
-      "level": "有门槛",
-      "title": "用 Nemotron 3.5 Decision ",
-      "body": "Product Hunt 今日发布英伟达 Nemotron 3.5 Decision，主打 AI Agent 智能决策；有模型集成能力的团队可拿它替换决策环节做验证。",
-      "cost": "今日发布，成本在模型集成与算力。",
-      "source": "Product Hunt",
-      "url": "https://www.producthunt.com/products/nvidia"
-    },
-    {
-      "no": "03",
-      "level": "需要一点积累",
-      "title": "用 QEMU 11.2 做无硬件兼容测试",
-      "body": "开源模拟器 QEMU 11.2 已发布，新增英特尔 APX 指令模拟并扩展 ARM、RISC-V 模拟能力；开发者可先在模拟器里跑通再上真机。",
-      "cost": "开源免费，主要成本是配置与调试时间。",
-      "source": "IT之家",
-      "url": "https://www.ithome.com/1/043/069.htm"
-    },
-    {
-      "no": "04",
-      "level": "轻量 · 当天可做",
-      "title": "给 AI Agent 立权限规矩",
-      "body": "爱范儿报道亚马逊云科技用「用 AI 管 AI」给 Agent 立规矩；对照 macOS 27.3 的完全磁盘访问提示，今天就给你的 Agent 划清数据访问边界。",
-      "cost": "成本主要是梳理权限清单的时间。",
+      "title": "《复联 5》口碑出炉，看电影前你需要知道这些｜附影院指南",
+      "detail": "今天早上 9 点，《复仇者联盟 5》正式登陆中国内地院线，全国数以万计的影厅，正翘首以盼超级英雄们的「拯救」。 之所以这样说，是因为过去几个",
+      "chance": "",
       "source": "爱范儿",
-      "url": "https://www.ifanr.com/1701064?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
+      "url": "https://www.ifanr.com/1701988?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
     },
     {
       "no": "05",
-      "level": "轻量 · 当天可做",
-      "title": "给 AI 数据流做一次体检",
-      "body": "按少数派的观点，用 AI 工具前先弄清数据从哪来、到哪去；把你常用 AI 工具的数据流向列一遍，再决定哪些内容能放心交给它。",
-      "cost": "成本主要是梳理数据流的时间。",
-      "source": "少数派",
-      "url": "https://sspai.com/post/118379"
+      "title": "李连杰，已经在用Seedance 2.6了！",
+      "detail": "用上了5年前的芯片",
+      "chance": "",
+      "source": "量子位",
+      "url": "https://www.qbitai.com/2026/12/517567.html"
     }
   ],
+  "plays": [],
   "sources": [
-    "IT之家",
-    "爱范儿",
     "Hacker News",
-    "Product Hunt",
-    "少数派"
+    "IT之家",
+    "GitHub Trending",
+    "爱范儿",
+    "量子位"
   ],
   "seen": [
     "https://www.ithome.com/1/041/982.htm",
@@ -148,6 +102,11 @@
     "https://www.producthunt.com/products/nvidia",
     "https://www.ithome.com/1/043/069.htm",
     "https://www.ifanr.com/1701064?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
-    "https://sspai.com/post/118379"
+    "https://sspai.com/post/118379",
+    "https://www.requesty.ai/blog/deepseek-v4-1-flash-1214-coding-benchmark",
+    "https://www.ithome.com/1/043/183.htm",
+    "https://github.com/openai/plugins",
+    "https://www.ifanr.com/1701988?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
+    "https://www.qbitai.com/2026/12/517567.html"
   ]
 }
