@@ -1,60 +1,106 @@
 {
   "schema": 2,
-  "issue": 7,
+  "issue": 8,
   "slot": "早报",
-  "mode": "rules",
+  "mode": "draft",
   "date": "2026-12-17",
-  "updated_at": "2026-12-17 04:08",
-  "lead": "今日 AI 一线动态（早报，自动抓取）",
+  "updated_at": "2026-12-17 07:02",
+  "lead": "AI 视频进入低成本成片阶段：Seedance 2.6、hyperframes 齐发，全双工交互同步落地",
   "hot": [
     {
       "no": "01",
-      "title": "New DeepSeek Flash beats Sonnet 5.5 and GPT-",
-      "detail": "",
-      "chance": "",
+      "title": "Seedance 2.6 发布：仅耗字节 1.4% 推理 Token",
+      "detail": "爱范儿报道，Seedance 2.6 正式发布、3.0 已在路上；其消耗的 Token 仅占字节跳动全部推理 Token 的 1.4%，用来做 AI 视频的是一颗成本 30 美元、五年前为搜索推荐设计的芯片。",
+      "chance": "视频生成成本被压到极低，个人创作者可切入短剧与批量短视频代做接单。",
+      "source": "爱范儿",
+      "url": "https://www.ifanr.com/1701883?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
+    },
+    {
+      "no": "02",
+      "title": "谷歌 Gemini Live Duplex 1：首款全双工看听说模型",
+      "detail": "IT之家 12 月 17 日消息，谷歌继 12 月 2 日发布 Gemini 4 Live 后，用 Gemini Live 1 新音频模型取代；今日推出 Gemini Live Duplex 1，为首款能同时看、听、说的全双工模型。",
+      "chance": "全双工实时交互可用，适合做数字人陪聊、实时语音客服等订阅制小工具。",
+      "source": "IT之家",
+      "url": "https://www.ithome.com/1/043/187.htm"
+    },
+    {
+      "no": "03",
+      "title": "DeepSeek Flash 编码基准胜 Sonnet 5.5、GPT-6 Astra",
+      "detail": "Hacker News 上关于新 DeepSeek Flash 编码基准的帖子获 ▲197、81 条评论，称其在 coding benchmark 上胜过 Sonnet 5.5 与 GPT-6 Astra。",
+      "chance": "国产模型编码能力被验证，独立开发者可用它接代码外包、做 Agent 工具。",
       "source": "Hacker News",
       "url": "https://www.requesty.ai/blog/deepseek-v4-1-flash-1214-coding-benchmark"
     },
     {
-      "no": "02",
-      "title": "谷歌发布 Gemini Titanium 前沿网络安全模型：Chrome 漏洞发现量达竞",
-      "detail": "IT之家 12 月 17 日消息，谷歌今日推出前沿网络安全模型 Gemini Titanium ，该模型专为网络防御打造，在多项安全基准测试",
-      "chance": "",
-      "source": "IT之家",
-      "url": "https://www.ithome.com/1/043/183.htm"
-    },
-    {
-      "no": "03",
-      "title": "plugins",
-      "detail": "OpenAI Plugins",
-      "chance": "",
-      "source": "GitHub Trending",
-      "url": "https://github.com/openai/plugins"
-    },
-    {
       "no": "04",
-      "title": "《复联 5》口碑出炉，看电影前你需要知道这些｜附影院指南",
-      "detail": "今天早上 9 点，《复仇者联盟 5》正式登陆中国内地院线，全国数以万计的影厅，正翘首以盼超级英雄们的「拯救」。 之所以这样说，是因为过去几个",
-      "chance": "",
-      "source": "爱范儿",
-      "url": "https://www.ifanr.com/1701988?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
+      "title": "Nano Banana 3 拆图层实测：国产 RabbitVis 更划算",
+      "detail": "量子位花钱实测谷歌 Nano Banana 3 拆图层后称国产更能打：RabbitVis 早 4 个月推出，能拆 122 层，还省一半钱。",
+      "chance": "拆图层需求旺盛，可用国产工具做电商图批量精修接单，省一半费用。",
+      "source": "量子位",
+      "url": "https://www.qbitai.com/2026/12/517585.html"
     },
     {
       "no": "05",
-      "title": "李连杰，已经在用Seedance 2.6了！",
-      "detail": "用上了5年前的芯片",
-      "chance": "",
-      "source": "量子位",
-      "url": "https://www.qbitai.com/2026/12/517567.html"
+      "title": "HeyGen 开源 hyperframes：写 HTML 渲染 MP4",
+      "detail": "GitHub Trending 上 HeyGen 开源的 hyperframes 今日 +2,126 stars，可用 Claude Code、Codex 或免费 Studio 应用剪辑改编视频，写 HTML 即可渲染 MP4。",
+      "chance": "写网页即出片，可套模板批量生产营销视频，卖模板或代做变现。",
+      "source": "GitHub Trending",
+      "url": "https://github.com/heygen-com/hyperframes"
     }
   ],
-  "plays": [],
+  "plays": [
+    {
+      "no": "01",
+      "level": "轻量 · 当天可做",
+      "title": "用 hyperframes 批量出片",
+      "body": "克隆 heygen-com/hyperframes，写一段 HTML 模板，用免费 Studio 应用或 Claude Code 渲染成 MP4，换文案批量出视频。",
+      "cost": "工具开源免费，主要投入是模板设计时间",
+      "source": "GitHub Trending",
+      "url": "https://github.com/heygen-com/hyperframes"
+    },
+    {
+      "no": "02",
+      "level": "轻量 · 当天可做",
+      "title": "整理 skills 技能清单复用",
+      "body": "参考 mattpocock/skills（今日 +1,313 stars）的 .agents 目录，整理自己的 AI 编码技能文件，改造后复用或分享引流。",
+      "cost": "开源免费，花半天整理即可",
+      "source": "GitHub Trending",
+      "url": "https://github.com/mattpocock/skills"
+    },
+    {
+      "no": "03",
+      "level": "需要一点积累",
+      "title": "把 vibe coding 升级为工程化",
+      "body": "照着 claude-code-best-practice（今日 +899 stars）把提示词流程沉淀成可复用 agentic 工作流，用熟后接开发单。",
+      "cost": "开源免费，需先有 Claude Code 使用经验",
+      "source": "GitHub Trending",
+      "url": "https://github.com/shanraisshan/claude-code-best-practice"
+    },
+    {
+      "no": "04",
+      "level": "需要一点积累",
+      "title": "用树莓派搭迷你 NAS 工作站",
+      "body": "按 IT之家 12 月 16 日报道的 Pironman 5 Ultra 机箱，给树莓派 5 加双 M.2 SSD 与双 RGB 风扇，做入门级 AI 工作站或 NAS 接单。",
+      "cost": "需自购机箱与 SSD，硬件投入自理",
+      "source": "IT之家",
+      "url": "https://www.ithome.com/1/043/181.htm"
+    },
+    {
+      "no": "05",
+      "level": "有门槛",
+      "title": "申请 Gemini Titanium 做安全检测",
+      "body": "谷歌 12 月 17 日发布 Gemini Titanium，Chrome 漏洞发现量达竞品 5 倍但实行定向审查准入；申请准入后做网站漏洞检测服务。",
+      "cost": "需通过定向审查准入，门槛在资质",
+      "source": "IT之家",
+      "url": "https://www.ithome.com/1/043/183.htm"
+    }
+  ],
   "sources": [
-    "Hacker News",
-    "IT之家",
-    "GitHub Trending",
     "爱范儿",
-    "量子位"
+    "IT之家",
+    "Hacker News",
+    "量子位",
+    "GitHub Trending"
   ],
   "seen": [
     "https://www.ithome.com/1/041/982.htm",
@@ -107,6 +153,11 @@
     "https://www.ithome.com/1/043/183.htm",
     "https://github.com/openai/plugins",
     "https://www.ifanr.com/1701988?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
-    "https://www.qbitai.com/2026/12/517567.html"
+    "https://www.qbitai.com/2026/12/517567.html",
+    "https://www.ithome.com/1/043/187.htm",
+    "https://www.qbitai.com/2026/12/517585.html",
+    "https://github.com/mattpocock/skills",
+    "https://github.com/shanraisshan/claude-code-best-practice",
+    "https://www.ithome.com/1/043/181.htm"
   ]
 }
