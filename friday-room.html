@@ -1002,7 +1002,14 @@ table.tbl td:first-child{color:var(--ink);font-weight:600;white-space:nowrap}
   $('#bReset').onclick = function(){ if(confirm('清空已看的档案、勾选与补充说明？')) resetBrief(); };
   $('#dossier').addEventListener('click', function(e){ if(e.target === $('#dossier')) closeDossier(); });
   document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !$('#dossier').hidden){ closeDossier(); } });
-  window.addEventListener('hashchange', route);
+  window.addEventListener('hashchange', function(){
+    if(!DATA){
+      var m = location.hash.match(/^#k=(.+)$/);
+      if(m){ tryUnlock(decodeURIComponent(m[1]), true, false).then(function(ok){ if(ok) history.replaceState(null, '', location.pathname + location.search + '#/map'); }); }
+      return;
+    }
+    route();
+  });
 
   /* ---------------- boot ---------------- */
   (function boot(){
