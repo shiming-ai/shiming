@@ -153,9 +153,9 @@ echo "5 个 Secret 已写入。"
 
 # ---------------------------------------------------------------- 6. 部署
 say "部署 Worker…"
-DEPLOY_OUT="$("$WR" deploy 2>&1)"
-printf '%s\n' "$DEPLOY_OUT" | tail -12
-URL="$(printf '%s' "$DEPLOY_OUT" | grep -Eo 'https://[A-Za-z0-9.-]+\.workers\.dev' | head -1 || true)"
+DEPLOY_LOG="$WORK/deploy.log"
+"$WR" deploy 2>&1 | tee "$DEPLOY_LOG"
+URL="$(grep -Eo 'https://[A-Za-z0-9.-]+\.workers\.dev' "$DEPLOY_LOG" | head -1 || true)"
 [ -n "$URL" ] || die "部署输出里没有找到 workers.dev 地址。请把上面输出发回给 WorkBuddy。"
 
 say "线上自检…"
