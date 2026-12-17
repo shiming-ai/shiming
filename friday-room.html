@@ -53,7 +53,7 @@ button[type=submit]:disabled{opacity:.55;cursor:default}
 </div>
 <div id="shell" hidden><iframe id="app" title="FRIDAY ROOM 受邀商业空间" scrolling="yes"></iframe></div>
 <script src="friday-private.config.js"></script>
-<script src="friday-room.data.js?v=42"></script>
+<script src="friday-room.data.js?v=43"></script>
 <script>
 (function(){
   'use strict';
@@ -189,7 +189,7 @@ button[type=submit]:disabled{opacity:.55;cursor:default}
     }catch(e){}
     var bar = document.createElement('div');
     bar.className = 'privbar'; bar.id = 'privbar';
-    bar.innerHTML = '<span>访问统计 · 仅记录浏览页面、停留时长与是否复制联系方式，用于合作沟通；不收集姓名、不采集设备指纹。</span><button type="button" id="privOk">知道了</button>';
+    bar.innerHTML = '<span>访问统计 · 仅记录浏览页面、停留时长、是否复制联系方式与你主动提交的合作意向，用于合作沟通；全部可跳过，不采集设备指纹。</span><button type="button" id="privOk">知道了</button>';
     document.body.appendChild(bar);
     var timer = setTimeout(function(){ if(bar && bar.parentNode) bar.parentNode.removeChild(bar); }, 12000);
     var b = bar.querySelector('#privOk');
@@ -237,7 +237,7 @@ button[type=submit]:disabled{opacity:.55;cursor:default}
     var last = '';
     function clean(){
       var h = '';
-      try{ h = String(win.location.hash || '').replace(/^#\/?/, ''); }catch(e){}
+      try{ h = String(win.location.hash || '').replace(/^#\/?/, '').split('?')[0]; }catch(e){}
       return h || 'home';
     }
     function page(){
@@ -330,11 +330,36 @@ button[type=submit]:disabled{opacity:.55;cursor:default}
     var d = e.data || {};
     if(!d || d.source !== 'fr42') return;
     if(d.type === 'ready'){
+      reply({type:'invite-mode', active: !!(INV.active && PRIVATE_API)});
       sendL2FromSession();
       if(INV.active && !INV.entered){
         INV.entered = true;
         sendEvent('enter', 'home', '');
       }
+      return;
+    }
+    if(d.type === 'intent'){
+      if(!INV.active || !INV.token || !PRIVATE_API){
+        reply({type:'intent-result', ok:false, message:'当前不是通过专属邀请进入；请复制文本后微信发送。'});
+        return;
+      }
+      var pl = d.payload || {};
+      var arr = function(v, n){ return Array.isArray(v) ? v.slice(0, n).map(function(x){ return String(x == null ? '' : x).slice(0, 40); }) : []; };
+      var payload = {
+        token: INV.token, sid: INV.sid,
+        topics: arr(pl.topics, 12), resources: arr(pl.resources, 12),
+        topic: String(pl.topic || '').slice(0, 120),
+        msg: String(pl.msg || '').slice(0, 300),
+        name: String(pl.name || '').slice(0, 40)
+      };
+      invFetch('/api/invite/intent', payload).then(function(res){
+        var j = res.data || {};
+        if(res.status === 200 && j.ok){ reply({type:'intent-result', ok:true, message:'已提交给创始人，仅创始人可见。也可以继续加微信直接沟通。'}); return; }
+        if(res.status === 403 && j.code && j.code !== 'invalid'){ handleInviteDenied(j.code); return; }
+        reply({type:'intent-result', ok:false, message:(j.code === 'empty' ? '还没有填写内容；可以勾选或写一句，也可以直接跳过。' : '提交失败，请稍后重试，或复制文本微信发送。')});
+      }).catch(function(){
+        reply({type:'intent-result', ok:false, message:'提交失败，请检查网络后重试，或复制文本微信发送。'});
+      });
       return;
     }
     if(d.type === 'l2-unlock'){

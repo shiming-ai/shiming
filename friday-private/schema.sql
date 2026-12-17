@@ -46,3 +46,16 @@ CREATE TABLE IF NOT EXISTS views (
   first_ts INTEGER NOT NULL,
   PRIMARY KEY (invite_id, kind, value)
 );
+
+CREATE TABLE IF NOT EXISTS intents (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  invite_id TEXT NOT NULL,
+  sid TEXT NOT NULL,
+  topics TEXT NOT NULL DEFAULT '[]',     -- 访客主动勾选的合作方向（JSON 数组）
+  resources TEXT NOT NULL DEFAULT '[]',  -- 访客主动勾选的资源（JSON 数组，自述）
+  topic TEXT NOT NULL DEFAULT '',        -- 想了解的产品 / 方向
+  note TEXT NOT NULL DEFAULT '',         -- 一句话补充
+  name TEXT NOT NULL DEFAULT '',         -- 访客自愿填写的称呼
+  ts INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_intents_invite_ts ON intents(invite_id, ts);

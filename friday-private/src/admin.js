@@ -116,6 +116,19 @@ details.tl[open] summary::before{content:"−"}
 .tl-item{font-size:10.5px;color:var(--muted);line-height:1.55}
 .tl-item b{color:var(--ink);font-weight:600}
 .tl-item time{color:var(--dim);font-variant-numeric:tabular-nums;margin-right:6px}
+.intent-wrap{display:block;width:100%}
+.intent-item{background:#0a0b09;border:1px solid rgba(200,255,61,.22);border-radius:11px;padding:9px 10px;margin-bottom:7px}
+.intent-item:last-child{margin-bottom:0}
+.ihead{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:11px}
+.ihead time{color:var(--dim);font-variant-numeric:tabular-nums}
+.ihead b{color:var(--ink);font-weight:650}
+.isrc{font-size:9px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:1px 6px}
+.ichips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.ichip{font-size:10px;border-radius:6px;padding:2px 6px;line-height:1.45}
+.ichip.t{background:rgba(200,255,61,.1);border:1px solid rgba(200,255,61,.3);color:var(--lime)}
+.ichip.r{background:#111311;border:1px solid var(--line2);color:var(--ink)}
+.inote{font-size:11px;color:var(--muted);line-height:1.55;margin-top:5px;word-break:break-word}
+.inote em{font-style:normal;color:var(--dim);margin-right:6px;font-size:10px}
 
 footer.privacy{font-size:10.5px;color:var(--dim);line-height:1.8;border-top:1px solid var(--line);padding-top:14px;margin-top:22px}
 footer.privacy b{color:var(--muted);font-weight:600}
@@ -207,7 +220,7 @@ footer.privacy b{color:var(--muted);font-weight:600}
   <div id="list"></div>
 
   <footer class="privacy">
-    <b>隐私与数据范围</b> · 仅记录：打开链接时间、进入页面与浏览路径、可见停留时长（约值）、是否打开测算 / 解锁 L2 / 复制联系方式、设备类型粗分类（手机 / 桌面）。不采集：姓名、邮箱、手机号、IP 地址、User-Agent、精确设备信息或跨站 Cookie，不使用设备指纹。记录仅用于合作沟通与判断对方关注点。<br>
+    <b>隐私与数据范围</b> · 仅记录：打开链接时间、进入页面与浏览路径、可见停留时长（约值）、是否打开测算 / 解锁 L2 / 复制联系方式、访客主动提交的合作意向与资源（自述，可跳过）、设备类型粗分类（手机 / 桌面）。不采集：姓名、邮箱、手机号、IP 地址、User-Agent、精确设备信息或跨站 Cookie，不使用设备指纹。记录仅用于合作沟通与判断对方关注点。<br>
     <b>安全边界</b> · 邀请链接是「持有即访问」的凭证，不能证明屏幕前是谁；请勿转发给无关的人，发现异常可立即撤销。撤销后新打开与已在线会话都会失效；已提前保存的 L1 访问码需通过轮换 L1 才能彻底作废。
   </footer>
 </div>
@@ -223,7 +236,7 @@ footer.privacy b{color:var(--muted);font-weight:600}
   var PROD={hunt:'猎虫 HUNT BUG',xhs:'小红书 AI 运营工作台',aiy:'AI营 Pro'};
   var PAGE={home:'首页',coop:'合作总览',invest:'投资入股',agency:'代理与授权',biz:'商业合作',contact:'联系我',why:'为什么值得投',founder:'创始人',rights:'权益说明',roadmap:'路线图',faq:'常见问题',system:'制度与版本',space:'专属空间',match:'方向匹配','p/agent':'官方代理','p/license':'商业授权','p/channel':'渠道合作','p/industry':'产业资源','p/advisory':'一对一商业服务','p/shareholder':'事业入股','prod/hunt':'产品 · 猎虫','prod/xhs':'产品 · 工作台','prod/aiy':'产品 · AI营 Pro'};
   var COPY={wechat:'微信',email:'邮箱',intent:'意向文本',contact:'联系方式'};
-  var EVT={open:'打开邀请链接',enter:'进入 FRIDAY ROOM',page:'浏览页面',calc:'打开测算',copy:'复制联系方式',l2:'解锁 L2 资料'};
+  var EVT={open:'打开邀请链接',enter:'进入 FRIDAY ROOM',page:'浏览页面',calc:'打开测算',copy:'复制联系方式',l2:'解锁 L2 资料',intent:'提交合作意向与资源'};
   var state={invites:[],kind:'investor',scope:0,busy:false,now:Date.now()};
 
   function toast(msg){var t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove('on');},1800);}
@@ -351,8 +364,20 @@ footer.privacy b{color:var(--muted);font-weight:600}
         return '<div class="wrow"><span class="wk">'+esc(w[0])+'</span><div class="wvals">'+w[1].map(function(v){return '<span class="wval">'+esc(v)+'</span>';}).join('')+'</div></div>';
       }).join(''):'<div class="none">尚未进入页面（'+(inv.opens>0?'链接已打开 '+inv.opens+' 次，但未完成页面进入':'链接尚未被打开')+'）</div>';
       var flags=[
-        ['投资页',inv.flags.invest],['代理 / 授权',inv.flags.agency],['收益测算',inv.flags.calc],['L2 资料',inv.flags.l2],['复制联系',inv.flags.copy]
+        ['投资页',inv.flags.invest],['代理 / 授权',inv.flags.agency],['收益测算',inv.flags.calc],['L2 资料',inv.flags.l2],['复制联系',inv.flags.copy],['主动意向',inv.intents&&inv.intents.length]
       ].map(function(f){return '<span class="flag'+(f[1]?' on':'')+'"><i>'+(f[1]?'✓':'·')+'</i>'+f[0]+'</span>';}).join('');
+      var intentsHtml='';
+      if(inv.intents && inv.intents.length){
+        intentsHtml='<div class="wrow"><span class="wk">主动意向</span><div class="wvals intent-wrap">'+inv.intents.map(function(it){
+          var chips='';
+          (it.topics||[]).forEach(function(t){chips+='<span class="ichip t">'+esc(t)+'</span>';});
+          (it.resources||[]).forEach(function(t){chips+='<span class="ichip r">'+esc(t)+'</span>';});
+          return '<div class="intent-item"><div class="ihead"><time>'+esc(fmt(it.ts))+'</time>'+(it.name?'<b>'+esc(it.name)+'</b>':'<b>未留称呼</b>')+'<span class="isrc">访客自述 · 待核实</span></div>'
+            +(chips?'<div class="ichips">'+chips+'</div>':'')
+            +(it.topic?'<div class="inote"><em>想了解</em>'+esc(it.topic)+'</div>':'')
+            +(it.note?'<div class="inote"><em>补充</em>'+esc(it.note)+'</div>':'')+'</div>';
+        }).join('')+'</div></div>';
+      }
       var dev=(inv.devices.m||inv.devices.d)?('手机 '+(inv.devices.m||0)+' · 桌面 '+(inv.devices.d||0)):'—';
       html+='<article class="inv'+off+'" data-id="'+esc(inv.id)+'">'
         +'<div class="inv-top"><div style="min-width:0"><div class="inv-label">'+esc(inv.label||'未命名邀请')+'</div>'+(inv.note?'<p class="inv-note">'+esc(inv.note)+'</p>':'')+'</div><span class="badge '+st[1]+'">'+esc(st[0])+'</span></div>'
@@ -364,7 +389,7 @@ footer.privacy b{color:var(--muted);font-weight:600}
         +'<div class="stat"><small>最近访问</small><b>'+esc(fmt(inv.last_activity))+'</b></div>'
         +'<div class="stat"><small>停留时长</small><b>'+esc(fmtDur(inv.dwell))+'</b></div>'
         +'</div>'
-        +'<div class="watched">'+watched
+        +'<div class="watched">'+watched+intentsHtml
         +'<div class="wrow"><span class="wk">设备</span><div class="wvals"><span class="wval">'+esc(dev)+'</span><span class="wval">链接打开 '+(inv.opens||0)+' 次</span></div></div></div>'
         +'<div class="flags">'+flags+'</div>'
         +'<div class="inv-foot"><span class="ident">记录对象：链接访问者（身份未验证）</span><div class="inv-acts">'

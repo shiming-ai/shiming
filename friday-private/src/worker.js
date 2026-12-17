@@ -11,6 +11,8 @@ const KINDS = ['investor', 'agent', 'channel', 'partner', 'other'];
 const TOKEN_RE = /^fpi_[A-Za-z0-9_-]{24,48}$/;
 const SID_RE = /^[A-Za-z0-9_-]{8,64}$/;
 const EVENT_KINDS = ['enter', 'page', 'calc', 'copy', 'l2'];
+const INTENT_TOPICS = ['投资与资本合作', '官方代理', '商业授权', '渠道销售', '企业服务合作', '行业及产业合作', '创意/项目共创', '项目推荐', '一对一商业服务', '先聊聊'];
+const INTENT_RES = ['资金', '企业客户', '销售渠道', '实体门店/产业资源', '技术与人才', '创业项目', '商业创意', '品牌/媒体/海外资源'];
 const loginFails = new Map(); // 仅在当前 isolate 内存中，不落库
 
 function json(data, status, extra) {
@@ -250,6 +252,42 @@ async function handleInvitePing(req, env) {
   return json({ ok: true });
 }
 
+async function handleInviteIntent(req, env) {
+  const body = await readJson(req);
+  const now = Date.now();
+  const token = String(body.token || '');
+  const sid = String(body.sid || '');
+  if (!SID_RE.test(sid)) return json({ ok: false, code: 'bad_request' }, 400);
+  const row = await findInvite(token, env);
+  if (!row) return json({ ok: false, code: 'invalid' }, 403);
+  const st = inviteState(row, now);
+  if (st !== 'active') return json({ ok: false, code: st }, 403);
+
+  const cleanList = (v, allowed, max) => Array.isArray(v)
+    ? Array.from(new Set(v.map((x) => String(x == null ? '' : x)).filter((x) => allowed.indexOf(x) >= 0))).slice(0, max)
+    : [];
+  const topics = cleanList(body.topics, INTENT_TOPICS, 12);
+  const resources = cleanList(body.resources, INTENT_RES, 12);
+  const topic = cleanText(body.topic, 120);
+  const note = cleanText(body.msg != null ? body.msg : body.note, 300);
+  const name = cleanText(body.name, 40);
+  if (!topics.length && !resources.length && !topic && !note) {
+    return json({ ok: false, code: 'empty' }, 400);
+  }
+  const countRow = await env.DB.prepare('SELECT COUNT(*) AS n FROM intents WHERE invite_id = ?').bind(row.id).first();
+  if (countRow && countRow.n >= 30) return json({ ok: false, code: 'limit' }, 429);
+
+  const summary = (topics.concat(resources).join(' / ') || topic || '合作意向').slice(0, 120);
+  await env.DB.batch([
+    env.DB.prepare(
+      'INSERT INTO intents (invite_id, sid, topics, resources, topic, note, name, ts) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
+    ).bind(row.id, sid, JSON.stringify(topics), JSON.stringify(resources), topic, note, name, now),
+    env.DB.prepare('INSERT INTO events (invite_id, sid, kind, path, meta, ts) VALUES (?, ?, ?, ?, ?, ?)').bind(row.id, sid, 'intent', 'contact', summary, now),
+    env.DB.prepare('UPDATE sessions SET last_ts = ? WHERE invite_id = ? AND sid = ?').bind(now, row.id, sid),
+  ]);
+  return json({ ok: true });
+}
+
 /* ---------- 创始人管理 API ---------- */
 const NEXT_KINDS = ['home', 'coop', 'invest', 'agency', 'biz', 'contact', 'why', 'founder', 'rights', 'roadmap', 'faq', 'system', 'space', 'match'];
 const DIR_LABELS = {
@@ -260,7 +298,7 @@ const DIR_LABELS = {
 };
 const PRODUCT_IDS = ['hunt', 'xhs', 'aiy'];
 
-function summarizeInvite(row, token, linkBase, agg, views, opens) {
+function summarizeInvite(row, token, linkBase, agg, views, opens, intents) {
   const now = Date.now();
   const state = inviteState(row, now);
   const a = agg || { sessions: 0, visits: 0, enters: 0, dwell: 0, first_visit: null, last_activity: null, mobile_sessions: 0, desktop_sessions: 0 };
@@ -310,6 +348,7 @@ function summarizeInvite(row, token, linkBase, agg, views, opens) {
     calcs,
     copies,
     l2,
+    intents,
     flags,
   };
 }
@@ -332,6 +371,15 @@ async function loadInviteSummaries(env, onlyId) {
   ).all()).results || []);
   const viewsRows = ((await env.DB.prepare('SELECT invite_id, kind, value FROM views').all()).results || []);
   const openRows = ((await env.DB.prepare("SELECT invite_id, COUNT(*) AS n FROM events WHERE kind = 'open' GROUP BY invite_id").all()).results || []);
+  const intentRows = onlyId
+    ? ((await env.DB.prepare('SELECT invite_id, topics, resources, topic, note, name, ts FROM intents WHERE invite_id = ? ORDER BY ts DESC LIMIT 20').bind(onlyId).all()).results || [])
+    : ((await env.DB.prepare('SELECT invite_id, topics, resources, topic, note, name, ts FROM intents ORDER BY ts DESC LIMIT 500').all()).results || []);
+  const intentMap = new Map();
+  const parseList = (v) => { try { const a = JSON.parse(v || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } };
+  for (const r of intentRows) {
+    if (!intentMap.has(r.invite_id)) intentMap.set(r.invite_id, []);
+    intentMap.get(r.invite_id).push({ ts: r.ts, topics: parseList(r.topics), resources: parseList(r.resources), topic: r.topic || '', note: r.note || '', name: r.name || '' });
+  }
   const aggMap = new Map();
   for (const r of sessionsRows) aggMap.set(r.invite_id, r);
   const viewMap = new Map();
@@ -345,7 +393,7 @@ async function loadInviteSummaries(env, onlyId) {
   const out = [];
   for (const row of invites) {
     const token = await decryptToken(row, env);
-    out.push(summarizeInvite(row, token, linkBase, aggMap.get(row.id), viewMap.get(row.id), openMap.get(row.id) || 0));
+    out.push(summarizeInvite(row, token, linkBase, aggMap.get(row.id), viewMap.get(row.id), openMap.get(row.id) || 0, intentMap.get(row.id) || []));
   }
   return out;
 }
@@ -467,6 +515,7 @@ export default {
         if (path === '/api/invite/session') res = await handleInviteSession(req, env);
         else if (path === '/api/invite/event') res = await handleInviteEvent(req, env);
         else if (path === '/api/invite/ping') res = await handleInvitePing(req, env);
+        else if (path === '/api/invite/intent') res = await handleInviteIntent(req, env);
         else res = json({ ok: false, code: 'not_found' }, 404);
         for (const k of Object.keys(cors.headers)) res.headers.set(k, cors.headers[k]);
         res.headers.set('Cache-Control', 'no-store');
