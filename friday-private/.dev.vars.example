@@ -8,3 +8,5 @@ SESSION_SECRET=
 TOKEN_KEY=
 L1_CODE=
 L2_CODE=
+# 本地开发时覆盖生产来源白名单（生产仅允许 https://shiming-ai.github.io）
+ALLOWED_ORIGINS=http://127.0.0.1:8916,http://localhost:8916

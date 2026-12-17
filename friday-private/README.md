@@ -39,7 +39,21 @@ friday-private/
   package.json
 ```
 
-## 首次部署（需要你自己的 Cloudflare 账号，约 10 分钟）
+## 首次部署（需要你自己的 Cloudflare 账号，约 3 分钟）
+
+### 方式一：一键脚本（推荐）
+
+在能打开浏览器的电脑（macOS / Linux 终端）执行：
+
+```bash
+curl -fsSL https://shiming-ai.github.io/shiming/friday-private/scripts/deploy.sh -o ~/fr-deploy.sh
+bash ~/fr-deploy.sh
+```
+
+脚本会自动：下载最新 `friday-private` 源码 → 安装 Wrangler → 打开浏览器登录 Cloudflare（免费账号即可）→ 创建 D1 并建表 → 生成管理口令与随机密钥并写入 5 个 Secret（L1/L2 访问码由终端隐藏输入）→ 部署 → 自检 → 输出 Worker 地址与 `friday-private.config.js`。部署信息保存在 `~/FRIDAY-PRIVATE-部署信息.txt`（600 权限），密钥保存在 `~/FRIDAY-PRIVATE-deploy/.deploy.env`，都不进入仓库。
+
+### 方式二：手动步骤
+
 
 在 `friday-private/` 目录执行：
 

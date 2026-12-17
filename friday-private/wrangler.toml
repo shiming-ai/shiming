@@ -11,7 +11,7 @@ database_id = "00000000-0000-0000-0000-000000000000"
 
 [vars]
 # 允许调用访客 API 的页面来源（逗号分隔，需与浏览器地址栏完全一致）
-ALLOWED_ORIGINS = "https://shiming-ai.github.io,http://localhost:8916,http://127.0.0.1:8916"
+ALLOWED_ORIGINS = "https://shiming-ai.github.io"
 # 访客邀请链接指向的 FRIDAY ROOM 页面
 PUBLIC_ROOM_URL = "https://shiming-ai.github.io/shiming/friday-room.html"
 
