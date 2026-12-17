@@ -1,60 +1,107 @@
 {
   "schema": 2,
-  "issue": 11,
+  "issue": 12,
   "slot": "早报",
-  "mode": "rules",
+  "mode": "draft",
   "date": "2026-12-18",
-  "updated_at": "2026-12-18 01:02",
-  "lead": "今日 AI 一线动态（早报，自动抓取）",
+  "updated_at": "2026-12-18 07:03",
+  "lead": "AI变现主线转向智能体规模化：机构一人配25个智能体、推理成本跌破7分钱，个体拼的是搭建流程。",
   "hot": [
     {
       "no": "01",
-      "title": "曝鸿海子公司近百颗英伟达 B200 芯片失窃，涉事员工已被羁押",
-      "detail": "IT之家 12 月 17 日消息，据《日经亚洲》今日报道，鸿海集团旗下 AI 服务器制造商工业富联子公司鸿佰科技解雇了数名涉嫌参与英伟达 B",
-      "chance": "",
+      "title": "摩根大通给1.1万财富顾问每人配25个智能体",
+      "detail": "摩根大通推出全新AI平台，近1.1万名财富管理顾问每人分到25个专业智能体，可协助贷款授信审批、投资组合分析、信托管理和税务工作。",
+      "chance": "金融Agent开始规模化，做垂直行业流程拆解与智能体搭建的个体，可复制「一人配多智能体」交付。",
       "source": "IT之家",
-      "url": "https://www.ithome.com/1/043/784.htm"
+      "url": "https://www.ithome.com/1/043/779.htm"
     },
     {
       "no": "02",
-      "title": "gemini-skills",
-      "detail": "Skills for the Gemini API, SDK and model/agent interactions",
-      "chance": "",
-      "source": "GitHub Trending",
-      "url": "https://github.com/google-gemini/gemini-skills"
+      "title": "36B国产具身模型推理成本不到7分钱、免费开API",
+      "detail": "量子位报道，一款36B国产具身模型刷新榜单，推理成本不到7分钱，现已免费开放API，具备跨本体跨任务零样本泛化能力。",
+      "chance": "推理成本压到7分钱且API免费，独立开发者可低成本试水具身与多模态交互Demo接单。",
+      "source": "量子位",
+      "url": "https://www.qbitai.com/2026/12/517829.html"
     },
     {
       "no": "03",
-      "title": "为什么模型总在「大智」与「大傻」之间反复横跳？",
-      "detail": "当今的模型，总是令人一惊一乍。 最近的一个例子就是 GPT-6.3 Astra，发布了一个周末，表现再次令人无比惊艳，特别是它是一个文本/通",
-      "chance": "",
-      "source": "爱范儿",
-      "url": "https://www.ifanr.com/1701882?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
+      "title": "80岁老人用AI搭智慧游乐场，获474赞",
+      "detail": "Hacker News上一位80岁作者分享用AI搭建的智慧游乐场（wisdom playground），帖子获474个赞、140条评论。",
+      "chance": "AI把创作门槛降到高龄也能上手，做适老化AI教程与陪伴类内容产品有真实受众。",
+      "source": "Hacker News",
+      "url": "https://wisdomtable.ai/"
     },
     {
       "no": "04",
-      "title": "Condemn Alpöge and Anthropic's anti-scientif",
-      "detail": "",
-      "chance": "",
-      "source": "Hacker News",
-      "url": "https://proofsandprompts.com/2026/12/16/condemn-alpoge-and-anthropics-anti-scientific-behavior/"
+      "title": "淘宝开店两年多，夫妻店用AI打理生意",
+      "detail": "少数派作者分享：夫妻兼职开淘宝店进入第三年、开店两年多，开始借助AI更从容应对经营困难、打理生意。",
+      "chance": "小商家AI代运营成刚需，可做店铺文案、客服话术与经营复盘的轻服务包。",
+      "source": "少数派",
+      "url": "https://sspai.com/post/120090"
     },
     {
       "no": "05",
-      "title": "Hermes Mobile",
-      "detail": "The official Hermes Agent app for iOS and Android Discussion | Link",
-      "chance": "",
+      "title": "Gemini Live 1与Duplex 1今日发布，实时看听说",
+      "detail": "Product Hunt今日发布Gemini Live 1与Gemini Live Duplex 1，主打实时AI，能同时看、听、说。",
+      "chance": "实时多模态交互落地，做语音陪练、实时导览类应用的开发与验证成本下降。",
       "source": "Product Hunt",
-      "url": "https://www.producthunt.com/products/hermes-4"
+      "url": "https://www.producthunt.com/products/google"
     }
   ],
-  "plays": [],
+  "plays": [
+    {
+      "no": "01",
+      "level": "轻量 · 当天可做",
+      "title": "开语音助手做陪聊栏目",
+      "body": "打开DeepSeek语音助手，在贝壳、白浪、海星、暗潮四种音色中选一种，开启智能搜索，录制问答音频做日更栏目。",
+      "cost": "功能已上线；素材未披露价格，一部手机即可。",
+      "source": "IT之家",
+      "url": "https://www.ithome.com/1/043/783.htm"
+    },
+    {
+      "no": "02",
+      "level": "轻量 · 当天可做",
+      "title": "调免费API做定制原型",
+      "body": "申请该36B国产具身模型免费API，做跨本体零样本演示Demo，按不到7分钱推理成本为客户定制交互原型。",
+      "cost": "API免费开放，推理成本不到7分钱。",
+      "source": "量子位",
+      "url": "https://www.qbitai.com/2026/12/517829.html"
+    },
+    {
+      "no": "03",
+      "level": "需要一点积累",
+      "title": "接视频生成做批量短视频",
+      "body": "参考梁汝波回应，视频生成只占字节推理Token总量的1.4%；据此把视频生成接进内容工作流，做批量短视频。",
+      "cost": "视频生成算力占比1.4%；价格素材未披露。",
+      "source": "爱范儿",
+      "url": "https://www.ifanr.com/1702057?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
+    },
+    {
+      "no": "04",
+      "level": "需要一点积累",
+      "title": "给小店做AI代运营",
+      "body": "照少数派作者开店两年多用AI打理生意的做法，把选品文案、客服话术、经营复盘做成AI流程，打包服务小店。",
+      "cost": "需运营经验与AI工具；素材未披露价格。",
+      "source": "少数派",
+      "url": "https://sspai.com/post/120090"
+    },
+    {
+      "no": "05",
+      "level": "有门槛",
+      "title": "做机器人示教数据方案",
+      "body": "参考自变量用赛博蟹钳做到0条真机示范数据，为工厂做示教与数据采集的替代方案。",
+      "cost": "传统真机工位八九十万，师傅一天仅两三个小时可用轨迹。",
+      "source": "爱范儿",
+      "url": "https://www.ifanr.com/1702040?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
+    }
+  ],
   "sources": [
     "IT之家",
-    "GitHub Trending",
-    "爱范儿",
+    "量子位",
     "Hacker News",
-    "Product Hunt"
+    "少数派",
+    "Product Hunt",
+    "爱范儿"
   ],
   "seen": [
     "https://www.ithome.com/1/041/982.htm",
@@ -135,6 +182,10 @@
     "https://github.com/google-gemini/gemini-skills",
     "https://www.ifanr.com/1701882?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
     "https://proofsandprompts.com/2026/12/16/condemn-alpoge-and-anthropics-anti-scientific-behavior/",
-    "https://www.producthunt.com/products/hermes-4"
+    "https://www.producthunt.com/products/hermes-4",
+    "https://www.ithome.com/1/043/779.htm",
+    "https://www.qbitai.com/2026/12/517829.html",
+    "https://www.ithome.com/1/043/783.htm",
+    "https://www.ifanr.com/1702057?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
   ]
 }
