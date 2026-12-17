@@ -1,0 +1,14 @@
+{
+  "name": "friday-private",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:local": "wrangler d1 execute friday-private --local --file=./schema.sql",
+    "db:remote": "wrangler d1 execute friday-private --remote --file=./schema.sql"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

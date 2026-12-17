@@ -33,6 +33,9 @@ button[type=submit]:disabled{opacity:.55;cursor:default}
 .gnote{font-size:10.5px;color:var(--dim);line-height:1.75;border-top:1px solid var(--line);padding-top:14px;margin-top:22px}
 #shell{position:fixed;inset:0;background:#050505;z-index:2}
 #app{width:100%;height:100%;border:0;display:block;background:#050505}
+.privbar{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:6;width:min(560px,calc(100% - 20px));display:flex;align-items:center;gap:10px;background:#0d0f0c;border:1px solid rgba(200,255,61,.28);border-radius:12px;padding:9px 11px;box-shadow:0 10px 30px rgba(0,0,0,.5);font-size:10.5px;line-height:1.55;color:var(--muted)}
+.privbar span{flex:1}
+.privbar button{flex:0 0 auto;border:1px solid var(--line2);background:transparent;color:var(--lime);border-radius:9px;padding:5px 9px;font:inherit;font-size:10.5px;font-weight:650;cursor:pointer}
 </style>
 </head>
 <body>
@@ -49,14 +52,18 @@ button[type=submit]:disabled{opacity:.55;cursor:default}
   <p class="gnote">访问码由时铭本人发出。页面内容加密存储，未获授权无法读取。<br>请勿转发链接、访问码或页面截图。</p>
 </div>
 <div id="shell" hidden><iframe id="app" title="FRIDAY ROOM 受邀商业空间" scrolling="yes"></iframe></div>
+<script src="friday-private.config.js"></script>
 <script src="friday-room.data.js?v=42"></script>
 <script>
 (function(){
   'use strict';
   var $ = function(s){ return document.querySelector(s); };
   var SS = 'fr42_code_s', SS_L2 = 'fr42_l2_s';
+  var INV_KEY = 'fr_inv_tok_s', SID_KEY = 'fr_inv_sid_s', NOTICE_KEY = 'fr_inv_notice_s';
+  var PRIVATE_API = String(window.FR_PRIVATE_API || '').replace(/\/+$/, '');
+  var INV = { active:false, token:'', sid:'', timer:null, lastTick:0, l2Logged:false, entered:false, noticeShown:false };
   function norm(s){ return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,''); }
-  function b64d(b){ var bin = atob(b), a = new Uint8Array(bin.length); for(var i=0;i<bin.length;i++) a[i]=bin.charCodeAt(i); return a; }
+  function b64d(b){ var bin = atob(b), a = new Uint8Array(bin.length); for(var i=0;i<bin.length;i++) a[i] = bin.charCodeAt(i); return a; }
   function canCrypto(){ return !!(window.crypto && crypto.subtle && crypto.subtle.importKey); }
   function decryptWith(blob, code){
     if(!canCrypto()) return Promise.reject(new Error('CRYPTO'));
@@ -81,11 +88,212 @@ button[type=submit]:disabled{opacity:.55;cursor:default}
     var f = $('#app');
     if(f && f.contentWindow) f.contentWindow.postMessage(obj, '*');
   }
+
+  /* ---------- FRIDAY PRIVATE · 独立邀请（附加层，不改变 FRIDAY ROOM 应用） ---------- */
+  function isMobile(){ return (window.innerWidth || 1024) < 700 ? 'm' : 'd'; }
+  function randId(){
+    try{ if(window.crypto && crypto.randomUUID) return crypto.randomUUID(); }catch(e){}
+    var b = new Uint8Array(16);
+    try{ crypto.getRandomValues(b); }catch(e){ for(var i=0;i<16;i++) b[i]=Math.floor(Math.random()*256); }
+    var s=''; for(var j=0;j<b.length;j++) s += ('0'+b[j].toString(16)).slice(-2);
+    return 'sid_' + s;
+  }
+  function getSid(){
+    try{
+      var s = sessionStorage.getItem(SID_KEY);
+      if(s && /^[A-Za-z0-9_-]{8,64}$/.test(s)) return s;
+      s = randId();
+      sessionStorage.setItem(SID_KEY, s);
+      return s;
+    }catch(e){ return randId(); }
+  }
+  function invFetch(path, body){
+    if(!PRIVATE_API) return Promise.reject(new Error('NOCONFIG'));
+    return fetch(PRIVATE_API + path, {
+      method:'POST', headers:{'Content-Type':'application/json'}, cache:'no-store',
+      body: JSON.stringify(body || {})
+    }).then(function(r){
+      return r.json().catch(function(){ return {}; }).then(function(j){ return { status:r.status, data:j || {} }; });
+    });
+  }
+  function sendEvent(kind, path, meta){
+    if(!INV.active || !INV.token) return;
+    try{
+      fetch(PRIVATE_API + '/api/invite/event', {
+        method:'POST', headers:{'Content-Type':'application/json'}, keepalive:true,
+        body: JSON.stringify({token:INV.token, sid:INV.sid, dev:isMobile(), kind:kind, path:path||'', meta:meta||''})
+      }).catch(function(){});
+    }catch(e){}
+  }
+  function ping(delta){
+    if(!INV.active || !INV.token) return;
+    try{
+      fetch(PRIVATE_API + '/api/invite/ping', {
+        method:'POST', headers:{'Content-Type':'application/json'}, keepalive:true,
+        body: JSON.stringify({token:INV.token, sid:INV.sid, dwell: delta||0})
+      }).then(function(r){
+        if(r.status === 403){ return r.json().then(function(j){ handleInviteDenied(j && j.code); }); }
+      }).catch(function(){});
+    }catch(e){}
+  }
+  function stopHeartbeat(){
+    if(INV.timer){ clearInterval(INV.timer); INV.timer = null; }
+  }
+  function tickDwell(){
+    if(!INV.active) return;
+    if(document.hidden){ INV.lastTick = Date.now(); return; }
+    var now = Date.now();
+    var d = Math.min(120, Math.max(0, Math.round((now - INV.lastTick)/1000)));
+    INV.lastTick = now;
+    if(d > 0) ping(d);
+  }
+  function flushDwell(){
+    if(!INV.active) return;
+    var now = Date.now();
+    var d = Math.min(120, Math.max(0, Math.round((now - INV.lastTick)/1000)));
+    INV.lastTick = now;
+    if(d > 0) ping(d);
+  }
+  function startHeartbeat(){
+    stopHeartbeat();
+    INV.lastTick = Date.now();
+    INV.timer = setInterval(tickDwell, 20000);
+  }
+  function invMessage(code){
+    if(code === 'revoked') return '该邀请链接已撤销。如需继续访问，请联系时铭获取新的邀请链接。';
+    if(code === 'expired') return '该邀请链接已过期。如需继续访问，请联系时铭获取新的邀请链接。';
+    if(code === 'invalid') return '邀请链接无效，请确认链接完整或联系时铭。';
+    return '邀请服务暂不可用，请稍后重试或联系时铭。';
+  }
+  function clearInviteStorage(){
+    try{ sessionStorage.removeItem(INV_KEY); }catch(e){}
+  }
+  function inviteLock(msg){
+    INV.active = false; INV.token = ''; INV.entered = false;
+    stopHeartbeat();
+    try{ sessionStorage.removeItem(SS); sessionStorage.removeItem(SS_L2); sessionStorage.removeItem(INV_KEY); }catch(e){}
+    var f = $('#app'); if(f){ f.srcdoc = ''; }
+    try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){}
+    showGate(msg || '');
+  }
+  function handleInviteDenied(code){
+    if(!INV.active) return;
+    inviteLock(invMessage(code || 'revoked'));
+  }
+  function showPrivacyNotice(){
+    if(INV.noticeShown) return;
+    INV.noticeShown = true;
+    try{
+      if(sessionStorage.getItem(NOTICE_KEY)) return;
+      sessionStorage.setItem(NOTICE_KEY, '1');
+    }catch(e){}
+    var bar = document.createElement('div');
+    bar.className = 'privbar'; bar.id = 'privbar';
+    bar.innerHTML = '<span>访问统计 · 仅记录浏览页面、停留时长与是否复制联系方式，用于合作沟通；不收集姓名、不采集设备指纹。</span><button type="button" id="privOk">知道了</button>';
+    document.body.appendChild(bar);
+    var timer = setTimeout(function(){ if(bar && bar.parentNode) bar.parentNode.removeChild(bar); }, 12000);
+    var b = bar.querySelector('#privOk');
+    if(b) b.addEventListener('click', function(){ clearTimeout(timer); if(bar && bar.parentNode) bar.parentNode.removeChild(bar); });
+  }
+  function bootInvite(token, fromHash){
+    if(!PRIVATE_API){
+      try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){}
+      showGate('邀请服务尚未配置，请联系时铭。');
+      return;
+    }
+    INV.token = token; INV.sid = getSid(); INV.active = false; INV.entered = false; INV.l2Logged = false;
+    try{ sessionStorage.setItem(INV_KEY, token); }catch(e){}
+    invFetch('/api/invite/session', {token:token, sid:INV.sid, dev:isMobile()}).then(function(res){
+      var d = res.data || {};
+      if(!res.status || res.status !== 200 || !d.ok){
+        var code = d.code || 'error';
+        if(code === 'revoked' || code === 'expired' || code === 'invalid' || code === 'server_config') clearInviteStorage();
+        try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){}
+        showGate(invMessage(code));
+        return;
+      }
+      INV.active = true;
+      if(fromHash){ try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){} }
+      if(d.l2_code){ try{ sessionStorage.setItem(SS_L2, norm(d.l2_code)); }catch(e){} }
+      return unlock(d.code, true, {store:false}).then(function(ok){
+        if(!ok){
+          INV.active = false; clearInviteStorage();
+          showGate('进入失败，请刷新重试或联系时铭。');
+          return;
+        }
+        startHeartbeat();
+        showPrivacyNotice();
+      });
+    }).catch(function(){
+      try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){}
+      showGate('邀请服务暂不可用，请检查网络后刷新重试，或联系时铭。');
+    });
+  }
+  function attachTracker(){
+    var f = $('#app');
+    var win = null, doc = null;
+    try{ win = f.contentWindow; doc = f.contentDocument; }catch(e){ return; }
+    if(!win || !doc) return;
+    var last = '';
+    function clean(){
+      var h = '';
+      try{ h = String(win.location.hash || '').replace(/^#\/?/, ''); }catch(e){}
+      return h || 'home';
+    }
+    function page(){
+      var p = clean();
+      if(p === last) return;
+      last = p;
+      sendEvent('page', p, '');
+    }
+    try{
+      win.addEventListener('hashchange', function(){ setTimeout(page, 80); });
+      doc.addEventListener('click', function(e){
+        var t = e.target;
+        if(!t || !t.closest) return;
+        var c = t.closest('[data-copy]');
+        if(c){
+          var v = c.getAttribute('data-copy') || '';
+          sendEvent('copy', clean(), v.indexOf('@') >= 0 ? 'email' : 'wechat');
+          return;
+        }
+        if(t.closest('#cCopy')) sendEvent('copy', clean(), 'intent');
+      }, true);
+      doc.addEventListener('toggle', function(e){
+        var el = e.target;
+        if(!el || el.tagName !== 'DETAILS' || !el.open) return;
+        if(!el.querySelector('.calcbox')) return;
+        var s = el.querySelector('summary');
+        var sp = s ? s.querySelector('span') : null;
+        var t = sp ? sp.textContent : (s ? s.textContent : '测算');
+        sendEvent('calc', clean(), String(t || '').trim().slice(0, 60));
+      }, true);
+    }catch(e){}
+    setTimeout(page, 100);
+  }
+  document.addEventListener('visibilitychange', function(){
+    if(document.hidden){ flushDwell(); }
+    else { INV.lastTick = Date.now(); }
+  });
+  window.addEventListener('pagehide', function(){ flushDwell(); });
+  window.addEventListener('hashchange', function(){
+    if(INV.active) return;
+    var m = location.hash.match(/^#i=(.+)$/);
+    if(!m) return;
+    var t = m[1];
+    try{ t = decodeURIComponent(t); }catch(e){}
+    bootInvite(t, true);
+  });
+
+  $('#app').addEventListener('load', attachTracker);
+
+  /* ---------- L2 ---------- */
   function sendL2FromSession(){
     var c = '';
     try{ c = sessionStorage.getItem(SS_L2) || ''; }catch(e){}
     if(!c || !window.FR_DATA || !window.FR_DATA.L2) return;
     decryptWith(window.FR_DATA.L2, c).then(function(data){
+      if(INV.active && !INV.l2Logged){ INV.l2Logged = true; sendEvent('l2', '', 'auto'); }
       reply({type:'l2-result', ok:true, data:data});
     }).catch(function(){
       try{ sessionStorage.removeItem(SS_L2); }catch(e){}
@@ -97,7 +305,7 @@ button[type=submit]:disabled{opacity:.55;cursor:default}
     var f = $('#app');
     f.srcdoc = html;
   }
-  function unlock(code, silent){
+  function unlock(code, silent, opts){
     var clean = norm(code);
     if(!clean){ if(!silent) showGate('请输入访问码。'); return Promise.resolve(false); }
     if(!window.FR_DATA || !window.FR_DATA.APP){ showGate('数据文件未加载，请刷新重试。'); return Promise.resolve(false); }
@@ -106,7 +314,7 @@ button[type=submit]:disabled{opacity:.55;cursor:default}
     if(!silent) $('#gateErr').textContent = '正在本地解密…';
     return decryptWith(window.FR_DATA.APP, clean).then(function(payload){
       if(!payload || !payload.html) throw new Error('BAD');
-      try{ sessionStorage.setItem(SS, clean); }catch(e){}
+      if(!(opts && opts.store === false)){ try{ sessionStorage.setItem(SS, clean); }catch(e){} }
       return payload.html;
     }).then(function(html){
       $('#gateBtn').disabled = false;
@@ -121,13 +329,21 @@ button[type=submit]:disabled{opacity:.55;cursor:default}
   window.addEventListener('message', function(e){
     var d = e.data || {};
     if(!d || d.source !== 'fr42') return;
-    if(d.type === 'ready'){ sendL2FromSession(); return; }
+    if(d.type === 'ready'){
+      sendL2FromSession();
+      if(INV.active && !INV.entered){
+        INV.entered = true;
+        sendEvent('enter', 'home', '');
+      }
+      return;
+    }
     if(d.type === 'l2-unlock'){
       var code = norm(d.code);
       if(!code){ reply({type:'l2-result', ok:false, message:'请输入 L2 授权码'}); return; }
       if(!window.FR_DATA || !window.FR_DATA.L2){ reply({type:'l2-result', ok:false, message:'L2 资料未加载'}); return; }
       decryptWith(window.FR_DATA.L2, code).then(function(data){
         try{ sessionStorage.setItem(SS_L2, code); }catch(e){}
+        if(INV.active) sendEvent('l2', '', 'code');
         reply({type:'l2-result', ok:true, data:data});
       }).catch(function(){
         reply({type:'l2-result', ok:false, message:'L2 授权码不正确'});
@@ -135,10 +351,7 @@ button[type=submit]:disabled{opacity:.55;cursor:default}
       return;
     }
     if(d.type === 'lock'){
-      try{ sessionStorage.removeItem(SS); sessionStorage.removeItem(SS_L2); }catch(e){}
-      var f = $('#app'); if(f){ f.srcdoc = ''; }
-      history.replaceState(null, '', location.pathname + location.search);
-      showGate('');
+      inviteLock('');
       return;
     }
   });
@@ -146,25 +359,34 @@ button[type=submit]:disabled{opacity:.55;cursor:default}
     e.preventDefault();
     unlock($('#gateCode').value, false);
   });
-  (function boot(){
-    if(!window.FR_DATA){ showGate('数据文件未加载，请刷新重试。'); return; }
-    if(!canCrypto()){ showGate('当前环境无法解密（请在 https 或系统浏览器中打开）。'); return; }
-    var hashKey = '';
-    var hm = location.hash.match(/^#k=(.+)$/);
-    if(hm){ try{ hashKey = decodeURIComponent(hm[1]); }catch(e){ hashKey = hm[1]; } }
-    var stored = '';
-    try{ stored = sessionStorage.getItem(SS) || ''; }catch(e){}
-    var code = hashKey || stored;
-    if(!code){ showGate(''); return; }
-    unlock(code, !hashKey).then(function(ok){
+  function manualBoot(code, fromHash){
+    unlock(code, !fromHash).then(function(ok){
       if(ok){
-        if(hashKey){ try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){} }
-      } else if(hashKey){
+        if(fromHash){ try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){} }
+      } else if(fromHash){
         showGate('访问码不正确，或链接已更新。如刚更换过访问码，请向时铭索取最新的专属链接。');
       } else {
         showGate('');
       }
     });
+  }
+  (function boot(){
+    if(!window.FR_DATA){ showGate('数据文件未加载，请刷新重试。'); return; }
+    if(!canCrypto()){ showGate('当前环境无法解密（请在 https 或系统浏览器中打开）。'); return; }
+    var hashInv = '', hashKey = '';
+    var im = location.hash.match(/^#i=(.+)$/);
+    if(im){ try{ hashInv = decodeURIComponent(im[1]); }catch(e){ hashInv = im[1]; } }
+    var hm = location.hash.match(/^#k=(.+)$/);
+    if(hm){ try{ hashKey = decodeURIComponent(hm[1]); }catch(e){ hashKey = hm[1]; } }
+    if(hashInv){ bootInvite(hashInv, true); return; }
+    if(hashKey){ manualBoot(hashKey, true); return; }
+    var storedInv = '';
+    try{ storedInv = sessionStorage.getItem(INV_KEY) || ''; }catch(e){}
+    if(storedInv){ bootInvite(storedInv, false); return; }
+    var stored = '';
+    try{ stored = sessionStorage.getItem(SS) || ''; }catch(e){}
+    if(stored){ manualBoot(stored, false); return; }
+    showGate('');
   })();
 })();
 </script>

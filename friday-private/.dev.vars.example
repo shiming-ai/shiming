@@ -1,0 +1,10 @@
+# 本地开发用：复制为 .dev.vars（已被 .gitignore 忽略，绝不能提交）
+# 生成方式：
+#   ADMIN_PASS_HASH  -> node scripts/hash-passphrase.mjs '本地测试口令'
+#   SESSION_SECRET / TOKEN_KEY -> node scripts/gen-secrets.mjs
+#   L1_CODE / L2_CODE -> 来自私有资料 keys.json（当前线上的 L1 / L2 访问码）
+ADMIN_PASS_HASH=
+SESSION_SECRET=
+TOKEN_KEY=
+L1_CODE=
+L2_CODE=

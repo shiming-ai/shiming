@@ -1,0 +1,23 @@
+name = "friday-private"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+
+# 首次部署前：npx wrangler d1 create friday-private
+# 把输出的 database_id 填到下面（本地开发可保留占位值）
+[[d1_databases]]
+binding = "DB"
+database_name = "friday-private"
+database_id = "00000000-0000-0000-0000-000000000000"
+
+[vars]
+# 允许调用访客 API 的页面来源（逗号分隔，需与浏览器地址栏完全一致）
+ALLOWED_ORIGINS = "https://shiming-ai.github.io,http://localhost:8916,http://127.0.0.1:8916"
+# 访客邀请链接指向的 FRIDAY ROOM 页面
+PUBLIC_ROOM_URL = "https://shiming-ai.github.io/shiming/friday-room.html"
+
+# 以下 5 个密钥必须用 `npx wrangler secret put <名称>` 写入，不写入仓库：
+#   ADMIN_PASS_HASH   创始人管理口令的 PBKDF2 哈希（scripts/hash-passphrase.mjs 生成）
+#   SESSION_SECRET    管理会话 HMAC 签名密钥（scripts/gen-secrets.mjs 生成）
+#   TOKEN_KEY         邀请令牌静态加密密钥（AES-GCM，scripts/gen-secrets.mjs 生成）
+#   L1_CODE           当前 FRIDAY ROOM L1 访问码（来自私有资料 keys.json）
+#   L2_CODE           当前 FRIDAY ROOM L2 授权码（来自私有资料 keys.json）
