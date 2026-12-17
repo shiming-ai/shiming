@@ -43,10 +43,18 @@ friday-private/
 
 ### 方式一：一键脚本（推荐）
 
-在能打开浏览器的电脑（macOS / Linux 终端）执行：
+在能打开浏览器的电脑（macOS / Linux 终端）执行。**环境要求：Node.js ≥ 22.19（含 npm）**；macOS 自带 `bash`、`curl`、`tar` 即可，脚本不使用 `sudo`、不改系统目录。先在终端确认：
+
+```bash
+node -v    # 需 ≥ v22.19.0；若未安装或版本过低，到 https://nodejs.org 安装 LTS 后重开终端
+npm -v
+```
+
+然后：
 
 ```bash
 curl -fsSL https://shiming-ai.github.io/shiming/friday-private/scripts/deploy.sh -o ~/fr-deploy.sh
+# 先核对 SHA-256 并通读脚本，再执行（见 部署脚本审查报告.md）
 bash ~/fr-deploy.sh
 ```
 

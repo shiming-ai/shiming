@@ -9,6 +9,6 @@
     "db:remote": "wrangler d1 execute friday-private --remote --file=./schema.sql"
   },
   "devDependencies": {
-    "wrangler": "^4.0.0"
+    "wrangler": "4.175.0"
   }
 }

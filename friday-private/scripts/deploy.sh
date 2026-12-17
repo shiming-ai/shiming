@@ -33,7 +33,7 @@ die()  { printf '\033[1;31m✗ %s\033[0m\n' "$*" >&2; exit 1; }
 
 need() { command -v "$1" >/dev/null 2>&1 || die "未找到 $1，请先安装。"; }
 need curl; need tar; need node; need npm
-node -e 'process.exit(parseInt(process.versions.node)>=18?0:1)' || die "需要 Node.js 18 或更高版本（当前 $(node -v)）。"
+node -e 'const [a,b]=process.versions.node.split(".").map(Number);process.exit((a>22)||(a===22&&b>=19)?0:1)' || die "需要 Node.js 22.19 或更高版本（当前 $(node -v)）。请到 https://nodejs.org 安装 LTS 后重新打开终端。"
 
 mkdir -p "$WORK"
 say "工作目录：$WORK"
