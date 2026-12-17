@@ -1,106 +1,105 @@
 {
   "schema": 2,
-  "issue": 8,
-  "slot": "早报",
+  "issue": 9,
+  "slot": "午报",
   "mode": "draft",
   "date": "2026-12-17",
-  "updated_at": "2026-12-17 07:02",
-  "lead": "AI 视频进入低成本成片阶段：Seedance 2.6、hyperframes 齐发，全双工交互同步落地",
+  "updated_at": "2026-12-17 12:09",
+  "lead": "AI 变现主线转向「高画质成片＋智能体实时交互」：4K 视频、具身数据、合规国标同步落地。",
   "hot": [
     {
       "no": "01",
-      "title": "Seedance 2.6 发布：仅耗字节 1.4% 推理 Token",
-      "detail": "爱范儿报道，Seedance 2.6 正式发布、3.0 已在路上；其消耗的 Token 仅占字节跳动全部推理 Token 的 1.4%，用来做 AI 视频的是一颗成本 30 美元、五年前为搜索推荐设计的芯片。",
-      "chance": "视频生成成本被压到极低，个人创作者可切入短剧与批量短视频代做接单。",
-      "source": "爱范儿",
-      "url": "https://www.ifanr.com/1701883?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
+      "title": "阿里 HappyWan 上线 4K 与 4K HDR，主打银幕级成片",
+      "detail": "IT之家 12 月 17 日消息，12 月 16 日晚阿里巴巴新一代视频大模型 HappyWan 上线 4K 与 4K HDR 模式，鲸锐 AI 同步首发接入；面向影视与品牌广告，支持原生 UHD 和 DCI 4K 直出。",
+      "chance": "→ 影视级 4K 成片门槛下探，可切入品牌广告、短剧高画质代做接单。",
+      "source": "IT之家",
+      "url": "https://www.ithome.com/1/043/324.htm"
     },
     {
       "no": "02",
-      "title": "谷歌 Gemini Live Duplex 1：首款全双工看听说模型",
-      "detail": "IT之家 12 月 17 日消息，谷歌继 12 月 2 日发布 Gemini 4 Live 后，用 Gemini Live 1 新音频模型取代；今日推出 Gemini Live Duplex 1，为首款能同时看、听、说的全双工模型。",
-      "chance": "全双工实时交互可用，适合做数字人陪聊、实时语音客服等订阅制小工具。",
-      "source": "IT之家",
-      "url": "https://www.ithome.com/1/043/187.htm"
+      "title": "机器人 0 条真机数据学会干活，自变量亮出「赛博蟹钳」",
+      "detail": "爱范儿报道，自变量靠「赛博蟹钳」让机器人用 0 条真机示范数据学会叠毛巾、拉窗帘、分快递；一套真机采集工位八九十万，熟练师傅泡一天能用轨迹也就两三个小时。",
+      "chance": "→ 真机采集成本高企，仿真/遥操作数据外包与教程成新机会。",
+      "source": "爱范儿",
+      "url": "https://www.ifanr.com/1702040?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
     },
     {
       "no": "03",
-      "title": "DeepSeek Flash 编码基准胜 Sonnet 5.5、GPT-6 Astra",
-      "detail": "Hacker News 上关于新 DeepSeek Flash 编码基准的帖子获 ▲197、81 条评论，称其在 coding benchmark 上胜过 Sonnet 5.5 与 GPT-6 Astra。",
-      "chance": "国产模型编码能力被验证，独立开发者可用它接代码外包、做 Agent 工具。",
-      "source": "Hacker News",
-      "url": "https://www.requesty.ai/blog/deepseek-v4-1-flash-1214-coding-benchmark"
+      "title": "机器人将有数字身份，《机器人产品标识码》国标发布",
+      "detail": "IT之家 12 月 17 日消息，市场监管总局批准发布《机器人产品标识码》国家标准，自 2027 年 2 月 1 日起实施，用于应对产品类型多样、质量追溯与安全监管挑战。",
+      "chance": "→ 标识码合规临近，可提前做机器人产品追溯合规咨询与标识服务。",
+      "source": "IT之家",
+      "url": "https://www.ithome.com/1/043/322.htm"
     },
     {
       "no": "04",
-      "title": "Nano Banana 3 拆图层实测：国产 RabbitVis 更划算",
-      "detail": "量子位花钱实测谷歌 Nano Banana 3 拆图层后称国产更能打：RabbitVis 早 4 个月推出，能拆 122 层，还省一半钱。",
-      "chance": "拆图层需求旺盛，可用国产工具做电商图批量精修接单，省一半费用。",
-      "source": "量子位",
-      "url": "https://www.qbitai.com/2026/12/517585.html"
+      "title": "Muse 智能体登陆 Meta 智能眼镜，支持语音唤醒",
+      "detail": "IT之家 12 月 17 日消息，Meta 的 AI 智能体 Muse 开始向智能眼镜推送，初期以 Beta 形式面向美国用户，支持自然语音对话、唤醒词激活和连接第三方服务。",
+      "chance": "→ 智能眼镜开放第三方服务接入，可做新奇语音插件抢早期红利。",
+      "source": "IT之家",
+      "url": "https://www.ithome.com/1/043/311.htm"
     },
     {
       "no": "05",
-      "title": "HeyGen 开源 hyperframes：写 HTML 渲染 MP4",
-      "detail": "GitHub Trending 上 HeyGen 开源的 hyperframes 今日 +2,126 stars，可用 Claude Code、Codex 或免费 Studio 应用剪辑改编视频，写 HTML 即可渲染 MP4。",
-      "chance": "写网页即出片，可套模板批量生产营销视频，卖模板或代做变现。",
-      "source": "GitHub Trending",
-      "url": "https://github.com/heygen-com/hyperframes"
+      "title": "799 美元/月热水器用双 RTX 4090，边洗澡边跑 AI",
+      "detail": "Hacker News 上一条关于 799 美元/月、搭载两块 RTX 4090 的热水器帖子获 ▲199、192 条评论，主打用两块显卡给淋浴加热的同时运行 AI。",
+      "chance": "→ 家用高算力设备话题走热，可做硬件测评与算力方案内容引流。",
+      "source": "Hacker News",
+      "url": "https://www.techspot.com/news/114988-799-month-water-heater-uses-two-rtx-4090s.html"
     }
   ],
   "plays": [
     {
       "no": "01",
-      "level": "轻量 · 当天可做",
-      "title": "用 hyperframes 批量出片",
-      "body": "克隆 heygen-com/hyperframes，写一段 HTML 模板，用免费 Studio 应用或 Claude Code 渲染成 MP4，换文案批量出视频。",
-      "cost": "工具开源免费，主要投入是模板设计时间",
-      "source": "GitHub Trending",
-      "url": "https://github.com/heygen-com/hyperframes"
+      "level": "需要一点积累",
+      "title": "用 MOSS-Live 做数字人陪聊",
+      "body": "基于模思智能 MOSS-Live 1.1 全双工实时交互系统搭一个持续在线的数字人，做情感陪聊或实时语音客服订阅。",
+      "cost": "需接入 MOSS-Live，成本看平台，素材未给价格。",
+      "source": "量子位",
+      "url": "https://www.qbitai.com/2026/12/517531.html"
     },
     {
       "no": "02",
-      "level": "轻量 · 当天可做",
-      "title": "整理 skills 技能清单复用",
-      "body": "参考 mattpocock/skills（今日 +1,313 stars）的 .agents 目录，整理自己的 AI 编码技能文件，改造后复用或分享引流。",
-      "cost": "开源免费，花半天整理即可",
-      "source": "GitHub Trending",
-      "url": "https://github.com/mattpocock/skills"
+      "level": "有门槛",
+      "title": "集成多场景 AI 硬件方案",
+      "body": "参考华为云携手任意门、元汐发布的多场景交互 AI 硬件解决方案，为门店、展厅做智能交互硬件集成交付。",
+      "cost": "需硬件与渠道资源，成本自理，素材未给价格。",
+      "source": "量子位",
+      "url": "https://www.qbitai.com/2026/12/517527.html"
     },
     {
       "no": "03",
-      "level": "需要一点积累",
-      "title": "把 vibe coding 升级为工程化",
-      "body": "照着 claude-code-best-practice（今日 +899 stars）把提示词流程沉淀成可复用 agentic 工作流，用熟后接开发单。",
-      "cost": "开源免费，需先有 Claude Code 使用经验",
-      "source": "GitHub Trending",
-      "url": "https://github.com/shanraisshan/claude-code-best-practice"
+      "level": "轻量 · 当天可做",
+      "title": "给垂直兴趣做 AI 小工具",
+      "body": "受 80 岁老人用 AI 搭智慧游乐场启发，选一个细分兴趣人群，用 AI 快速搭一个实用小工具，做付费或引流。",
+      "cost": "素材未给价格，主要投入是搭建时间。",
+      "source": "Hacker News",
+      "url": "https://wisdomtable.ai/"
     },
     {
       "no": "04",
-      "level": "需要一点积累",
-      "title": "用树莓派搭迷你 NAS 工作站",
-      "body": "按 IT之家 12 月 16 日报道的 Pironman 5 Ultra 机箱，给树莓派 5 加双 M.2 SSD 与双 RGB 风扇，做入门级 AI 工作站或 NAS 接单。",
-      "cost": "需自购机箱与 SSD，硬件投入自理",
+      "level": "轻量 · 当天可做",
+      "title": "用 HappyWan 出 4K 样片",
+      "body": "用刚上线 4K 与 4K HDR 的阿里 HappyWan，经鲸锐 AI 生成品牌广告或短剧高画质样片，挂到接单平台引流。",
+      "cost": "模型已上线，成本看鲸锐 AI 平台定价。",
       "source": "IT之家",
-      "url": "https://www.ithome.com/1/043/181.htm"
+      "url": "https://www.ithome.com/1/043/324.htm"
     },
     {
       "no": "05",
-      "level": "有门槛",
-      "title": "申请 Gemini Titanium 做安全检测",
-      "body": "谷歌 12 月 17 日发布 Gemini Titanium，Chrome 漏洞发现量达竞品 5 倍但实行定向审查准入；申请准入后做网站漏洞检测服务。",
-      "cost": "需通过定向审查准入，门槛在资质",
+      "level": "需要一点积累",
+      "title": "提前做机器人标识合规",
+      "body": "《机器人产品标识码》国标 2027 年 2 月 1 日实施，整理合规清单，为中小机器人厂商做标识与追溯咨询。",
+      "cost": "主要是政策研读时间，素材未给报价。",
       "source": "IT之家",
-      "url": "https://www.ithome.com/1/043/183.htm"
+      "url": "https://www.ithome.com/1/043/322.htm"
     }
   ],
   "sources": [
-    "爱范儿",
     "IT之家",
+    "爱范儿",
     "Hacker News",
-    "量子位",
-    "GitHub Trending"
+    "量子位"
   ],
   "seen": [
     "https://www.ithome.com/1/041/982.htm",
@@ -158,6 +157,14 @@
     "https://www.qbitai.com/2026/12/517585.html",
     "https://github.com/mattpocock/skills",
     "https://github.com/shanraisshan/claude-code-best-practice",
-    "https://www.ithome.com/1/043/181.htm"
+    "https://www.ithome.com/1/043/181.htm",
+    "https://www.ithome.com/1/043/324.htm",
+    "https://www.ifanr.com/1702040?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
+    "https://www.ithome.com/1/043/322.htm",
+    "https://www.ithome.com/1/043/311.htm",
+    "https://www.techspot.com/news/114988-799-month-water-heater-uses-two-rtx-4090s.html",
+    "https://www.qbitai.com/2026/12/517531.html",
+    "https://www.qbitai.com/2026/12/517527.html",
+    "https://wisdomtable.ai/"
   ]
 }
