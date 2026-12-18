@@ -1,31 +1,31 @@
 {
   "schema": 1,
   "generated_by": "scripts/build_signals.py",
-  "generated_at": "2026-12-18 22:55:18 +08:00",
+  "generated_at": "2026-12-19 00:36:32 +08:00",
   "note": "由站内已核实公开数据生成；不包含访客数据、未公开经营数据或预测。",
   "sources": {
     "product-assets.json": "2026-12-18",
-    "ai-money-notes.json": "2026-12-18 19:06",
-    "aiy-pro-daily.json": "2026-12-18 19:06",
+    "ai-money-notes.json": "2026-12-19 00:36",
+    "aiy-pro-daily.json": "2026-12-19 00:36",
     "future-lab.json": "2026-12-18"
   },
   "warnings": [],
   "items": [
     {
-      "date": "2026-12-18",
+      "date": "2026-12-19",
       "kind": "brief",
       "kicker": "商业情报",
-      "title": "AI 变现日报 · 第 16 期",
-      "summary": "主赛道：算力涨价与订阅收费成变现双主线——HBM 产能售罄、智驾开会员正热；个人机会在 Agent 工具与垂直订阅。",
+      "title": "AI 变现日报 · 第 17 期",
+      "summary": "今日 AI 一线动态（早报，自动抓取）",
       "href": "index.html#notes",
       "source": "ai-money-notes.json"
     },
     {
-      "date": "2026-12-18",
+      "date": "2026-12-19",
       "kind": "daily",
       "kicker": "AI营 每日更新",
-      "title": "今日推荐玩法：银发回忆录代写",
-      "summary": "访谈老人把口述整理成回忆录文稿并排版成书，向子女收整理与制作费。",
+      "title": "今日推荐玩法：公众号排版代运营",
+      "summary": "给企业与机构公众号做排版、头图与封面模板，按篇或按月收费。",
       "href": "index.html#pro",
       "source": "aiy-pro-daily.json"
     },
