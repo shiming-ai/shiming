@@ -97,7 +97,11 @@ def main() -> int:
             p.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
             p.on("pageerror", lambda e: errs.append("ERR " + str(e)))
             p.goto(BASE + "aiy.html", wait_until="domcontentloaded")
-            p.wait_for_timeout(2200)
+            p.wait_for_timeout(1200)
+            try:
+                p.wait_for_function("[...document.images].every(i=>i.complete&&i.naturalWidth>0)", timeout=12000)
+            except Exception:
+                pass
             check(f"{tag}: aiy logo+cover loaded", p.evaluate("[...document.images].every(i=>i.complete&&i.naturalWidth>0)"))
             check(f"{tag}: aiy live play loaded", len(p.locator("#td-play-name").inner_text()) > 1 and "加载" not in p.locator("#td-play-name").inner_text())
             check(f"{tag}: aiy play steps rendered", p.locator("#td-play-steps li").count() >= 1)
