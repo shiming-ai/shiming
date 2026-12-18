@@ -1155,6 +1155,59 @@ textarea.input{min-height:78px;resize:vertical}
   .ve small{display:block;text-align:left;margin-top:3px}
 }
 
+/* invest page v2 (2026-12-18): clarity + hunt spotlight */
+.inv-verdict{display:grid;gap:8px;margin-top:14px}
+.ivv{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:10px 13px;min-width:0}
+.ivv em{display:block;font-style:normal;font-size:10.5px;color:var(--muted);letter-spacing:.03em;line-height:1.4}
+.ivv b{display:block;font-size:13.5px;letter-spacing:-.01em;margin-top:2px;font-weight:700;line-height:1.4}
+.ivv.ok b{color:var(--lime)}
+.ivv.warn b{color:#ffd49b}
+.inv-cta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.inv-paths{display:grid;gap:8px}
+.inv-paths .capcard{padding:14px}
+.inv-paths .capcard .waygo{margin-top:auto;padding-top:10px}
+.inv-cmp{display:grid;gap:8px}
+.ivrow{border:1px solid var(--line);border-radius:16px;background:#0b0b0b;padding:12px 13px;display:grid;gap:8px}
+.ivname{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.ivname b{font-size:13.5px;font-weight:700;letter-spacing:-.01em}
+.ivcell{display:grid;grid-template-columns:62px 1fr;gap:8px;align-items:start;font-size:11.5px;line-height:1.6}
+.ivcell em{font-style:normal;color:var(--dim);font-size:10.5px;letter-spacing:.04em;padding-top:1px}
+.ivcell span{color:var(--body)}
+.inv-hunt{border:1px solid var(--line);border-radius:22px;background:linear-gradient(160deg,#101410,#0a0a0a 70%);overflow:hidden;margin-top:2px}
+.invh-media{position:relative;background:#080808;border-bottom:1px solid var(--line)}
+.invh-media img{display:block;width:100%;height:150px;object-fit:cover;object-position:left top}
+.invh-media .shotag{position:absolute;right:9px;bottom:9px;font-size:9px;letter-spacing:.04em;color:var(--body);background:rgba(5,5,5,.74);border:1px solid var(--line2);border-radius:999px;padding:3px 8px;backdrop-filter:blur(8px)}
+.invh-body{padding:14px 15px 15px;min-width:0}
+.invh-k{font-size:10px;letter-spacing:.12em;color:var(--lime);font-weight:700;text-transform:uppercase}
+.invh-t{display:flex;align-items:center;gap:8px;margin:5px 0 6px}
+.invh-t img{width:26px;height:26px;display:block;flex:0 0 26px}
+.invh-t h3{font-size:19px;letter-spacing:-.02em;margin:0;font-weight:750;line-height:1.25}
+.invh-lead{font-size:12.5px;color:var(--body);line-height:1.65;margin:0 0 8px}
+.invh-rows{display:grid;gap:7px;margin:10px 0 11px}
+.invh-rows div{display:grid;grid-template-columns:60px 1fr;gap:8px;font-size:11.5px;line-height:1.6}
+.invh-rows b{font-size:11px;color:var(--ink);font-weight:650;padding-top:1px}
+.invh-rows span{color:var(--muted)}
+.inv-steps{display:grid;gap:8px}
+.ivstep{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:11px 13px;min-width:0}
+.ivstep i{display:block;font-style:normal;font-size:9.5px;font-weight:700;letter-spacing:.12em;color:var(--lime)}
+.ivstep b{display:block;font-size:13px;margin:3px 0 2px;font-weight:650;letter-spacing:-.01em}
+.ivstep span{display:block;font-size:11px;color:var(--muted);line-height:1.6}
+.inv-more{grid-template-columns:1fr}
+.inv-fine{border:1px solid var(--line);border-radius:16px;background:#0a0a0a;padding:11px 13px;margin-top:16px;font-size:10.5px;color:var(--muted);line-height:1.65}
+.inv-fine b{display:block;color:var(--body);font-weight:650;font-size:11px;margin-bottom:2px}
+.inv-fine span{display:block}
+@media(min-width:620px){
+  .inv-verdict{grid-template-columns:repeat(3,1fr)}
+  .inv-paths{grid-template-columns:repeat(3,1fr)}
+  .inv-paths .capcard{display:flex;flex-direction:column}
+  .inv-steps{grid-template-columns:repeat(3,1fr)}
+  .ivrow{grid-template-columns:168px 1fr 1fr;align-items:center;gap:14px}
+  .inv-hunt{display:grid;grid-template-columns:240px 1fr;align-items:stretch}
+  .invh-media{border-bottom:0;border-right:1px solid var(--line)}
+  .invh-media img{height:100%;min-height:250px;object-position:left center}
+  .inv-more{grid-template-columns:1fr 1fr}
+}
+
 </style>
 </head>
 <body>
@@ -2279,13 +2332,48 @@ var MATCH_Q = [
   /* ================= invest ================= */
   function investHTML(){
     var targets=approvedInvest();
-    var targetHTML=targets.length
-      ? '<div class="hp-grid">'+targets.map(function(id){ return homeProdCard(PRODUCTS[id]); }).join('')+'</div>'
-      : '<div class="emptybox"><b>定向投资洽谈 · 具体标的由创始人确认</b><span>投资合作按项目定向沟通，不在这里公开展示标的列表，也不代表拒绝资本合作。事业入股、独立产品投资与未来资本合作分别对应不同资产、资金去向与收益范围；具体开放标的的主体、资产与权益条件，由创始人在一对一沟通中逐项确认，未确认前不开放任何产品权益。未纳入洽谈的产品仍可正常展示、销售与运营。</span><div class="tagrow" style="margin-top:10px"><a class="btn" href="#/contact?t='+encodeURIComponent('投资入股')+'">发起定向投资洽谈 '+icon('chevron')+'</a><a class="btn ghost" href="#/contact?t='+encodeURIComponent('独立产品投资')+'">只聊某一款产品</a></div></div>';
-    var capcards='<div class="capgrid capgrid3">'
-      +'<a class="capcard" href="#/p/cf"><div class="capno">路径一</div><h4>Crazy Friday 事业入股</h4><p>创始人权益转让（拟转让 5%–10% 研究区间）与企业未来增资；须明确对应主体、产品资产与权益范围，不默认涵盖创始人全部产品。</p><div class="tagrow"><span class="badge a">拟议研究</span><span class="badge">非报价</span></div><span class="waygo">看事业入股 '+icon('chevron')+'</span></a>'
-      +'<a class="capcard" href="#/p/product"><div class="capno">路径二</div><h4>指定独立产品投资</h4><p>只看好某一款产品时，单独核算、单独融资；采用定向洽谈，具体开放标的与权益由创始人逐项确认。</p><div class="tagrow"><span class="badge a">定向洽谈</span><span class="badge">逐项确认</span></div><span class="waygo">看独立产品投资 '+icon('chevron')+'</span></a>'
-      +'<details class="fold wayfold"><summary><span>路径三 · 未来增资与战略资本</span><em>增资融资 / 战略资本</em></summary><div class="fold-b"><p class="note" style="margin-top:0">未来根据产品进展引入天使 / A 轮等资本，或产业型战略资本：增资资金进入公司用于研发与增长，公司发行新股；战略资本可同时约定产业资源合作（另签协议）。轮次、金额、估值与出让比例均未确定；期权池、董事会、清算优先权等复杂条款留到实际深度洽谈阶段，由专业律师起草。</p><div class="tagrow"><span class="badge b">未来轮次</span><span class="badge">条件未定</span></div>'+equityCalcHTML('eqA',300,30,'企业增资测算（研究用）','资金进入公司，公司发行新股，原股东按比例稀释。','金额与估值均为研究假设，不是融资报价。')+'<a class="btn ghost" href="#/contact?t='+encodeURIComponent('战略资本合作')+'" style="margin-top:8px">聊战略资本或未来增资 '+icon('chevron')+'</a></div></details>'
+    var targetSec=targets.length
+      ? sec('公开投资标的', '<div class="hp-grid">'+targets.map(function(id){ return homeProdCard(PRODUCTS[id]); }).join('')+'</div>', '<span class="small">已批准开放</span>')
+      : '';
+
+    var verdict='<div class="inv-verdict">'
+      +'<div class="ivv ok"><em>现在能谈入股吗？</em><b>能，定向一对一沟通</b></div>'
+      +'<div class="ivv warn"><em>公司注册了吗？</em><b>尚未，目前均为拟议方案</b></div>'
+      +'<div class="ivv"><em>有报价、能直接打款吗？</em><b>没有，先登记意向、不收款</b></div>'
+      +'</div>';
+
+    var cta='<div class="inv-cta"><a class="btn" href="#/contact?t='+encodeURIComponent('投资与资本合作')+'">发起投资与资本合作洽谈 '+icon('chevron')+'</a><a class="btn ghost" href="#/p/cf">先看事业入股 '+icon('chevron')+'</a></div>';
+
+    var capcards='<div class="inv-paths">'
+      +'<a class="capcard" href="#/p/cf"><div class="capno">路径一</div><h4>事业入股</h4><p>看好 Crazy Friday 整体：创始人老股转让（5%–10% 研究区间），或未来企业增资。须书面列明主体、产品资产与权益，不默认包含全部产品。</p><div class="tagrow"><span class="badge a">拟议研究</span><span class="badge">非报价</span></div><span class="waygo">看事业入股 '+icon('chevron')+'</span></a>'
+      +'<a class="capcard" href="#/p/product"><div class="capno">路径二</div><h4>独立产品投资</h4><p>只看好一款产品：单独核算、单独融资，拿产品层权益，不与整体股权重复计价。旗舰方向是猎虫，具体标的逐项确认。</p><div class="tagrow"><span class="badge b">定向洽谈</span><span class="badge">逐项确认</span></div><span class="waygo">看独立产品投资 '+icon('chevron')+'</span></a>'
+      +'<a class="capcard" href="#/contact?t='+encodeURIComponent('战略资本合作')+'"><div class="capno">路径三</div><h4>未来增资与战略资本</h4><p>产品跑出数据后再启动下一轮增资，或引入产业型战略资本。资金与资源可分别约定；轮次、金额、估值都未定。</p><div class="tagrow"><span class="badge p">未来轮次</span><span class="badge">条件未定</span></div><span class="waygo">聊战略资本 '+icon('chevron')+'</span></a>'
+      +'</div>';
+
+    var glance='<div class="inv-cmp">'
+      +'<div class="ivrow"><div class="ivname"><b>① 创始人老股转让</b><span class="badge a">拟议研究 · 非报价</span></div><div class="ivcell"><em>钱去哪</em><span>创始人个人，依法纳税；公司账户不增加资金</span></div><div class="ivcell"><em>你拿到</em><span>公司股权（总股本不变），按协议分红与知情</span></div></div>'
+      +'<div class="ivrow"><div class="ivname"><b>② 企业增资</b><span class="badge p">未来轮次 · 未定</span></div><div class="ivcell"><em>钱去哪</em><span>公司账户，用于产品研发与增长</span></div><div class="ivcell"><em>你拿到</em><span>公司新股，原股东按比例稀释</span></div></div>'
+      +'<div class="ivrow"><div class="ivname"><b>③ 独立产品投资</b><span class="badge b">定向洽谈 · 逐项确认</span></div><div class="ivcell"><em>钱去哪</em><span>对应产品主体 / 项目，不进公司整体账户</span></div><div class="ivcell"><em>你拿到</em><span>产品层权益，不混同整体股权</span></div></div>'
+      +'</div>';
+
+    var hunt='<div class="inv-hunt">'
+      +'<div class="invh-media"><img src="assets/hunt-screen.jpg" alt="猎虫 HUNT BUG V1.6.0 研发截图" loading="lazy"><span class="shotag">研发截图 · V1.6.0</span></div>'
+      +'<div class="invh-body">'
+      +'<div class="invh-k">独立产品投资 · 旗舰方向</div>'
+      +'<div class="invh-t"><img src="assets/hunt-logo.svg" alt=""><h3>HUNT BUG 猎虫</h3></div>'
+      +'<p class="invh-lead">面向商家与企业的 AI 自主获客：寻找潜在客户、发现公开商机、识别需求、核验线索、辅助跟进。对应有主动获客预算的商家与企业（待验证），和面向个人的工作台、AI营 Pro 是不同生意。</p>'
+      +'<div class="tagrow"><span class="badge b">研发中 · V1.6.0</span><span class="badge">未开放试点</span><span class="badge">未定价</span></div>'
+      +'<div class="invh-rows">'
+      +'<div><b>怎么投</b><span>只看好猎虫时，按产品单独沟通、单独核算、单独融资；与公司整体估值不对同一资产重复计价。</span></div>'
+      +'<div><b>现在到哪步</b><span>研发中、未开放试点、未定价；未列入公开标的，暂不报价。是否开放独立投资、开放多少权益，由创始人逐项确认，确认前不开放任何产品权益。</span></div>'
+      +'</div>'
+      +'<div class="tagrow"><a class="btn sm" href="#/contact?t='+encodeURIComponent('猎虫产品投资')+'">聊猎虫产品投资 '+icon('chevron')+'</a><a class="btn ghost sm" href="#/prod/hunt">看猎虫产品页 '+icon('chevron')+'</a></div>'
+      +'</div></div>';
+
+    var steps='<div class="inv-steps">'
+      +'<div class="ivstep"><i>STEP 01</i><b>选一条路</b><span>整体入股、只投猎虫，还是先聊战略资源合作；不确定也可以直接问。</span></div>'
+      +'<div class="ivstep"><i>STEP 02</i><b>发起洽谈</b><span>在联系页选「投资与资本合作」或「猎虫产品投资」，留称呼、微信或邮箱，以及最关心的问题。</span></div>'
+      +'<div class="ivstep"><i>STEP 03</i><b>一对一确认</b><span>创始人回复约时间，逐项确认标的、主体、资产与权益边界；确认前不报价、不收款、不作承诺。</span></div>'
       +'</div>';
 
     var flow='<div class="capflow">'
@@ -2341,20 +2429,32 @@ var MATCH_Q = [
       ['优质外部项目推荐','欢迎推荐优秀产品、创业项目或产业项目；现阶段只接收推荐与表达意向，不承诺实际投资。','可登记 · 推荐'],
       ['未来对外投资','未来在具备资金实力与合法经营条件后，才可能投资其他优秀项目；当前不代表已设立基金或开展投资业务。','长期方向']
     ].map(function(x){ return '<div class="incub"><b>'+x[0]+'</b><span>'+x[1]+'</span><em class="incub-tag">'+x[2]+'</em></div>'; }).join('');
-    return '<section class="vhead"><div class="eyebrow"><span class="edot"></span>INVESTMENT &amp; CAPITAL</div><h2>投资与资本合作，<br>先分清哪一条。</h2><p>兼顾现在与未来。投资合作采用定向洽谈：具体开放标的、主体、资产范围与权益条件由创始人逐项确认，未确认前不开放任何产品权益。这里不公开展示标的列表，也不代表拒绝资本合作。</p>'+statusLegend()+'</section>'
-      +'<div class="assume" style="margin-top:12px"><b>口径提醒</b> · 5%–10% 为创始人拟转让研究区间，不是报价。当前尚未注册公司，所有权益转让与增资均为拟议安排，不构成已经存在的可交易公司股权，也不提供认购或收取股权投资款的功能。事业入股、独立产品投资、创始人权益转让及未来企业增资融资，分别对应不同资产、资金去向与商业目的。</div>'
-      +sec('定向投资洽谈', targetHTML, '<span class="small">具体标的由创始人确认</span>')
+
+    var panels='<div data-invpanels>'
+      +seci('计算器与完整对比', foldHTML('资金流向图 + 三种路径完整对比', flow+cmp, '图 + 表')
+        + foldHTML('创始人老股转让 · 5%–10% 测算（假设示例）', transferRows+transferCalcHTML('trA',300,5,'创始人权益转让测算','只算老股转让：钱归创始人个人，公司不增加资金。'), '可改数字')
+        + foldHTML('企业增资 · 未来轮次测算（假设示例）', equityRows+equityCalcHTML('eqA',300,30,'企业增资测算','资金进入公司，公司发行新股，原股东按比例稀释。','未考虑可转债、分批交割与后续轮次；这些复杂条款留到实际深度洽谈阶段。'), '可改数字')
+        + foldHTML('8 类投资人：投入什么，拿到什么', types, '8 类')
+        + foldHTML('治理、资产边界与创始人选择权', gov+assetSep, '边界')
+        + foldHTML('其他可聊的资本合作（4 项）', '<div class="incub-grid inv-more">'+moreCards+'</div>', '战略 · 推荐'))
+      +'</div>';
+
+    var fine='<div class="inv-fine"><b>口径与风险提示</b><span>5%–10% 为创始人拟转让研究区间；页面所有比例、估值与测算均为假设示例，不构成报价、要约、投资建议或收益承诺。公司尚未注册，当前只做定向意向沟通，本页不提供认购或收取股权投资款功能；正式交易前需完成主体设立、资产确认、协议签署与专业审核。早期股权投资可能亏损甚至归零，请自行尽职调查并咨询专业顾问。更完整的估值逻辑与尽调索引不在页面公开，面谈时按需说明。</span></div>';
+
+    return '<section class="vhead"><div class="eyebrow"><span class="edot"></span>INVESTMENT &amp; CAPITAL</div><h2>想入股？<br>先看这三条路。</h2><p>现在可以谈，但公司尚未注册、暂不报价：目前只做定向一对一沟通，由创始人逐项说明。下面把「怎么投、钱去哪、到哪一步」一次讲清。</p></section>'
+      +verdict+cta
       +sec('三条路径（现在与未来）', capcards)
-      +sec('资本合作的更多可能', '<div class="incub-grid">'+moreCards+'</div><div class="tagrow" style="margin-top:12px"><a class="btn" href="#/contact?t='+encodeURIComponent('项目推荐')+'">推荐优质项目 '+icon('chevron')+'</a><a class="btn ghost" href="#/contact?t='+encodeURIComponent('战略资本合作')+'">聊战略资本合作</a><a class="btn ghost" href="#/contact?t='+encodeURIComponent('创始人权益转让')+'">聊创始人权益转让</a></div><p class="note">以上为现在可交流的资本合作方向，以及未来的长期可能性；所有合作均需双方确认，具体比例、价格、主体及投资标的由创始人决定，未确认前不构成任何要约或承诺。</p>')
-      +'<div class="sect">'+foldHTML('资金流向与三种路径对比', flow+cmp, '图 + 表')+'</div>'
-      +'<div class="sect">'+foldHTML('创始人权益转让 · 5%–10%（研究区间）', transferRows+transferCalcHTML('trA',300,5,'创始人权益转让测算','只算老股转让：钱归创始人个人，公司不增加资金。'), '含测算')+'</div>'
-      +'<div class="sect">'+foldHTML('企业增资 · 未来轮次', equityRows+equityCalcHTML('eqA',300,30,'企业增资测算','资金进入公司，公司发行新股，原股东按比例稀释。','未考虑可转债、分批交割与后续轮次；这些复杂条款留到实际深度洽谈阶段。'), '含测算')+'</div>'
-      +'<div class="sect">'+foldHTML('投资人类型与收益区别', types, '8 类')+'</div>'
-      +'<div class="sect">'+foldHTML('治理、资产边界与创始人选择权', gov+assetSep, '边界')+'</div>'
-      +'<div class="assume" style="margin-top:16px"><b>估值与内部测算</b> · 更完整的估值逻辑、股权 / 授权框架与尽调索引不在页面公开，面谈时按需单独提供。</div>'
-      +'<div class="assume" style="margin-top:18px"><b>风险提示</b> · 早期股权投资可能亏损甚至归零；本页所有数字为假设推演，不构成投资建议、估值报价或收益承诺。正式合作前请自行做尽职调查并咨询专业顾问。</div>'
-      +'<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="#/contact?t='+encodeURIComponent('投资与资本合作')+'">发起投资与资本合作洽谈 '+icon('chevron')+'</a><a class="btn ghost" href="#/system">完整制度 '+icon('chevron')+'</a><a class="btn ghost" href="#/why">为什么值得投</a></div>'
+      +sec('钱去哪，一眼分清', glance, '<span class="small">三种方式对比</span>')
+      +targetSec
+      +sec('如果只看好一款：猎虫', hunt, '<span class="small">旗舰独立产品</span>')
+      +sec('现在怎么开始', steps, '<span class="small">3 步</span>')
+      +panels
+      +'<div class="inv-cta" style="margin-top:16px"><a class="btn" href="#/contact?t='+encodeURIComponent('投资与资本合作')+'">发起投资与资本合作洽谈 '+icon('chevron')+'</a><a class="btn ghost" href="#/system">完整制度 '+icon('chevron')+'</a><a class="btn ghost" href="#/why">为什么值得投</a></div>'
+      +fine
       +footHTML();
+  }
+  function seci(title, body){
+    return '<div class="sect"><div class="shead"><h2>'+title+'</h2><span class="small">可展开</span></div>'+body+'</div>';
   }
 
   /* ================= product value ================= */
