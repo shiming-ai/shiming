@@ -42,6 +42,12 @@ jobs:
       - name: Update AI营 daily snapshot
         run: python3 scripts/update_aiy_daily.py
 
+      - name: Build business signals (real data only)
+        run: python3 scripts/build_signals.py
+
+      - name: Site health check (links, schemas, secret scan)
+        run: python3 scripts/check_site.py
+
       - name: Summarize generated brief
         if: always()
         run: |
@@ -69,11 +75,11 @@ jobs:
           python3 -c "import json;d=json.load(open('aiy-pro-feed.json',encoding='utf-8'));assert isinstance(d.get('items'),list),'bad feed'"
           git config user.name "notes-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add ai-money-notes.json aiy-pro-feed.json aiy-pro-daily.json
+          git add ai-money-notes.json aiy-pro-feed.json aiy-pro-daily.json site-signals.json site-health.json
           if git diff --cached --quiet; then
             echo "no change"
           else
-            git commit -m "chore: update AI notes $(TZ=Asia/Shanghai date +%F)"
+            git commit -m "chore: update AI notes + signals + health $(TZ=Asia/Shanghai date +%F)"
             for i in 1 2 3; do
               git pull --rebase --autostash origin "$(git rev-parse --abbrev-ref HEAD)" || true
               if git push; then echo "pushed on attempt $i"; exit 0; fi

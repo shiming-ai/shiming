@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "updated": "2026-12-18",
+  "note": "未来实验室展示尚未发布的探索方向。所有条目均为概念或原型阶段，不代表已上线产品或已产生收入。",
+  "items": [
+    {
+      "id": "you",
+      "name": "有了 YOLLA",
+      "code": "YOLLA",
+      "stage": "产品迭代",
+      "category": "AI 软件创造",
+      "summary": "AI 应用创造与软件进化项目，帮助创作者把想法变成可用产品。",
+      "exploring": "从一句话想法到可用应用的最短路径，以及软件在真实使用中如何持续进化。",
+      "looking_for": ["首批共创用户", "真实软件需求", "开发与设计协作"],
+      "status_note": "当前处于产品迭代阶段，第三方工具接入与具体功能以正式版本为准。",
+      "interest_topic": "有了 YOLLA · 共创与内测意向"
+    },
+    {
+      "id": "fridayx",
+      "name": "Friday X",
+      "code": "FRIDAY X",
+      "stage": "原型与产品化",
+      "category": "插件生态",
+      "summary": "插件创造、分发与商业化的探索项目。",
+      "exploring": "个人与小团队如何创造插件、找到分发渠道，并形成可持续的商业化路径。",
+      "looking_for": ["插件开发者", "分发渠道", "场景需求"],
+      "status_note": "界面中的插件数量、评价等为开发演示数据，实际可用能力以正式版本为准。",
+      "interest_topic": "Friday X · 插件生态合作意向"
+    },
+    {
+      "id": "breakout",
+      "name": "牛马出逃 BREAKOUT X",
+      "code": "BREAKOUT X",
+      "stage": "原型迭代",
+      "category": "人生与职业模拟",
+      "summary": "围绕职业选择、财富情景、人生模拟与现实行动的消费级产品。",
+      "exploring": "用模拟帮助人理解职业与财富选择，并把模拟结果转化为现实中的下一步行动。",
+      "looking_for": ["内测用户", "职业与财富内容共创", "消费产品发行渠道"],
+      "status_note": "页面为开发中界面，模拟结果不构成预测或建议。",
+      "interest_topic": "牛马出逃 BREAKOUT X · 内测意向"
+    },
+    {
+      "id": "lippo",
+      "name": "LIPPO 离谱",
+      "code": "LIPPO",
+      "stage": "持续迭代",
+      "category": "多模态创作",
+      "summary": "多模态创作、动态交互与体感互动的探索项目。",
+      "exploring": "把图像、视频、动作与互动结合，做出可玩、可分享的新型创作体验。",
+      "looking_for": ["创作者共创", "品牌互动项目", "技术与内容合作"],
+      "status_note": "当前界面为开发中版本，具体能力以正式版本为准。",
+      "interest_topic": "LIPPO 离谱 · 共创与项目合作"
+    },
+    {
+      "id": "cure",
+      "name": "CURE LAB 破癌计划",
+      "code": "CURE LAB",
+      "stage": "早期研究",
+      "category": "AI 辅助科研信息",
+      "summary": "探索 AI 辅助整理公开癌症科研信息与研究线索。",
+      "exploring": "如何更高效地整理公开科研信息，让研究线索更容易被理解与追踪。",
+      "looking_for": ["医学与科研顾问", "公开数据合作", "公益与研究资源"],
+      "status_note": "处于早期研究阶段，不是诊疗工具；展示内容不构成医学建议。",
+      "interest_topic": "CURE LAB 破癌计划 · 研究与合作沟通"
+    }
+  ]
+}

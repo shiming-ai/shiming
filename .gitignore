@@ -1,0 +1,8 @@
+.dev.vars
+.deploy.env
+keys.json
+node_modules/
+.wrangler/
+.DS_Store
+*.local
+__pycache__/

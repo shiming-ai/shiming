@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "generated_by": "scripts/check_site.py",
+  "generated_at": "2026-12-18 11:21:38 +08:00",
+  "status": "degraded",
+  "duration_ms": 4346,
+  "failures": [],
+  "warnings": [
+    "external link broken: https://shiming-ai.github.io/shiming/bugs.html (broken:404)",
+    "external link broken: https://shiming-ai.github.io/shiming/lab.html (broken:404)",
+    "external link broken: https://shiming-ai.github.io/shiming/passport.html (broken:404)",
+    "external link broken: https://shiming-ai.github.io/shiming/signals.html (broken:404)"
+  ],
+  "details": {
+    "pages_checked": 7,
+    "local_links_checked": 138,
+    "broken_local": [],
+    "secret_scan": {
+      "files": 49,
+      "hits": [],
+      "mode": "patterns+exact_keys"
+    },
+    "private_files_tracked": [],
+    "freshness": {
+      "aiy_daily_date": "2026-12-18",
+      "aiy_daily_age_days": 0,
+      "signals_generated_at": "2026-12-18 11:20:11 +08:00",
+      "signals_count": 8
+    },
+    "external": {
+      "checked": 6,
+      "ok": 0,
+      "issues": [
+        {
+          "url": "https://af3da2f9900991ade.app.workbuddy.link/?demo=1&from=lp",
+          "status": "blocked:403"
+        },
+        {
+          "url": "https://af3da2f9900991ade.app.workbuddy.link/buy.html",
+          "status": "blocked:403"
+        },
+        {
+          "url": "https://shiming-ai.github.io/shiming/bugs.html",
+          "status": "broken:404"
+        },
+        {
+          "url": "https://shiming-ai.github.io/shiming/lab.html",
+          "status": "broken:404"
+        },
+        {
+          "url": "https://shiming-ai.github.io/shiming/passport.html",
+          "status": "broken:404"
+        },
+        {
+          "url": "https://shiming-ai.github.io/shiming/signals.html",
+          "status": "broken:404"
+        }
+      ],
+      "skipped": false
+    },
+    "services": {
+      "cloudflare_private": {
+        "connected": false,
+        "note": "Worker 地址未配置"
+      },
+      "alert_webhook": {
+        "connected": false,
+        "note": "未配置外部告警通道；失败通过 GitHub Actions 运行状态暴露"
+      },
+      "github_actions_schedule": {
+        "connected": null,
+        "note": "schedule 触发稳定性需按运行记录确认，不能假定已连接"
+      },
+      "site_data_generation": {
+        "connected": true,
+        "note": "scripts/build_signals.py 本地与 Actions 可运行"
+      }
+    }
+  }
+}

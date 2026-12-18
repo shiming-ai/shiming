@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "generated_by": "scripts/build_signals.py",
+  "generated_at": "2026-12-18 11:20:11 +08:00",
+  "note": "由站内已核实公开数据生成；不包含访客数据、未公开经营数据或预测。",
+  "sources": {
+    "product-assets.json": "2026-12-18",
+    "ai-money-notes.json": "2026-12-18 07:03",
+    "aiy-pro-daily.json": "2026-12-18 09:51",
+    "future-lab.json": "2026-12-18"
+  },
+  "warnings": [],
+  "items": [
+    {
+      "date": "2026-12-18",
+      "kind": "brief",
+      "kicker": "商业情报",
+      "title": "AI 变现日报 · 第 12 期",
+      "summary": "AI变现主线转向智能体规模化：机构一人配25个智能体、推理成本跌破7分钱，个体拼的是搭建流程。",
+      "href": "index.html#notes",
+      "source": "ai-money-notes.json"
+    },
+    {
+      "date": "2026-12-18",
+      "kind": "daily",
+      "kicker": "AI营 每日更新",
+      "title": "今日推荐玩法：银发回忆录代写",
+      "summary": "访谈老人把口述整理成回忆录文稿并排版成书，向子女收整理与制作费。",
+      "href": "index.html#pro",
+      "source": "aiy-pro-daily.json"
+    },
+    {
+      "date": "2026-12-18",
+      "kind": "lab",
+      "kicker": "未来实验室",
+      "title": "5 个探索方向开放共创",
+      "summary": "有了 YOLLA / Friday X / 牛马出逃 BREAKOUT X 等",
+      "href": "lab.html",
+      "source": "future-lab.json"
+    },
+    {
+      "date": "2026-12-18",
+      "kind": "cooperation",
+      "kicker": "正在寻找",
+      "title": "共创资源与首批内测伙伴",
+      "summary": "首批共创用户 / 真实软件需求 / 开发与设计协作 / 插件开发者",
+      "href": "lab.html#interest",
+      "source": "future-lab.json"
+    },
+    {
+      "date": "2026-12-15",
+      "kind": "product",
+      "kicker": "产品动态",
+      "title": "猎虫 HUNT BUG · V1.6.0 · 研发中",
+      "summary": "面向商家与企业的自主获客探索。",
+      "href": "passport.html#hunt",
+      "source": "product-assets.json"
+    },
+    {
+      "date": "2026-12-15",
+      "kind": "product",
+      "kicker": "产品动态",
+      "title": "小红书 AI 运营工作台 · V7.9.6 · 已上线",
+      "summary": "让内容运营从选题到复盘有一条完整工作流。",
+      "href": "passport.html#xhs",
+      "source": "product-assets.json"
+    },
+    {
+      "date": "2026-12-15",
+      "kind": "product",
+      "kicker": "产品动态",
+      "title": "AI营 Pro · v7.0 · 年度订阅",
+      "summary": "AI 商业情报与变现工作台。",
+      "href": "passport.html#aiy",
+      "source": "product-assets.json"
+    },
+    {
+      "date": "2026-12-15",
+      "kind": "product",
+      "kicker": "产品动态",
+      "title": "有了 YOLLA · 探索中",
+      "summary": "AI 应用创造与软件进化。",
+      "href": "passport.html#you",
+      "source": "product-assets.json"
+    }
+  ]
+}

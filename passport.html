@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>产品资产护照 · SHIMING</title>
+<meta name="description" content="SHIMING 公开产品资产档案：定位、解决什么问题、核心能力、当前版本、真实研发状态、商业模式与合作方向。">
+<link rel="canonical" href="https://shiming-ai.github.io/shiming/passport.html">
+<link rel="stylesheet" href="assets/seven.css">
+<style>
+.asset{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0;margin-bottom:26px;overflow:hidden}
+.asset-media{position:relative;padding:26px;border-right:1px solid var(--line);background:linear-gradient(160deg,#0d1113,#0a0d0f 70%);display:flex;flex-direction:column;gap:16px;min-height:320px}
+.asset-logo{display:flex;align-items:center;gap:11px;min-height:40px}
+.asset-logo img{height:30px;width:auto;max-width:150px;object-fit:contain}
+.asset-logo .mono-badge{display:grid;place-items:center;height:38px;min-width:38px;padding:0 9px;border:1px solid rgba(197,249,74,.35);border-radius:9px;background:rgba(197,249,74,.06);color:var(--lime);font:800 13px/1 ui-monospace,monospace;letter-spacing:.04em}
+.asset-logo b{font-size:12px;letter-spacing:.14em;color:var(--dim);font-weight:600}
+.asset-shot{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#0a0d0f;margin-top:auto}
+.asset-shot img{width:100%;height:auto;object-fit:cover}
+.asset-shot span{position:absolute;left:10px;bottom:9px;font-size:10px;color:#cdd4d2;background:rgba(8,10,12,.78);border:1px solid rgba(255,255,255,.08);padding:2px 7px;border-radius:5px;backdrop-filter:blur(6px)}
+.asset-media .placeholder{flex:1;display:grid;place-items:center;border:1px dashed var(--line);border-radius:10px;color:var(--dim);font-size:12px;text-align:center;padding:20px}
+.asset-body{padding:26px 28px 24px}
+.asset-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+.asset-head h2{font-size:clamp(23px,2.5vw,31px);line-height:1.2;letter-spacing:-.02em;margin:6px 0 8px;font-weight:780}
+.asset-tag{margin:0 0 18px;color:#c5cdcb;font-size:14.5px}
+.rows{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line)}
+.row{padding:13px 0;border-bottom:1px solid var(--line);min-width:0}
+.row:nth-child(odd){padding-right:22px}
+.row:nth-child(even){padding-left:22px;border-left:1px solid var(--line)}
+.row.full{grid-column:1/-1;padding-left:0!important;border-left:0!important;padding-right:0!important}
+.row small{display:block;font-size:10.5px;letter-spacing:.12em;color:var(--dim);margin-bottom:4px;text-transform:uppercase}
+.row p{margin:0;font-size:13px;line-height:1.7;color:#d6dcda}
+.row ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:5px}
+.row li{font-size:11.5px;padding:2px 8px;border:1px solid var(--line);border-radius:6px;color:var(--muted);background:#0c1012}
+.asset-cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;align-items:center}
+.asset-cta .note{margin-left:auto}
+.log{margin-top:14px;border-top:1px dashed var(--line);padding-top:11px}
+.log summary{cursor:pointer;font-size:11.5px;color:var(--muted);list-style:none;display:flex;gap:8px;align-items:center}
+.log summary::before{content:"+";color:var(--lime)}
+.log[open] summary::before{content:"−"}
+.log ul{list-style:none;margin:9px 0 0;padding:0;display:grid;gap:6px}
+.log li{display:flex;gap:10px;font-size:11.5px;color:var(--muted)}
+.log time{color:var(--dim);flex:0 0 78px;font-family:ui-monospace,monospace}
+.p-age{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.p-age a{font-size:11.5px;padding:5px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted)}
+.p-age a:hover{border-color:var(--lime);color:var(--lime)}
+@media (max-width:860px){
+  .asset{grid-template-columns:1fr}
+  .asset-media{border-right:0;border-bottom:1px solid var(--line);min-height:0;padding:20px}
+  .asset-body{padding:20px 18px 20px}
+  .row:nth-child(odd),.row:nth-child(even){padding-left:0;padding-right:0;border-left:0}
+  .rows{grid-template-columns:1fr}
+  .row.full{grid-column:auto}
+  .asset-cta .note{margin-left:0;width:100%}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html">SHIMING<b>.</b></a>
+  <nav aria-label="站内导航">
+    <a class="back hide-m" href="index.html">← 返回首页</a>
+    <a class="hide-m" href="signals.html">商业信号</a>
+    <a class="hide-m" href="lab.html">未来实验室</a>
+    <a class="cta" href="index.html#contact">联系时铭 ↗</a>
+  </nav>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div class="eyebrow">PRODUCT ASSET PASSPORT</div>
+  <h1>每个产品，<br>一本公开<em>资产档案</em>。</h1>
+  <p class="lead">它解决什么问题、现在做到哪一步、靠什么创造收入、开放什么样的合作。已上线与研发中严格区分，公开资料与私人商业资料分开管理。</p>
+  <div class="hero-meta">
+    <span>档案数量 <b id="p-count">—</b></span>
+    <span>最近核对 <b id="p-updated">—</b></span>
+    <span>状态说明 <b>研发中 ≠ 已上线 · 探索中 ≠ 已定价</b></span>
+  </div>
+  <div class="p-age" id="p-age" aria-label="产品快捷跳转"></div>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div id="passport-list"><div class="loading">正在读取公开产品档案…</div></div>
+  <p class="note" style="margin-top:18px">资产边界：这里只展示可公开的产品档案。单产品投资、授权条款、估值假设与深度经营资料，仅在 <a class="lime" href="friday-room.html">FRIDAY ROOM · 私人会客厅</a> 定向沟通。所有版本与状态以本页核对日期为准。</p>
+</div></section>
+</main>
+
+<footer class="pf"><div class="wrap">
+  <span>© SHIMING. 时铭 · 产品资产护照</span>
+  <nav><a href="index.html">首页</a><a href="signals.html">商业信号</a><a href="lab.html">未来实验室</a><a href="bugs.html">猎虫图鉴</a><a href="friday-room.html">FRIDAY ROOM</a></nav>
+</div></footer>
+
+<script>
+(function(){
+  var list=document.getElementById('passport-list');
+  var STATUS={live:'live',research:'research',beta:'research',concept:'concept',paused:'concept'};
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function safeUrl(u){return (typeof u==='string'&&/^https:\/\//i.test(u))?u:'';}
+  function render(data){
+    var ps=data.products||[];
+    document.getElementById('p-count').textContent=ps.length+' 份';
+    document.getElementById('p-updated').textContent=data.updated||'—';
+    document.getElementById('p-age').innerHTML=ps.map(function(p){return '<a href="#'+esc(p.id)+'">'+esc(p.name)+'</a>';}).join('');
+    list.innerHTML=ps.map(function(p){
+      var logo=p.logo?'<img src="'+esc(p.logo)+'" alt="'+esc(p.name)+' 标志" loading="lazy">':'<span class="mono-badge">'+esc(p.monogram||p.brand||'P')+'</span>';
+      var shot=p.cover?'<div class="asset-shot"><img src="'+esc(p.cover)+'" alt="'+esc(p.cover_alt||p.name)+'" loading="lazy"><span>'+esc(p.cover_alt||'开发过程截图')+'</span></div>':'<div class="placeholder">该产品当前没有可公开的界面截图。<br>不展示设计稿充当已上线产品。</div>';
+      var caps=(p.capabilities||[]).map(function(c){return '<li>'+esc(c)+'</li>';}).join('');
+      var coop=(p.cooperation||[]).map(function(c){return '<li>'+esc(c)+'</li>';}).join('');
+      var aud=(p.audience||[]).map(function(c){return '<li>'+esc(c)+'</li>';}).join('');
+      var demo=safeUrl(p.experience&&p.experience.url);
+      var buy=safeUrl(p.purchase&&p.purchase.url);
+      var ctas='';
+      if(demo) ctas+='<a class="btn primary" href="'+esc(demo)+'" target="_blank" rel="noopener noreferrer">'+esc(p.experience.label||'立即体验')+' ↗</a>';
+      if(buy) ctas+='<a class="btn" href="'+esc(buy)+'" target="_blank" rel="noopener noreferrer">'+esc(p.purchase.label||'了解购买')+' ↗</a>';
+      ctas+='<a class="btn" href="index.html#cooperate">聊聊合作 ↗</a>';
+      if(p.experience&&p.experience.url&&!/^https:/.test(p.experience.url)) ctas=ctas.replace('<a class="btn" href="index.html#cooperate">聊聊合作 ↗</a>','<a class="btn" href="'+esc(p.experience.url)+'">'+esc(p.experience.label||'查看')+' ↗</a><a class="btn" href="index.html#cooperate">聊聊合作 ↗</a>');
+      var logs=(p.changelog||[]).map(function(l){return '<li><time>'+esc(l.date)+'</time><span>'+esc(l.version?l.version+' · ':'')+esc(l.note)+'</span></li>';}).join('');
+      return '<article class="card asset" id="'+esc(p.id)+'">'
+        +'<div class="asset-media"><div class="asset-logo">'+logo+'<b>'+esc(p.brand||'')+'</b></div>'+shot+'</div>'
+        +'<div class="asset-body">'
+        +'<div class="asset-head"><span class="pill '+(STATUS[p.status]||'concept')+'"><i></i>'+esc(p.status_label||p.status)+'</span>'
+        +(p.version?'<span class="pill mono">'+esc(p.version)+'</span>':'')
+        +'<span class="pill">核对 '+esc(p.updated||'—')+'</span></div>'
+        +'<h2>'+esc(p.name)+'</h2><p class="asset-tag">'+esc(p.tagline||'')+'</p>'
+        +'<div class="rows">'
+        +'<div class="row"><small>解决的问题</small><p>'+esc(p.problem||'')+'</p></div>'
+        +'<div class="row"><small>核心能力</small><ul>'+caps+'</ul>'+(p.capability_note?'<p class="note" style="margin-top:7px">'+esc(p.capability_note)+'</p>':'')+'</div>'
+        +'<div class="row"><small>商业模式</small><p>'+esc(p.business_model||'')+'</p></div>'
+        +'<div class="row"><small>适合谁</small><ul>'+aud+'</ul></div>'
+        +'<div class="row full"><small>开放的合作方向</small><ul>'+coop+'</ul></div>'
+        +'</div>'
+        +'<div class="asset-cta">'+ctas+'<span class="note">支付、合同与授权均需创始人确认</span></div>'
+        +'<details class="log"><summary>更新记录（'+esc(String((p.changelog||[]).length))+'）</summary><ul>'+(logs||'<li>暂无公开记录</li>')+'</ul></details>'
+        +'</div></article>';
+    }).join('');
+  }
+  fetch('product-assets.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw Error('http '+r.status);return r.json();}).then(render).catch(function(){
+    list.innerHTML='<div class="loading">档案读取失败：请通过网站地址访问，或稍后刷新。数据文件：<a class="lime" href="product-assets.json">product-assets.json</a></div>';
+  });
+})();
+</script>
+</body>
+</html>

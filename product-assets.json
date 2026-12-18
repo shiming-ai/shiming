@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "updated": "2026-12-18",
+  "note": "公开产品资产档案。只记录已核实的版本、状态与入口；研发中与探索阶段不代表已上线或已产生收入。",
+  "products": [
+    {
+      "id": "hunt",
+      "name": "猎虫 HUNT BUG",
+      "brand": "HUNT BUG",
+      "logo": "assets/hunt-logo.svg",
+      "cover": "assets/hunt-screen.jpg",
+      "cover_alt": "猎虫 HUNT BUG · 研发截图 · V1.6.0",
+      "status": "research",
+      "status_label": "研发中",
+      "version": "V1.6.0",
+      "updated": "2026-12-15",
+      "selected": true,
+      "tagline": "面向商家与企业的自主获客探索。",
+      "problem": "商家与企业需要主动寻找潜在客户、发现公开商机并判断线索是否值得跟进，而不是只依赖平台流量或人工搜索。",
+      "capabilities": [
+        "寻找潜在客户",
+        "公开商机发现",
+        "需求识别",
+        "线索核验",
+        "跟进辅助"
+      ],
+      "capability_note": "以上为公开的研发方向；当前为研发项目，尚未正式开放体验。",
+      "business_model": "尚未定价、未开放试点。计划面向商家与企业提供产品订阅或项目合作，具体模式在试点验证后确认。",
+      "audience": ["中小企业", "本地商家", "需要主动获客的服务商"],
+      "experience": null,
+      "purchase": null,
+      "cooperation": ["内测试点", "行业场景与数据合作", "渠道合作"],
+      "changelog": [
+        {
+          "date": "2026-12-15",
+          "version": "V1.6.0",
+          "note": "公开产品清单更新：研发方向与状态同步；未开放体验。"
+        }
+      ]
+    },
+    {
+      "id": "xhs",
+      "name": "小红书 AI 运营工作台",
+      "brand": "CRAZY FRIDAY",
+      "logo": "assets/xhs-logo.png",
+      "cover": "assets/xhs-screen.jpg",
+      "cover_alt": "小红书 AI 运营工作台 · 源码演示 · V7.9.6",
+      "status": "live",
+      "status_label": "已上线",
+      "version": "V7.9.6",
+      "updated": "2026-12-15",
+      "selected": true,
+      "tagline": "让内容运营从选题到复盘有一条完整工作流。",
+      "problem": "内容创作者与商家在小红书运营中，选题、创作、发布节奏与数据复盘往往分散在多个工具和文档里。",
+      "capabilities": [
+        "选题雷达",
+        "爆款拆解",
+        "AI 创作",
+        "发布计划",
+        "数据复盘",
+        "素材与变现管理"
+      ],
+      "capability_note": "本地 V7.9.6 源码演示包含以上模块；演示中的运营数据为模拟示例，线上版本以实际体验页面为准。",
+      "business_model": "可先免费体验，按需购买开通。真实支付与开通流程以产品页及创始人确认为准。",
+      "audience": ["内容创作者", "小红书代运营", "品牌与本地商家"],
+      "experience": {
+        "label": "免费体验",
+        "url": "https://af3da2f9900991ade.app.workbuddy.link/?demo=1&from=lp"
+      },
+      "purchase": {
+        "label": "了解购买",
+        "url": "https://af3da2f9900991ade.app.workbuddy.link/buy.html"
+      },
+      "cooperation": ["年度授权", "代理分销", "企业定制"],
+      "changelog": [
+        {
+          "date": "2026-12-15",
+          "version": "V7.9.6",
+          "note": "公开产品清单与演示入口同步。"
+        }
+      ]
+    },
+    {
+      "id": "aiy",
+      "name": "AI营 Pro",
+      "brand": "AIY PRO",
+      "logo": null,
+      "monogram": "AIY",
+      "cover": null,
+      "status": "live",
+      "status_label": "年度订阅",
+      "version": "v7.0",
+      "updated": "2026-12-15",
+      "selected": false,
+      "tagline": "AI 商业情报与变现工作台。",
+      "problem": "想用 AI 做变现的人，缺的不是零散教程，而是一套能每天照着干的系统：可检索的玩法、工具、案例与持续更新的商业情报。",
+      "capabilities": [
+        "232 章实战内容",
+        "100 个玩法",
+        "300 个工具",
+        "10,000 条可检索案例（251 条精选 + 9,749 条结构化范式）",
+        "每日 3 次内容更新"
+      ],
+      "capability_note": "数量来自 AI营 Pro v7.0 源码数据核对；案例库含结构化范式，非全部真实经营样本。",
+      "business_model": "年度订阅 ¥299/年，一人一码，365 天有效期；开通与交付通过创始人确认。",
+      "audience": ["个体创业者", "AI 变现实践者", "内容与工具使用者"],
+      "experience": {
+        "label": "查看产品页",
+        "url": "index.html#pro"
+      },
+      "purchase": null,
+      "cooperation": ["年度订阅", "渠道分销", "企业团购"],
+      "changelog": [
+        {
+          "date": "2026-12-15",
+          "version": "v7.0",
+          "note": "v7.0 源码数据核对；每日内容流持续更新。"
+        }
+      ]
+    },
+    {
+      "id": "you",
+      "name": "有了 YOLLA",
+      "brand": "YOLLA",
+      "logo": null,
+      "monogram": "Y",
+      "cover": "assets/you-screen.webp",
+      "cover_alt": "有了 YOLLA · 项目界面（探索中）",
+      "status": "concept",
+      "status_label": "探索中",
+      "version": null,
+      "updated": "2026-12-15",
+      "selected": false,
+      "tagline": "AI 应用创造与软件进化。",
+      "problem": "创作者有想法，但从想法到可用软件之间仍有开发、迭代与维护的门槛。",
+      "capabilities": [
+        "把想法变成应用原型",
+        "软件持续迭代",
+        "第三方工具接入（以正式版本为准）"
+      ],
+      "capability_note": "当前处于产品迭代阶段；界面为开发过程展示，具体能力以正式版本为准。",
+      "business_model": "探索阶段，暂无公开定价。",
+      "audience": ["独立创作者", "小团队", "有软件想法的个人"],
+      "experience": null,
+      "purchase": null,
+      "cooperation": ["共创伙伴", "内测意愿", "场景需求沟通"],
+      "changelog": [
+        {
+          "date": "2026-12-15",
+          "version": "探索版",
+          "note": "公开定位同步：AI 应用创造与软件进化项目。"
+        }
+      ]
+    }
+  ]
+}

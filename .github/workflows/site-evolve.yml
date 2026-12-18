@@ -1,0 +1,69 @@
+name: Site evolve (signals + health)
+
+on:
+  schedule:
+    # 北京时间 20:00 每日站点自检；GitHub schedule 可能延迟或漏触发，以实际运行记录为准
+    - cron: '0 12 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-evolve
+  cancel-in-progress: false
+
+jobs:
+  evolve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Build signals from verified public data
+        run: python3 scripts/build_signals.py
+
+      - name: Check site health (real links, schemas, secrets)
+        run: python3 scripts/check_site.py
+
+      - name: Show health summary
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json
+          d=json.load(open('site-health.json',encoding='utf-8'))
+          print('HEALTH', d['status'], 'failures', len(d['failures']), 'warnings', len(d['warnings']))
+          for w in d['warnings'][:10]: print('WARN', w)
+          for f in d['failures'][:10]: print('FAIL', f)
+          PY
+
+      - name: Upload health report artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-health-${{ github.run_id }}
+          path: |
+            site-health.json
+            site-signals.json
+          retention-days: 14
+
+      - name: Commit if changed
+        run: |
+          set -e
+          git config user.name "site-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site-signals.json site-health.json
+          if git diff --cached --quiet; then
+            echo "no change"
+          else
+            git commit -m "chore: site health + signals $(TZ=Asia/Shanghai date +%F)"
+            for i in 1 2 3; do
+              git pull --rebase --autostash origin "$(git rev-parse --abbrev-ref HEAD)" || true
+              if git push; then echo "pushed on attempt $i"; exit 0; fi
+              sleep 4
+            done
+            echo "push failed after 3 attempts"; exit 1
+          fi

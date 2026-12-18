@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>商业信号 · SHIMING</title>
+<meta name="description" content="SHIMING 商业信号：产品更新、商业情报、AI营每日更新与未来实验室的新动向，全部来自站内已核实公开数据。">
+<link rel="canonical" href="https://shiming-ai.github.io/shiming/signals.html">
+<link rel="stylesheet" href="assets/seven.css">
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.sig-list{display:grid;gap:0;border-top:1px solid var(--line)}
+.sig{display:grid;grid-template-columns:92px 1fr auto;gap:18px;padding:20px 0;border-bottom:1px solid var(--line);align-items:start}
+.sig time{font:11px/1.6 ui-monospace,monospace;color:var(--dim);padding-top:3px}
+.sig .k{font-size:10.5px;letter-spacing:.12em;color:var(--lime);text-transform:uppercase;margin-bottom:5px}
+.sig h3{margin:0 0 5px;font-size:17px;font-weight:700;letter-spacing:-.01em;line-height:1.4}
+.sig p{margin:0;font-size:13px;color:#bfc8c6;line-height:1.65}
+.sig .src{margin-top:7px;font-size:10.5px;color:var(--dim);font-family:ui-monospace,monospace}
+.sig .go{align-self:center;font-size:12px;color:var(--muted);white-space:nowrap}
+.sig .go:hover{color:var(--lime)}
+.sig-meta{margin-top:18px;padding:14px 16px;border:1px dashed var(--line);border-radius:10px;font-size:11.5px;color:var(--dim);line-height:1.8}
+.sig-meta b{color:var(--muted);font-weight:500}
+@media (max-width:640px){.sig{grid-template-columns:1fr;gap:6px}.sig time{padding-top:0}.sig .go{justify-self:start}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html">SHIMING<b>.</b></a>
+  <nav aria-label="站内导航">
+    <a class="back hide-m" href="index.html">← 返回首页</a>
+    <a class="hide-m" href="passport.html">产品护照</a>
+    <a class="hide-m" href="lab.html">未来实验室</a>
+    <a class="cta" href="index.html#contact">联系时铭 ↗</a>
+  </nav>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div class="eyebrow">BUSINESS SIGNALS / 持续运营</div>
+  <h1>网站不是简历，<br>它每天在<em>发生</em>。</h1>
+  <p class="lead">产品更新、新开放的合作机会、正在研究的方向与新发布的商业情报。每条信号都能追溯到站内真实数据文件，不虚构新进展。</p>
+  <div class="hero-meta">
+    <span>最新信号 <b id="sg-count">—</b></span>
+    <span>最近生成 <b id="sg-at">—</b></span>
+    <span>生成方式 <b>站内公开数据自动汇总</b></span>
+  </div>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="filters" id="sg-filters" role="group" aria-label="按类型筛选"></div>
+  <div class="sig-list" id="sg-list"><div class="loading">正在读取商业信号…</div></div>
+  <div class="sig-meta" id="sg-meta" hidden></div>
+</div></section>
+</main>
+
+<footer class="pf"><div class="wrap">
+  <span>© SHIMING. 时铭 · 商业信号</span>
+  <nav><a href="index.html">首页</a><a href="passport.html">产品资产护照</a><a href="lab.html">未来实验室</a><a href="bugs.html">猎虫图鉴</a><a href="friday-room.html">FRIDAY ROOM</a></nav>
+</div></footer>
+
+<script>
+(function(){
+  var list=document.getElementById('sg-list'),filters=document.getElementById('sg-filters'),meta=document.getElementById('sg-meta');
+  var items=[],kind='all';
+  var LABEL={all:'全部',product:'产品动态',brief:'商业情报',daily:'AI营 更新',lab:'未来实验室',cooperation:'合作招募'};
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function safeHref(u){return (typeof u==='string'&&/^(index\.html|passport\.html|lab\.html|signals\.html|bugs\.html|friday-room\.html)/.test(u))?u:'#';}
+  function render(){
+    var src=items.filter(function(x){return kind==='all'||x.kind===kind;});
+    list.innerHTML=src.length?src.map(function(x){
+      return '<article class="sig"><time>'+esc(x.date)+'</time><div><div class="k">'+esc(x.kicker||'')+'</div><h3>'+esc(x.title)+'</h3>'
+        +(x.summary?'<p>'+esc(x.summary)+'</p>':'')
+        +'<div class="src">来源：'+esc(x.source||'—')+'</div></div>'
+        +'<a class="go" href="'+esc(safeHref(x.href))+'">查看 ↗</a></article>';
+    }).join(''):'<div class="loading">这个分类下暂时没有信号。</div>';
+  }
+  function boot(data){
+    items=data.items||[];
+    document.getElementById('sg-count').textContent=items.length+' 条';
+    document.getElementById('sg-at').textContent=(data.generated_at||'—').replace(' +08:00','');
+    var kinds=['all'];items.forEach(function(x){if(kinds.indexOf(x.kind)<0)kinds.push(x.kind);});
+    filters.innerHTML=kinds.map(function(k){return '<button class="chip" type="button" data-k="'+k+'" aria-pressed="'+(k==='all')+'">'+(LABEL[k]||k)+'</button>';}).join('');
+    filters.addEventListener('click',function(e){var b=e.target.closest('[data-k]');if(!b)return;kind=b.dataset.k;filters.querySelectorAll('[data-k]').forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.k===kind));});render();});
+    var ss=data.sources||{},parts=Object.keys(ss).map(function(k){return k+' · '+ss[k];});
+    meta.hidden=false;
+    meta.innerHTML='<b>数据来源</b>：'+esc(parts.join(' ｜ '))+'<br><b>说明</b>：信号由 <code>scripts/build_signals.py</code> 从上述公开文件生成；不含访客数据、未公开经营数据或收益预测。'+(data.warnings&&data.warnings.length?'<br><b>生成提示</b>：'+esc(data.warnings.join('；')):'');
+    render();
+  }
+  fetch('site-signals.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw Error('http '+r.status);return r.json();}).then(boot).catch(function(){
+    list.innerHTML='<div class="loading">信号读取失败：请通过网站地址访问，或稍后刷新。数据文件：<a class="lime" href="site-signals.json">site-signals.json</a></div>';
+  });
+})();
+</script>
+</body>
+</html>
