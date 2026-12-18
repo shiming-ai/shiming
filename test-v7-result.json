@@ -1,9 +1,9 @@
 {
   "suite": "SHIMING 7.0 public site regression",
-  "base": "https://shiming-ai.github.io/shiming/",
-  "ran_at": "2026-12-18 22:21:48 +08:00",
-  "total": 84,
-  "passed": 84,
+  "base": "http://localhost:8766/",
+  "ran_at": "2026-12-18 22:56:04 +08:00",
+  "total": 94,
+  "passed": 94,
   "failed": 0,
   "results": [
     {
@@ -212,7 +212,32 @@
       "detail": ""
     },
     {
-      "name": "mobile: friday room gate visible",
+      "name": "mobile: friday room direct (no gate)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: friday room content",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: friday room no code form",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: friday room 0 console errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "mobile: friday room invest ok",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: friday room no overflow",
       "pass": true,
       "detail": ""
     },
@@ -422,7 +447,32 @@
       "detail": ""
     },
     {
-      "name": "desktop: friday room gate visible",
+      "name": "desktop: friday room direct (no gate)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: friday room content",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: friday room no code form",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: friday room 0 console errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "desktop: friday room invest ok",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: friday room no overflow",
       "pass": true,
       "detail": ""
     }

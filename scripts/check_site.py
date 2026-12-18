@@ -137,6 +137,8 @@ def main() -> int:
                 continue
             local_checked += 1
             path_part, _, anchor = ref.partition("#")
+            if anchor.startswith("/"):
+                continue  # SPA hash routes (FRIDAY ROOM #/home 等) 不是页面锚点
             if not path_part:
                 if anchor and anchor not in p.ids:
                     broken_local.append(f"{page} -> #{anchor}")
@@ -275,11 +277,8 @@ def main() -> int:
     details["external"] = ext_result
 
     # 7. automation services actually connected?
-    cfg = (ROOT / "friday-private.config.js").read_text(encoding="utf-8") if (ROOT / "friday-private.config.js").exists() else ""
-    m = re.search(r"FR_PRIVATE_API\s*:\s*['\"]([^'\"]*)['\"]", cfg)
-    api = (m.group(1).strip() if m else "")
     details["services"] = {
-        "cloudflare_private": {"connected": bool(api), "note": "Worker 地址未配置" if not api else "已配置"},
+        "cloudflare_private": {"connected": False, "note": "已取消接入：FRIDAY ROOM 自 2026-12-18 起无需访问码、直接访问"},
         "alert_webhook": {"connected": bool(os.environ.get("FR_ALERT_WEBHOOK")), "note": "未配置外部告警通道；失败通过 GitHub Actions 运行状态暴露" if not os.environ.get("FR_ALERT_WEBHOOK") else "已配置"},
         "github_actions_schedule": {"connected": None, "note": "schedule 触发稳定性需按运行记录确认，不能假定已连接"},
         "site_data_generation": {"connected": True, "note": "scripts/build_signals.py 本地与 Actions 可运行"},

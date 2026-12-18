@@ -126,11 +126,22 @@ def main() -> int:
             check(f"{tag}: bugs no overflow", not p.evaluate("document.documentElement.scrollWidth>window.innerWidth+1"))
             p.close()
 
-            # friday room gate unchanged
+            # friday room opens directly (no access code) — 2026-12-18
             p = ctx.new_page()
+            errs = []
+            p.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
+            p.on("pageerror", lambda e: errs.append("ERR " + str(e)))
             p.goto(BASE + "friday-room.html", wait_until="domcontentloaded")
+            p.wait_for_timeout(1500)
+            body = p.inner_text("body")
+            check(f"{tag}: friday room direct (no gate)", p.locator("#gate").count() == 0 and p.locator("iframe").count() == 0)
+            check(f"{tag}: friday room content", "先把生意做出来" in body and p.locator(".prod, article, section").count() > 3)
+            check(f"{tag}: friday room no code form", p.locator("#gateCode, #l2Code").count() == 0 and "授权码" not in body)
+            check(f"{tag}: friday room 0 console errors", len(errs) == 0, str(errs[:2]))
+            p.goto(BASE + "friday-room.html#/invest", wait_until="domcontentloaded")
             p.wait_for_timeout(1200)
-            check(f"{tag}: friday room gate visible", p.locator("#gate").is_visible())
+            check(f"{tag}: friday room invest ok", "收益" in p.inner_text("body") and p.locator("#l2Code").count() == 0)
+            check(f"{tag}: friday room no overflow", not p.evaluate("document.documentElement.scrollWidth>window.innerWidth+1"))
             p.close()
             ctx.close()
         b.close()

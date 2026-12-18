@@ -254,3 +254,15 @@
 - `lab.html` 改版：首张方向大图特写 + 其余 2 列卡片，方向亮点、细节折叠、兴趣提纲逻辑不变。
 - 首页「未来实验室」入口带升级为 5 张缩略图卡片（手机端横向滑动）；首页 AI营 Pro 弹窗新增封面图与「打开完整产品页」入口；`passport.html` 媒体区封面改为垂直居中，消除 AI营卡片空白占位。
 - `tests/test_site_v7.py`、`scripts/check_site.py` 增加 AI营页面、实验室与首页视觉加载检查（页面清单加入 `aiy.html`）。
+
+## SHIMING 7.2 · FRIDAY ROOM 取消访问码，直接打开（2026-12-18）
+
+创始人决定：不再维护访问码门厅、L2 授权码与 FRIDAY PRIVATE 私密后台，FRIDAY ROOM 直接打开就能看，合作直接谈。
+
+- `friday-room.html` 改为直接可访问的完整会客厅（原加密 L1 明文应用），打开即看；无门厅、无访问码、无 L2 输入框。
+- 移除：`friday-room.data.js`（加密数据）、`friday-private.config.js`、`friday-private/`（Cloudflare Worker + D1 后台源码）。
+- 文案同步：去掉「仅限受邀 / 受邀版 / 加密 / 访问码 / L2 授权码」等表述；投资页 L2 区块改为「估值与内部测算 · 面谈时按需单独提供」；页脚「锁定并退出」改为「返回首页」；联系页改为复制意向文本微信发送。
+- 首页：首屏胶囊副标签「仅限受邀 ↗」→「商业资料 ↗」；页脚入口与匹配器文案同步；官网其它页面（护照 / 实验室 / 信号 / 猎虫 / AI营）不变。
+- `scripts/check_site.py`：服务状态标记 `cloudflare_private.connected=false`（已取消接入）；SPA hash 路由（`#/home` 等）不再误报为失效锚点。
+- `tests/test_site_v7.py`：门厅测试改为「直接打开、无 gate / 无 iframe / 无授权码表单」检查；本地双端回归 94/94。
+
