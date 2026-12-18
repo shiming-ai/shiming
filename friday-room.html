@@ -13,7 +13,7 @@
   color-scheme:dark;
   --bg:#050505;--surface:#101010;--surface2:#141414;--surface3:#1a1a1a;
   --line:rgba(255,255,255,.075);--line2:rgba(255,255,255,.14);
-  --ink:#f4f5f1;--body:#c7cac2;--muted:#8e928a;--dim:#5f635c;
+  --ink:#f4f5f1;--body:#c7cac2;--muted:#a3aca5;--dim:#8b948d;
   --lime:#c8ff3d;--lime-ink:#0a1000;--lime-soft:rgba(200,255,61,.09);--lime-line:rgba(200,255,61,.34);
   --blue:#8ecfff;--purple:#c9b8ff;--amber:#ffb454;
   --top:54px;
@@ -1235,7 +1235,16 @@ textarea.input{min-height:78px;resize:vertical}
 }
 
 </style>
-</head>
+<style id="v73-read">
+@media(max-width:620px){
+  #view p,#view li{font-size:13.5px !important;line-height:1.75 !important}
+  .ivcell span,.prow span,.ivstep span,.inv-verdict .ivv em{font-size:13px !important}
+  .ivcell em{font-size:11px !important;color:#a2aca4}
+  .invh-lead{font-size:13.5px !important}
+  .sv-result-hint,.note,.inv-fine{font-size:12.5px !important}
+  .nav-item,.tab{font-size:12.5px}
+}
+</style></head>
 <body>
 <header class="top">
   <div class="topin">
@@ -1575,7 +1584,7 @@ var FAQS = [
   ['q2','投资','你的核心竞争力是什么？','不是单点模型能力，而是「一人 + AI」把产品从想法推到收费的完整链路：生产、分发、收费、复购、再孵化。这套链路可以复用，边际成本低。'],
   ['q3','投资','为什么别人不用 ChatGPT、豆包、千问或 WorkBuddy？','通用工具解决「生成」，我们解决某个具体生意里的持续运营。工作台把选题、生产、发布、复盘做成流程；猎虫面向主动获客。通用工具不会替商家完成业务闭环。'],
   ['q4','产品','你目前有哪些真实产品？','小红书 AI 运营工作台（公开价 ¥499/年，可体验与购买）、AI营 Pro（公开价 ¥299/年，年度订阅）、HUNT BUG 猎虫（研发中 V1.6.0，未开放试点）。其他为探索或候选资产，状态以档案为准。'],
-  ['q5','产品','哪些已经产生收入？','工作台与 AI营 Pro 均已公开定价；具体订单、收入与退款数据不在公开页虚构，正式沟通时以真实台账与专属空间为准。'],
+  ['q5','产品','哪些已经产生收入？','工作台与 AI营 Pro 均已公开定价并可购买 / 体验；具体付费用户、订单与营收规模，目前不在公开页写未经核实的数字，正式沟通时以真实台账为准。'],
   ['q6','产品','哪些仍在研发？','猎虫研发中、未开放试点；有了、既有等为探索或候选资产，阶段与归属待确认。未发布产品不预售、不承诺上线时间。'],
   ['q7','投资','未来商业版图是什么？','三级：WORLD VARIABLE 作为顶层商业版图；Crazy Friday 作为事业主体与孵化品牌；独立产品、联合项目作为第三层。这是规划，不是已成立的集团。'],
   ['q8','投资','为什么需要融资？','如果融资，用于把已验证产品放大、把猎虫从研发推到试点、建立渠道与合规体系，不是用于覆盖日常开销。是否融资、融多少、什么时候融，由创始人决定。'],
@@ -2556,7 +2565,7 @@ var MATCH_Q = [
 
     var fine='<div class="inv-fine"><b>口径与风险提示</b><span>5%–10% 为创始人拟转让研究区间；页面所有比例、估值与测算均为假设示例，不构成报价、要约、投资建议或收益承诺。公司尚未注册，当前只做定向意向沟通，本页不提供认购或收取股权投资款功能；正式交易前需完成主体设立、资产确认、协议签署与专业审核。早期股权投资可能亏损甚至归零，请自行尽职调查并咨询专业顾问。更完整的估值逻辑与尽调索引不在页面公开，面谈时按需说明。</span></div>';
 
-    return '<section class="vhead"><div class="eyebrow"><span class="edot"></span>INVESTMENT &amp; CAPITAL</div><h2>想入股？<br>先看这三条路。</h2><p>现在可以谈，但公司尚未注册、暂不报价：目前只做定向一对一沟通，由创始人逐项说明。下面把「怎么投、钱去哪、到哪一步」一次讲清。</p></section>'
+    return '<section class="vhead"><div class="eyebrow"><span class="edot"></span>INVESTMENT &amp; CAPITAL</div><h2>想入股？<br>先看这三条路。</h2><p>现在可以谈，但公司主体还在设立中（尚未注册）、暂不报价：目前只做定向一对一沟通，由创始人逐项说明。下面把「怎么投、钱去哪、到哪一步」一次讲清。</p></section>'
       +verdict+cta
       +sec('三条路径（现在与未来）', capcards)
       +sec('钱去哪，一眼分清', glance, '<span class="small">三种方式对比</span>')

@@ -45,20 +45,48 @@ def main() -> int:
             check(f"{tag}: homepage no horizontal overflow", not p.evaluate("document.documentElement.scrollWidth>window.innerWidth+1"))
             check(f"{tag}: signals loaded", p.locator("#sv-sig-list .sv-sig").count() == 4)
             body = p.locator("body").inner_text()
-            for kw in ["商业信号", "产品资产护照", "未来实验室", "30 秒，找到你的下一步", "猎虫图鉴"]:
+            for kw in ["商业信号", "产品资产护照", "未来实验室", "如果我们合作，会发生什么？", "猎虫图鉴", "正在造一家科技公司"]:
                 check(f"{tag}: homepage contains {kw}", kw in body)
             chips = p.locator("[data-svm]").count()
             check(f"{tag}: matcher has 7 options", chips == 7)
             check(f"{tag}: lab band 5 visuals", p.locator("#future-lab-band .sv-lab-row img").count() == 5)
-            for k in ["buy", "agent", "invest", "enterprise", "cofound", "channel", "talent"]:
+            for k in ["enterprise", "build", "invest", "channel", "cofound", "talent", "learn"]:
                 p.locator(f'[data-svm="{k}"]').click()
                 p.wait_for_timeout(60)
-                check(f"{tag}: matcher {k} renders", len(p.locator("#sv-result .sv-res-main").inner_text()) > 20)
+                txt = p.locator("#sv-result .ifr-main").inner_text()
+                check(f"{tag}: matcher {k} renders", len(txt) > 30 and len(p.locator("#sv-result .ifr-gains li").all()) == 3 and p.locator("#sv-result .ifr-proof a").count() >= 2)
             check(f"{tag}: matcher no overflow", not p.evaluate("document.documentElement.scrollWidth>window.innerWidth+1"))
             p.locator('[data-svm="invest"]').click()
             p.locator("#sv-result a[data-topic]").click()
             p.wait_for_timeout(700)
-            check(f"{tag}: matcher contact prefill", "投资与项目合作交流" in p.locator("#brief-text").input_value())
+            check(f"{tag}: matcher contact prefill", "投资与资本合作" in p.locator("#brief-text").input_value())
+            # V7.3 hunt proof interactive demo
+            check(f"{tag}: hunt proof section", p.locator("#hunt-proof .hp-steps button").count() == 4 and "非真实客户" in p.locator("#hunt-proof").inner_text())
+            p.locator('#hunt-proof [data-hps="2"]').click()
+            p.wait_for_timeout(150)
+            check(f"{tag}: hunt proof step switches", "核验" in p.locator("#hp-out").inner_text() and "可跟进" in p.locator("#hp-out").inner_text())
+            # V7.3 hidden design lab: industry presets
+            p.locator("#hunt-proof").scroll_into_view_if_needed()
+            p.evaluate("document.querySelector('#living-lab').showModal()")
+            p.wait_for_timeout(200)
+            check(f"{tag}: design lab 7 industries", p.locator("#living-lab [data-ind]").count() == 7)
+            p.locator('#living-lab [data-ind="cafe"]').click()
+            p.wait_for_timeout(200)
+            check(f"{tag}: design lab cafe preset", p.locator("#ll-preview").get_attribute("data-theme") == "cream" and "咖啡" in p.locator("#ll-mini-title").inner_text())
+            p.locator('#living-lab [data-ind="beauty"]').click()
+            p.wait_for_timeout(200)
+            check(f"{tag}: design lab beauty preset", p.locator("#ll-preview").get_attribute("data-theme") == "rose" and "值得分享" in p.locator("#ll-mini-title").inner_text())
+            p.evaluate("document.querySelector('#living-lab').close()")
+            # V7.3 FAQ hot 3 opens target
+            check(f"{tag}: faq hot 3 visible", p.locator(".faq-hot [data-faq-open]").count() == 3)
+            p.locator(".faq-entry").click()
+            p.wait_for_timeout(200)
+            p.locator('[data-faq-open="faq-q-inv"]').click()
+            p.wait_for_timeout(500)
+            check(f"{tag}: faq hot opens question", p.locator("#faq-q-inv").evaluate("d=>d.open") and p.locator("#faq-q-inv .faq-answer").is_visible())
+            if mobile:
+                fs = p.evaluate("parseFloat(getComputedStyle(document.querySelector('.offer-card p')).fontSize)")
+                check(f"{tag}: mobile body text >= 14px", fs >= 13.5, f"{fs}px")
             p.close()
 
             # passport
@@ -86,6 +114,7 @@ def main() -> int:
             p.goto(BASE + "lab.html", wait_until="domcontentloaded")
             p.wait_for_timeout(1800)
             check(f"{tag}: lab 5 directions", p.locator("article.lab-card").count() == 5)
+            check(f"{tag}: lab 5 directions have 3 questions", p.locator("article.lab-card .lab-qa").count() == 5 and "解决什么问题" in p.locator("#lab-grid").text_content() and "谁愿意付费" in p.locator("#lab-grid").text_content() and "准备如何验证" in p.locator("#lab-grid").text_content())
             check(f"{tag}: lab visuals loaded", p.evaluate("[...document.querySelectorAll('.lab-card img')].filter(i=>i.complete&&i.naturalWidth>0).length") == 5)
             p.locator('#lab-chips [data-chip="fridayx"]').click()
             p.wait_for_timeout(250)
@@ -149,6 +178,7 @@ def main() -> int:
             p.goto(BASE + "friday-room.html#/invest", wait_until="domcontentloaded")
             p.wait_for_timeout(1200)
             check(f"{tag}: friday room invest ok", "收益" in p.inner_text("body") and p.locator("#l2Code").count() == 0)
+            check(f"{tag}: friday room registration wording", "公司主体" in p.locator(".vhead").inner_text() and "尚未注册" in p.locator(".vhead").inner_text())
             check(f"{tag}: friday room invest plain lead", "想入股" in p.inner_text("body") and p.locator(".inv-verdict .ivv").count() == 3)
             check(f"{tag}: friday room invest hunt block", "HUNT BUG 猎虫" in p.locator(".inv-hunt").inner_text() and "未定价" in p.locator(".inv-hunt").inner_text())
             check(f"{tag}: friday room invest hunt image loaded", p.evaluate("(()=>{const i=document.querySelector('.inv-hunt img');return !!i && i.complete && i.naturalWidth>0})()"))

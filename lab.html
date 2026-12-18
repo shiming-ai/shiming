@@ -66,6 +66,7 @@ textarea:focus{outline:none;border-color:rgba(197,249,74,.5)}
   .interest{grid-template-columns:1fr;padding:20px}
   .lab-body{padding:18px 16px 20px}
 }
+.lab-qa{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
 </style>
 </head>
 <body>
@@ -153,7 +154,9 @@ textarea:focus{outline:none;border-color:rgba(197,249,74,.5)}
         +'<details class="lab-more"><summary>正在探索什么 · 寻找的伙伴 · 阶段说明</summary>'
         +'<div class="lab-kv"><div><small>正在探索</small><p>'+esc(x.exploring)+'</p></div>'
         +'<div><small>寻找的伙伴</small><div class="tagrow">'+wants+'</div></div>'
-        +'<div><small>阶段说明</small><p>'+esc(x.status_note)+'</p></div></div></details>'
+        +'<div><small>阶段说明</small><p>'+esc(x.status_note)+'</p></div></div>'
+        +(x.qa?'<div class="lab-kv lab-qa"><div><small>解决什么问题</small><p>'+esc(x.qa.problem||'')+'</p></div><div><small>谁愿意付费</small><p>'+esc(x.qa.payer||'')+'</p></div><div><small>准备如何验证</small><p>'+esc(x.qa.validate||'')+'</p></div></div>':'')
+        +'</details>'
         +'<div class="lab-foot"><span class="note">概念 / 原型阶段 · 未上线</span><button class="btn sm" type="button" data-pick="'+esc(x.id)+'">我对这个方向感兴趣 ↗</button></div>'
         +'</div>'
         +'</article>';

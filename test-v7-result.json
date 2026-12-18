@@ -1,9 +1,9 @@
 {
   "suite": "SHIMING 7.0 public site regression",
-  "base": "https://shiming-ai.github.io/shiming/",
-  "ran_at": "2026-12-18 23:36:16 +08:00",
-  "total": 112,
-  "passed": 112,
+  "base": "http://127.0.0.1:8765/",
+  "ran_at": "2026-12-19 00:53:57 +08:00",
+  "total": 133,
+  "passed": 133,
   "failed": 0,
   "results": [
     {
@@ -37,12 +37,17 @@
       "detail": ""
     },
     {
-      "name": "mobile: homepage contains 30 秒，找到你的下一步",
+      "name": "mobile: homepage contains 如果我们合作，会发生什么？",
       "pass": true,
       "detail": ""
     },
     {
       "name": "mobile: homepage contains 猎虫图鉴",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: homepage contains 正在造一家科技公司",
       "pass": true,
       "detail": ""
     },
@@ -57,12 +62,12 @@
       "detail": ""
     },
     {
-      "name": "mobile: matcher buy renders",
+      "name": "mobile: matcher enterprise renders",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "mobile: matcher agent renders",
+      "name": "mobile: matcher build renders",
       "pass": true,
       "detail": ""
     },
@@ -72,7 +77,7 @@
       "detail": ""
     },
     {
-      "name": "mobile: matcher enterprise renders",
+      "name": "mobile: matcher channel renders",
       "pass": true,
       "detail": ""
     },
@@ -82,12 +87,12 @@
       "detail": ""
     },
     {
-      "name": "mobile: matcher channel renders",
+      "name": "mobile: matcher talent renders",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "mobile: matcher talent renders",
+      "name": "mobile: matcher learn renders",
       "pass": true,
       "detail": ""
     },
@@ -100,6 +105,46 @@
       "name": "mobile: matcher contact prefill",
       "pass": true,
       "detail": ""
+    },
+    {
+      "name": "mobile: hunt proof section",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: hunt proof step switches",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: design lab 7 industries",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: design lab cafe preset",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: design lab beauty preset",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: faq hot 3 visible",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: faq hot opens question",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: mobile body text >= 14px",
+      "pass": true,
+      "detail": "14px"
     },
     {
       "name": "mobile: passport 4 assets",
@@ -123,6 +168,11 @@
     },
     {
       "name": "mobile: lab 5 directions",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: lab 5 directions have 3 questions",
       "pass": true,
       "detail": ""
     },
@@ -237,6 +287,11 @@
       "detail": ""
     },
     {
+      "name": "mobile: friday room registration wording",
+      "pass": true,
+      "detail": ""
+    },
+    {
       "name": "mobile: friday room invest plain lead",
       "pass": true,
       "detail": ""
@@ -317,12 +372,17 @@
       "detail": ""
     },
     {
-      "name": "desktop: homepage contains 30 秒，找到你的下一步",
+      "name": "desktop: homepage contains 如果我们合作，会发生什么？",
       "pass": true,
       "detail": ""
     },
     {
       "name": "desktop: homepage contains 猎虫图鉴",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: homepage contains 正在造一家科技公司",
       "pass": true,
       "detail": ""
     },
@@ -337,12 +397,12 @@
       "detail": ""
     },
     {
-      "name": "desktop: matcher buy renders",
+      "name": "desktop: matcher enterprise renders",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "desktop: matcher agent renders",
+      "name": "desktop: matcher build renders",
       "pass": true,
       "detail": ""
     },
@@ -352,7 +412,7 @@
       "detail": ""
     },
     {
-      "name": "desktop: matcher enterprise renders",
+      "name": "desktop: matcher channel renders",
       "pass": true,
       "detail": ""
     },
@@ -362,12 +422,12 @@
       "detail": ""
     },
     {
-      "name": "desktop: matcher channel renders",
+      "name": "desktop: matcher talent renders",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "desktop: matcher talent renders",
+      "name": "desktop: matcher learn renders",
       "pass": true,
       "detail": ""
     },
@@ -378,6 +438,41 @@
     },
     {
       "name": "desktop: matcher contact prefill",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: hunt proof section",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: hunt proof step switches",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: design lab 7 industries",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: design lab cafe preset",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: design lab beauty preset",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: faq hot 3 visible",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: faq hot opens question",
       "pass": true,
       "detail": ""
     },
@@ -403,6 +498,11 @@
     },
     {
       "name": "desktop: lab 5 directions",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: lab 5 directions have 3 questions",
       "pass": true,
       "detail": ""
     },
@@ -513,6 +613,11 @@
     },
     {
       "name": "desktop: friday room invest ok",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: friday room registration wording",
       "pass": true,
       "detail": ""
     },
