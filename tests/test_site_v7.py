@@ -67,7 +67,11 @@ def main() -> int:
             p.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
             p.on("pageerror", lambda e: errs.append("ERR " + str(e)))
             p.goto(BASE + "passport.html", wait_until="domcontentloaded")
-            p.wait_for_timeout(2000)
+            p.wait_for_timeout(1200)
+            try:
+                p.wait_for_function("[...document.images].length>0 && [...document.images].every(i=>i.complete&&i.naturalWidth>0)", timeout=10000)
+            except Exception:
+                pass
             check(f"{tag}: passport 4 assets", p.locator("article.asset").count() == 4)
             check(f"{tag}: passport images loaded", p.evaluate("[...document.images].every(i=>i.complete&&i.naturalWidth>0)"))
             check(f"{tag}: passport no overflow", not p.evaluate("document.documentElement.scrollWidth>window.innerWidth+1"))
