@@ -1,0 +1,340 @@
+{
+  "suite": "SHIMING 7.0 public site regression",
+  "base": "https://shiming-ai.github.io/shiming/",
+  "ran_at": "2026-12-18 11:24:26 +08:00",
+  "total": 66,
+  "passed": 66,
+  "failed": 0,
+  "results": [
+    {
+      "name": "mobile: homepage 0 console errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "mobile: homepage no horizontal overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: signals loaded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: homepage contains 商业信号",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: homepage contains 产品资产护照",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: homepage contains 未来实验室",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: homepage contains 30 秒，找到你的下一步",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: homepage contains 猎虫图鉴",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: matcher has 7 options",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: matcher buy renders",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: matcher agent renders",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: matcher invest renders",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: matcher enterprise renders",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: matcher cofound renders",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: matcher channel renders",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: matcher talent renders",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: matcher no overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: matcher contact prefill",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: passport 4 assets",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: passport images loaded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: passport no overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: passport 0 console errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "mobile: lab 5 directions",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: lab brief selects direction",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: lab copy button present",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: lab no overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: lab 0 console errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "mobile: signals page 8 items",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: signals filter product=4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: signals no overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: bugs guide 9 cards",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: bugs no overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: friday room gate visible",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: homepage 0 console errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "desktop: homepage no horizontal overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: signals loaded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: homepage contains 商业信号",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: homepage contains 产品资产护照",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: homepage contains 未来实验室",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: homepage contains 30 秒，找到你的下一步",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: homepage contains 猎虫图鉴",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: matcher has 7 options",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: matcher buy renders",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: matcher agent renders",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: matcher invest renders",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: matcher enterprise renders",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: matcher cofound renders",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: matcher channel renders",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: matcher talent renders",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: matcher no overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: matcher contact prefill",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: passport 4 assets",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: passport images loaded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: passport no overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: passport 0 console errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "desktop: lab 5 directions",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: lab brief selects direction",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: lab copy button present",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: lab no overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: lab 0 console errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "desktop: signals page 8 items",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: signals filter product=4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: signals no overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: bugs guide 9 cards",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: bugs no overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: friday room gate visible",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

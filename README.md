@@ -214,3 +214,34 @@
 - **个人网站保持不动**：`index.html` 未改动；不新增公开导航、不新增 FRIDAY PRIVATE 公开入口。另提供《FRIDAY-ROOM-个人网站集成设计方案.md》，由创始人确认后再研究集成。
 - **验收**：本地真实 Worker + D1 + Playwright 多上下文 32 项最终整合检查 + 原有 71 项 FRIDAY PRIVATE 回归全部通过；390 / 1440 核心路由 0 报错 0 横向溢出；线上以新 L1 验证内容与 `#k=` 回归。
 - **封存**：`/workspace/FRIDAY-ROOM-4.3-最终整合封存-2026-12-17/` 及 zip 备份（含源码、加密脚本、私有资料、FRIDAY PRIVATE 源码、原型、截图、验收记录、git bundle）。
+
+## SHIMING 7.0 · 旗舰升级（2026-12-18）
+
+### 新增公开页面
+
+| 页面 | 作用 | 数据 |
+|---|---|---|
+| `passport.html` | 产品资产护照：定位、问题、能力、版本、状态、商业模式、入口与更新记录 | `product-assets.json` |
+| `lab.html` | 未来实验室：5 个未发布探索方向 + 本机沟通提纲（不提交服务器） | `future-lab.json` |
+| `signals.html` | 商业信号归档，可按类型筛选 | `site-signals.json` |
+| `bugs.html` | 猎虫图鉴：8 只猎虫 + 情报虫在站内的真实去向与边界 | 静态页 |
+
+### 首页新增（不增一级导航）
+
+- 首屏下方「商业信号」：只读取 `site-signals.json`，展示最近 4 条已核实公开动态；手机端横向滑动。
+- 精选作品后「产品资产护照」紧凑入口带；事业品牌后「未来实验室」入口带。
+- 合作区新增「智能合作匹配」：7 种身份 / 需求，本地计算，结果可把主题带入联系区沟通提纲；不注册、不提交。
+- 猎虫区新增「猎虫图鉴 ↗」文字链接；页脚增加四个新页面入口。
+
+### 自动化与自检
+
+- `scripts/build_signals.py`：从 `product-assets.json`、`ai-money-notes.json`、`aiy-pro-daily.json`、`future-lab.json` 生成 `site-signals.json`，每条带来源文件与日期，不虚构。
+- `scripts/check_site.py`：检查页面/数据 schema、本地链接与锚点、外链可达性、敏感信息扫描、数据新鲜度，输出 `site-health.json` 并以非零退出报告硬失败。
+- `.github/workflows/update-notes.yml`：每次日报更新后顺带重建信号并自检。
+- `.github/workflows/site-evolve.yml`：每日自检兜底（`workflow_dispatch` 可手动触发；GitHub schedule 可能漏触发，需以运行记录为准）。
+- `tests/test_site_v7.py`：公开页双端回归（手机 390 / 桌面 1440）。
+
+### 状态说明
+
+- `site-health.json` 中 `services.cloudflare_private.connected=false` 表示 Worker 地址仍未配置，FRIDAY PRIVATE 尚未部署；不会用模拟数据冒充已连接。
+- FRIDAY ROOM 内容与访问码本次未改动；FRIDAY PRIVATE 源码本次未改动（能力已覆盖邀请、有效期、L1/L2、撤销、意向记录与行为事件）。

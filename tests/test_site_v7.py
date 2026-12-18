@@ -1,0 +1,136 @@
+#!/usr/bin/env python3
+"""SHIMING 7.0 public site regression (Playwright).
+
+Run: python3 tests/test_site_v7.py
+BASE env can override (default: live GitHub Pages).
+Writes test-v7-result.json in repo root.
+"""
+from __future__ import annotations
+
+import json
+import os
+import sys
+from datetime import datetime, timezone, timedelta
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+BASE = os.environ.get("BASE", "https://shiming-ai.github.io/shiming/").rstrip("/") + "/"
+ROOT = Path(__file__).resolve().parent.parent
+CST = timezone(timedelta(hours=8))
+results: list[dict] = []
+
+
+def check(name: str, cond: bool, detail: str = "") -> None:
+    results.append({"name": name, "pass": bool(cond), "detail": detail})
+    print(("PASS " if cond else "FAIL ") + name + ((" | " + detail) if detail else ""))
+    if not cond:
+        raise AssertionError(name)
+
+
+def main() -> int:
+    with sync_playwright() as pw:
+        b = pw.chromium.launch(headless=True)
+        for width, height, mobile, tag in [(390, 844, True, "mobile"), (1440, 900, False, "desktop")]:
+            ctx = b.new_context(viewport={"width": width, "height": height}, is_mobile=mobile, device_scale_factor=2 if mobile else 1)
+
+            # homepage
+            p = ctx.new_page()
+            errs: list[str] = []
+            p.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
+            p.on("pageerror", lambda e: errs.append("ERR " + str(e)))
+            p.goto(BASE + "index.html", wait_until="domcontentloaded")
+            p.wait_for_timeout(2200)
+            check(f"{tag}: homepage 0 console errors", len(errs) == 0, str(errs[:2]))
+            check(f"{tag}: homepage no horizontal overflow", not p.evaluate("document.documentElement.scrollWidth>window.innerWidth+1"))
+            check(f"{tag}: signals loaded", p.locator("#sv-sig-list .sv-sig").count() == 4)
+            body = p.locator("body").inner_text()
+            for kw in ["商业信号", "产品资产护照", "未来实验室", "30 秒，找到你的下一步", "猎虫图鉴"]:
+                check(f"{tag}: homepage contains {kw}", kw in body)
+            chips = p.locator("[data-svm]").count()
+            check(f"{tag}: matcher has 7 options", chips == 7)
+            for k in ["buy", "agent", "invest", "enterprise", "cofound", "channel", "talent"]:
+                p.locator(f'[data-svm="{k}"]').click()
+                p.wait_for_timeout(60)
+                check(f"{tag}: matcher {k} renders", len(p.locator("#sv-result .sv-res-main").inner_text()) > 20)
+            check(f"{tag}: matcher no overflow", not p.evaluate("document.documentElement.scrollWidth>window.innerWidth+1"))
+            p.locator('[data-svm="invest"]').click()
+            p.locator("#sv-result a[data-topic]").click()
+            p.wait_for_timeout(700)
+            check(f"{tag}: matcher contact prefill", "投资与项目合作交流" in p.locator("#brief-text").input_value())
+            p.close()
+
+            # passport
+            p = ctx.new_page()
+            errs = []
+            p.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
+            p.on("pageerror", lambda e: errs.append("ERR " + str(e)))
+            p.goto(BASE + "passport.html", wait_until="domcontentloaded")
+            p.wait_for_timeout(2000)
+            check(f"{tag}: passport 4 assets", p.locator("article.asset").count() == 4)
+            check(f"{tag}: passport images loaded", p.evaluate("[...document.images].every(i=>i.complete&&i.naturalWidth>0)"))
+            check(f"{tag}: passport no overflow", not p.evaluate("document.documentElement.scrollWidth>window.innerWidth+1"))
+            check(f"{tag}: passport 0 console errors", len(errs) == 0, str(errs[:2]))
+            p.close()
+
+            # lab
+            p = ctx.new_page()
+            errs = []
+            p.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
+            p.on("pageerror", lambda e: errs.append("ERR " + str(e)))
+            p.goto(BASE + "lab.html", wait_until="domcontentloaded")
+            p.wait_for_timeout(1800)
+            check(f"{tag}: lab 5 directions", p.locator("article.lab-card").count() == 5)
+            p.locator('#lab-chips [data-chip="fridayx"]').click()
+            p.wait_for_timeout(250)
+            check(f"{tag}: lab brief selects direction", "Friday X" in p.locator("#lab-brief").input_value())
+            check(f"{tag}: lab copy button present", p.locator("#lab-copy").is_visible())
+            check(f"{tag}: lab no overflow", not p.evaluate("document.documentElement.scrollWidth>window.innerWidth+1"))
+            check(f"{tag}: lab 0 console errors", len(errs) == 0, str(errs[:2]))
+            p.close()
+
+            # signals archive
+            p = ctx.new_page()
+            p.goto(BASE + "signals.html", wait_until="domcontentloaded")
+            p.wait_for_timeout(1800)
+            check(f"{tag}: signals page 8 items", p.locator("article.sig").count() == 8)
+            p.locator('#sg-filters [data-k="product"]').click()
+            p.wait_for_timeout(200)
+            check(f"{tag}: signals filter product=4", p.locator("article.sig").count() == 4)
+            check(f"{tag}: signals no overflow", not p.evaluate("document.documentElement.scrollWidth>window.innerWidth+1"))
+            p.close()
+
+            # bugs guide
+            p = ctx.new_page()
+            p.goto(BASE + "bugs.html", wait_until="domcontentloaded")
+            p.wait_for_timeout(800)
+            check(f"{tag}: bugs guide 9 cards", p.locator("article.bug").count() == 9)
+            check(f"{tag}: bugs no overflow", not p.evaluate("document.documentElement.scrollWidth>window.innerWidth+1"))
+            p.close()
+
+            # friday room gate unchanged
+            p = ctx.new_page()
+            p.goto(BASE + "friday-room.html", wait_until="domcontentloaded")
+            p.wait_for_timeout(1200)
+            check(f"{tag}: friday room gate visible", p.locator("#gate").is_visible())
+            p.close()
+            ctx.close()
+        b.close()
+
+    passed = sum(1 for r in results if r["pass"])
+    out = {
+        "suite": "SHIMING 7.0 public site regression",
+        "base": BASE,
+        "ran_at": datetime.now(CST).strftime("%Y-%m-%d %H:%M:%S +08:00"),
+        "total": len(results),
+        "passed": passed,
+        "failed": len(results) - passed,
+        "results": results,
+    }
+    (ROOT / "test-v7-result.json").write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"SUMMARY {passed}/{len(results)} passed")
+    return 0 if passed == len(results) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

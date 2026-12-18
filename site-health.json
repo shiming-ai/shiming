@@ -1,22 +1,17 @@
 {
   "schema": 1,
   "generated_by": "scripts/check_site.py",
-  "generated_at": "2026-12-18 11:21:38 +08:00",
-  "status": "degraded",
-  "duration_ms": 4346,
+  "generated_at": "2026-12-18 11:23:47 +08:00",
+  "status": "healthy",
+  "duration_ms": 3666,
   "failures": [],
-  "warnings": [
-    "external link broken: https://shiming-ai.github.io/shiming/bugs.html (broken:404)",
-    "external link broken: https://shiming-ai.github.io/shiming/lab.html (broken:404)",
-    "external link broken: https://shiming-ai.github.io/shiming/passport.html (broken:404)",
-    "external link broken: https://shiming-ai.github.io/shiming/signals.html (broken:404)"
-  ],
+  "warnings": [],
   "details": {
     "pages_checked": 7,
     "local_links_checked": 138,
     "broken_local": [],
     "secret_scan": {
-      "files": 49,
+      "files": 51,
       "hits": [],
       "mode": "patterns+exact_keys"
     },
@@ -29,33 +24,8 @@
     },
     "external": {
       "checked": 6,
-      "ok": 0,
-      "issues": [
-        {
-          "url": "https://af3da2f9900991ade.app.workbuddy.link/?demo=1&from=lp",
-          "status": "blocked:403"
-        },
-        {
-          "url": "https://af3da2f9900991ade.app.workbuddy.link/buy.html",
-          "status": "blocked:403"
-        },
-        {
-          "url": "https://shiming-ai.github.io/shiming/bugs.html",
-          "status": "broken:404"
-        },
-        {
-          "url": "https://shiming-ai.github.io/shiming/lab.html",
-          "status": "broken:404"
-        },
-        {
-          "url": "https://shiming-ai.github.io/shiming/passport.html",
-          "status": "broken:404"
-        },
-        {
-          "url": "https://shiming-ai.github.io/shiming/signals.html",
-          "status": "broken:404"
-        }
-      ],
+      "ok": 6,
+      "issues": [],
       "skipped": false
     },
     "services": {
