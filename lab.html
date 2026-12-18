@@ -8,16 +8,45 @@
 <link rel="canonical" href="https://shiming-ai.github.io/shiming/lab.html">
 <link rel="stylesheet" href="assets/seven.css">
 <style>
-.lab-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.lab-card{padding:24px;display:flex;flex-direction:column;gap:13px;position:relative;overflow:hidden}
-.lab-card::after{content:attr(data-code);position:absolute;right:14px;top:12px;font:700 10px/1 ui-monospace,monospace;letter-spacing:.12em;color:#2c3436}
-.lab-card h3{font-size:21px;margin:0;letter-spacing:-.01em;font-weight:740}
-.lab-card .sum{color:#cbd2d0;font-size:13.5px;margin:0}
-.lab-kv{display:grid;gap:9px;border-top:1px solid var(--line);padding-top:13px;margin-top:2px}
-.lab-kv small{display:block;font-size:10px;letter-spacing:.12em;color:var(--dim);margin-bottom:3px}
-.lab-kv p{margin:0;font-size:12.5px;color:#c5cdcb;line-height:1.65}
-.lab-foot{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding-top:6px}
-.interest{margin-top:18px;padding:26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+/* FUTURE LAB · editorial series */
+.lab-hero{padding-bottom:46px}
+.lab-hero h1{max-width:12em}
+.lab-legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.lab-legend span{font-size:10.5px;letter-spacing:.06em;padding:5px 10px;border:1px solid var(--line);border-radius:999px;color:var(--dim);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.lab-legend b{color:var(--muted);font-weight:500}
+.lab-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.lab-card{padding:0;display:flex;flex-direction:column;position:relative;overflow:hidden;background:linear-gradient(180deg,#101517,#0b0f11)}
+.lab-card:hover{border-color:#3a4842}
+.lab-media{position:relative;aspect-ratio:16/9;overflow:hidden;background:#080b0c;border-bottom:1px solid var(--line)}
+.lab-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .5s}
+.lab-card:hover .lab-media img{transform:scale(1.035)}
+.lab-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,11,12,.05) 35%,rgba(8,11,12,.88) 100%);pointer-events:none}
+.lab-tags{position:absolute;left:16px;top:14px;right:16px;display:flex;justify-content:space-between;gap:8px;align-items:center;z-index:2}
+.lab-code{font:650 10.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;color:#dff79a;background:rgba(8,11,12,.55);border:1px solid rgba(197,249,74,.32);padding:6px 9px;border-radius:999px;backdrop-filter:blur(8px)}
+.lab-media .pill{background:rgba(8,11,12,.6);backdrop-filter:blur(8px)}
+.lab-media-note{position:absolute;left:16px;bottom:12px;right:16px;z-index:2;font:500 10px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.05em;color:#b9c4be;text-shadow:0 1px 8px rgba(0,0,0,.9)}
+.lab-body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:12px;flex:1}
+.lab-card h3{font-size:clamp(22px,2.6vw,30px);margin:0;letter-spacing:-.025em;line-height:1.15;font-weight:800}
+.lab-card .sum{color:#c2cbc7;font-size:13.5px;margin:0;line-height:1.7}
+.hook{margin:2px 0 0;padding:2px 0 2px 13px;border-left:2px solid var(--lime);font-size:13px;line-height:1.75;color:#dde5e0}
+.lab-more{border-top:1px solid var(--line);padding-top:12px;margin-top:2px}
+.lab-more summary{cursor:pointer;list-style:none;font-size:11.5px;color:var(--muted);letter-spacing:.03em;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.lab-more summary::-webkit-details-marker{display:none}
+.lab-more summary::after{content:"展开 +";font-family:ui-monospace,monospace;font-size:10.5px;color:var(--dim)}
+.lab-more[open] summary::after{content:"收起 −"}
+.lab-kv{display:grid;gap:12px;margin-top:14px}
+.lab-kv small{display:block;font-size:10px;letter-spacing:.13em;color:var(--dim);margin-bottom:4px;font-family:ui-monospace,monospace}
+.lab-kv p{margin:0;font-size:12.5px;color:#bcc6c2;line-height:1.7}
+.lab-foot{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding-top:14px}
+.lab-foot .note{font-size:10.5px}
+/* featured first card */
+.lab-card:first-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}
+.lab-card:first-child .lab-media{aspect-ratio:auto;height:100%;min-height:380px;border-bottom:0;border-right:1px solid var(--line)}
+.lab-card:first-child .lab-body{padding:30px 32px 28px}
+.lab-card:first-child h3{font-size:clamp(28px,3.4vw,44px)}
+.lab-card:first-child .sum{font-size:15px}
+.lab-card:first-child .hook{font-size:14px}
+.interest{margin-top:26px;padding:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:start}
 .interest h3{margin:0 0 8px;font-size:20px;letter-spacing:-.01em}
 .chips{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 0}
 .chip{font-size:12px;padding:6px 11px;border:1px solid var(--line2);border-radius:999px;color:var(--muted);background:transparent}
@@ -26,7 +55,17 @@ textarea{width:100%;min-height:170px;resize:vertical;background:#0a0d0f;border:1
 textarea:focus{outline:none;border-color:rgba(197,249,74,.5)}
 .i-actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-top:11px}
 #copy-status{font-size:11.5px;color:var(--lime)}
-@media (max-width:820px){.lab-grid{grid-template-columns:1fr}.interest{grid-template-columns:1fr;padding:20px}}
+@media (max-width:860px){
+  .lab-card:first-child{display:flex;flex-direction:column}
+  .lab-card:first-child .lab-media{aspect-ratio:16/10;height:auto;min-height:0;border-right:0;border-bottom:1px solid var(--line)}
+  .lab-card:first-child .lab-body{padding:20px 18px 20px}
+  .lab-card:first-child h3{font-size:26px}
+}
+@media (max-width:680px){
+  .lab-grid{grid-template-columns:1fr}
+  .interest{grid-template-columns:1fr;padding:20px}
+  .lab-body{padding:18px 16px 20px}
+}
 </style>
 </head>
 <body>
@@ -41,19 +80,24 @@ textarea:focus{outline:none;border-color:rgba(197,249,74,.5)}
 </div></header>
 
 <main>
-<section class="hero"><div class="wrap">
+<section class="hero lab-hero"><div class="wrap">
   <div class="eyebrow">FUTURE LAB / 未发布</div>
   <h1>还没上线，<br>不代表没在<em>发生</em>。</h1>
-  <p class="lead">这里放正在研究、尚未发布的创新方向。它们可能是原型、早期研究，或只是一个被认真对待的问题——全部明确标注阶段，不把概念包装成已上线产品。</p>
+  <p class="lead">这里放正在研究、尚未发布的创新方向。它们可能是原型、早期研究，或只是一个被认真对待的问题——每个方向都明确标注阶段，不把概念包装成已上线产品。</p>
   <div class="hero-meta">
     <span>探索方向 <b id="lab-count">—</b></span>
     <span>最近核对 <b id="lab-updated">—</b></span>
     <span>原则 <b>不收费 · 不承诺 · 不虚构进度</b></span>
   </div>
+  <div class="lab-legend" aria-label="阶段说明">
+    <span><b>概念主视觉</b> 方向示意，非产品界面</span>
+    <span><b>未发布</b> 不代表已上线或可购买</span>
+    <span><b>可参与</b> 内测 / 共创 / 合作</span>
+  </div>
 </div></section>
 
 <section class="section"><div class="wrap">
-  <div class="sec-head"><h2>正在探索</h2><p>点击卡片下方按钮，直接把兴趣方向带进沟通提纲</p></div>
+  <div class="sec-head"><h2>正在探索</h2><p>点击「我对这个方向感兴趣」，把兴趣方向带进沟通提纲</p></div>
   <div class="lab-grid" id="lab-grid"><div class="loading">正在读取未来实验室…</div></div>
 
   <div class="card interest" id="interest">
@@ -95,15 +139,23 @@ textarea:focus{outline:none;border-color:rgba(197,249,74,.5)}
     items=data.items||[];
     document.getElementById('lab-count').textContent=items.length+' 个';
     document.getElementById('lab-updated').textContent=data.updated||'—';
-    grid.innerHTML=items.map(function(x){
+    grid.innerHTML=items.map(function(x,i){
       var wants=(x.looking_for||[]).map(function(w){return '<span class="tag">'+esc(w)+'</span>';}).join('');
+      var media=x.image
+        ?'<div class="lab-media"><img src="'+esc(x.image)+'" alt="'+esc(x.image_alt||(x.name+' 概念主视觉'))+'" loading="'+(i===0?'eager':'lazy')+'"><div class="lab-tags"><span class="lab-code">'+esc(x.code||'')+'</span><span class="pill concept"><i></i>'+esc(x.stage)+'</span></div><span class="lab-media-note">概念主视觉 · 方向示意，非产品界面</span></div>'
+        :'<div class="lab-media"><div class="lab-tags"><span class="lab-code">'+esc(x.code||'')+'</span><span class="pill concept"><i></i>'+esc(x.stage)+'</span></div></div>';
       return '<article class="card lab-card" id="'+esc(x.id)+'" data-code="'+esc(x.code||'')+'">'
-        +'<div><span class="pill concept"><i></i>'+esc(x.stage)+'</span> <span class="pill">'+esc(x.category)+'</span></div>'
+        +media
+        +'<div class="lab-body">'
+        +'<div><span class="pill">'+esc(x.category)+'</span></div>'
         +'<h3>'+esc(x.name)+'</h3><p class="sum">'+esc(x.summary)+'</p>'
+        +(x.hook?'<p class="hook">'+esc(x.hook)+'</p>':'')
+        +'<details class="lab-more"><summary>正在探索什么 · 寻找的伙伴 · 阶段说明</summary>'
         +'<div class="lab-kv"><div><small>正在探索</small><p>'+esc(x.exploring)+'</p></div>'
         +'<div><small>寻找的伙伴</small><div class="tagrow">'+wants+'</div></div>'
-        +'<div><small>阶段说明</small><p>'+esc(x.status_note)+'</p></div></div>'
+        +'<div><small>阶段说明</small><p>'+esc(x.status_note)+'</p></div></div></details>'
         +'<div class="lab-foot"><span class="note">概念 / 原型阶段 · 未上线</span><button class="btn sm" type="button" data-pick="'+esc(x.id)+'">我对这个方向感兴趣 ↗</button></div>'
+        +'</div>'
         +'</article>';
     }).join('');
     chips.innerHTML=items.map(function(x){return '<button class="chip" type="button" data-chip="'+esc(x.id)+'" aria-pressed="false">'+esc(x.name)+'</button>';}).join('');

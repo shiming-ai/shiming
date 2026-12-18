@@ -49,6 +49,7 @@ def main() -> int:
                 check(f"{tag}: homepage contains {kw}", kw in body)
             chips = p.locator("[data-svm]").count()
             check(f"{tag}: matcher has 7 options", chips == 7)
+            check(f"{tag}: lab band 5 visuals", p.locator("#future-lab-band .sv-lab-row img").count() == 5)
             for k in ["buy", "agent", "invest", "enterprise", "cofound", "channel", "talent"]:
                 p.locator(f'[data-svm="{k}"]').click()
                 p.wait_for_timeout(60)
@@ -81,12 +82,29 @@ def main() -> int:
             p.goto(BASE + "lab.html", wait_until="domcontentloaded")
             p.wait_for_timeout(1800)
             check(f"{tag}: lab 5 directions", p.locator("article.lab-card").count() == 5)
+            check(f"{tag}: lab visuals loaded", p.evaluate("[...document.querySelectorAll('.lab-card img')].filter(i=>i.complete&&i.naturalWidth>0).length") == 5)
             p.locator('#lab-chips [data-chip="fridayx"]').click()
             p.wait_for_timeout(250)
             check(f"{tag}: lab brief selects direction", "Friday X" in p.locator("#lab-brief").input_value())
             check(f"{tag}: lab copy button present", p.locator("#lab-copy").is_visible())
             check(f"{tag}: lab no overflow", not p.evaluate("document.documentElement.scrollWidth>window.innerWidth+1"))
             check(f"{tag}: lab 0 console errors", len(errs) == 0, str(errs[:2]))
+            p.close()
+
+            # AI营 Pro flagship page
+            p = ctx.new_page()
+            errs = []
+            p.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
+            p.on("pageerror", lambda e: errs.append("ERR " + str(e)))
+            p.goto(BASE + "aiy.html", wait_until="domcontentloaded")
+            p.wait_for_timeout(2200)
+            check(f"{tag}: aiy logo+cover loaded", p.evaluate("[...document.images].every(i=>i.complete&&i.naturalWidth>0)"))
+            check(f"{tag}: aiy live play loaded", len(p.locator("#td-play-name").inner_text()) > 1 and "加载" not in p.locator("#td-play-name").inner_text())
+            check(f"{tag}: aiy play steps rendered", p.locator("#td-play-steps li").count() >= 1)
+            check(f"{tag}: aiy feed rendered", p.locator("#td-feed li").count() >= 1 and p.locator("#td-feed li a").count() >= 1)
+            check(f"{tag}: aiy price + 3 steps", "¥299" in p.locator(".price").inner_text() and p.locator(".how-steps li").count() == 3)
+            check(f"{tag}: aiy no overflow", not p.evaluate("document.documentElement.scrollWidth>window.innerWidth+1"))
+            check(f"{tag}: aiy 0 console errors", len(errs) == 0, str(errs[:2]))
             p.close()
 
             # signals archive

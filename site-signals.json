@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "generated_by": "scripts/build_signals.py",
-  "generated_at": "2026-12-18 18:13:31 +08:00",
+  "generated_at": "2026-12-18 22:20:19 +08:00",
   "note": "由站内已核实公开数据生成；不包含访客数据、未公开经营数据或预测。",
   "sources": {
     "product-assets.json": "2026-12-18",
-    "ai-money-notes.json": "2026-12-18 12:08",
-    "aiy-pro-daily.json": "2026-12-18 18:13",
+    "ai-money-notes.json": "2026-12-18 19:06",
+    "aiy-pro-daily.json": "2026-12-18 19:06",
     "future-lab.json": "2026-12-18"
   },
   "warnings": [],
@@ -15,8 +15,8 @@
       "date": "2026-12-18",
       "kind": "brief",
       "kicker": "商业情报",
-      "title": "AI 变现日报 · 第 13 期",
-      "summary": "主赛道：AI 从模型竞赛转向端侧落地与规模变现，具身推理压到 7 分钱、智驾冲刺 L4，个人机会在用现成工具做产品。",
+      "title": "AI 变现日报 · 第 16 期",
+      "summary": "主赛道：算力涨价与订阅收费成变现双主线——HBM 产能售罄、智驾开会员正热；个人机会在 Agent 工具与垂直订阅。",
       "href": "index.html#notes",
       "source": "ai-money-notes.json"
     },

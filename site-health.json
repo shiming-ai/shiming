@@ -1,17 +1,19 @@
 {
   "schema": 1,
   "generated_by": "scripts/check_site.py",
-  "generated_at": "2026-12-18 18:13:38 +08:00",
-  "status": "healthy",
-  "duration_ms": 7197,
+  "generated_at": "2026-12-18 22:20:20 +08:00",
+  "status": "degraded",
+  "duration_ms": 816,
   "failures": [],
-  "warnings": [],
+  "warnings": [
+    "external link broken: https://shiming-ai.github.io/shiming/aiy.html (broken:404)"
+  ],
   "details": {
-    "pages_checked": 7,
-    "local_links_checked": 138,
+    "pages_checked": 8,
+    "local_links_checked": 164,
     "broken_local": [],
     "secret_scan": {
-      "files": 51,
+      "files": 64,
       "hits": [],
       "mode": "patterns"
     },
@@ -19,13 +21,18 @@
     "freshness": {
       "aiy_daily_date": "2026-12-18",
       "aiy_daily_age_days": 0,
-      "signals_generated_at": "2026-12-18 18:13:31 +08:00",
+      "signals_generated_at": "2026-12-18 22:20:19 +08:00",
       "signals_count": 8
     },
     "external": {
-      "checked": 6,
+      "checked": 7,
       "ok": 6,
-      "issues": [],
+      "issues": [
+        {
+          "url": "https://shiming-ai.github.io/shiming/aiy.html",
+          "status": "broken:404"
+        }
+      ],
       "skipped": false
     },
     "services": {

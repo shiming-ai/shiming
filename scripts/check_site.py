@@ -25,7 +25,7 @@ from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
 CST = timezone(timedelta(hours=8))
-PAGES = ["index.html", "friday-room.html", "passport.html", "lab.html", "bugs.html", "signals.html", "dev.html"]
+PAGES = ["index.html", "friday-room.html", "passport.html", "aiy.html", "lab.html", "bugs.html", "signals.html", "dev.html"]
 DATA = {
     "product-assets.json": {"products": list},
     "future-lab.json": {"items": list},

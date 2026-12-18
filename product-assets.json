@@ -26,10 +26,18 @@
       ],
       "capability_note": "以上为公开的研发方向；当前为研发项目，尚未正式开放体验。",
       "business_model": "尚未定价、未开放试点。计划面向商家与企业提供产品订阅或项目合作，具体模式在试点验证后确认。",
-      "audience": ["中小企业", "本地商家", "需要主动获客的服务商"],
+      "audience": [
+        "中小企业",
+        "本地商家",
+        "需要主动获客的服务商"
+      ],
       "experience": null,
       "purchase": null,
-      "cooperation": ["内测试点", "行业场景与数据合作", "渠道合作"],
+      "cooperation": [
+        "内测试点",
+        "行业场景与数据合作",
+        "渠道合作"
+      ],
       "changelog": [
         {
           "date": "2026-12-15",
@@ -62,7 +70,11 @@
       ],
       "capability_note": "本地 V7.9.6 源码演示包含以上模块；演示中的运营数据为模拟示例，线上版本以实际体验页面为准。",
       "business_model": "可先免费体验，按需购买开通。真实支付与开通流程以产品页及创始人确认为准。",
-      "audience": ["内容创作者", "小红书代运营", "品牌与本地商家"],
+      "audience": [
+        "内容创作者",
+        "小红书代运营",
+        "品牌与本地商家"
+      ],
       "experience": {
         "label": "免费体验",
         "url": "https://af3da2f9900991ade.app.workbuddy.link/?demo=1&from=lp"
@@ -71,7 +83,11 @@
         "label": "了解购买",
         "url": "https://af3da2f9900991ade.app.workbuddy.link/buy.html"
       },
-      "cooperation": ["年度授权", "代理分销", "企业定制"],
+      "cooperation": [
+        "年度授权",
+        "代理分销",
+        "企业定制"
+      ],
       "changelog": [
         {
           "date": "2026-12-15",
@@ -84,9 +100,9 @@
       "id": "aiy",
       "name": "AI营 Pro",
       "brand": "AIY PRO",
-      "logo": null,
+      "logo": "assets/aiy-logo.svg",
       "monogram": "AIY",
-      "cover": null,
+      "cover": "assets/aiy-cover.jpg",
       "status": "live",
       "status_label": "年度订阅",
       "version": "v7.0",
@@ -103,20 +119,34 @@
       ],
       "capability_note": "数量来自 AI营 Pro v7.0 源码数据核对；案例库含结构化范式，非全部真实经营样本。",
       "business_model": "年度订阅 ¥299/年，一人一码，365 天有效期；开通与交付通过创始人确认。",
-      "audience": ["个体创业者", "AI 变现实践者", "内容与工具使用者"],
+      "audience": [
+        "个体创业者",
+        "AI 变现实践者",
+        "内容与工具使用者"
+      ],
       "experience": {
-        "label": "查看产品页",
-        "url": "index.html#pro"
+        "label": "打开 AI营 Pro 产品页",
+        "url": "aiy.html"
       },
       "purchase": null,
-      "cooperation": ["年度订阅", "渠道分销", "企业团购"],
+      "cooperation": [
+        "年度订阅",
+        "渠道分销",
+        "企业团购"
+      ],
       "changelog": [
+        {
+          "date": "2026-12-18",
+          "version": "v7.0",
+          "note": "新增独立产品页、品牌标志与今日工作台封面。"
+        },
         {
           "date": "2026-12-15",
           "version": "v7.0",
           "note": "v7.0 源码数据核对；每日内容流持续更新。"
         }
-      ]
+      ],
+      "cover_alt": "AI营 Pro · 今日工作台（真实内容节选）"
     },
     {
       "id": "you",
@@ -140,10 +170,18 @@
       ],
       "capability_note": "当前处于产品迭代阶段；界面为开发过程展示，具体能力以正式版本为准。",
       "business_model": "探索阶段，暂无公开定价。",
-      "audience": ["独立创作者", "小团队", "有软件想法的个人"],
+      "audience": [
+        "独立创作者",
+        "小团队",
+        "有软件想法的个人"
+      ],
       "experience": null,
       "purchase": null,
-      "cooperation": ["共创伙伴", "内测意愿", "场景需求沟通"],
+      "cooperation": [
+        "共创伙伴",
+        "内测意愿",
+        "场景需求沟通"
+      ],
       "changelog": [
         {
           "date": "2026-12-15",

@@ -245,3 +245,12 @@
 
 - `site-health.json` 中 `services.cloudflare_private.connected=false` 表示 Worker 地址仍未配置，FRIDAY PRIVATE 尚未部署；不会用模拟数据冒充已连接。
 - FRIDAY ROOM 内容与访问码本次未改动；FRIDAY PRIVATE 源码本次未改动（能力已覆盖邀请、有效期、L1/L2、撤销、意向记录与行为事件）。
+
+## SHIMING 7.1 · AI营 Pro 产品页与未来实验室视觉（2026-12-18）
+
+- 新增 `aiy.html`：AI营 Pro 独立产品页（首屏真实数据封面、40/232/100/300/10,000 数据带、三个库、3 张真实产品界面截图、每日读取 `aiy-pro-daily.json` / `aiy-pro-feed.json` 的「今日内容」、¥299/年开通说明与 FAQ）。`passport.html#aiy` 的「打开 AI营 Pro 产品页」指向该页。
+- 新增品牌与视觉素材：`assets/aiy-logo.svg`（字体转曲，不依赖设备字体）、`assets/aiy-cover.jpg`（由当日真实内容数据渲染的「今日工作台」封面，标注「真实内容节选」）、`assets/aiy-cases|plays|tools.webp`（产品真实界面）。
+- 未来实验室升级为「概念主视觉」系列：`assets/lab-yolla|fridayx|breakout|lippo|cure.webp`（概念艺术图，统一暗黑 + 荧光绿，页面明确标注「方向示意，非产品界面」）；`future-lab.json` 增加 `image` / `image_alt` / `hook`（每个方向「特别在哪」一句话）。
+- `lab.html` 改版：首张方向大图特写 + 其余 2 列卡片，方向亮点、细节折叠、兴趣提纲逻辑不变。
+- 首页「未来实验室」入口带升级为 5 张缩略图卡片（手机端横向滑动）；首页 AI营 Pro 弹窗新增封面图与「打开完整产品页」入口；`passport.html` 媒体区封面改为垂直居中，消除 AI营卡片空白占位。
+- `tests/test_site_v7.py`、`scripts/check_site.py` 增加 AI营页面、实验室与首页视觉加载检查（页面清单加入 `aiy.html`）。

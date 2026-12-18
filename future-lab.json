@@ -11,9 +11,16 @@
       "category": "AI 软件创造",
       "summary": "AI 应用创造与软件进化项目，帮助创作者把想法变成可用产品。",
       "exploring": "从一句话想法到可用应用的最短路径，以及软件在真实使用中如何持续进化。",
-      "looking_for": ["首批共创用户", "真实软件需求", "开发与设计协作"],
+      "looking_for": [
+        "首批共创用户",
+        "真实软件需求",
+        "开发与设计协作"
+      ],
       "status_note": "当前处于产品迭代阶段，第三方工具接入与具体功能以正式版本为准。",
-      "interest_topic": "有了 YOLLA · 共创与内测意向"
+      "interest_topic": "有了 YOLLA · 共创与内测意向",
+      "image": "assets/lab-yolla.webp",
+      "image_alt": "YOLLA · 概念主视觉（方向示意，非产品界面）",
+      "hook": "重点不是生成一次代码，而是让软件在真实使用里持续长大。"
     },
     {
       "id": "fridayx",
@@ -23,9 +30,16 @@
       "category": "插件生态",
       "summary": "插件创造、分发与商业化的探索项目。",
       "exploring": "个人与小团队如何创造插件、找到分发渠道，并形成可持续的商业化路径。",
-      "looking_for": ["插件开发者", "分发渠道", "场景需求"],
+      "looking_for": [
+        "插件开发者",
+        "分发渠道",
+        "场景需求"
+      ],
       "status_note": "界面中的插件数量、评价等为开发演示数据，实际可用能力以正式版本为准。",
-      "interest_topic": "Friday X · 插件生态合作意向"
+      "interest_topic": "Friday X · 插件生态合作意向",
+      "image": "assets/lab-fridayx.webp",
+      "image_alt": "Friday X · 概念主视觉（方向示意，非产品界面）",
+      "hook": "不是单个插件，而是让插件被创造、被找到、能赚钱的那一层基础设施。"
     },
     {
       "id": "breakout",
@@ -35,9 +49,16 @@
       "category": "人生与职业模拟",
       "summary": "围绕职业选择、财富情景、人生模拟与现实行动的消费级产品。",
       "exploring": "用模拟帮助人理解职业与财富选择，并把模拟结果转化为现实中的下一步行动。",
-      "looking_for": ["内测用户", "职业与财富内容共创", "消费产品发行渠道"],
+      "looking_for": [
+        "内测用户",
+        "职业与财富内容共创",
+        "消费产品发行渠道"
+      ],
       "status_note": "页面为开发中界面，模拟结果不构成预测或建议。",
-      "interest_topic": "牛马出逃 BREAKOUT X · 内测意向"
+      "interest_topic": "牛马出逃 BREAKOUT X · 内测意向",
+      "image": "assets/lab-breakout.webp",
+      "image_alt": "BREAKOUT X · 概念主视觉（方向示意，非产品界面）",
+      "hook": "把「如果当初」做成能亲手推演的第二人生，再把结论落回今天的一步。"
     },
     {
       "id": "lippo",
@@ -47,9 +68,16 @@
       "category": "多模态创作",
       "summary": "多模态创作、动态交互与体感互动的探索项目。",
       "exploring": "把图像、视频、动作与互动结合，做出可玩、可分享的新型创作体验。",
-      "looking_for": ["创作者共创", "品牌互动项目", "技术与内容合作"],
+      "looking_for": [
+        "创作者共创",
+        "品牌互动项目",
+        "技术与内容合作"
+      ],
       "status_note": "当前界面为开发中版本，具体能力以正式版本为准。",
-      "interest_topic": "LIPPO 离谱 · 共创与项目合作"
+      "interest_topic": "LIPPO 离谱 · 共创与项目合作",
+      "image": "assets/lab-lippo.webp",
+      "image_alt": "LIPPO 离谱 · 概念主视觉（方向示意，非产品界面）",
+      "hook": "不只好看：把图像、视频、动作与互动做成可玩、愿意分享的体验。"
     },
     {
       "id": "cure",
@@ -59,9 +87,16 @@
       "category": "AI 辅助科研信息",
       "summary": "探索 AI 辅助整理公开癌症科研信息与研究线索。",
       "exploring": "如何更高效地整理公开科研信息，让研究线索更容易被理解与追踪。",
-      "looking_for": ["医学与科研顾问", "公开数据合作", "公益与研究资源"],
+      "looking_for": [
+        "医学与科研顾问",
+        "公开数据合作",
+        "公益与研究资源"
+      ],
       "status_note": "处于早期研究阶段，不是诊疗工具；展示内容不构成医学建议。",
-      "interest_topic": "CURE LAB 破癌计划 · 研究与合作沟通"
+      "interest_topic": "CURE LAB 破癌计划 · 研究与合作沟通",
+      "image": "assets/lab-cure.webp",
+      "image_alt": "CURE LAB · 概念主视觉（方向示意，非产品界面）",
+      "hook": "不提供诊疗建议，只把公开科研线索整理成更容易理解与追踪的脉络。"
     }
   ]
 }

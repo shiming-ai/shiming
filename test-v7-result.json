@@ -1,9 +1,9 @@
 {
   "suite": "SHIMING 7.0 public site regression",
-  "base": "https://shiming-ai.github.io/shiming/",
-  "ran_at": "2026-12-18 11:24:26 +08:00",
-  "total": 66,
-  "passed": 66,
+  "base": "http://localhost:8765/",
+  "ran_at": "2026-12-18 22:20:00 +08:00",
+  "total": 84,
+  "passed": 84,
   "failed": 0,
   "results": [
     {
@@ -48,6 +48,11 @@
     },
     {
       "name": "mobile: matcher has 7 options",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: lab band 5 visuals",
       "pass": true,
       "detail": ""
     },
@@ -122,6 +127,11 @@
       "detail": ""
     },
     {
+      "name": "mobile: lab visuals loaded",
+      "pass": true,
+      "detail": ""
+    },
+    {
       "name": "mobile: lab brief selects direction",
       "pass": true,
       "detail": ""
@@ -138,6 +148,41 @@
     },
     {
       "name": "mobile: lab 0 console errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "mobile: aiy logo+cover loaded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: aiy live play loaded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: aiy play steps rendered",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: aiy feed rendered",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: aiy price + 3 steps",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: aiy no overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: aiy 0 console errors",
       "pass": true,
       "detail": "[]"
     },
@@ -217,6 +262,11 @@
       "detail": ""
     },
     {
+      "name": "desktop: lab band 5 visuals",
+      "pass": true,
+      "detail": ""
+    },
+    {
       "name": "desktop: matcher buy renders",
       "pass": true,
       "detail": ""
@@ -287,6 +337,11 @@
       "detail": ""
     },
     {
+      "name": "desktop: lab visuals loaded",
+      "pass": true,
+      "detail": ""
+    },
+    {
       "name": "desktop: lab brief selects direction",
       "pass": true,
       "detail": ""
@@ -303,6 +358,41 @@
     },
     {
       "name": "desktop: lab 0 console errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "desktop: aiy logo+cover loaded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: aiy live play loaded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: aiy play steps rendered",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: aiy feed rendered",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: aiy price + 3 steps",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: aiy no overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: aiy 0 console errors",
       "pass": true,
       "detail": "[]"
     },
