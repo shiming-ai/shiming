@@ -1,107 +1,107 @@
 {
   "schema": 2,
-  "issue": 12,
-  "slot": "早报",
+  "issue": 13,
+  "slot": "午报",
   "mode": "draft",
   "date": "2026-12-18",
-  "updated_at": "2026-12-18 07:03",
-  "lead": "AI变现主线转向智能体规模化：机构一人配25个智能体、推理成本跌破7分钱，个体拼的是搭建流程。",
+  "updated_at": "2026-12-18 12:08",
+  "lead": "主赛道：AI 从模型竞赛转向端侧落地与规模变现，具身推理压到 7 分钱、智驾冲刺 L4，个人机会在用现成工具做产品。",
   "hot": [
     {
       "no": "01",
-      "title": "摩根大通给1.1万财富顾问每人配25个智能体",
-      "detail": "摩根大通推出全新AI平台，近1.1万名财富管理顾问每人分到25个专业智能体，可协助贷款授信审批、投资组合分析、信托管理和税务工作。",
-      "chance": "金融Agent开始规模化，做垂直行业流程拆解与智能体搭建的个体，可复制「一人配多智能体」交付。",
+      "title": "地平线发布征程 7P 智驾芯片，面向 L4 级自动驾驶",
+      "detail": "2026 地平线技术生态大会 12 月 18 日举行，余凯发布征程 7P：面效比提升 3 倍、感知信息量提升 16 倍、典型模型性能提升 5 倍、系统总线带宽提升 4 倍、视觉链路延时降至 1/50，2027 年推向市场。",
+      "chance": "→ 智驾算力平民化，做车载 AI 应用、数据标注与仿真工具链的门槛下降。",
       "source": "IT之家",
-      "url": "https://www.ithome.com/1/043/779.htm"
+      "url": "https://www.ithome.com/1/043/934.htm"
     },
     {
       "no": "02",
-      "title": "36B国产具身模型推理成本不到7分钱、免费开API",
-      "detail": "量子位报道，一款36B国产具身模型刷新榜单，推理成本不到7分钱，现已免费开放API，具备跨本体跨任务零样本泛化能力。",
-      "chance": "推理成本压到7分钱且API免费，独立开发者可低成本试水具身与多模态交互Demo接单。",
+      "title": "阿里模型与应用服务年化经常性收入破 300 亿元，提前达标",
+      "detail": "爱范儿早报：阿里模型与应用服务年化经常性收入突破 300 亿元，提前三个月达标；集邦咨询称三季度全球智能手机产量同比减少近两成；微信语音新增「声音清晰度增强」；《GTA VI》成美国首发规模最大游戏。",
+      "chance": "→ 大模型商业化跑通，做垂直行业应用与 API 分发的窗口扩大。",
+      "source": "爱范儿",
+      "url": "https://www.ifanr.com/1702325?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
+    },
+    {
+      "no": "03",
+      "title": "36B 国产具身模型刷新榜单，推理不到 7 分钱并免费开放 API",
+      "detail": "量子位报道：一款 36B 国产具身模型刷新榜单，主打跨本体跨任务零样本泛化，推理成本不到 7 分钱，现免费开放 API。",
+      "chance": "→ 免费 API 加极低推理成本，适合立刻做机器人智能体 Demo 接单。",
       "source": "量子位",
       "url": "https://www.qbitai.com/2026/12/517829.html"
     },
     {
-      "no": "03",
-      "title": "80岁老人用AI搭智慧游乐场，获474赞",
-      "detail": "Hacker News上一位80岁作者分享用AI搭建的智慧游乐场（wisdom playground），帖子获474个赞、140条评论。",
-      "chance": "AI把创作门槛降到高龄也能上手，做适老化AI教程与陪伴类内容产品有真实受众。",
-      "source": "Hacker News",
-      "url": "https://wisdomtable.ai/"
-    },
-    {
       "no": "04",
-      "title": "淘宝开店两年多，夫妻店用AI打理生意",
-      "detail": "少数派作者分享：夫妻兼职开淘宝店进入第三年、开店两年多，开始借助AI更从容应对经营困难、打理生意。",
-      "chance": "小商家AI代运营成刚需，可做店铺文案、客服话术与经营复盘的轻服务包。",
-      "source": "少数派",
-      "url": "https://sspai.com/post/120090"
+      "title": "纯血豆包车型 AIVA ME7 官宣 12 月 21 日生命进化日",
+      "detail": "火山引擎与赛力斯投资的赛豆科技宣布，12 月 21 日 14:00 举行「AIVA 生命进化日」，跟随影视飓风走近 AIVA ME7，展示其「超级具身智能」；AIVA 是赛豆科技今年 6 月发布的汽车品牌。",
+      "chance": "→ 车企借内容营销造势，蹭热点做短视频解读与测评可快速起量。",
+      "source": "IT之家",
+      "url": "https://www.ithome.com/1/043/936.htm"
     },
     {
       "no": "05",
-      "title": "Gemini Live 1与Duplex 1今日发布，实时看听说",
-      "detail": "Product Hunt今日发布Gemini Live 1与Gemini Live Duplex 1，主打实时AI，能同时看、听、说。",
-      "chance": "实时多模态交互落地，做语音陪练、实时导览类应用的开发与验证成本下降。",
-      "source": "Product Hunt",
-      "url": "https://www.producthunt.com/products/google"
+      "title": "GPT-6.3 Astra 周末惊艳、MiniMax M4 甩王炸，模型能力再拔高",
+      "detail": "爱范儿：GPT-6.3 Astra 发布一个周末表现惊艳，作为文本通用模型却做了很多视频、多模态、具身模型的事；更早前国内 MiniMax 甩出 M4，行业对前沿模型的认知被再次拔高。",
+      "chance": "→ 通用模型跨模态能力外溢，做多模态内容与自动化工作流正当其时。",
+      "source": "爱范儿",
+      "url": "https://www.ifanr.com/1701882?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
     }
   ],
   "plays": [
     {
       "no": "01",
       "level": "轻量 · 当天可做",
-      "title": "开语音助手做陪聊栏目",
-      "body": "打开DeepSeek语音助手，在贝壳、白浪、海星、暗潮四种音色中选一种，开启智能搜索，录制问答音频做日更栏目。",
-      "cost": "功能已上线；素材未披露价格，一部手机即可。",
+      "title": "用开源 Poki 做语音自动化 Demo",
+      "body": "下载 @openmys 12 月 18 日开源的 iPhone 智能体 Poki，它支持实时语音控制、持续屏幕感知，可动嘴刷小红书；用它快速搭一个说一句话自动操作 App 的演示去接单。",
+      "cost": "项目开源免费，一台 iPhone 即可。",
       "source": "IT之家",
-      "url": "https://www.ithome.com/1/043/783.htm"
+      "url": "https://www.ithome.com/1/043/939.htm"
     },
     {
       "no": "02",
       "level": "轻量 · 当天可做",
-      "title": "调免费API做定制原型",
-      "body": "申请该36B国产具身模型免费API，做跨本体零样本演示Demo，按不到7分钱推理成本为客户定制交互原型。",
-      "cost": "API免费开放，推理成本不到7分钱。",
-      "source": "量子位",
-      "url": "https://www.qbitai.com/2026/12/517829.html"
+      "title": "用 Tabbit 2.0 做专属 AI 小工具",
+      "body": "用美团光年之外团队发布的页问 Tabbit 2.0，在浏览器里让 AI 开发只服务于自己的工作小工具，随时打开、长期使用，把重复流程自动化后打包成模板出售。",
+      "cost": "2.0 已在浏览器可用，无需额外硬件。",
+      "source": "爱范儿",
+      "url": "https://www.ifanr.com/1702137?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
     },
     {
       "no": "03",
       "level": "需要一点积累",
-      "title": "接视频生成做批量短视频",
-      "body": "参考梁汝波回应，视频生成只占字节推理Token总量的1.4%；据此把视频生成接进内容工作流，做批量短视频。",
-      "cost": "视频生成算力占比1.4%；价格素材未披露。",
-      "source": "爱范儿",
-      "url": "https://www.ifanr.com/1702057?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
+      "title": "照搬高星 skills 做 Agent 工程",
+      "body": "参考今日 +1347 stars 的 mattpocock/skills，从其 .agents 目录里学真实工程师的 Skills 写法，把重复工作封装成可复用技能包，挂到自己的 Agent 项目里交",
+      "cost": "开源免费，需一点 Agent/Skills 基础。",
+      "source": "GitHub Trending",
+      "url": "https://github.com/mattpocock/skills"
     },
     {
       "no": "04",
       "level": "需要一点积累",
-      "title": "给小店做AI代运营",
-      "body": "照少数派作者开店两年多用AI打理生意的做法，把选品文案、客服话术、经营复盘做成AI流程，打包服务小店。",
-      "cost": "需运营经验与AI工具；素材未披露价格。",
+      "title": "学淘宝店主用 AI 打理店铺",
+      "body": "少数派案例：一对夫妻兼职开淘宝两年多，用 AI 打理店铺。照此把选品文案、客服话术、详情页交给 AI 批量生成，先跑通一个店再复制到多店。",
+      "cost": "低成本起步，主要投入是店铺与选品。",
       "source": "少数派",
       "url": "https://sspai.com/post/120090"
     },
     {
       "no": "05",
       "level": "有门槛",
-      "title": "做机器人示教数据方案",
-      "body": "参考自变量用赛博蟹钳做到0条真机示范数据，为工厂做示教与数据采集的替代方案。",
-      "cost": "传统真机工位八九十万，师傅一天仅两三个小时可用轨迹。",
-      "source": "爱范儿",
-      "url": "https://www.ifanr.com/1702040?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
+      "title": "用生产 trace 微调开源模型",
+      "body": "Metergraph 今日发布 Fine Tuned Models，可用你自己的生产 traces 微调开放权重模型；把垂直场景的真实调用数据整理成训练集，微调后按效果收费。",
+      "cost": "需自有生产数据与微调环境，门槛较高。",
+      "source": "Product Hunt",
+      "url": "https://www.producthunt.com/products/metergraph"
     }
   ],
   "sources": [
     "IT之家",
+    "爱范儿",
     "量子位",
-    "Hacker News",
+    "GitHub Trending",
     "少数派",
-    "Product Hunt",
-    "爱范儿"
+    "Product Hunt"
   ],
   "seen": [
     "https://www.ithome.com/1/041/982.htm",
@@ -186,6 +186,11 @@
     "https://www.ithome.com/1/043/779.htm",
     "https://www.qbitai.com/2026/12/517829.html",
     "https://www.ithome.com/1/043/783.htm",
-    "https://www.ifanr.com/1702057?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
+    "https://www.ifanr.com/1702057?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
+    "https://www.ithome.com/1/043/934.htm",
+    "https://www.ifanr.com/1702325?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
+    "https://www.ithome.com/1/043/936.htm",
+    "https://www.ithome.com/1/043/939.htm",
+    "https://www.ifanr.com/1702137?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
   ]
 }
