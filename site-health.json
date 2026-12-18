@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "generated_by": "scripts/check_site.py",
-  "generated_at": "2026-12-18 23:27:16 +08:00",
+  "generated_at": "2026-12-18 23:34:55 +08:00",
   "status": "healthy",
-  "duration_ms": 1029,
+  "duration_ms": 2752,
   "failures": [],
   "warnings": [],
   "details": {

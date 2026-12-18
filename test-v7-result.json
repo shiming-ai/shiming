@@ -1,9 +1,9 @@
 {
   "suite": "SHIMING 7.0 public site regression",
-  "base": "https://shiming-ai.github.io/shiming/",
-  "ran_at": "2026-12-18 23:29:22 +08:00",
-  "total": 104,
-  "passed": 104,
+  "base": "http://127.0.0.1:8765/",
+  "ran_at": "2026-12-18 23:34:25 +08:00",
+  "total": 112,
+  "passed": 112,
   "failed": 0,
   "results": [
     {
@@ -258,6 +258,26 @@
     },
     {
       "name": "mobile: friday room invest fold opens",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: friday room invest form present",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: friday room invest form generates",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: friday room invest form mailto",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: friday room invest form resets",
       "pass": true,
       "detail": ""
     },
@@ -518,6 +538,26 @@
     },
     {
       "name": "desktop: friday room invest fold opens",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: friday room invest form present",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: friday room invest form generates",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: friday room invest form mailto",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: friday room invest form resets",
       "pass": true,
       "detail": ""
     },

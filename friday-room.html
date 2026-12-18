@@ -1208,6 +1208,32 @@ textarea.input{min-height:78px;resize:vertical}
   .inv-more{grid-template-columns:1fr 1fr}
 }
 
+/* invest intent form (2026-12-18) */
+.ivform{border:1px solid var(--line);border-radius:22px;background:linear-gradient(170deg,#101410,#0a0a0a 62%);padding:15px 14px 14px}
+.ivf-h{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ivf-h b{display:block;font-size:15px;letter-spacing:-.015em;font-weight:700}
+.ivf-h .sub{display:block;font-size:11px;color:var(--muted);line-height:1.6;margin-top:3px;max-width:430px}
+.ivform .field{margin-top:11px;gap:7px}
+.ivform .field label{font-size:11.5px;color:var(--body)}
+.ivf-two{display:grid;gap:0 10px}
+.ivf-amtin{width:148px;padding:7px 12px;border-radius:999px;font-size:11.5px}
+.ivf-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.ivf-row .btn{flex:1 1 160px}
+.ivf-note{font-size:10.5px;color:var(--muted);line-height:1.7;margin:12px 0 0;border-top:1px dashed var(--line);padding-top:10px}
+.ivf-note b{color:#d9ff8a;font-weight:650}
+.ivf-res{margin-top:13px;border-top:1px solid var(--line);padding-top:12px}
+.ivf-res-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ivf-res-h b{font-size:13px;font-weight:650}
+.ivf-res-h span{font-size:10.5px;color:var(--muted)}
+.ivf-acts{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.ivf-acts .btn{flex:1 1 120px}
+.ivf-wx{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:10.5px;color:var(--muted);margin-top:10px}
+.ivf-wx .chip{padding:5px 10px;font-size:11px}
+@media(min-width:620px){
+  .ivf-two{grid-template-columns:1fr 1fr}
+  .ivform{padding:17px 16px 16px}
+}
+
 </style>
 </head>
 <body>
@@ -2330,6 +2356,95 @@ var MATCH_Q = [
   }
 
   /* ================= invest ================= */
+  var IV_WHO=['个人投资人','企业 / 产业方','投资机构','渠道 / 资源方','创业者 / 同行','先了解，不急着定'];
+  var IV_DIRS=['事业入股（整体）','独立产品投资 · 猎虫','独立产品投资 · 其他产品','未来增资与战略资本','还没想好，先聊聊'];
+  var IV_AMT=['暂不确定','10 万以内','10–50 万','50–200 万','200–500 万','500 万以上'];
+  var IV_READY=['已在手，可随时沟通','3 个月内可到位','半年内可到位','还在了解与筹备','暂不填'];
+  var IV_RES=['资金','企业客户','销售渠道','实体门店 / 产业场景','技术或人才','行业资源','品牌 / 媒体','暂无，先了解'];
+  function ivChips(id, arr, multi){
+    return '<div class="chips" id="'+id+'" data-mode="'+(multi?'multi':'one')+'">'+arr.map(function(x){ return '<button type="button" class="chip" data-val="'+esc(x)+'">'+esc(x)+'</button>'; }).join('')+'</div>';
+  }
+  function investFormHTML(){
+    return '<div class="ivform" id="invForm">'
+      +'<div class="ivf-h"><div><b>填这几项，自动生成一段话</b><span class="sub">填几项你最想让我知道的，自动生成一段文字；复制到微信发我，或直接发邮件。全部可跳过，只在本机生成，不上传、不注册。</span></div><span class="badge g">可选 · 不构成报价</span></div>'
+      +'<div class="ivf-two">'
+        +'<div class="field"><label>怎么称呼（可选）</label><input class="input" id="ivName" maxlength="40" placeholder="姓名 / 公司 / 微信昵称"></div>'
+        +'<div class="field"><label>微信或邮箱（可选，方便回复）</label><input class="input" id="ivContact" maxlength="80" placeholder="微信号或邮箱"></div>'
+      +'</div>'
+      +'<div class="field"><label>你是？（单选，可跳过）</label>'+ivChips('ivWho',IV_WHO,false)+'</div>'
+      +'<div class="field"><label>感兴趣的方向（可多选，可跳过）</label>'+ivChips('ivDirs',IV_DIRS,true)+'</div>'
+      +'<div class="field"><label>可投入的资金区间（单选，或自己填一个大概数字；仅作沟通参考）</label><div class="chips" id="ivAmt" data-mode="one">'
+        +IV_AMT.map(function(x){ return '<button type="button" class="chip" data-val="'+esc(x)+'">'+esc(x)+'</button>'; }).join('')
+        +'<input class="input ivf-amtin" id="ivAmtOther" type="text" inputmode="decimal" maxlength="8" placeholder="或自填：__ 万" aria-label="自填可投入资金，单位万元"></div></div>'
+      +'<div class="field"><label>资金准备情况（单选，可跳过；自述即可，不要求证明）</label>'+ivChips('ivReady',IV_READY,false)+'</div>'
+      +'<div class="field"><label>你能带来的资源（可多选，可跳过）</label>'+ivChips('ivRes',IV_RES,true)+'</div>'
+      +'<div class="field"><label>最想先确认的问题（可选）</label><input class="input" id="ivQ" maxlength="160" placeholder="例如：5%–10% 怎么定价 / 猎虫什么时候开放合作 / 资金少能不能先小规模聊"></div>'
+      +'<div class="ivf-row"><button type="button" class="btn" id="ivGen">生成意向卡 '+icon('chevron')+'</button><button type="button" class="btn ghost" id="ivReset">清空重填</button></div>'
+      +'<p class="ivf-note"><b>不说死：</b>资金区间和资源只用于第一次沟通，不是门槛、不是报价，也不代表已经确认投资。具体比例、价格与结构，可以按你的资金规模和实际资源再商议；不确定就先填「暂不确定」，一样可以聊。</p>'
+      +'<div class="ivf-res" id="ivResult" hidden><div class="ivf-res-h"><b>你的投资意向卡</b><span>复制后微信发我，或直接发邮件</span></div><pre class="cout" id="ivOut"></pre><div class="ivf-acts"><button type="button" class="btn sm" id="ivCopy">复制意向卡</button><a class="btn ghost sm" id="ivMail" href="mailto:shim16506@gmail.com">用邮箱发送</a><a class="btn ghost sm" href="#/contact">去联系页</a></div><div class="ivf-wx"><span>微信（点击复制）：</span><button type="button" class="chip" data-copy="R26184352Y">R26184352Y</button><button type="button" class="chip" data-copy="Yshim16506">Yshim16506</button></div></div>'
+      +'</div>';
+  }
+  function bindInvest(){
+    var form=$('#invForm'); if(!form) return;
+    function chips(sel){ return $$(sel+' .chip'); }
+    ['#ivWho','#ivAmt','#ivReady'].forEach(function(sel){
+      chips(sel).forEach(function(c){ c.addEventListener('click',function(){
+        var was=c.classList.contains('on');
+        chips(sel).forEach(function(x){ x.classList.remove('on'); });
+        if(!was){ c.classList.add('on'); if(sel==='#ivAmt' && $('#ivAmtOther')) $('#ivAmtOther').value=''; }
+      }); });
+    });
+    ['#ivDirs','#ivRes'].forEach(function(sel){
+      chips(sel).forEach(function(c){ c.addEventListener('click',function(){ c.classList.toggle('on'); }); });
+    });
+    var other=$('#ivAmtOther');
+    if(other) other.addEventListener('input',function(){ if(this.value.trim()) chips('#ivAmt').forEach(function(x){ x.classList.remove('on'); }); });
+    function one(sel){ var c=$(sel+' .chip.on'); return c? c.getAttribute('data-val') : ''; }
+    function many(sel){ return $$(sel+' .chip.on').map(function(x){ return x.getAttribute('data-val'); }); }
+    function build(){
+      var name=($('#ivName')?$('#ivName').value:'').trim();
+      var contact=($('#ivContact')?$('#ivContact').value:'').trim();
+      var who=one('#ivWho'), dirs=many('#ivDirs'), ready=one('#ivReady'), res=many('#ivRes');
+      var amtOther=($('#ivAmtOther')?$('#ivAmtOther').value:'').trim();
+      var amt=amtOther? ('约 '+amtOther+' 万（自填）') : one('#ivAmt');
+      var q=($('#ivQ')?$('#ivQ').value:'').trim();
+      var L=['你好，来自 FRIDAY ROOM 投资页，想先登记一份投资意向（仅作沟通参考，可再商议）：',''];
+      if(name) L.push('称呼：'+name);
+      if(who) L.push('身份：'+who);
+      if(contact) L.push('联系方式：'+contact);
+      if(dirs.length) L.push('关注方向：'+dirs.join(' / '));
+      if(amt) L.push('可投入资金：'+amt+(amt==='暂不确定'?'':'（仅作沟通参考，可再商议）'));
+      if(ready) L.push('资金准备：'+ready);
+      if(res.length) L.push('可提供资源：'+res.join(' / '));
+      if(q) L.push('最想先确认：'+q);
+      if(L.length===2) return '';
+      L.push('');
+      L.push('说明：以上仅为本人意向登记，不构成报价、认购或承诺；资金与资源信息为本人自述，待后续沟通核实。');
+      return L.join('\n');
+    }
+    var gen=$('#ivGen'), res=$('#ivResult'), out=$('#ivOut'), mail=$('#ivMail');
+    if(gen) gen.addEventListener('click',function(){
+      var text=build();
+      if(!text){ toast('还没填内容，随便选一项就能生成；也可以直接加微信聊'); if($('#ivName')) $('#ivName').focus(); return; }
+      out.textContent=text; res.hidden=false;
+      mail.setAttribute('href','mailto:shim16506@gmail.com?subject='+encodeURIComponent('FRIDAY ROOM 投资意向登记')+'&body='+encodeURIComponent(text));
+      res.scrollIntoView({behavior:'smooth',block:'center'});
+    });
+    var cp=$('#ivCopy');
+    if(cp) cp.addEventListener('click',function(){ copyText(out.textContent,'已复制，可粘贴到微信发给创始人'); });
+    var rst=$('#ivReset');
+    if(rst) rst.addEventListener('click',function(){
+      ['#ivName','#ivContact','#ivAmtOther','#ivQ'].forEach(function(sel){ var el=$(sel); if(el) el.value=''; });
+      $$('#invForm .chip.on').forEach(function(x){ x.classList.remove('on'); });
+      res.hidden=true; out.textContent='';
+    });
+    var to=$('#invToForm');
+    if(to) to.addEventListener('click',function(){
+      var y=form.getBoundingClientRect().top+window.pageYOffset-72;
+      window.scrollTo({top:y,behavior:'smooth'});
+    });
+  }
+
   function investHTML(){
     var targets=approvedInvest();
     var targetSec=targets.length
@@ -2342,7 +2457,7 @@ var MATCH_Q = [
       +'<div class="ivv"><em>有报价、能直接打款吗？</em><b>没有，先登记意向、不收款</b></div>'
       +'</div>';
 
-    var cta='<div class="inv-cta"><a class="btn" href="#/contact?t='+encodeURIComponent('投资与资本合作')+'">发起投资与资本合作洽谈 '+icon('chevron')+'</a><a class="btn ghost" href="#/p/cf">先看事业入股 '+icon('chevron')+'</a></div>';
+    var cta='<div class="inv-cta"><a class="btn" href="#/contact?t='+encodeURIComponent('投资与资本合作')+'">发起投资与资本合作洽谈 '+icon('chevron')+'</a><button type="button" class="btn ghost" id="invToForm">直接填意向表 '+icon('chevron')+'</button><a class="btn ghost" href="#/p/cf">先看事业入股 '+icon('chevron')+'</a></div>';
 
     var capcards='<div class="inv-paths">'
       +'<a class="capcard" href="#/p/cf"><div class="capno">路径一</div><h4>事业入股</h4><p>看好 Crazy Friday 整体：创始人老股转让（5%–10% 研究区间），或未来企业增资。须书面列明主体、产品资产与权益，不默认包含全部产品。</p><div class="tagrow"><span class="badge a">拟议研究</span><span class="badge">非报价</span></div><span class="waygo">看事业入股 '+icon('chevron')+'</span></a>'
@@ -2372,7 +2487,7 @@ var MATCH_Q = [
 
     var steps='<div class="inv-steps">'
       +'<div class="ivstep"><i>STEP 01</i><b>选一条路</b><span>整体入股、只投猎虫，还是先聊战略资源合作；不确定也可以直接问。</span></div>'
-      +'<div class="ivstep"><i>STEP 02</i><b>发起洽谈</b><span>在联系页选「投资与资本合作」或「猎虫产品投资」，留称呼、微信或邮箱，以及最关心的问题。</span></div>'
+      +'<div class="ivstep"><i>STEP 02</i><b>发起洽谈</b><span>在联系页选方向留信息，或往下直接填一张「投资意向卡」（30 秒、可跳过）。</span></div>'
       +'<div class="ivstep"><i>STEP 03</i><b>一对一确认</b><span>创始人回复约时间，逐项确认标的、主体、资产与权益边界；确认前不报价、不收款、不作承诺。</span></div>'
       +'</div>';
 
@@ -2448,6 +2563,7 @@ var MATCH_Q = [
       +targetSec
       +sec('如果只看好一款：猎虫', hunt, '<span class="small">旗舰独立产品</span>')
       +sec('现在怎么开始', steps, '<span class="small">3 步</span>')
+      +sec('不想先聊？直接填一张意向卡', investFormHTML(), '<span class="small">30 秒 · 可跳过 · 可再商议</span>')
       +panels
       +'<div class="inv-cta" style="margin-top:16px"><a class="btn" href="#/contact?t='+encodeURIComponent('投资与资本合作')+'">发起投资与资本合作洽谈 '+icon('chevron')+'</a><a class="btn ghost" href="#/system">完整制度 '+icon('chevron')+'</a><a class="btn ghost" href="#/why">为什么值得投</a></div>'
       +fine
@@ -2961,7 +3077,7 @@ var MATCH_Q = [
     updateSelUI();
     if(path==='contact'||path==='proposal') bindContact();
     if(path==='match') bindMatch();
-    if(path==='invest') bindL2();
+    if(path==='invest'){ bindL2(); bindInvest(); }
     if(path==='faq' && params.q){
       var el=$('[data-q="'+params.q+'"]'); if(el){ el.classList.add('on'); setTimeout(function(){ el.scrollIntoView({behavior:'smooth',block:'center'}); },80); }
     }
