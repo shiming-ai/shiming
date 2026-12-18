@@ -1,107 +1,106 @@
 {
   "schema": 2,
-  "issue": 13,
-  "slot": "午报",
+  "issue": 16,
+  "slot": "晚报",
   "mode": "draft",
   "date": "2026-12-18",
-  "updated_at": "2026-12-18 12:08",
-  "lead": "主赛道：AI 从模型竞赛转向端侧落地与规模变现，具身推理压到 7 分钱、智驾冲刺 L4，个人机会在用现成工具做产品。",
+  "updated_at": "2026-12-18 19:06",
+  "lead": "主赛道：算力涨价与订阅收费成变现双主线——HBM 产能售罄、智驾开会员正热；个人机会在 Agent 工具与垂直订阅。",
   "hot": [
     {
       "no": "01",
-      "title": "地平线发布征程 7P 智驾芯片，面向 L4 级自动驾驶",
-      "detail": "2026 地平线技术生态大会 12 月 18 日举行，余凯发布征程 7P：面效比提升 3 倍、感知信息量提升 16 倍、典型模型性能提升 5 倍、系统总线带宽提升 4 倍、视觉链路延时降至 1/50，2027 年推向市场。",
-      "chance": "→ 智驾算力平民化，做车载 AI 应用、数据标注与仿真工具链的门槛下降。",
+      "title": "美光 2027 年 HBM 产能全部售罄，价格供货已敲定",
+      "detail": "美光在 2027 财年第一财季财报及电话会上宣布，2027 日历年 HBM 产能已全部售罄，价格与供货规模均敲定，AI 算力供给持续吃紧。",
+      "chance": "→做算力租赁和 AI 应用的人要提前锁成本；涨价周期里，轻量 Agent 工具比堆算力更易变现。",
       "source": "IT之家",
-      "url": "https://www.ithome.com/1/043/934.htm"
+      "url": "https://www.ithome.com/1/044/252.htm"
     },
     {
       "no": "02",
-      "title": "阿里模型与应用服务年化经常性收入破 300 亿元，提前达标",
-      "detail": "爱范儿早报：阿里模型与应用服务年化经常性收入突破 300 亿元，提前三个月达标；集邦咨询称三季度全球智能手机产量同比减少近两成；微信语音新增「声音清晰度增强」；《GTA VI》成美国首发规模最大游戏。",
-      "chance": "→ 大模型商业化跑通，做垂直行业应用与 API 分发的窗口扩大。",
+      "title": "智驾开会员引争议：小鹏拟明年 Q2 推图灵 AI 订阅",
+      "detail": "12 月 8 日微博科技热搜榜前十一度有 7 条与智驾收费有关；特斯拉、蔚来、华为已有收费方案，小鹏计划明年二季度面向新购车用户推图灵 AI 智驾订阅。",
+      "chance": "→硬件一次性卖、功能按月订阅已被大厂验证；个人可做垂直场景的 AI 订阅小工具。",
       "source": "爱范儿",
-      "url": "https://www.ifanr.com/1702325?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
+      "url": "https://www.ifanr.com/1702556?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
     },
     {
       "no": "03",
-      "title": "36B 国产具身模型刷新榜单，推理不到 7 分钱并免费开放 API",
-      "detail": "量子位报道：一款 36B 国产具身模型刷新榜单，主打跨本体跨任务零样本泛化，推理成本不到 7 分钱，现免费开放 API。",
-      "chance": "→ 免费 API 加极低推理成本，适合立刻做机器人智能体 Demo 接单。",
-      "source": "量子位",
-      "url": "https://www.qbitai.com/2026/12/517829.html"
+      "title": "铭瑄推 Arc Pro B65 32G 显卡，INT8 算力 226 TOPS",
+      "detail": "铭瑄推出 Intel Arc Pro B65 Super 32G Turbo 专业显卡，GPU 核心频率 2.68GHz，INT8 AI 算力 226 TOPS，功耗设定 260W，主打端侧 AI 算力。",
+      "chance": "→端侧算力性价比走高，本地跑模型、接推理单的门槛下降，适合小工作室自建。",
+      "source": "IT之家",
+      "url": "https://www.ithome.com/1/044/253.htm"
     },
     {
       "no": "04",
-      "title": "纯血豆包车型 AIVA ME7 官宣 12 月 21 日生命进化日",
-      "detail": "火山引擎与赛力斯投资的赛豆科技宣布，12 月 21 日 14:00 举行「AIVA 生命进化日」，跟随影视飓风走近 AIVA ME7，展示其「超级具身智能」；AIVA 是赛豆科技今年 6 月发布的汽车品牌。",
-      "chance": "→ 车企借内容营销造势，蹭热点做短视频解读与测评可快速起量。",
-      "source": "IT之家",
-      "url": "https://www.ithome.com/1/043/936.htm"
+      "title": "完全开源的 24 小时 AI 自主科研系统，可自主研究量子物理",
+      "detail": "量子位报道，一套 24 小时 AI 自主科研系统已完全开源，主打让 AI 自主研究量子物理，把 AI 从「打字机」变成能自己做研究的助手。",
+      "chance": "→做科研、教育内容的人可用这套开源系统做 AI 自主研究演示，做成课程或付费工作流。",
+      "source": "量子位",
+      "url": "https://www.qbitai.com/2026/12/517821.html"
     },
     {
       "no": "05",
-      "title": "GPT-6.3 Astra 周末惊艳、MiniMax M4 甩王炸，模型能力再拔高",
-      "detail": "爱范儿：GPT-6.3 Astra 发布一个周末表现惊艳，作为文本通用模型却做了很多视频、多模态、具身模型的事；更早前国内 MiniMax 甩出 M4，行业对前沿模型的认知被再次拔高。",
-      "chance": "→ 通用模型跨模态能力外溢，做多模态内容与自动化工作流正当其时。",
-      "source": "爱范儿",
-      "url": "https://www.ifanr.com/1701882?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
+      "title": "DeepSeek 开源昇腾推理代码，国产模型反向优化国产芯片",
+      "detail": "DeepSeek 开源昇腾推理代码后，国产大模型开始反过来优化国产芯片，国产算力生态迎来新变量。",
+      "chance": "→部署国产算力的开发者可跟开源代码降成本，做昇腾适配的 AI 应用有窗口期。",
+      "source": "量子位",
+      "url": "https://www.qbitai.com/2026/12/517805.html"
     }
   ],
   "plays": [
     {
       "no": "01",
       "level": "轻量 · 当天可做",
-      "title": "用开源 Poki 做语音自动化 Demo",
-      "body": "下载 @openmys 12 月 18 日开源的 iPhone 智能体 Poki，它支持实时语音控制、持续屏幕感知，可动嘴刷小红书；用它快速搭一个说一句话自动操作 App 的演示去接单。",
-      "cost": "项目开源免费，一台 iPhone 即可。",
-      "source": "IT之家",
-      "url": "https://www.ithome.com/1/043/939.htm"
+      "title": "用 NanoCorp 搭 AI 在线生意",
+      "body": "Product Hunt 今日发布的 NanoCorp，主打用 AI agent 建站、上线并运营在线业务；注册后把「建站—上架—运营」交给 agent，先跑通一个最小生意。",
+      "cost": "无需自建服务器，投入主要是 agent 使用费。",
+      "source": "Product Hunt",
+      "url": "https://www.producthunt.com/products/nanocorp"
     },
     {
       "no": "02",
       "level": "轻量 · 当天可做",
-      "title": "用 Tabbit 2.0 做专属 AI 小工具",
-      "body": "用美团光年之外团队发布的页问 Tabbit 2.0，在浏览器里让 AI 开发只服务于自己的工作小工具，随时打开、长期使用，把重复流程自动化后打包成模板出售。",
-      "cost": "2.0 已在浏览器可用，无需额外硬件。",
-      "source": "爱范儿",
-      "url": "https://www.ifanr.com/1702137?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
+      "title": "用 Neural Canvas 做边说边画内容",
+      "body": "Product Hunt 今日发布的 Neural Canvas 让 AI 边说边画、你可随时改变走向；用它生成短视频或直播互动画面，做内容号素材。",
+      "cost": "只需浏览器，主要成本是订阅费。",
+      "source": "Product Hunt",
+      "url": "https://www.producthunt.com/products/neural-canvas-3"
     },
     {
       "no": "03",
       "level": "需要一点积累",
-      "title": "照搬高星 skills 做 Agent 工程",
-      "body": "参考今日 +1347 stars 的 mattpocock/skills，从其 .agents 目录里学真实工程师的 Skills 写法，把重复工作封装成可复用技能包，挂到自己的 Agent 项目里交",
-      "cost": "开源免费，需一点 Agent/Skills 基础。",
-      "source": "GitHub Trending",
-      "url": "https://github.com/mattpocock/skills"
+      "title": "给 Agent 接入 TinySearch",
+      "body": "Product Hunt 今日发布 TinySearch，专为 agent 打造的网页搜索 API；把它接进自己的 AI 工具，做垂直行业搜索助手。",
+      "cost": "需有 API 调用预算与开发时间。",
+      "source": "Product Hunt",
+      "url": "https://www.producthunt.com/products/tinysearch"
     },
     {
       "no": "04",
       "level": "需要一点积累",
-      "title": "学淘宝店主用 AI 打理店铺",
-      "body": "少数派案例：一对夫妻兼职开淘宝两年多，用 AI 打理店铺。照此把选品文案、客服话术、详情页交给 AI 批量生成，先跑通一个店再复制到多店。",
-      "cost": "低成本起步，主要投入是店铺与选品。",
-      "source": "少数派",
-      "url": "https://sspai.com/post/120090"
+      "title": "照搬 gemini-skills 做 Agent",
+      "body": "gemini-skills（今日 +265 stars）提供 Gemini API、SDK 与模型/agent 交互的 skills；照模板搭个 Gemini Agent 封装成服务。",
+      "cost": "需 Gemini API 额度与调试时间。",
+      "source": "GitHub Trending",
+      "url": "https://github.com/google-gemini/gemini-skills"
     },
     {
       "no": "05",
       "level": "有门槛",
-      "title": "用生产 trace 微调开源模型",
-      "body": "Metergraph 今日发布 Fine Tuned Models，可用你自己的生产 traces 微调开放权重模型；把垂直场景的真实调用数据整理成训练集，微调后按效果收费。",
-      "cost": "需自有生产数据与微调环境，门槛较高。",
-      "source": "Product Hunt",
-      "url": "https://www.producthunt.com/products/metergraph"
+      "title": "基于 openpilot 做智驾应用",
+      "body": "GitHub 趋势榜 openpilot（今日 +218 stars）是机器人操作系统，已升级 300+ 款车的辅助驾驶；有汽车或嵌入式背景者可在其上做智驾功能。",
+      "cost": "需车规硬件与开发能力，投入较高。",
+      "source": "GitHub Trending",
+      "url": "https://github.com/commaai/openpilot"
     }
   ],
   "sources": [
     "IT之家",
     "爱范儿",
     "量子位",
-    "GitHub Trending",
-    "少数派",
-    "Product Hunt"
+    "Product Hunt",
+    "GitHub Trending"
   ],
   "seen": [
     "https://www.ithome.com/1/041/982.htm",
@@ -191,6 +190,15 @@
     "https://www.ifanr.com/1702325?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
     "https://www.ithome.com/1/043/936.htm",
     "https://www.ithome.com/1/043/939.htm",
-    "https://www.ifanr.com/1702137?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
+    "https://www.ifanr.com/1702137?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
+    "https://www.ithome.com/1/044/252.htm",
+    "https://www.ifanr.com/1702556?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
+    "https://www.ithome.com/1/044/253.htm",
+    "https://www.qbitai.com/2026/12/517821.html",
+    "https://www.qbitai.com/2026/12/517805.html",
+    "https://www.producthunt.com/products/nanocorp",
+    "https://www.producthunt.com/products/neural-canvas-3",
+    "https://www.producthunt.com/products/tinysearch",
+    "https://github.com/commaai/openpilot"
   ]
 }
