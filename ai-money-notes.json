@@ -1,60 +1,107 @@
 {
   "schema": 2,
-  "issue": 17,
+  "issue": 18,
   "slot": "早报",
-  "mode": "rules",
+  "mode": "draft",
   "date": "2026-12-19",
-  "updated_at": "2026-12-19 00:36",
-  "lead": "今日 AI 一线动态（早报，自动抓取）",
+  "updated_at": "2026-12-19 07:02",
+  "lead": "主赛道：推理降价叠加智能体落地——AI视频拼演技、搜索与建站交给agent，一人公司的变现成本被压到新低。",
   "hot": [
     {
       "no": "01",
-      "title": "B站基于华为昇腾 NPU，完成 IndexTTS 2.5 语音模型原生训练",
-      "detail": "IT之家 12 月 18 日消息，哔哩哔哩今日介绍了此前已发布的多语言情感语音模型 IndexTTS 2.5，该模型的训练基于华为昇腾 NP",
-      "chance": "",
+      "title": "Anthropic市值破2万亿美元，股价单日涨12%",
+      "detail": "Anthropic 本周五股价收盘上涨 12%，市值首次突破 2 万亿美元（约合 13.43 万亿元人民币），为连续第六天上涨，跻身全球第七大上市公司。",
+      "chance": "资本热钱涌向Anthropic生态，做Skills与插件教程→机会：独立开发者可借搜索和社区流量快速起量。",
       "source": "IT之家",
-      "url": "https://www.ithome.com/1/044/341.htm"
+      "url": "https://www.ithome.com/1/044/349.htm"
     },
     {
       "no": "02",
-      "title": "刚刚，Seedance 2.6 首发上线 LibTV！不卷特效卷「演技」，连「忍住不哭」",
-      "detail": "今年 10 月，前 OpenAI 联合创始人 Andrej Karpathy 发过一条刷屏的帖子：别再只盯着大模型吐出来的长篇文字了，未来最",
-      "chance": "",
+      "title": "Seedance 2.6上线LibTV：AI视频不卷特效卷演技",
+      "detail": "Seedance 2.6 首发上线 LibTV，主打「不卷特效卷演技」，连「忍住不哭」都演活了；文中提到此前 GPT-6.3 Astra 纯靠代码重建伦敦水晶宫、还原被烧毁老浴室。",
+      "chance": "视频从卷特效转向卷演技，短剧与带货博主用Seedance批量试情绪版本→机会：A/B投放素材更省更准。",
       "source": "爱范儿",
       "url": "https://www.ifanr.com/1702652?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
     },
     {
       "no": "03",
-      "title": "cinetic",
-      "detail": "Cinematic launch films and motion design from code, directed by your c",
-      "chance": "",
+      "title": "MiniMax发金融AI「终极考卷」，40位专家共创",
+      "detail": "MiniMax 发布金融 AI「终极考卷」，由 40 位专家联手共创，延续其大 Bench 评测路线，官方称「大Bench理论是对的」。",
+      "chance": "垂直行业评测仍缺位，懂金融的人做「AI+行业测评」榜单与解读→机会：靠专业内容涨粉接广告。",
+      "source": "量子位",
+      "url": "https://www.qbitai.com/2026/12/517972.html"
+    },
+    {
+      "no": "04",
+      "title": "OpenAI发布GPT-Live-1.2，支持全双工视频",
+      "detail": "OpenAI 发布 GPT-Live-1.2，支持全双工视频（full-duplex video），可边看边听边说；该消息在 Hacker News 拿到 365 分、163 条评论。",
+      "chance": "全双工视频落地，实时陪练、口语对话、直播助手可抢先接入→机会：用API搭付费Demo收首批用户。",
+      "source": "Hacker News",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2/"
+    },
+    {
+      "no": "05",
+      "title": "NanoCorp：AI agents自动建站运营生意",
+      "detail": "Product Hunt 今日发布 NanoCorp，主打能搭建、上线并运营网络生意的 AI 智能体，标榜让 agents 一手包办在线生意。",
+      "chance": "AI agents已能建站上线并运营生意，一人公司把选品上架客服交给它→机会：一人跑多个店。",
+      "source": "Product Hunt",
+      "url": "https://www.producthunt.com/products/nanocorp"
+    }
+  ],
+  "plays": [
+    {
+      "no": "01",
+      "level": "轻量 · 当天可做",
+      "title": "换廉价模型跑批量内容",
+      "body": "把批量改写、翻译、摘要任务切到 Gemini Helium：输入每百万 Tokens 1.5 美元、输出 7.5 美元，xhigh 编程速度最快达 2 倍，先跑一批对比质量。",
+      "cost": "输入每百万 Tokens 约合 10.1 元人民币，按量计费。",
+      "source": "IT之家",
+      "url": "https://www.ithome.com/1/044/345.htm"
+    },
+    {
+      "no": "02",
+      "level": "轻量 · 当天可做",
+      "title": "接TinySearch做问答工具",
+      "body": "在 Product Hunt 今日发布的 TinySearch 上申请 Web search API，给自己的 AI 应用接上实时搜索，做垂直问答或研报助手。",
+      "cost": "今日发布的新API，定价素材未提，先试免费额度。",
+      "source": "Product Hunt",
+      "url": "https://www.producthunt.com/products/tinysearch"
+    },
+    {
+      "no": "03",
+      "level": "轻量 · 当天可做",
+      "title": "用Neural Canvas做互动短片",
+      "body": "打开今日发布的 Neural Canvas，边说边画、随时改写画面走向，录屏做成短视频或互动教学素材，发到内容平台。",
+      "cost": "Product Hunt 今日发布，价格未披露，先体验免费版。",
+      "source": "Product Hunt",
+      "url": "https://www.producthunt.com/products/neural-canvas-3"
+    },
+    {
+      "no": "04",
+      "level": "需要一点积累",
+      "title": "用cinetic做产品发布片",
+      "body": "克隆 cinetic 开源仓库，让编码智能体按提示词生成电影感发布短片与动态设计，套到自己的产品上做宣传素材。",
+      "cost": "开源项目今日 +768 stars，主要是你的提示词调试时间。",
       "source": "GitHub Trending",
       "url": "https://github.com/Leonxlnx/cinetic"
     },
     {
-      "no": "04",
-      "title": "Lies, Damned Lies, and AI Benchmarks",
-      "detail": "",
-      "chance": "",
-      "source": "Hacker News",
-      "url": "https://hamel.dev/blog/posts/benchmarks/"
-    },
-    {
       "no": "05",
-      "title": "派早报：富士 X-T6 相机正式开售、大疆发布 Osmo Mobile 9 手机云台等",
-      "detail": "Anthropic 与 Arm 合作推进 MHS 标准、一加发布 Turbo 7 系列等。 查看全文",
-      "chance": "",
-      "source": "少数派",
-      "url": "https://sspai.com/post/120954"
+      "level": "有门槛",
+      "title": "做全双工视频助手",
+      "body": "基于 OpenAI 今日发布的 GPT-Live-1.2 全双工视频能力，接入 API 做边看边听边说的实时陪练或直播助手。",
+      "cost": "需 API 额度与开发能力；价格素材未给，先核调用成本。",
+      "source": "Hacker News",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2/"
     }
   ],
-  "plays": [],
   "sources": [
     "IT之家",
     "爱范儿",
-    "GitHub Trending",
+    "量子位",
     "Hacker News",
-    "少数派"
+    "Product Hunt",
+    "GitHub Trending"
   ],
   "seen": [
     "https://www.ithome.com/1/041/982.htm",
@@ -158,6 +205,10 @@
     "https://www.ifanr.com/1702652?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
     "https://github.com/Leonxlnx/cinetic",
     "https://hamel.dev/blog/posts/benchmarks/",
-    "https://sspai.com/post/120954"
+    "https://sspai.com/post/120954",
+    "https://www.ithome.com/1/044/349.htm",
+    "https://www.qbitai.com/2026/12/517972.html",
+    "https://openai.com/index/introducing-gpt-live-1-2/",
+    "https://www.ithome.com/1/044/345.htm"
   ]
 }
