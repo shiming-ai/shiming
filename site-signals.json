@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "generated_by": "scripts/build_signals.py",
-  "generated_at": "2026-12-19 15:34:33 +08:00",
+  "generated_at": "2026-12-19 15:36:17 +08:00",
   "note": "由站内已核实公开数据生成；不包含访客数据、未公开经营数据或预测。",
   "sources": {
     "product-assets.json": "2026-12-18",
     "ai-money-notes.json": "2026-12-19 12:07",
-    "aiy-pro-daily.json": "2026-12-19 12:07",
+    "aiy-pro-daily.json": "2026-12-19 15:36",
     "future-lab.json": "2026-12-19"
   },
   "warnings": [],
