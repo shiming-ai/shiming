@@ -1,7 +1,7 @@
 {
   "suite": "SHIMING V7.5 regression (320/375/390/430/1440)",
-  "base": "http://localhost:8767/",
-  "ran_at": "2026-12-19 15:16:12 +08:00",
+  "base": "http://127.0.0.1:8768/",
+  "ran_at": "2026-12-19 15:30:04 +08:00",
   "total": 274,
   "passed": 274,
   "failed": 0,
@@ -134,7 +134,7 @@
     {
       "name": "320: home only same-origin GET",
       "pass": true,
-      "detail": "[{'url': 'http://localhost:8767/index.html', 'method': 'GET'}, {'url': 'http://localhost:8767/assets/inl-3af77e00909f.jpg', 'method': 'GET'}]"
+      "detail": "[{'url': 'http://127.0.0.1:8768/index.html', 'method': 'GET'}, {'url': 'http://127.0.0.1:8768/assets/inl-3af77e00909f.jpg', 'method': 'GET'}]"
     },
     {
       "name": "320: hero positioning kept",
@@ -224,7 +224,7 @@
     {
       "name": "320: home DCL < 6000 + slim html",
       "pass": true,
-      "detail": "{'dcl': 36, 'html': 388100}"
+      "detail": "{'dcl': 96, 'html': 388100}"
     },
     {
       "name": "320: passport 0 errors/no overflow",
@@ -344,7 +344,7 @@
     {
       "name": "375: home only same-origin GET",
       "pass": true,
-      "detail": "[{'url': 'http://localhost:8767/index.html', 'method': 'GET'}, {'url': 'http://localhost:8767/assets/inl-3af77e00909f.jpg', 'method': 'GET'}]"
+      "detail": "[{'url': 'http://127.0.0.1:8768/index.html', 'method': 'GET'}, {'url': 'http://127.0.0.1:8768/assets/inl-3af77e00909f.jpg', 'method': 'GET'}]"
     },
     {
       "name": "375: hero positioning kept",
@@ -434,7 +434,7 @@
     {
       "name": "375: home DCL < 6000 + slim html",
       "pass": true,
-      "detail": "{'dcl': 83, 'html': 388091}"
+      "detail": "{'dcl': 81, 'html': 388091}"
     },
     {
       "name": "375: passport 0 errors/no overflow",
@@ -554,7 +554,7 @@
     {
       "name": "390: home only same-origin GET",
       "pass": true,
-      "detail": "[{'url': 'http://localhost:8767/index.html', 'method': 'GET'}, {'url': 'http://localhost:8767/assets/inl-3af77e00909f.jpg', 'method': 'GET'}]"
+      "detail": "[{'url': 'http://127.0.0.1:8768/index.html', 'method': 'GET'}, {'url': 'http://127.0.0.1:8768/assets/inl-3af77e00909f.jpg', 'method': 'GET'}]"
     },
     {
       "name": "390: hero positioning kept",
@@ -644,7 +644,7 @@
     {
       "name": "390: home DCL < 6000 + slim html",
       "pass": true,
-      "detail": "{'dcl': 86, 'html': 388100}"
+      "detail": "{'dcl': 35, 'html': 388100}"
     },
     {
       "name": "390: passport 0 errors/no overflow",
@@ -849,7 +849,7 @@
     {
       "name": "430: home only same-origin GET",
       "pass": true,
-      "detail": "[{'url': 'http://localhost:8767/index.html', 'method': 'GET'}, {'url': 'http://localhost:8767/assets/inl-3af77e00909f.jpg', 'method': 'GET'}]"
+      "detail": "[{'url': 'http://127.0.0.1:8768/index.html', 'method': 'GET'}, {'url': 'http://127.0.0.1:8768/assets/inl-3af77e00909f.jpg', 'method': 'GET'}]"
     },
     {
       "name": "430: hero positioning kept",
@@ -939,7 +939,7 @@
     {
       "name": "430: home DCL < 6000 + slim html",
       "pass": true,
-      "detail": "{'dcl': 34, 'html': 388100}"
+      "detail": "{'dcl': 83, 'html': 388100}"
     },
     {
       "name": "430: passport 0 errors/no overflow",
@@ -1059,7 +1059,7 @@
     {
       "name": "desktop: home only same-origin GET",
       "pass": true,
-      "detail": "[{'url': 'http://localhost:8767/index.html', 'method': 'GET'}, {'url': 'http://localhost:8767/assets/inl-3af77e00909f.jpg', 'method': 'GET'}]"
+      "detail": "[{'url': 'http://127.0.0.1:8768/index.html', 'method': 'GET'}, {'url': 'http://127.0.0.1:8768/assets/inl-3af77e00909f.jpg', 'method': 'GET'}]"
     },
     {
       "name": "desktop: hero positioning kept",
@@ -1144,7 +1144,7 @@
     {
       "name": "desktop: home DCL < 6000 + slim html",
       "pass": true,
-      "detail": "{'dcl': 89, 'html': 388091}"
+      "detail": "{'dcl': 91, 'html': 388091}"
     },
     {
       "name": "desktop: passport 0 errors/no overflow",
