@@ -1,107 +1,97 @@
 {
   "schema": 2,
-  "issue": 18,
-  "slot": "早报",
+  "issue": 19,
+  "slot": "午报",
   "mode": "draft",
   "date": "2026-12-19",
-  "updated_at": "2026-12-19 07:02",
-  "lead": "主赛道：推理降价叠加智能体落地——AI视频拼演技、搜索与建站交给agent，一人公司的变现成本被压到新低。",
+  "updated_at": "2026-12-19 12:07",
+  "lead": "主赛道：模型平权+开源工具下沉——AI内容拼信源质量，桌面助手与语音交互成一人公司新杠杆。",
   "hot": [
     {
       "no": "01",
-      "title": "Anthropic市值破2万亿美元，股价单日涨12%",
-      "detail": "Anthropic 本周五股价收盘上涨 12%，市值首次突破 2 万亿美元（约合 13.43 万亿元人民币），为连续第六天上涨，跻身全球第七大上市公司。",
-      "chance": "资本热钱涌向Anthropic生态，做Skills与插件教程→机会：独立开发者可借搜索和社区流量快速起量。",
+      "title": "107万篇新闻研究：AI出稿提速7.6%、信源减少6%",
+      "detail": "卑诗大学尚德商学院研究覆盖107万篇新闻：记者用ChatGPT、Claude辅助写稿，出稿提速7.6%，但信源减少6%、评论区冷清23%。",
+      "chance": "AI写作红利转向质量：内容创作者用AI提速、人工补信源与互动→机会：做有信源的深度稿件建立差异化。",
       "source": "IT之家",
-      "url": "https://www.ithome.com/1/044/349.htm"
+      "url": "https://www.ithome.com/1/044/412.htm"
     },
     {
       "no": "02",
-      "title": "Seedance 2.6上线LibTV：AI视频不卷特效卷演技",
-      "detail": "Seedance 2.6 首发上线 LibTV，主打「不卷特效卷演技」，连「忍住不哭」都演活了；文中提到此前 GPT-6.3 Astra 纯靠代码重建伦敦水晶宫、还原被烧毁老浴室。",
-      "chance": "视频从卷特效转向卷演技，短剧与带货博主用Seedance批量试情绪版本→机会：A/B投放素材更省更准。",
+      "title": "Gemini又上新，布林亲自倾斜算力刷新AI斩杀线",
+      "detail": "据《金融时报》报道，谷歌联合创始人谢尔盖·布林深度介入AI研发与算力分配，推动更多资源向Gemini倾斜，Gemini再上新模型。",
+      "chance": "模型性价比持续刷新：开发者把内容、问答pipeline切到新Gemini→机会：用更低成本跑同类产品。",
       "source": "爱范儿",
-      "url": "https://www.ifanr.com/1702652?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
+      "url": "https://www.ifanr.com/1702691?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
     },
     {
       "no": "03",
-      "title": "MiniMax发金融AI「终极考卷」，40位专家共创",
-      "detail": "MiniMax 发布金融 AI「终极考卷」，由 40 位专家联手共创，延续其大 Bench 评测路线，官方称「大Bench理论是对的」。",
-      "chance": "垂直行业评测仍缺位，懂金融的人做「AI+行业测评」榜单与解读→机会：靠专业内容涨粉接广告。",
-      "source": "量子位",
-      "url": "https://www.qbitai.com/2026/12/517972.html"
+      "title": "美国零售商下架AI聊天玩具，消费测试不佳",
+      "detail": "美国主要零售商在消费者测试不佳后下架AI聊天玩具，涉及亚马逊、沃尔玛；该消息在Hacker News获▲110、58条评论。",
+      "chance": "AI硬件玩具遇冷：做儿童或陪伴AI产品先过真实体验关→机会：转向有明确实用场景的AI教育工具。",
+      "source": "Hacker News",
+      "url": "https://apnews.com/article/toys-artificial-intelligence-chatbots-amazon-walmart-136f07eec327f3bedce3e30873ad2bfc"
     },
     {
       "no": "04",
-      "title": "OpenAI发布GPT-Live-1.2，支持全双工视频",
-      "detail": "OpenAI 发布 GPT-Live-1.2，支持全双工视频（full-duplex video），可边看边听边说；该消息在 Hacker News 拿到 365 分、163 条评论。",
-      "chance": "全双工视频落地，实时陪练、口语对话、直播助手可抢先接入→机会：用API搭付费Demo收首批用户。",
-      "source": "Hacker News",
-      "url": "https://openai.com/index/introducing-gpt-live-1-2/"
+      "title": "地平线征程7P发布，车规芯片出货破1700万套",
+      "detail": "地平线宣布车规芯片累计出货突破1700万套，覆盖超40个汽车品牌、近500款车型；面向L4的新一代征程7P冲击千公里一次接管。",
+      "chance": "智驾规模化落地：做车载AI应用或智驾科普内容→机会：借地平线生态热度涨粉接单。",
+      "source": "爱范儿",
+      "url": "https://www.ifanr.com/1702630?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
     },
     {
       "no": "05",
-      "title": "NanoCorp：AI agents自动建站运营生意",
-      "detail": "Product Hunt 今日发布 NanoCorp，主打能搭建、上线并运营网络生意的 AI 智能体，标榜让 agents 一手包办在线生意。",
-      "chance": "AI agents已能建站上线并运营生意，一人公司把选品上架客服交给它→机会：一人跑多个店。",
-      "source": "Product Hunt",
-      "url": "https://www.producthunt.com/products/nanocorp"
+      "title": "两位Meta华人仿真RSI创业，机器人短片获上万赞",
+      "detail": "两位Meta华人大牛仿真RSI创业，其机器人视频《献给爱丽丝》获得上万点赞。",
+      "chance": "机器人加仿真内容成流量密码：用AI做仿生机器人短片→机会：批量生产吸睛内容快速涨粉。",
+      "source": "量子位",
+      "url": "https://www.qbitai.com/2026/12/517873.html"
     }
   ],
   "plays": [
     {
       "no": "01",
-      "level": "轻量 · 当天可做",
-      "title": "换廉价模型跑批量内容",
-      "body": "把批量改写、翻译、摘要任务切到 Gemini Helium：输入每百万 Tokens 1.5 美元、输出 7.5 美元，xhigh 编程速度最快达 2 倍，先跑一批对比质量。",
-      "cost": "输入每百万 Tokens 约合 10.1 元人民币，按量计费。",
+      "level": "需要一点积累",
+      "title": "部署30MB桌面AI导师",
+      "body": "克隆开源项目Dive Makeup（内存约30MB，OpenAI电脑智能体Skydive的开源平替），本机搭一个桌面AI导师，录屏做教程或封装成小白工具。",
+      "cost": "开源免费，仅30MB内存占用，主要投入是部署时间。",
       "source": "IT之家",
-      "url": "https://www.ithome.com/1/044/345.htm"
+      "url": "https://www.ithome.com/1/044/405.htm"
     },
     {
       "no": "02",
       "level": "轻量 · 当天可做",
-      "title": "接TinySearch做问答工具",
-      "body": "在 Product Hunt 今日发布的 TinySearch 上申请 Web search API，给自己的 AI 应用接上实时搜索，做垂直问答或研报助手。",
-      "cost": "今日发布的新API，定价素材未提，先试免费额度。",
+      "title": "用tinytoken管好AI会话",
+      "body": "在Mac上装Product Hunt今日发布的tinytoken，从菜单栏追踪AI agent用量、随时恢复聊天，把多平台会话统一管理。",
+      "cost": "今日发布的新工具，定价素材未提，先用免费额度。",
       "source": "Product Hunt",
-      "url": "https://www.producthunt.com/products/tinysearch"
+      "url": "https://www.producthunt.com/products/tinytoken"
     },
     {
       "no": "03",
-      "level": "轻量 · 当天可做",
-      "title": "用Neural Canvas做互动短片",
-      "body": "打开今日发布的 Neural Canvas，边说边画、随时改写画面走向，录屏做成短视频或互动教学素材，发到内容平台。",
-      "cost": "Product Hunt 今日发布，价格未披露，先体验免费版。",
-      "source": "Product Hunt",
-      "url": "https://www.producthunt.com/products/neural-canvas-3"
+      "level": "有门槛",
+      "title": "尝鲜Anthropic的Rattle语言",
+      "body": "克隆github.com/anthropics/rattle（Hacker News ▲605、368评论），研究其设计并产出解读文章或教程。",
+      "cost": "需编程基础；价格素材未提，先核调用成本。",
+      "source": "Hacker News",
+      "url": "https://github.com/anthropics/rattle"
     },
     {
       "no": "04",
-      "level": "需要一点积累",
-      "title": "用cinetic做产品发布片",
-      "body": "克隆 cinetic 开源仓库，让编码智能体按提示词生成电影感发布短片与动态设计，套到自己的产品上做宣传素材。",
-      "cost": "开源项目今日 +768 stars，主要是你的提示词调试时间。",
-      "source": "GitHub Trending",
-      "url": "https://github.com/Leonxlnx/cinetic"
-    },
-    {
-      "no": "05",
-      "level": "有门槛",
-      "title": "做全双工视频助手",
-      "body": "基于 OpenAI 今日发布的 GPT-Live-1.2 全双工视频能力，接入 API 做边看边听边说的实时陪练或直播助手。",
-      "cost": "需 API 额度与开发能力；价格素材未给，先核调用成本。",
-      "source": "Hacker News",
-      "url": "https://openai.com/index/introducing-gpt-live-1-2/"
+      "level": "轻量 · 当天可做",
+      "title": "切Gemini新模型跑内容A/B",
+      "body": "把批量内容、问答任务切到Gemini新上线的模型（《金融时报》称布林推动算力倾斜），先跑一批A/B对比效果。",
+      "cost": "素材未给价格，先走免费额度试。",
+      "source": "爱范儿",
+      "url": "https://www.ifanr.com/1702691?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
     }
   ],
   "sources": [
     "IT之家",
     "爱范儿",
-    "量子位",
     "Hacker News",
-    "Product Hunt",
-    "GitHub Trending"
+    "量子位",
+    "Product Hunt"
   ],
   "seen": [
     "https://www.ithome.com/1/041/982.htm",
@@ -209,6 +199,14 @@
     "https://www.ithome.com/1/044/349.htm",
     "https://www.qbitai.com/2026/12/517972.html",
     "https://openai.com/index/introducing-gpt-live-1-2/",
-    "https://www.ithome.com/1/044/345.htm"
+    "https://www.ithome.com/1/044/345.htm",
+    "https://www.ithome.com/1/044/412.htm",
+    "https://www.ifanr.com/1702691?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
+    "https://apnews.com/article/toys-artificial-intelligence-chatbots-amazon-walmart-136f07eec327f3bedce3e30873ad2bfc",
+    "https://www.ifanr.com/1702630?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
+    "https://www.qbitai.com/2026/12/517873.html",
+    "https://www.ithome.com/1/044/405.htm",
+    "https://www.producthunt.com/products/tinytoken",
+    "https://github.com/anthropics/rattle"
   ]
 }
