@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "generated_by": "scripts/build_signals.py",
-  "generated_at": "2026-12-19 17:46:02 +08:00",
+  "generated_at": "2026-12-19 23:40:36 +08:00",
   "note": "由站内已核实公开数据生成；不包含访客数据、未公开经营数据或预测。",
   "sources": {
     "product-assets.json": "2026-12-18",
-    "ai-money-notes.json": "2026-12-19 12:07",
-    "aiy-pro-daily.json": "2026-12-19 17:46",
+    "ai-money-notes.json": "2026-12-19 19:06",
+    "aiy-pro-daily.json": "2026-12-19 23:40",
     "future-lab.json": "2026-12-19"
   },
   "warnings": [],
@@ -15,8 +15,8 @@
       "date": "2026-12-19",
       "kind": "brief",
       "kicker": "商业情报",
-      "title": "AI 变现日报 · 第 19 期",
-      "summary": "主赛道：模型平权+开源工具下沉——AI内容拼信源质量，桌面助手与语音交互成一人公司新杠杆。",
+      "title": "AI 变现日报 · 第 20 期",
+      "summary": "主赛道：AI智能体开始拼'会赚钱'——经营评测73596美元估值领跑，语音全双工与Agent技能库成新杠杆。",
       "href": "index.html#notes",
       "source": "ai-money-notes.json"
     },
