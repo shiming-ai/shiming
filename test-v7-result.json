@@ -1,9 +1,9 @@
 {
-  "suite": "SHIMING 7.0 public site regression",
-  "base": "http://127.0.0.1:8768/",
-  "ran_at": "2026-12-19 15:42:16 +08:00",
-  "total": 133,
-  "passed": 133,
+  "suite": "SHIMING 7.6 public site regression",
+  "base": "http://127.0.0.1:8769/",
+  "ran_at": "2026-12-19 20:32:23 +08:00",
+  "total": 152,
+  "passed": 152,
   "failed": 0,
   "results": [
     {
@@ -17,32 +17,17 @@
       "detail": ""
     },
     {
-      "name": "mobile: signals loaded",
+      "name": "mobile: homepage contains 互联网创业者 · AI 商业化",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "mobile: homepage contains 商业信号",
+      "name": "mobile: homepage contains 创造产品，验证需求，让技术转化为商业价值。",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "mobile: homepage contains 产品资产护照",
-      "pass": true,
-      "detail": ""
-    },
-    {
-      "name": "mobile: homepage contains 未来实验室",
-      "pass": true,
-      "detail": ""
-    },
-    {
-      "name": "mobile: homepage contains 如果我们合作，会发生什么？",
-      "pass": true,
-      "detail": ""
-    },
-    {
-      "name": "mobile: homepage contains 猎虫图鉴",
+      "name": "mobile: homepage contains 一个人，一群 AI",
       "pass": true,
       "detail": ""
     },
@@ -52,67 +37,52 @@
       "detail": ""
     },
     {
-      "name": "mobile: matcher has 7 options",
+      "name": "mobile: homepage contains 精选作品",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "mobile: lab band 5 visuals",
+      "name": "mobile: homepage contains 常见问题",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "mobile: matcher enterprise renders",
+      "name": "mobile: homepage single FRIDAY entry",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "mobile: matcher build renders",
+      "name": "mobile: homepage no old V7.5-only modules",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "mobile: matcher invest renders",
+      "name": "mobile: portrait loaded",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "mobile: matcher channel renders",
+      "name": "mobile: homepage images loaded",
+      "pass": true,
+      "detail": "broken=0"
+    },
+    {
+      "name": "mobile: pro dialog opens",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "mobile: matcher cofound renders",
+      "name": "mobile: pro dialog intel center entry",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "mobile: matcher talent renders",
+      "name": "mobile: pro dialog closes",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "mobile: matcher learn renders",
-      "pass": true,
-      "detail": ""
-    },
-    {
-      "name": "mobile: matcher no overflow",
-      "pass": true,
-      "detail": ""
-    },
-    {
-      "name": "mobile: matcher contact prefill",
-      "pass": true,
-      "detail": ""
-    },
-    {
-      "name": "mobile: hunt proof section",
-      "pass": true,
-      "detail": ""
-    },
-    {
-      "name": "mobile: hunt proof step switches",
+      "name": "mobile: faq question opens",
       "pass": true,
       "detail": ""
     },
@@ -132,19 +102,89 @@
       "detail": ""
     },
     {
-      "name": "mobile: faq hot 3 visible",
+      "name": "mobile: design lab closes",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "mobile: faq hot opens question",
+      "name": "mobile: coop matcher has 7 options",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "mobile: mobile body text >= 14px",
+      "name": "mobile: coop matcher enterprise 4-part",
       "pass": true,
-      "detail": "14px"
+      "detail": ""
+    },
+    {
+      "name": "mobile: coop matcher build 4-part",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: coop matcher invest 4-part",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: coop matcher channel 4-part",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: coop matcher cofound 4-part",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: coop matcher talent 4-part",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: coop matcher learn 4-part",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: coop matcher 7 distinct",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: coop matcher no overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: coop matcher contact prefill",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: coop matcher 0 console errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "mobile: hunt proof section (product page)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: hunt proof step switches",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: hunt proof no overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: hunt proof 0 console errors",
+      "pass": true,
+      "detail": "[]"
     },
     {
       "name": "mobile: passport 4 assets",
@@ -277,6 +317,11 @@
       "detail": ""
     },
     {
+      "name": "mobile: friday room footer public spaces",
+      "pass": true,
+      "detail": ""
+    },
+    {
       "name": "mobile: friday room 0 console errors",
       "pass": true,
       "detail": "[]"
@@ -352,32 +397,17 @@
       "detail": ""
     },
     {
-      "name": "desktop: signals loaded",
+      "name": "desktop: homepage contains 互联网创业者 · AI 商业化",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "desktop: homepage contains 商业信号",
+      "name": "desktop: homepage contains 创造产品，验证需求，让技术转化为商业价值。",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "desktop: homepage contains 产品资产护照",
-      "pass": true,
-      "detail": ""
-    },
-    {
-      "name": "desktop: homepage contains 未来实验室",
-      "pass": true,
-      "detail": ""
-    },
-    {
-      "name": "desktop: homepage contains 如果我们合作，会发生什么？",
-      "pass": true,
-      "detail": ""
-    },
-    {
-      "name": "desktop: homepage contains 猎虫图鉴",
+      "name": "desktop: homepage contains 一个人，一群 AI",
       "pass": true,
       "detail": ""
     },
@@ -387,67 +417,52 @@
       "detail": ""
     },
     {
-      "name": "desktop: matcher has 7 options",
+      "name": "desktop: homepage contains 精选作品",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "desktop: lab band 5 visuals",
+      "name": "desktop: homepage contains 常见问题",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "desktop: matcher enterprise renders",
+      "name": "desktop: homepage single FRIDAY entry",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "desktop: matcher build renders",
+      "name": "desktop: homepage no old V7.5-only modules",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "desktop: matcher invest renders",
+      "name": "desktop: portrait loaded",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "desktop: matcher channel renders",
+      "name": "desktop: homepage images loaded",
+      "pass": true,
+      "detail": "broken=0"
+    },
+    {
+      "name": "desktop: pro dialog opens",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "desktop: matcher cofound renders",
+      "name": "desktop: pro dialog intel center entry",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "desktop: matcher talent renders",
+      "name": "desktop: pro dialog closes",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "desktop: matcher learn renders",
-      "pass": true,
-      "detail": ""
-    },
-    {
-      "name": "desktop: matcher no overflow",
-      "pass": true,
-      "detail": ""
-    },
-    {
-      "name": "desktop: matcher contact prefill",
-      "pass": true,
-      "detail": ""
-    },
-    {
-      "name": "desktop: hunt proof section",
-      "pass": true,
-      "detail": ""
-    },
-    {
-      "name": "desktop: hunt proof step switches",
+      "name": "desktop: faq question opens",
       "pass": true,
       "detail": ""
     },
@@ -467,14 +482,89 @@
       "detail": ""
     },
     {
-      "name": "desktop: faq hot 3 visible",
+      "name": "desktop: design lab closes",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "desktop: faq hot opens question",
+      "name": "desktop: coop matcher has 7 options",
       "pass": true,
       "detail": ""
+    },
+    {
+      "name": "desktop: coop matcher enterprise 4-part",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: coop matcher build 4-part",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: coop matcher invest 4-part",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: coop matcher channel 4-part",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: coop matcher cofound 4-part",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: coop matcher talent 4-part",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: coop matcher learn 4-part",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: coop matcher 7 distinct",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: coop matcher no overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: coop matcher contact prefill",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: coop matcher 0 console errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "desktop: hunt proof section (product page)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: hunt proof step switches",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: hunt proof no overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: hunt proof 0 console errors",
+      "pass": true,
+      "detail": "[]"
     },
     {
       "name": "desktop: passport 4 assets",
@@ -603,6 +693,11 @@
     },
     {
       "name": "desktop: friday room no code form",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: friday room footer public spaces",
       "pass": true,
       "detail": ""
     },

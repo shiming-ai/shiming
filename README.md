@@ -338,3 +338,40 @@
 - `python3 scripts/site_evolve.py`：**healthy**，4/4 步通过，`rolled_back=false`；`scripts/check_site.py --no-external`：healthy，8 页、192 个站内链接、密钥扫描 0 命中 / 93 文件。
 - 视觉回归：V7.5 与 V7.4 基准各 44 张（桌面 1440×900 + 手机 390×844，reduced-motion）：30 张逐像素一致；首页 4 张差异 ≤0.0047%（高度、结构完全一致）；10 张内部页整页因有意升级而变高（aiy / dev / friday / friday-invest / lab 双端）。
 - 未接入：FRIDAY PRIVATE 服务端鉴权空间（Cloudflare Worker + D1 未部署）、外部告警通道、GitHub Actions schedule 自动触发；均已标注 `connected=false` / 待接入，不伪造。
+
+## SHIMING 7.6 · 首页恢复版（2026-12-19，恢复 51a0f7a 经典首页）
+
+> 方向：**外面有个人魅力，里面有商业实力。越深入了解，越能发现我的价值。**
+> 首页恢复为 `51a0f7a` 的经典视觉与结构；商业能力不再堆在首页，统一从页脚唯一入口进入 `friday-room.html`。
+
+### 首页（保持 51a0f7a 视觉，仅做认可项调整）
+
+- **视觉 / 结构**：从 `51a0f7a:index.html` 恢复首屏、照片比例、品牌色彩、字体留白、精选作品、AI 变现日报、事业品牌、创业历程、商业能力、创业手记、合作与交流、FAQ；25 张内联 base64 图按内容哈希外提为原样 `assets/inl-*`（逐字节一致），无 `data:image/`。
+- **口号统一**：首页主标题与 FAQ 问句统一为「一个人，一群 AI，正在造一家科技公司。」（不改视觉结构）。
+- **唯一商业入口**：首页仅保留页脚 `a.footer-room` → `friday-room.html`；不新增任何首页模块、投资按钮或商业数据。
+- **AI营弹窗**：`#pro-dialog` 内新增「进入完整情报中心 ↗」→ `aiy.html`。
+- **隐藏实验室**：保留 V7.5 七行业 × 七主题预制模板版（cafe / beauty / food / tech / person / service / store 与 7 个主题变量）；修复 V7.5 入口触发 bug（`d.querySelectorAll('[data-lab-open]')` 作用域错误改为 `document`），`.lab-quiet` 与 `.lab-scout` 均可真实打开。
+- **猎虫彩蛋**：8 只猎虫、自然行为、点击反应、秘密卡片、侦察虫打开实验室、暂停动画等全部保留。
+- **SEO / 分享 / 性能**：补齐 `canonical`、`author`、`og:url`、`og:site_name`、`og:locale`、`twitter:title|description|image`；`og:title/description` 与恢复版一致；非首屏图片使用 `loading="lazy" decoding="async"` 并补真实 `width/height`（保留 3 张首屏关键图 eager）。
+
+### V7.5 功能迁移（不丢功能、不新增首页模块）
+
+- **猎虫四步商机演示** → `friday-room.html#/prod/hunt`（4 步发现 / 判断 / 核验 / 跟进、播放完整演示、模拟商机卡；标注「模拟公开社群讨论 · 演示样本 · 非真实客户」）。
+- **产品诞生八阶段** → `friday-room.html#/roadmap`（8 个 `.pb-step` + 折叠判断）。
+- **七种身份合作匹配** → `friday-room.html#/coop`（7 身份四段式：你可能遇到 4 条 / 我能帮你 3 条 / 真实作品与能力证明 3 个 / 下一步 1 个主按钮 → `#/contact?t=…` 预填 `#cTopic`）。
+- **七行业网站设计体验** → 保留在首页隐藏实验室（`.lab-quiet` / `.lab-scout`）。
+- **其他 V7.5 成果**：AI营情报中心 `aiy.html`、产品护照 `passport.html`、未来实验室 `lab.html`、猎虫图鉴 `bugs.html`、商业信号 `signals.html` 保留；FRIDAY ROOM 页脚新增 `.fmore-sp` 公开空间五链接；`bugs.html` 的「开始匹配」指向 `friday-room.html#/coop`。
+- **数据同步**：`scripts/build_intel_briefs.py` 优先保留编辑条目并同步 `updated_at`（8/8 编辑条目）；`scripts/sync_manifest.py` 版本标签更新为 `V7.6 / 首页恢复版`。
+
+### 自动化测试（已去除对旧首页模块的依赖）
+
+- `tests/test_site_v7.py`：**152/152** 通过（双端：首页 + FRIDAY 匹配 / 猎虫演示 + 护照 / 实验室 / AI营 / 商业信号 / 猎虫图鉴 / FRIDAY 投资）。
+- `tests/test_site_v74.py`：**364/364** 通过（五视口 320 / 375 / 390 / 430 / 1440：恢复版首页 + 隐藏实验室 7×7 + `#/roadmap` / `#/coop` / `#/prod/hunt` 迁移功能 + AI营 / 护照 / 实验室 / FRIDAY 投资）。
+- `tests/test_site_v75.py`：**311/311** 通过（静态数据层 + 五视口首页 + AI营简报与降级 + FRIDAY 合作简报 / 身份匹配 / 猎虫演示 / 产品诞生 / 22 路由 / 投资 / 无测算器与边界）。
+- `scripts/check_site.py`：**HEALTHY**（failures=0 / warnings=0 / local_links=162 / external=8）。
+- 真实交互验收：5 视口首页（弹窗、隐藏实验室、秘密卡片、FAQ、复制、详情、作品展开）、FRIDAY 7 身份全部切换、猎虫演示播放与重置、产品诞生 8 步、7 个公开内部页加载与返回，均无 console 错误、无横向溢出。
+
+### 上线与备份
+
+- 上线前备份现有 V7.5：`v7.5` tag（`e572e52`）bundle/源码包 + 合并前 `f4f764d` main 分支 bundle。
+- V7.6 正式源码 zip / git bundle / sha256 校验文件随交付提供；Homepage design is frozen：未经明确同意不再改动首页设计、结构与视觉风格，后续商业功能只在内部独立页面迭代。

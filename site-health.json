@@ -1,17 +1,17 @@
 {
   "schema": 1,
   "generated_by": "scripts/check_site.py",
-  "generated_at": "2026-12-19 17:46:09 +08:00",
+  "generated_at": "2026-12-19 20:35:42 +08:00",
   "status": "healthy",
-  "duration_ms": 6804,
+  "duration_ms": 3836,
   "failures": [],
   "warnings": [],
   "details": {
     "pages_checked": 8,
-    "local_links_checked": 192,
+    "local_links_checked": 162,
     "broken_local": [],
     "secret_scan": {
-      "files": 92,
+      "files": 97,
       "hits": [],
       "mode": "patterns"
     },

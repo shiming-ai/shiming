@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
-"""SHIMING V7.5 regression (Playwright): 320 / 375 / 390 / 430 / 1440.
+"""SHIMING V7.6 regression (Playwright): 320 / 375 / 390 / 430 / 1440.
 
-Run: BASE=http://localhost:8767/ python3 tests/test_site_v75.py
+Homepage = restored classic design; V7.5 home modules (matcher / hunt demo /
+product birth / 7x7 lab upgrades) audited at their V7.6 homes in FRIDAY ROOM
+and the hidden lab.
+
+Run: BASE=http://localhost:8769/ python3 tests/test_site_v75.py
 Writes test-v75-result.json in repo root.
 """
 from __future__ import annotations
@@ -14,7 +18,7 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
-BASE = os.environ.get("BASE", "http://localhost:8767/").rstrip("/") + "/"
+BASE = os.environ.get("BASE", "http://localhost:8769/").rstrip("/") + "/"
 ROOT = Path(__file__).resolve().parent.parent
 CST = timezone(timedelta(hours=8))
 results: list[dict] = []
@@ -42,7 +46,7 @@ def static_checks() -> None:
     auto = jload("automation-status.json")
     health = jload("site-health.json")
 
-    check("static: manifest site V7.5", manifest.get("site", {}).get("version") == "V7.5")
+    check("static: manifest site V7.6", manifest.get("site", {}).get("version") == "V7.6")
     ap = {x["id"]: x for x in assets["products"]}
     mp = {x["id"]: x for x in manifest["products"]}
     check("static: manifest products match source", all(mp[k]["version"] == ap[k]["version"] and mp[k]["status"] == ap[k]["status"] and mp[k]["updated"] == ap[k]["updated"] for k in ap) and set(mp) == set(ap))
@@ -102,7 +106,7 @@ def main() -> int:
                 permissions=["clipboard-read", "clipboard-write"],
             )
 
-            # ================= homepage (structure must stay stable) =================
+            # ================= homepage (V7.6 restored classic homepage) =================
             p = ctx.new_page()
             reqs: list[dict] = []
             errs: list[str] = []
@@ -115,56 +119,46 @@ def main() -> int:
             check(f"{tag}: home no overflow", not p.evaluate("document.documentElement.scrollWidth>window.innerWidth+1"))
             check(f"{tag}: home only same-origin GET", all(r["method"] == "GET" and r["url"].startswith(BASE.rstrip('/')) for r in reqs), str(reqs[:2]))
             body = p.locator("body").inner_text()
-            check(f"{tag}: hero positioning kept", "AI 产品创造者 · 连续创业者" in body and "从发现真实需求，到开发产品、验证市场，再到商业化" in body)
-            check(f"{tag}: core expression kept", "一个人 + 一群 AI" in body and "聊聊怎么合作" in p.locator("#home").inner_text())
-            # section order unchanged
-            order = ["home", "projects", "product-jobs", "hunt-proof", "product-birth", "passports", "notes", "pro", "ventures", "future-lab-band", "cooperate", "matcher", "career", "contact", "faq"]
+            check(f"{tag}: hero positioning kept", "互联网创业者 · AI 商业化" in body and "创造产品，验证需求，让技术转化为商业价值。" in body)
+            check(f"{tag}: core slogan kept", "一个人，一群 AI" in body and "正在造一家科技公司" in body)
+            # restored section order unchanged
+            order = ["studio-peek", "projects", "notes", "pro", "ventures", "now", "about", "expertise", "journal", "cooperate", "faq"]
             pos = p.evaluate("ids=>ids.map(id=>{const e=document.getElementById(id);return e?Math.round(e.getBoundingClientRect().top+scrollY):-1})", order)
             check(f"{tag}: homepage section order kept", all(x >= 0 for x in pos) and all(pos[i] < pos[i + 1] for i in range(len(pos) - 1)), str(pos[:6]))
-            # portrait & images: scroll step by step to trigger native lazy loading
-            p.evaluate("""(()=>{const vh=window.innerHeight; let y=0; const step=Math.max(240,Math.floor(vh*0.8)); const t=setInterval(()=>{y+=step; window.scrollTo(0,y); if(y>document.documentElement.scrollHeight){clearInterval(t); window.scrollTo(0,0);}},70);})()""")
-            p.wait_for_timeout(3600)
-            p.evaluate("window.scrollTo(0, document.body.scrollHeight)")
-            p.wait_for_timeout(500)
-            p.evaluate("window.scrollTo(0, 0)")
-            p.wait_for_timeout(600)
-            check(f"{tag}: portrait loaded", p.evaluate("(()=>{const i=document.querySelector('.profile img');return !!i&&i.complete&&i.naturalWidth>0})()"))
-            broken = p.evaluate("[...document.images].filter(i=>i.getAttribute('src')&&i.getClientRects().length&&!(i.complete&&i.naturalWidth>0)).length")
+            # V7.5-only home modules must NOT come back to the homepage
+            check(f"{tag}: old home-only modules absent", p.locator("#product-jobs, #hunt-proof, #product-birth, #future-lab-band, [data-svm]").count() == 0)
+            check(f"{tag}: single FRIDAY footer entry", p.locator('a[href="friday-room.html"]').count() == 1 and p.locator("a.footer-room").count() == 1)
+            # portrait & images: open collapsed works then step-scroll (instant) to trigger lazy loading
+            p.locator("details.more-works").evaluate("d=>d.open=true")
+            p.evaluate("""(()=>{const step=Math.max(260,Math.floor(innerHeight*0.7));let y=0;while(y<=document.documentElement.scrollHeight){window.scrollTo({top:y,behavior:'instant'});y+=step;}window.scrollTo({top:0,behavior:'instant'});})()""")
+            p.wait_for_timeout(900)
+            check(f"{tag}: portrait loaded", p.evaluate("(()=>{const i=document.querySelector('.profile img');return !!i&&i.complete&&i.naturalWidth>0})()") or p.evaluate("(()=>{const i=[...document.querySelectorAll('img')].find(x=>/inl-/.test(x.getAttribute('src')||'')&&x.getClientRects().length);return !!i&&i.complete&&i.naturalWidth>0})()"))
+            broken = p.evaluate("[...document.images].filter(i=>i.getAttribute('src')&&i.closest('details:not([open])')===null&&!i.closest('dialog:not([open])')&&i.getClientRects().length&&!(i.complete&&i.naturalWidth>0)).length")
             check(f"{tag}: home all images loaded", broken == 0, f"broken={broken}")
             lazy = p.evaluate("[...document.images].filter(i=>i.loading==='lazy').length")
             check(f"{tag}: offscreen lazy loading present", lazy >= 5, f"lazy={lazy}")
             # bugs preserved: 8 hunters + toggle + secrets still open
             check(f"{tag}: 8 hunt bugs kept", p.locator(".hunt-units .hunt-unit").count() == 8 and p.locator(".hunt-units .hunt-character").count() == 8 and p.locator("#hunt-motion-toggle").count() == 1)
             check(f"{tag}: bug character images set", p.evaluate("[...document.querySelectorAll('.hunt-character')].every(e=>getComputedStyle(e).backgroundImage.indexOf('url(')>=0)"))
-            # product cards & birth & matcher & hunt (same as V7.4)
-            check(f"{tag}: 3 product jobs", p.locator("#product-jobs .pj-card").count() == 3 and p.locator("#product-jobs dt:has-text('为何不用通用 AI')").count() == 3)
-            check(f"{tag}: product birth 8 steps", p.locator("#product-birth .pb-step").count() == 8 and "发现问题" in p.locator("#product-birth").inner_text() and "下一步计划" in p.locator("#product-birth").inner_text())
-            check(f"{tag}: matcher 7 options", p.locator("[data-svm]").count() == 7)
-            titles, probs = set(), set()
-            for k in ["enterprise", "build", "invest", "channel", "cofound", "talent", "learn"]:
-                p.locator(f'[data-svm="{k}"]').click()
-                p.wait_for_timeout(40)
-                titles.add(p.locator("#sv-result h4").inner_text())
-                probs.add(p.locator("#sv-result .ifr-prob li").first.inner_text())
-                ok = (p.locator("#sv-result .ifr-prob li").count() == 4 and p.locator("#sv-result .ifr-gains li").count() == 3 and p.locator("#sv-result .ifr-proof a").count() >= 2)
-                if not ok:
-                    check(f"{tag}: matcher {k} 4-part", False)
-            check(f"{tag}: matcher 7 distinct 4-part", len(titles) == 7 and len(probs) == 7)
-            # hunt demo
-            p.locator('#hunt-proof [data-hps="3"]').click(); p.wait_for_timeout(200)
-            card = p.locator("#hp-result").inner_text()
-            check(f"{tag}: hunt simulated card", p.locator("#hp-result .hp-card").is_visible() and all(x in card for x in ["需求内容", "需求来源", "判断依据", "潜在客户需求", "下一步行动", "模拟商机卡"]) and "非真实客户" in p.locator("#hunt-proof").inner_text())
-            # design lab (existing feature)
-            p.evaluate("document.querySelector('#living-lab').showModal()")
-            p.wait_for_timeout(250)
-            check(f"{tag}: lab 7x7 preset", p.locator("#living-lab [data-ind]").count() == 7 and p.locator("#living-lab button[data-theme]").count() == 7 and "预制模板" in p.locator("#living-lab").inner_text())
+            # AI营 dialog + 「进入完整情报中心」 entry -> aiy.html
+            p.locator("#pro-open").scroll_into_view_if_needed(); p.wait_for_timeout(150)
+            p.locator("#pro-open").click(); p.wait_for_timeout(400)
+            check(f"{tag}: pro dialog opens + intel center link", p.locator("#pro-dialog").evaluate("d=>d.open") and p.locator('#pro-dialog a[href="aiy.html"]').count() == 1 and "进入完整情报中心" in p.locator('#pro-dialog a[href="aiy.html"]').inner_text())
+            p.locator("#pro-close").click(); p.wait_for_timeout(250)
+            check(f"{tag}: pro dialog closes", p.locator("#pro-dialog").evaluate("d=>!d.open"))
+            # FAQ root opens
+            p.locator("#faq .faq-entry").scroll_into_view_if_needed(); p.wait_for_timeout(120)
+            p.locator("#faq .faq-entry").click(); p.wait_for_timeout(200)
+            check(f"{tag}: faq root opens", p.locator("#faq details.faq-root").evaluate("d=>d.open") and p.locator("#faq details.faq-question").count() >= 5)
+            # design lab (existing hidden feature, V7.5 7x7 upgrade kept)
+            p.locator(".lab-quiet").scroll_into_view_if_needed(); p.wait_for_timeout(150)
+            p.locator(".lab-quiet").click(); p.wait_for_timeout(450)
+            check(f"{tag}: lab 7x7 preset", p.locator("#living-lab").evaluate("d=>d.open") and p.locator("#living-lab [data-ind]").count() == 7 and p.locator("#living-lab button[data-theme]").count() == 7 and "预制模板" in p.locator("#living-lab").inner_text())
             if mobile:
                 st = p.locator("#living-lab .ll-stage").bounding_box(); ct = p.locator("#living-lab .ll-controls").bounding_box()
                 check(f"{tag}: lab preview before controls", st is not None and ct is not None and st["y"] < ct["y"])
             p.locator("#ll-close").click(); p.wait_for_timeout(120)
             check(f"{tag}: lab closes", p.locator("#living-lab").evaluate("d=>!d.open"))
-            # FAQ quick: first is open by default after v73-js? assert faq intact and first fold exists
-            check(f"{tag}: faq present", p.locator("#faq details").count() >= 5)
             # perf: DOMContentLoaded & doc size
             perf = p.evaluate("(()=>{const n=performance.getEntriesByType('navigation')[0];return {dcl:n?Math.round(n.domContentLoadedEventEnd):0,html:document.documentElement.outerHTML.length}})()")
             check(f"{tag}: home DCL < 6000 + slim html", perf["dcl"] < 6000 and perf["html"] < 700_000, str(perf))
@@ -268,12 +262,51 @@ def main() -> int:
             check(f"{tag}: coop brief copy feedback", "已复制" in st or "复制失败" in st, st)
             p.click("#cbReset"); p.wait_for_timeout(120)
             check(f"{tag}: coop brief reset", p.input_value("#cbOut") == "" and p.input_value("#cbMsg") == "" and p.locator("#coopBrief .chip.on").count() == 0 and "已清空" in p.inner_text("#cbStatus"))
+            # identity matcher (migrated from homepage in V7.6)
+            check(f"{tag}: coop matcher 7 options", p.locator("#view [data-svm]").count() == 7)
+            titles, probs = set(), set()
+            for k in ["enterprise", "build", "invest", "channel", "cofound", "talent", "learn"]:
+                p.locator(f'#view [data-svm="{k}"]').click(); p.wait_for_timeout(80)
+                titles.add(p.locator("#sv-result h4").inner_text())
+                probs.add(p.locator("#sv-result .ifr-prob li").first.inner_text())
+                check(f"{tag}: coop matcher {k} 4-part", p.locator("#sv-result .ifr-main").inner_text().strip() != "" and p.locator("#sv-result .ifr-prob li").count() == 4 and p.locator("#sv-result .ifr-gains li").count() == 3 and p.locator("#sv-result .ifr-proof a").count() >= 2 and p.locator("#sv-result .ifr-acts a.primary").count() == 1)
+            check(f"{tag}: coop matcher 7 distinct", len(titles) == 7 and len(probs) == 7)
+            p.locator('#view [data-svm="learn"]').click(); p.wait_for_timeout(80)
+            check(f"{tag}: coop matcher learn specific", "速成课" in p.locator("#sv-result").inner_text() and "陪跑" in p.locator("#sv-result").inner_text())
+            p.locator("#sv-result .ifr-acts a.primary").click(); p.wait_for_timeout(500)
+            check(f"{tag}: coop matcher contact prefill", "AI 实战咨询与陪跑" in p.locator("#cTopic").input_value())
             # empty state (fresh page: browsers may restore form values on reload of the same URL)
             p2 = ctx.new_page()
             p2.goto(BASE + "friday-room.html#/coop", wait_until="domcontentloaded"); p2.wait_for_timeout(650)
             p2.click("#cbGen"); p2.wait_for_timeout(100)
             check(f"{tag}: coop brief empty guarded", p2.input_value("#cbOut") == "" and "选 1 个方向或写一句想法" in p2.inner_text("#cbStatus"))
             p2.close(); p.close()
+
+            # ================= FRIDAY hunt demo + product birth (migrated from homepage) =================
+            p = ctx.new_page(); errs = []
+            p.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
+            p.on("pageerror", lambda e: errs.append("ERR " + str(e)))
+            p.goto(BASE + "friday-room.html#/prod/hunt", wait_until="domcontentloaded"); p.wait_for_timeout(800)
+            check(f"{tag}: hunt demo on product page", p.locator("#hunt-proof [data-hps]").count() == 4 and "非真实客户" in p.locator("#hunt-proof").inner_text() and "模拟" in p.locator("#hunt-proof").inner_text())
+            p.locator('#hunt-proof [data-hps="2"]').click(); p.wait_for_timeout(180)
+            check(f"{tag}: hunt step 3", "核验" in p.locator("#hp-out").inner_text() and "可跟进" in p.locator("#hp-out").inner_text() and p.locator("#hp-result").is_hidden())
+            p.locator('#hunt-proof [data-hps="3"]').click(); p.wait_for_timeout(260)
+            card = p.locator("#hp-result").inner_text()
+            check(f"{tag}: hunt opp card", p.locator("#hp-result .hp-card").is_visible() and all(x in card for x in ["需求内容", "需求来源", "判断依据", "潜在客户需求", "下一步行动", "模拟商机卡"]))
+            p.locator('#hunt-proof [data-hps="0"]').click(); p.wait_for_timeout(120)
+            check(f"{tag}: hunt back hides card", p.locator("#hp-result").is_hidden())
+            p.locator("#hp-play").click(); p.wait_for_timeout(1300)
+            playing = p.locator("#hunt-proof [data-hps][aria-pressed='true']").get_attribute("data-hps")
+            check(f"{tag}: hunt play auto advances", playing in ("1", "2", "3"))
+            p.wait_for_timeout(3100)
+            check(f"{tag}: hunt play ends with card", p.locator("#hp-result .hp-card").is_visible() and not p.locator("#hp-play").is_disabled())
+            check(f"{tag}: hunt demo no overflow", not p.evaluate("document.documentElement.scrollWidth>window.innerWidth+1"))
+            p.goto(BASE + "friday-room.html#/roadmap", wait_until="domcontentloaded"); p.wait_for_timeout(700)
+            check(f"{tag}: product birth 8 steps (roadmap)", p.locator("#view .pb-step").count() == 8 and "发现问题" in p.locator("#view").inner_text() and "下一步计划" in p.locator("#view").inner_text())
+            p.locator("#view details.pb-more summary").click(); p.wait_for_timeout(150)
+            check(f"{tag}: product birth fold opens", p.locator("#view details.pb-more").evaluate("d=>d.open"))
+            check(f"{tag}: migrated demos 0 errors/no overflow", len(errs) == 0 and not p.evaluate("document.documentElement.scrollWidth>window.innerWidth+1"), str(errs[:2]))
+            p.close()
 
             # ================= FRIDAY invest full =================
             p = ctx.new_page(); reqs = []; errs = []
@@ -345,7 +378,7 @@ def main() -> int:
 
     passed = sum(1 for r in results if r["pass"])
     out = {
-        "suite": "SHIMING V7.5 regression (320/375/390/430/1440)",
+        "suite": "SHIMING V7.6 regression (320/375/390/430/1440)",
         "base": BASE,
         "ran_at": datetime.now(CST).strftime("%Y-%m-%d %H:%M:%S +08:00"),
         "total": len(results),

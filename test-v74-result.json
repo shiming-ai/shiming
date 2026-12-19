@@ -1,9 +1,9 @@
 {
-  "suite": "SHIMING V7.4 preview regression (320/375/390/430/1440)",
-  "base": "http://127.0.0.1:8768/",
-  "ran_at": "2026-12-19 15:41:36 +08:00",
-  "total": 339,
-  "passed": 339,
+  "suite": "SHIMING V7.6 preview regression (320/375/390/430/1440)",
+  "base": "http://127.0.0.1:8769/",
+  "ran_at": "2026-12-19 20:31:21 +08:00",
+  "total": 364,
+  "passed": 364,
   "failed": 0,
   "results": [
     {
@@ -22,7 +22,32 @@
       "detail": ""
     },
     {
-      "name": "320: portrait loaded",
+      "name": "320: core slogan unified",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: share title/meta",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: canonical + social meta",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: single FRIDAY footer entry",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: no old V7.5-only home modules",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: projects work cards",
       "pass": true,
       "detail": ""
     },
@@ -32,17 +57,92 @@
       "detail": "broken=0"
     },
     {
-      "name": "320: share title/meta",
+      "name": "320: lazy images present",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "320: 3 product jobs",
+      "name": "320: lab 7 industries + 7 themes",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "320: product birth 8 steps",
+      "name": "320: lab marked preset",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: lab preview before controls",
+      "pass": true,
+      "detail": "stage=271.921875 ctl=750.8125"
+    },
+    {
+      "name": "320: lab cafe template",
+      "pass": true,
+      "detail": "tpl t-cafe"
+    },
+    {
+      "name": "320: lab beauty template",
+      "pass": true,
+      "detail": "tpl t-beauty"
+    },
+    {
+      "name": "320: lab food template",
+      "pass": true,
+      "detail": "tpl t-food"
+    },
+    {
+      "name": "320: lab tech template",
+      "pass": true,
+      "detail": "tpl t-tech"
+    },
+    {
+      "name": "320: lab person template",
+      "pass": true,
+      "detail": "tpl t-person"
+    },
+    {
+      "name": "320: lab service template",
+      "pass": true,
+      "detail": "tpl t-service"
+    },
+    {
+      "name": "320: lab store template",
+      "pass": true,
+      "detail": "tpl t-store"
+    },
+    {
+      "name": "320: lab 7 distinct templates",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: lab brand input",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: lab theme switch",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: lab overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: lab closes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: home load reasonable",
+      "pass": true,
+      "detail": "{'dcl': 76, 'res': 27, 'bytes': 1160422}"
+    },
+    {
+      "name": "320: product birth 8 steps (roadmap)",
       "pass": true,
       "detail": ""
     },
@@ -52,7 +152,7 @@
       "detail": ""
     },
     {
-      "name": "320: matcher 7 options",
+      "name": "320: matcher 7 options (coop)",
       "pass": true,
       "detail": ""
     },
@@ -142,84 +242,9 @@
       "detail": ""
     },
     {
-      "name": "320: lab 7 industries + 7 themes",
+      "name": "320: home+room 0 console errors",
       "pass": true,
-      "detail": ""
-    },
-    {
-      "name": "320: lab marked preset",
-      "pass": true,
-      "detail": ""
-    },
-    {
-      "name": "320: lab preview before controls",
-      "pass": true,
-      "detail": "stage=271.921875 ctl=750.8125"
-    },
-    {
-      "name": "320: lab cafe template",
-      "pass": true,
-      "detail": "tpl t-cafe"
-    },
-    {
-      "name": "320: lab beauty template",
-      "pass": true,
-      "detail": "tpl t-beauty"
-    },
-    {
-      "name": "320: lab food template",
-      "pass": true,
-      "detail": "tpl t-food"
-    },
-    {
-      "name": "320: lab tech template",
-      "pass": true,
-      "detail": "tpl t-tech"
-    },
-    {
-      "name": "320: lab person template",
-      "pass": true,
-      "detail": "tpl t-person"
-    },
-    {
-      "name": "320: lab service template",
-      "pass": true,
-      "detail": "tpl t-service"
-    },
-    {
-      "name": "320: lab store template",
-      "pass": true,
-      "detail": "tpl t-store"
-    },
-    {
-      "name": "320: lab 7 distinct templates",
-      "pass": true,
-      "detail": ""
-    },
-    {
-      "name": "320: lab brand input",
-      "pass": true,
-      "detail": ""
-    },
-    {
-      "name": "320: lab theme switch",
-      "pass": true,
-      "detail": ""
-    },
-    {
-      "name": "320: lab overflow",
-      "pass": true,
-      "detail": ""
-    },
-    {
-      "name": "320: lab closes",
-      "pass": true,
-      "detail": ""
-    },
-    {
-      "name": "320: home load reasonable",
-      "pass": true,
-      "detail": "{'dcl': 104, 'res': 33, 'bytes': 1586512}"
+      "detail": "[]"
     },
     {
       "name": "320: aiy 0 errors",
@@ -362,7 +387,32 @@
       "detail": ""
     },
     {
-      "name": "375: portrait loaded",
+      "name": "375: core slogan unified",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: share title/meta",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: canonical + social meta",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: single FRIDAY footer entry",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: no old V7.5-only home modules",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: projects work cards",
       "pass": true,
       "detail": ""
     },
@@ -372,17 +422,92 @@
       "detail": "broken=0"
     },
     {
-      "name": "375: share title/meta",
+      "name": "375: lazy images present",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "375: 3 product jobs",
+      "name": "375: lab 7 industries + 7 themes",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "375: product birth 8 steps",
+      "name": "375: lab marked preset",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: lab preview before controls",
+      "pass": true,
+      "detail": "stage=252.34375 ctl=678.4375"
+    },
+    {
+      "name": "375: lab cafe template",
+      "pass": true,
+      "detail": "tpl t-cafe"
+    },
+    {
+      "name": "375: lab beauty template",
+      "pass": true,
+      "detail": "tpl t-beauty"
+    },
+    {
+      "name": "375: lab food template",
+      "pass": true,
+      "detail": "tpl t-food"
+    },
+    {
+      "name": "375: lab tech template",
+      "pass": true,
+      "detail": "tpl t-tech"
+    },
+    {
+      "name": "375: lab person template",
+      "pass": true,
+      "detail": "tpl t-person"
+    },
+    {
+      "name": "375: lab service template",
+      "pass": true,
+      "detail": "tpl t-service"
+    },
+    {
+      "name": "375: lab store template",
+      "pass": true,
+      "detail": "tpl t-store"
+    },
+    {
+      "name": "375: lab 7 distinct templates",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: lab brand input",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: lab theme switch",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: lab overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: lab closes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: home load reasonable",
+      "pass": true,
+      "detail": "{'dcl': 94, 'res': 27, 'bytes': 1160422}"
+    },
+    {
+      "name": "375: product birth 8 steps (roadmap)",
       "pass": true,
       "detail": ""
     },
@@ -392,7 +517,7 @@
       "detail": ""
     },
     {
-      "name": "375: matcher 7 options",
+      "name": "375: matcher 7 options (coop)",
       "pass": true,
       "detail": ""
     },
@@ -482,84 +607,9 @@
       "detail": ""
     },
     {
-      "name": "375: lab 7 industries + 7 themes",
+      "name": "375: home+room 0 console errors",
       "pass": true,
-      "detail": ""
-    },
-    {
-      "name": "375: lab marked preset",
-      "pass": true,
-      "detail": ""
-    },
-    {
-      "name": "375: lab preview before controls",
-      "pass": true,
-      "detail": "stage=252.34375 ctl=678.4375"
-    },
-    {
-      "name": "375: lab cafe template",
-      "pass": true,
-      "detail": "tpl t-cafe"
-    },
-    {
-      "name": "375: lab beauty template",
-      "pass": true,
-      "detail": "tpl t-beauty"
-    },
-    {
-      "name": "375: lab food template",
-      "pass": true,
-      "detail": "tpl t-food"
-    },
-    {
-      "name": "375: lab tech template",
-      "pass": true,
-      "detail": "tpl t-tech"
-    },
-    {
-      "name": "375: lab person template",
-      "pass": true,
-      "detail": "tpl t-person"
-    },
-    {
-      "name": "375: lab service template",
-      "pass": true,
-      "detail": "tpl t-service"
-    },
-    {
-      "name": "375: lab store template",
-      "pass": true,
-      "detail": "tpl t-store"
-    },
-    {
-      "name": "375: lab 7 distinct templates",
-      "pass": true,
-      "detail": ""
-    },
-    {
-      "name": "375: lab brand input",
-      "pass": true,
-      "detail": ""
-    },
-    {
-      "name": "375: lab theme switch",
-      "pass": true,
-      "detail": ""
-    },
-    {
-      "name": "375: lab overflow",
-      "pass": true,
-      "detail": ""
-    },
-    {
-      "name": "375: lab closes",
-      "pass": true,
-      "detail": ""
-    },
-    {
-      "name": "375: home load reasonable",
-      "pass": true,
-      "detail": "{'dcl': 67, 'res': 33, 'bytes': 1586512}"
+      "detail": "[]"
     },
     {
       "name": "375: aiy 0 errors",
@@ -702,7 +752,32 @@
       "detail": ""
     },
     {
-      "name": "390: portrait loaded",
+      "name": "390: core slogan unified",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: share title/meta",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: canonical + social meta",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: single FRIDAY footer entry",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: no old V7.5-only home modules",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: projects work cards",
       "pass": true,
       "detail": ""
     },
@@ -712,17 +787,92 @@
       "detail": "broken=0"
     },
     {
-      "name": "390: share title/meta",
+      "name": "390: lazy images present",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "390: 3 product jobs",
+      "name": "390: lab 7 industries + 7 themes",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "390: product birth 8 steps",
+      "name": "390: lab marked preset",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: lab preview before controls",
+      "pass": true,
+      "detail": "stage=257.640625 ctl=683.734375"
+    },
+    {
+      "name": "390: lab cafe template",
+      "pass": true,
+      "detail": "tpl t-cafe"
+    },
+    {
+      "name": "390: lab beauty template",
+      "pass": true,
+      "detail": "tpl t-beauty"
+    },
+    {
+      "name": "390: lab food template",
+      "pass": true,
+      "detail": "tpl t-food"
+    },
+    {
+      "name": "390: lab tech template",
+      "pass": true,
+      "detail": "tpl t-tech"
+    },
+    {
+      "name": "390: lab person template",
+      "pass": true,
+      "detail": "tpl t-person"
+    },
+    {
+      "name": "390: lab service template",
+      "pass": true,
+      "detail": "tpl t-service"
+    },
+    {
+      "name": "390: lab store template",
+      "pass": true,
+      "detail": "tpl t-store"
+    },
+    {
+      "name": "390: lab 7 distinct templates",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: lab brand input",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: lab theme switch",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: lab overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: lab closes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: home load reasonable",
+      "pass": true,
+      "detail": "{'dcl': 80, 'res': 27, 'bytes': 1160422}"
+    },
+    {
+      "name": "390: product birth 8 steps (roadmap)",
       "pass": true,
       "detail": ""
     },
@@ -732,7 +882,7 @@
       "detail": ""
     },
     {
-      "name": "390: matcher 7 options",
+      "name": "390: matcher 7 options (coop)",
       "pass": true,
       "detail": ""
     },
@@ -822,84 +972,9 @@
       "detail": ""
     },
     {
-      "name": "390: lab 7 industries + 7 themes",
+      "name": "390: home+room 0 console errors",
       "pass": true,
-      "detail": ""
-    },
-    {
-      "name": "390: lab marked preset",
-      "pass": true,
-      "detail": ""
-    },
-    {
-      "name": "390: lab preview before controls",
-      "pass": true,
-      "detail": "stage=257.640625 ctl=683.734375"
-    },
-    {
-      "name": "390: lab cafe template",
-      "pass": true,
-      "detail": "tpl t-cafe"
-    },
-    {
-      "name": "390: lab beauty template",
-      "pass": true,
-      "detail": "tpl t-beauty"
-    },
-    {
-      "name": "390: lab food template",
-      "pass": true,
-      "detail": "tpl t-food"
-    },
-    {
-      "name": "390: lab tech template",
-      "pass": true,
-      "detail": "tpl t-tech"
-    },
-    {
-      "name": "390: lab person template",
-      "pass": true,
-      "detail": "tpl t-person"
-    },
-    {
-      "name": "390: lab service template",
-      "pass": true,
-      "detail": "tpl t-service"
-    },
-    {
-      "name": "390: lab store template",
-      "pass": true,
-      "detail": "tpl t-store"
-    },
-    {
-      "name": "390: lab 7 distinct templates",
-      "pass": true,
-      "detail": ""
-    },
-    {
-      "name": "390: lab brand input",
-      "pass": true,
-      "detail": ""
-    },
-    {
-      "name": "390: lab theme switch",
-      "pass": true,
-      "detail": ""
-    },
-    {
-      "name": "390: lab overflow",
-      "pass": true,
-      "detail": ""
-    },
-    {
-      "name": "390: lab closes",
-      "pass": true,
-      "detail": ""
-    },
-    {
-      "name": "390: home load reasonable",
-      "pass": true,
-      "detail": "{'dcl': 66, 'res': 33, 'bytes': 1586512}"
+      "detail": "[]"
     },
     {
       "name": "390: aiy 0 errors",
@@ -1042,7 +1117,32 @@
       "detail": ""
     },
     {
-      "name": "430: portrait loaded",
+      "name": "430: core slogan unified",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: share title/meta",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: canonical + social meta",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: single FRIDAY footer entry",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: no old V7.5-only home modules",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: projects work cards",
       "pass": true,
       "detail": ""
     },
@@ -1052,17 +1152,92 @@
       "detail": "broken=0"
     },
     {
-      "name": "430: share title/meta",
+      "name": "430: lazy images present",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "430: 3 product jobs",
+      "name": "430: lab 7 industries + 7 themes",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "430: product birth 8 steps",
+      "name": "430: lab marked preset",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: lab preview before controls",
+      "pass": true,
+      "detail": "stage=260.28125 ctl=670.375"
+    },
+    {
+      "name": "430: lab cafe template",
+      "pass": true,
+      "detail": "tpl t-cafe"
+    },
+    {
+      "name": "430: lab beauty template",
+      "pass": true,
+      "detail": "tpl t-beauty"
+    },
+    {
+      "name": "430: lab food template",
+      "pass": true,
+      "detail": "tpl t-food"
+    },
+    {
+      "name": "430: lab tech template",
+      "pass": true,
+      "detail": "tpl t-tech"
+    },
+    {
+      "name": "430: lab person template",
+      "pass": true,
+      "detail": "tpl t-person"
+    },
+    {
+      "name": "430: lab service template",
+      "pass": true,
+      "detail": "tpl t-service"
+    },
+    {
+      "name": "430: lab store template",
+      "pass": true,
+      "detail": "tpl t-store"
+    },
+    {
+      "name": "430: lab 7 distinct templates",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: lab brand input",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: lab theme switch",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: lab overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: lab closes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: home load reasonable",
+      "pass": true,
+      "detail": "{'dcl': 84, 'res': 27, 'bytes': 1160422}"
+    },
+    {
+      "name": "430: product birth 8 steps (roadmap)",
       "pass": true,
       "detail": ""
     },
@@ -1072,7 +1247,7 @@
       "detail": ""
     },
     {
-      "name": "430: matcher 7 options",
+      "name": "430: matcher 7 options (coop)",
       "pass": true,
       "detail": ""
     },
@@ -1162,84 +1337,9 @@
       "detail": ""
     },
     {
-      "name": "430: lab 7 industries + 7 themes",
+      "name": "430: home+room 0 console errors",
       "pass": true,
-      "detail": ""
-    },
-    {
-      "name": "430: lab marked preset",
-      "pass": true,
-      "detail": ""
-    },
-    {
-      "name": "430: lab preview before controls",
-      "pass": true,
-      "detail": "stage=260.28125 ctl=670.375"
-    },
-    {
-      "name": "430: lab cafe template",
-      "pass": true,
-      "detail": "tpl t-cafe"
-    },
-    {
-      "name": "430: lab beauty template",
-      "pass": true,
-      "detail": "tpl t-beauty"
-    },
-    {
-      "name": "430: lab food template",
-      "pass": true,
-      "detail": "tpl t-food"
-    },
-    {
-      "name": "430: lab tech template",
-      "pass": true,
-      "detail": "tpl t-tech"
-    },
-    {
-      "name": "430: lab person template",
-      "pass": true,
-      "detail": "tpl t-person"
-    },
-    {
-      "name": "430: lab service template",
-      "pass": true,
-      "detail": "tpl t-service"
-    },
-    {
-      "name": "430: lab store template",
-      "pass": true,
-      "detail": "tpl t-store"
-    },
-    {
-      "name": "430: lab 7 distinct templates",
-      "pass": true,
-      "detail": ""
-    },
-    {
-      "name": "430: lab brand input",
-      "pass": true,
-      "detail": ""
-    },
-    {
-      "name": "430: lab theme switch",
-      "pass": true,
-      "detail": ""
-    },
-    {
-      "name": "430: lab overflow",
-      "pass": true,
-      "detail": ""
-    },
-    {
-      "name": "430: lab closes",
-      "pass": true,
-      "detail": ""
-    },
-    {
-      "name": "430: home load reasonable",
-      "pass": true,
-      "detail": "{'dcl': 68, 'res': 33, 'bytes': 1586512}"
+      "detail": "[]"
     },
     {
       "name": "430: aiy 0 errors",
@@ -1382,7 +1482,32 @@
       "detail": ""
     },
     {
-      "name": "desktop: portrait loaded",
+      "name": "desktop: core slogan unified",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: share title/meta",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: canonical + social meta",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: single FRIDAY footer entry",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: no old V7.5-only home modules",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: projects work cards",
       "pass": true,
       "detail": ""
     },
@@ -1392,17 +1517,87 @@
       "detail": "broken=0"
     },
     {
-      "name": "desktop: share title/meta",
+      "name": "desktop: lazy images present",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "desktop: 3 product jobs",
+      "name": "desktop: lab 7 industries + 7 themes",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "desktop: product birth 8 steps",
+      "name": "desktop: lab marked preset",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: lab cafe template",
+      "pass": true,
+      "detail": "tpl t-cafe"
+    },
+    {
+      "name": "desktop: lab beauty template",
+      "pass": true,
+      "detail": "tpl t-beauty"
+    },
+    {
+      "name": "desktop: lab food template",
+      "pass": true,
+      "detail": "tpl t-food"
+    },
+    {
+      "name": "desktop: lab tech template",
+      "pass": true,
+      "detail": "tpl t-tech"
+    },
+    {
+      "name": "desktop: lab person template",
+      "pass": true,
+      "detail": "tpl t-person"
+    },
+    {
+      "name": "desktop: lab service template",
+      "pass": true,
+      "detail": "tpl t-service"
+    },
+    {
+      "name": "desktop: lab store template",
+      "pass": true,
+      "detail": "tpl t-store"
+    },
+    {
+      "name": "desktop: lab 7 distinct templates",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: lab brand input",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: lab theme switch",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: lab overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: lab closes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: home load reasonable",
+      "pass": true,
+      "detail": "{'dcl': 68, 'res': 27, 'bytes': 1160422}"
+    },
+    {
+      "name": "desktop: product birth 8 steps (roadmap)",
       "pass": true,
       "detail": ""
     },
@@ -1412,7 +1607,7 @@
       "detail": ""
     },
     {
-      "name": "desktop: matcher 7 options",
+      "name": "desktop: matcher 7 options (coop)",
       "pass": true,
       "detail": ""
     },
@@ -1502,79 +1697,9 @@
       "detail": ""
     },
     {
-      "name": "desktop: lab 7 industries + 7 themes",
+      "name": "desktop: home+room 0 console errors",
       "pass": true,
-      "detail": ""
-    },
-    {
-      "name": "desktop: lab marked preset",
-      "pass": true,
-      "detail": ""
-    },
-    {
-      "name": "desktop: lab cafe template",
-      "pass": true,
-      "detail": "tpl t-cafe"
-    },
-    {
-      "name": "desktop: lab beauty template",
-      "pass": true,
-      "detail": "tpl t-beauty"
-    },
-    {
-      "name": "desktop: lab food template",
-      "pass": true,
-      "detail": "tpl t-food"
-    },
-    {
-      "name": "desktop: lab tech template",
-      "pass": true,
-      "detail": "tpl t-tech"
-    },
-    {
-      "name": "desktop: lab person template",
-      "pass": true,
-      "detail": "tpl t-person"
-    },
-    {
-      "name": "desktop: lab service template",
-      "pass": true,
-      "detail": "tpl t-service"
-    },
-    {
-      "name": "desktop: lab store template",
-      "pass": true,
-      "detail": "tpl t-store"
-    },
-    {
-      "name": "desktop: lab 7 distinct templates",
-      "pass": true,
-      "detail": ""
-    },
-    {
-      "name": "desktop: lab brand input",
-      "pass": true,
-      "detail": ""
-    },
-    {
-      "name": "desktop: lab theme switch",
-      "pass": true,
-      "detail": ""
-    },
-    {
-      "name": "desktop: lab overflow",
-      "pass": true,
-      "detail": ""
-    },
-    {
-      "name": "desktop: lab closes",
-      "pass": true,
-      "detail": ""
-    },
-    {
-      "name": "desktop: home load reasonable",
-      "pass": true,
-      "detail": "{'dcl': 98, 'res': 33, 'bytes': 1586512}"
+      "detail": "[]"
     },
     {
       "name": "desktop: aiy 0 errors",

@@ -130,8 +130,8 @@ def main() -> int:
         "site": {
             "name": "SHIMING",
             "owner": "时铭",
-            "version": "V7.5",
-            "release": "内核进化版",
+            "version": "V7.6",
+            "release": "首页恢复版",
             "stage": "preview",
             "public_site": "https://shiming-ai.github.io/shiming/",
         },

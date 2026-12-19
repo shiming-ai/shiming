@@ -1313,6 +1313,120 @@ textarea.input{min-height:78px;resize:vertical}
 .cbbrief .note{font-size:11.5px;color:#87948c;line-height:1.65;margin:8px 0 0}
 @media(max-width:640px){.cbbrief{padding:14px}.cbbrief .chip{font-size:12px;padding:6px 10px}}
 </style>
+<style id="v76-demos">
+/* ================= V7.6 · 首页迁移功能样式（私人会客厅 / 产品详情） ================= */
+.demo-block .shead h2{font-size:20px;letter-spacing:-.01em;margin:0}
+.hp-grid{display:grid;gap:14px}
+.hp-demo{border:1px solid var(--line);border-radius:18px;background:linear-gradient(160deg,#101713,#0a0e0c 70%);padding:15px 14px;min-width:0}
+.hp-demo-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.hp-demo-head b{font-size:14px;font-weight:650;letter-spacing:-.01em}
+.hp-tag{font-size:10px;letter-spacing:.04em;color:#ffd49b;border:1px solid #5c4526;border-radius:999px;padding:2px 8px}
+.hp-req{margin:10px 0;padding:10px 12px;border-left:2px solid var(--lime);background:#0c1210;border-radius:0 10px 10px 0;font-size:13.5px;line-height:1.7;color:#dfe6e1}
+.hp-req-k{display:block;font-size:10.5px;letter-spacing:.06em;color:var(--lime);font-weight:650;margin-bottom:4px}
+.hp-req p{margin:0;font-size:13.5px;line-height:1.7;color:#dfe6e1}
+.hp-run{display:flex;align-items:center;gap:10px;margin:10px 0}
+.hp-play{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:8px 13px;border-radius:999px;border:1px solid var(--lime);background:var(--lime);color:#0d1207;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.hp-play i{font-style:normal;font-size:10px}
+.hp-play[disabled]{opacity:.65;cursor:default}
+.hp-progress{flex:1;height:4px;border-radius:99px;background:#1b241d;overflow:hidden}
+.hp-progress i{display:block;height:100%;width:25%;background:linear-gradient(90deg,#7fa62a,var(--lime));border-radius:99px;transition:width .45s ease}
+.hp-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0}
+.hp-steps button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;font:inherit;font-size:11px;min-height:58px;padding:7px 8px;border:1px solid var(--line2);border-radius:11px;background:#0a0f0d;color:var(--muted);cursor:pointer;text-align:left;transition:border-color .18s,background .18s}
+.hp-steps button em{font-style:normal;font-size:9.5px;letter-spacing:.08em;color:#8d988f}
+.hp-steps button b{font-size:12.5px;font-weight:650;color:#dfe5e0}
+.hp-steps button small{font-size:10px;color:#8d988f}
+.hp-steps button[aria-pressed="true"]{border-color:var(--lime);background:rgba(197,249,74,.1)}
+.hp-steps button[aria-pressed="true"] b,.hp-steps button[aria-pressed="true"] em{color:var(--lime)}
+.hp-steps button[aria-pressed="true"] small{color:#c7d2c8}
+.hp-out{border-top:1px dashed var(--line);padding-top:11px;min-height:118px}
+.hp-out .hp-bug{font-size:10.5px;letter-spacing:.06em;color:var(--lime);font-weight:700}
+.hp-out h4{margin:4px 0 5px;font-size:15px;font-weight:650;line-height:1.4}
+.hp-out p{margin:0;font-size:13.5px;line-height:1.72;color:#c8d0cc}
+.hp-out .hp-res{display:block;margin-top:8px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#0a0f0d;font-size:12.5px;line-height:1.65;color:#e3e9e5}
+.hp-out .hp-res b{color:var(--lime);font-weight:650}
+.hp-result{margin-top:12px}
+.hp-result[hidden]{display:none}
+.hp-card{border:1px solid rgba(197,249,74,.42);border-radius:15px;background:linear-gradient(165deg,#121a12,#0a0f0c 70%);padding:13px}
+.hp-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:7px}
+.hp-card-top span{font-size:10px;letter-spacing:.08em;color:var(--lime);font-weight:700}
+.hp-card-top em{font-style:normal;font-size:10px;color:#ffd49b;border:1px solid #5c4526;border-radius:999px;padding:2px 7px}
+.hp-card h5{margin:0 0 9px;font-size:15.5px;font-weight:700;letter-spacing:-.01em;color:#f2f6f2}
+.hp-card-grid{display:grid;gap:7px}
+.hp-card-grid>div{border:1px solid var(--line);border-radius:10px;background:#0a0e0c;padding:8px 10px}
+.hp-card-grid b{display:block;font-size:10px;letter-spacing:.06em;color:var(--lime);font-weight:650;margin-bottom:2px}
+.hp-card-grid span{display:block;font-size:12.5px;line-height:1.65;color:#d3dad4}
+.hp-card-note{margin:9px 0 0;font-size:11px;line-height:1.6;color:#929d95}
+.hp-note{margin:10px 0 0;font-size:11.5px;line-height:1.65;color:#8e978f}
+.hp-facts{display:grid;gap:9px;margin-top:12px}
+.hp-facts>div{border:1px solid var(--line);border-radius:14px;background:#0c1110;padding:11px 13px}
+.hp-facts b{display:block;font-size:12.5px;color:var(--lime);font-weight:650;margin-bottom:2px}
+.hp-facts span{display:block;font-size:13px;line-height:1.7;color:#c8d0cc}
+.pb-lead{margin:0 0 14px;max-width:760px;font-size:14px;line-height:1.8;color:#c4ccc7}
+.pb-track{display:grid;gap:8px}
+.pb-step{position:relative;border:1px solid var(--line);border-radius:14px;background:linear-gradient(165deg,#101514,#0b0f0d);padding:12px 13px 12px 46px;min-width:0}
+.pb-step .pb-n{position:absolute;left:13px;top:12px;font-size:11px;font-weight:700;color:var(--lime);letter-spacing:.03em}
+.pb-step b{display:block;font-size:14.5px;font-weight:680;color:#f0f4f0;margin-bottom:3px;letter-spacing:-.01em}
+.pb-step p{margin:0;font-size:13px;line-height:1.7;color:#bec7c0}
+.pb-more{margin-top:12px;border:1px solid var(--line);border-radius:14px;background:#0b0f0e;overflow:hidden}
+.pb-more>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 14px;cursor:pointer;font-size:13px;font-weight:650;color:#e8eee9}
+.pb-more>summary::-webkit-details-marker{display:none}
+.pb-more>summary::after{content:"+";color:var(--lime);font-size:17px;line-height:1}
+.pb-more[open]>summary::after{content:"−"}
+.pb-more-body{display:grid;gap:10px;padding:0 14px 14px}
+.pb-more-body>div{border-top:1px dashed var(--line);padding-top:10px}
+.pb-more-body b{display:block;font-size:13.5px;color:var(--lime);margin-bottom:3px}
+.pb-more-body p{margin:0;font-size:13px;line-height:1.72;color:#c6cec8}
+.pb-note{margin:11px 0 0;font-size:12px;line-height:1.65;color:#98a39b}
+.sv-match{margin:4px 0 0;padding:16px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(160deg,#101517,#0c1012 65%)}
+.sv-chips{display:flex;flex-wrap:wrap;gap:7px}
+.sv-chips button{padding:8px 13px;border:1px solid var(--line2);border-radius:999px;background:transparent;font:inherit;font-size:13px;min-height:36px;color:var(--muted);cursor:pointer;transition:border-color .16s,color .16s,background .16s}
+.sv-chips button:hover{border-color:rgba(197,249,74,.5);color:var(--ink)}
+.sv-chips button[aria-pressed="true"]{border-color:var(--lime);background:rgba(197,249,74,.08);color:var(--lime)}
+.sv-result{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.sv-result-hint{margin:0;font-size:12.5px;color:var(--dim);line-height:1.7}
+.ifr{display:grid;gap:14px;width:100%;min-width:0;text-align:left}
+.ifr-probs{border:1px solid var(--line);border-radius:12px;background:#0a0e0d;padding:12px 13px;min-width:0}
+.ifr-probs .ifr-k2{margin-bottom:7px;color:#ffce8a}
+.ifr-k2{font-size:10px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;margin-bottom:6px;font-weight:700}
+.ifr-prob{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ifr-prob li{position:relative;padding-left:16px;font-size:13px;line-height:1.6;color:#d5dbd7}
+.ifr-prob li::before{content:"?";position:absolute;left:0;top:0;font-size:11px;font-weight:700;color:#ffce8a}
+.ifr-main{min-width:0}
+.ifr-main .k{font-size:10px;letter-spacing:.12em;color:var(--lime);text-transform:uppercase;font-weight:700}
+.ifr h4{margin:5px 0 6px;font-size:18px;line-height:1.35;letter-spacing:-.015em;font-weight:730}
+.ifr-lead{margin:0;font-size:14px;line-height:1.75;color:#c8d0cc}
+.ifr-main .ifr-k2{margin:14px 0 0;color:var(--lime)}
+.ifr-gains{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:7px}
+.ifr-gains li{position:relative;padding-left:19px;font-size:13.5px;line-height:1.65;color:#d8dedb}
+.ifr-gains li::before{content:"";position:absolute;left:2px;top:.55em;width:7px;height:7px;border-radius:2px;background:var(--lime)}
+.ifr-side{display:grid;gap:11px;align-content:start;border-top:1px dashed var(--line);padding-top:12px}
+.ifr-side .ifr-k2{color:var(--lime)}
+.ifr-proof,.ifr-acts{display:flex;flex-wrap:wrap;gap:7px}
+.ifr-proof a,.ifr-acts a{display:inline-flex;align-items:center;gap:4px;min-height:38px;padding:7px 11px;border:1px solid var(--line2);border-radius:999px;font-size:12.5px;line-height:1.35;color:#cfd6d1;background:#0b1010;text-decoration:none}
+.ifr-proof a:hover{border-color:var(--lime);color:var(--lime)}
+.ifr-acts a.primary{background:var(--lime);color:#10150a;border-color:var(--lime);font-weight:650}
+.ifr-next{margin:0 0 8px;font-size:12.5px;line-height:1.6;color:#aab4ae}
+@media(min-width:760px){
+  .hp-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:20px}
+  .hp-demo{padding:18px 18px 16px}
+  .hp-card-grid{grid-template-columns:1fr 1fr}
+  .hp-card-grid>div.wide{grid-column:1/-1}
+  .pb-track{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .pb-more-body{grid-template-columns:1fr 1fr;gap:12px 18px}
+}
+@media(min-width:880px){
+  .ifr{grid-template-columns:minmax(0,.62fr) minmax(0,1.05fr) minmax(0,.78fr);gap:18px;align-items:start}
+  .ifr-side{border-top:0;border-left:1px dashed var(--line);padding:0 0 0 18px}
+}
+@media(min-width:1080px){.pb-track{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:700px){
+  .hp-steps button{min-height:60px}
+  .hp-out p,.hp-facts span,.pb-step p,.pb-more-body p,.ifr-gains li,.ifr-lead{font-size:14px!important;line-height:1.75!important}
+  .ifr-prob li{font-size:13.5px!important}
+  .pb-step b{font-size:15px}
+  .hp-facts span,.pb-note,.hp-note{font-size:12.5px!important}
+}
+</style>
 </head>
 <body>
 <header class="top">
@@ -1957,6 +2071,7 @@ var MATCH_Q = [
     return '<section class="vhead"><div class="eyebrow"><span class="edot"></span>COOPERATION</div><h2>三种合作方式，<br>按你有的来选。</h2><p>不需要注册，不需要先填问卷。先看哪一种适合你，点进去了解边界，再直接联系我。</p></section>'
       +wayCardsHTML()
       +'<div class="assume" style="margin-top:14px"><b>双向选择</b> · 所有合作都可以由你提出个性化方案，最终由创始人决定是否接受；标准方案只是参考，不是套餐。代理、授权与渠道只享有对应合同约定的商业权益，不自动获得股权或其他产品分红。</div>'
+      +identityMatchHTML()
       +'<div class="sect">'+coopBriefHTML()+'</div>'
       +'<div class="sect">'+foldHTML('不确定从哪开始？可选做个 3 题方向匹配','<p class="note">按固定规则给出 1–2 个方向参考，不使用大模型，也不是 AI 顾问；不填也可以直接看上面的合作方式。</p><a class="btn ghost" href="#/match">开始 3 题匹配 '+icon('chevron')+'</a>','可选 · 规则匹配')+'</div>'
       +'<div class="sect"><a class="pcalc" href="#/contact"><span class="pcalc-ic">'+icon('chat')+'</span><span class="pcalc-mid"><b>都不想选？直接说说你的想法</b><small>不用填表，加微信或复制一句话发我</small></span>'+icon('chevron')+'</a></div>'
@@ -2248,7 +2363,7 @@ var MATCH_Q = [
       +'<div class="prow"><b>8 年+</b><span>互联网商业实操：从市场运营、商家服务到内容与流量运营，知道生意怎么赚钱、成本从哪里省出来。</span></div>'
       +'<div class="prow"><b>6 年+</b><span>连续创业经历：经历过从 0 到 1 的营收、团队与现金流，也经历过需要收缩和调整的时候。</span></div>'
       +'<div class="prow"><b>能亲手做</b><span>一个人 + 多个 AI 工具，把需求判断、产品设计、开发上线、内容获客与收费走完；这个网站、工作台、AI营 Pro 与猎虫都出自同一套做法。</span></div>'
-      +'<div class="prow"><b>持续迭代</b><span>网站从 V1 做到 V7.5；小红书工作台 V7.9.6；AI营 Pro v7.0 每日更新；猎虫 V1.6.0。不是一份停在 PPT 里的计划。</span></div>'
+      +'<div class="prow"><b>持续迭代</b><span>网站从 V1 做到 V7.6；小红书工作台 V7.9.6；AI营 Pro v7.0 每日更新；猎虫 V1.6.0。不是一份停在 PPT 里的计划。</span></div>'
       +'</div>'
       +'<div class="tagrow" style="margin-top:10px"><a class="btn ghost sm" href="#/founder">完整经历 '+icon('chevron')+'</a><a class="btn ghost sm" href="#/why">更详细的判断依据 '+icon('chevron')+'</a><a class="btn ghost sm" href="#/roadmap">发展路线 '+icon('chevron')+'</a></div>';
 
@@ -2385,6 +2500,7 @@ var MATCH_Q = [
       +'<div class="pstats">'+kp.map(function(k){ return '<div class="pstat"><b>'+k[0]+'</b><span>'+k[1]+'</span></div>'; }).join('')+'</div>'
       +latestStatusHTML(p)
       +statusLegend()
+      +(p.id==='hunt'?huntDemoHTML():'')
       +sec('商业逻辑', '<div class="logicgrid">'+blocks+'</div>')
       +sec('版本进化', '<div class="vtl">'+tl+'</div>')
       +sec('怎么赚钱', '<div class="flowbox"><div class="flowline">'+flow+'</div><p class="flownote">'+p.flowNote+'</p></div>')
@@ -2516,6 +2632,7 @@ var MATCH_Q = [
     return '<section class="vhead"><div class="eyebrow"><span class="edot"></span>ROADMAP</div><h2>一步一步来，<br>每一步都要验证。</h2><p>已实现、正在做、计划和目标分开标注。不为了融资夸大未来收入、利润或份额。</p></section>'
       +'<div class="sect"><div class="road">'+items+'</div></div>'
       +'<div class="assume" style="margin-top:18px"><b>说明</b> · 路线是规划，不是承诺。产品上线时间、融资节奏与收入目标可能因验证结果调整；未验证的假设不会写成经营成果。</div>'
+      +productBirthHTML()
       +footHTML();
   }
 
@@ -2761,6 +2878,222 @@ var MATCH_Q = [
     return h;
   }
 
+
+  /* ================= V7.6 · 从首页迁移而来的交互演示（只放在私人会客厅 / 对应产品页 / 隐藏实验室） ================= */
+  function huntDemoHTML(){
+    return `<section class="sect demo-block" id="hunt-proof" aria-labelledby="hp-title">
+  <div class="shead"><h2 id="hp-title">猎虫四步商机演示</h2><span class="badge b">研发中 · V1.6.0 · 模拟演示</span></div>
+  <div class="hp-grid">
+    <div class="hp-demo">
+      <div class="hp-demo-head"><b>4 只猎虫，跑完一条商机</b><span class="hp-tag">模拟演示 · 非真实客户</span></div>
+      <div class="hp-req"><span class="hp-req-k">模拟公开需求 · 来自公开社群讨论（示例）</span><p>“我们公司想开发一个会员管理小程序，有没有靠谱的开发团队？”</p></div>
+      <div class="hp-run"><button class="hp-play" id="hp-play" type="button"><i>▶</i><span>播放完整演示</span></button><span class="hp-progress" id="hp-progress" aria-hidden="true"><i></i></span></div>
+      <div class="hp-steps" role="group" aria-label="猎虫协作步骤">
+        <button aria-pressed="true" data-hps="0" type="button"><em>01</em><b>发现</b><small>侦查虫</small></button>
+        <button aria-pressed="false" data-hps="1" type="button"><em>02</em><b>判断</b><small>分析虫</small></button>
+        <button aria-pressed="false" data-hps="2" type="button"><em>03</em><b>核验</b><small>核验虫</small></button>
+        <button aria-pressed="false" data-hps="3" type="button"><em>04</em><b>跟进</b><small>跟进虫</small></button>
+      </div>
+      <div class="hp-out" id="hp-out" aria-live="polite"></div>
+      <div class="hp-result" id="hp-result" hidden></div>
+      <p class="hp-note">演示说明：以上需求、来源、判断与商机卡均为模拟数据，仅用于说明猎虫各角色的协作方式；不代表真实客户、真实获客效果、成交或已实现的自动化能力。猎虫不自动群发消息，也不承诺回复或成交。</p>
+    </div>
+    <div class="hp-facts">
+      <div><b>当前进度</b><span>V1.6.0 研发版本：围绕找客户、发现公开商机、识别需求、核验线索、跟进辅助做研发。尚未开放正式体验。</span></div>
+      <div><b>未来 90 天（计划，未开始）</b><span>① 做真实场景访谈 ② 用公开需求样本检验识别与核验质量 ③ 条件成熟并经双方确认后，小范围试点 5–10 家。</span></div>
+      <div><b>试点意向交流的前提</b><span>能稳定发现真实需求、来源可追溯、有效沟通率达到约定标准；不把线索数量当作成交成绩。</span></div>
+      <div><b>当前边界</b><span>研发中 · 仅试点意向交流 · 未定价 · 未列入公开投资标的；是否开放独立投资与权益，由创始人逐项确认。</span></div>
+    </div>
+  </div>
+</section>`;
+  }
+
+  function productBirthHTML(){
+    return `<section class="sect demo-block" id="product-birth" aria-labelledby="pb-title">
+  <div class="shead"><h2 id="pb-title">一款产品，是怎样诞生的？</h2><span class="small">以猎虫与小红书工作台为例 · 过程记录</span></div>
+  <p class="pb-lead">一个人可以用 AI 写出一个页面。真正难的是：持续找到值得做的需求，把它做成产品，再推进到有人愿意付钱。下面是这两个产品走过的路，也包括还没走完的部分。</p>
+ <div class="pb-track">
+  <div class="pb-step"><span class="pb-n">01</span><b>发现问题</b><p>商家每天做内容、找客户，重复动作多；线索散在各处、真假难辨。缺的不是一个聊天框，而是有人把这件事持续做完。</p></div>
+  <div class="pb-step"><span class="pb-n">02</span><b>商业判断</b><p>通用 AI 解决“生成一次”，生意要的是“持续做”和“能核验”。愿意付钱的人很具体：持续运营内容的商家，和有主动获客预算的企业。</p></div>
+  <div class="pb-step"><span class="pb-n">03</span><b>需求验证</b><p>先看商家现在怎么做、每天花多少时间、有没有预算；用能体验的页面和研发演示去换真实反馈，而不是先问“你觉得好不好”。</p></div>
+  <div class="pb-step"><span class="pb-n">04</span><b>产品设计</b><p>猎虫把“找客户”拆成发现、判断、核验、跟进，八只虫各管一段；工作台把选题、创作、发布、复盘串成一条流程。</p></div>
+  <div class="pb-step"><span class="pb-n">05</span><b>技术开发</b><p>一个人 + 多个 AI 工具完成设计、前端、后端与内容。这个网站从 V1 迭代到 V7.6，本身也是开发速度与审美的样本。</p></div>
+  <div class="pb-step"><span class="pb-n">06</span><b>版本迭代</b><p>小红书工作台到 V7.9.6，AI营 Pro 到 v7.0（每天 07:00 / 12:00 / 19:00 更新），猎虫到 V1.6.0 研发版本。不是一次性交付。</p></div>
+  <div class="pb-step"><span class="pb-n">07</span><b>市场反馈</b><p>工作台与 AI营 Pro 已公开定价，可体验或购买；猎虫仅做试点意向交流，先做场景访谈与样本验证，未经确认不开放正式体验。付费规模以台账为准，不写未核实数字。</p></div>
+  <div class="pb-step"><span class="pb-n">08</span><b>下一步计划</b><p>猎虫 90 天：访谈 → 用公开需求样本验证识别与核验 → 达标并经双方确认后做 5–10 家小范围试点（不收费）。工作台继续打磨场景与续费。</p></div>
+ </div>
+ <details class="pb-more">
+  <summary><span>展开看：当时为什么这样判断？</span><span>4 个判断</span></summary>
+  <div class="pb-more-body">
+   <div><b>为什么不做“万能 AI 聊天框”？</b><p>聊天框谁都能接一个模型，用户不会为“又一个对话框”长期付钱。我把能力放进具体流程：工作台管每天的内容运营，猎虫管找客户，AI营 Pro 管每天看什么机会、怎么动手。流程越具体，越难被一个通用工具随口替代。</p></div>
+   <div><b>为什么先做工作台，把猎虫放在研发？</b><p>工作台对应的是商家每天都要做的内容运营，需求高频，可以先让人体验、再验证付费；猎虫要进入企业的获客流程，链条更长、判断错了代价更大，所以停在研发阶段慢慢验证，不先收钱、不先承诺效果。</p></div>
+   <div><b>为什么一个人 + AI，而不是先招团队？</b><p>这个阶段最贵的是判断错了还养着团队。一个人 + 多个 AI 工具，可以把一次验证的成本压到很低；等哪条线被验证了，再按需要加人、找合作。不代表永远一个人，只是现在这样最快。</p></div>
+   <div><b>怎么判断一个方向继续还是停？</b><p>看有没有人持续用、愿意付钱、愿意推荐。没有真实使用和付费信号，就先停或改，不靠“我觉得不错”硬撑。兴趣不算验证，页面好看也不算。</p></div>
+  </div>
+ </details>
+ <p class="pb-note">这是过程记录，不是成绩单。没有验证的，不写成结果；还没做完的，明确写“下一步”。</p>
+</section>`;
+  }
+
+  function identityMatchHTML(){
+    return `<section class="sect demo-block" id="matcher" aria-labelledby="sv-match-title">
+  <div class="shead"><h2 id="sv-match-title">七种身份合作匹配</h2><span class="small">选一个最接近你的身份 · 不提交任何信息</span></div>
+  <p class="note">选一个身份，看到四件事：你可能遇到什么问题、我能帮你什么、有哪些真实作品可以证明、下一步怎么聊。全部在本页显示，不提交任何信息。</p>
+  <div class="sv-match v73-coop">
+    <div class="sv-chips" role="group" aria-label="选择你的身份或需求">
+      <button type="button" data-svm="enterprise">我是企业老板</button>
+      <button type="button" data-svm="build">我想做一个产品</button>
+      <button type="button" data-svm="invest">我是投资人</button>
+      <button type="button" data-svm="channel">我有客户或渠道</button>
+      <button type="button" data-svm="cofound">我有项目或创业想法</button>
+      <button type="button" data-svm="talent">想邀请我加入团队</button>
+      <button type="button" data-svm="learn">我想学习 AI 实战</button>
+    </div>
+    <div class="sv-result" id="sv-result" aria-live="polite"><p class="sv-result-hint">选一个身份，看到四件事：你可能遇到什么问题、我能帮你什么、有哪些真实作品可以证明、下一步怎么聊。全部在本页显示，不提交任何信息。</p></div>
+  </div>
+</section>`;
+  }
+
+  var V76_HP=[
+    {tag:'STEP 01 · 发现', bug:'侦查虫 · 发现公开需求', title:'先看见需求，而不是先想卖什么', p:'在商家与创业者公开发布的内容、评论里，找到明确表达需求或困扰的句子，保留来源与时间；找不到来源的，不算线索。', out:'一条带来源的原始需求：会员管理小程序 · 来源与时间已记录（模拟）'},
+    {tag:'STEP 02 · 判断', bug:'分析虫 · 判断需求', title:'这是随口一问，还是值得跟的需求？', p:'拆开看：是具体业务问题（会员、复购、小程序），还是泛泛提问；有没有明确的时间点或预算；对应哪类服务商。先给判断，不急着下结论。', out:'需求类型：会员管理小程序 · 意向强度：中 · 待核验：公司规模、现有系统'},
+    {tag:'STEP 03 · 核验', bug:'核验虫 + 渠道虫 · 核验线索', title:'用公开信息对一遍，一致才标「可跟进」', p:'核对公开的企业信息、门店或产品情况、近期招聘与投放痕迹：信息能对上才标记「可跟进」；对不上就降级或丢弃，不硬凑线索。', out:'可跟进（公开信息一致）· 来源可追溯 · 仍未确认成交意向'},
+    {tag:'STEP 04 · 跟进', bug:'销售虫 + 跟进虫 · 整理与提醒', title:'整理成一张商机卡，再给出下一步', p:'把需求、来源、判断依据和一句开场参考整理出来，由人确认后再联系；跟进虫记录时间点，提醒下一次触达，不自动群发。', out:'一张模拟商机卡 + 一条待确认的开场参考 + 跟进提醒'}
+  ];
+  var V76_HP_CARD='<div class="hp-card">'
+    +'<div class="hp-card-top"><span>模拟商机卡 · 演示样本</span><em>未确认成交意向</em></div>'
+    +'<h5>会员管理小程序 · 需求线索</h5>'
+    +'<div class="hp-card-grid">'
+    +'<div><b>需求内容</b><span>“我们公司想开发一个会员管理小程序，有没有靠谱的开发团队？”</span></div>'
+    +'<div><b>需求来源</b><span>模拟公开社群讨论 · 示例 · 未对应真实链接</span></div>'
+    +'<div><b>判断依据</b><span>业务问题具体（会员 / 复购 / 小程序）；有主动找服务商的表达；公开信息一致，但需求细节待沟通确认</span></div>'
+    +'<div><b>潜在客户需求</b><span>能做小程序、能接会员与复购流程、能长期维护的团队（推测，需沟通确认）</span></div>'
+    +'<div class="wide"><b>下一步行动</b><span>① 人工复核公开信息与来源 ② 用一句简短开场询问需求与时间 ③ 记录回复，再决定是否继续跟进；不自动发送，不承诺回复或成交</span></div>'
+    +'</div><p class="hp-card-note">这是演示用的模拟商机卡，不代表真实客户或真实获客结果。</p></div>';
+  var v76HpTimer=null;
+  function initHuntDemo(){
+    if(v76HpTimer){clearTimeout(v76HpTimer);v76HpTimer=null;}
+    var hpOut=document.getElementById('hp-out'), hpRes=document.getElementById('hp-result'), hpBar=document.getElementById('hp-progress');
+    var hpBtns=document.querySelectorAll('#hunt-proof [data-hps]'), hpPlay=document.getElementById('hp-play');
+    if(!hpOut) return;
+    var playing=false;
+    function drawHP(i){
+      var x=V76_HP[i]; if(!x) return;
+      hpOut.innerHTML='<div class="hp-bug">'+x.tag+' · '+x.bug+'</div><h4>'+x.title+'</h4><p>'+x.p+'</p><span class="hp-res"><b>本步输出：</b>'+x.out+'</span>';
+      hpBtns.forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-hps')===String(i)));});
+      if(hpRes){ hpRes.hidden = i<3; if(i===3) hpRes.innerHTML=V76_HP_CARD; else hpRes.innerHTML=''; }
+      if(hpBar&&hpBar.firstElementChild) hpBar.firstElementChild.style.width=((i+1)/4*100)+'%';
+    }
+    function stopPlay(){
+      if(v76HpTimer){clearTimeout(v76HpTimer);v76HpTimer=null;}
+      playing=false;
+      if(hpPlay){hpPlay.disabled=false;hpPlay.innerHTML='<i>▶</i><span>播放完整演示</span>';}
+    }
+    function play(){
+      stopPlay();
+      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if(reduced){ drawHP(3); return; }
+      playing=true;
+      if(hpPlay){hpPlay.disabled=true;hpPlay.innerHTML='<i>●</i><span>演示进行中…</span>';}
+      drawHP(0);
+      var seq=[1,2,3];
+      function next(){
+        if(!playing) return;
+        if(!seq.length){ stopPlay(); return; }
+        drawHP(seq.shift());
+        v76HpTimer=setTimeout(next,900);
+      }
+      v76HpTimer=setTimeout(next,900);
+    }
+    hpBtns.forEach(function(b){b.addEventListener('click',function(){stopPlay();drawHP(+b.getAttribute('data-hps'));});});
+    if(hpPlay) hpPlay.addEventListener('click',play);
+    drawHP(0);
+  }
+
+  var V76_MATCH={
+    enterprise:{
+      k:'ENTERPRISE / 企业老板',
+      t:'你的企业，哪些工作可以交给 AI？',
+      d:'不先谈宏大战略。从一条最耗时间、最重复的流程开始，做出能用的东西，有效果再扩大。',
+      probs:['每天花很多时间找意向客户、筛线索？','员工重复整理数据、回复咨询、做报表？','想做自己的软件或内部工具，却不知道从哪开始？','买了很多 AI 工具，团队却没有真正用起来？'],
+      helps:['从一条具体业务流程开始，先小范围验证，有效果再扩大投入','获客与内容：把公开需求整理成可跟进的线索（猎虫方向，研发中）；把选题、创作、发布做成流程（工作台已上线可体验）','内部工具与工作流：梳理流程、选工具、搭原型、接现有系统，并培训团队真的会用'],
+      proof:[['看企业 AI 定制 FAQ','#/faq'],['看猎虫 4 步演示','#/prod/hunt'],['看三款真实产品','#/home']],
+      topic:'企业 AI 落地与付费定制',cta:'带着业务问题聊聊'
+    },
+    build:{
+      k:'PRODUCT / 我想做一个产品',
+      t:'从一句想法，到能上线、能收费的产品',
+      d:'先想清楚谁付钱、为什么付钱，再做最小可用版本；能上线，再持续迭代。这个网站、小红书工作台和 AI营 Pro 都是这样做出来的。',
+      probs:['有一个产品想法，但不确定能不能卖出去？','不会写代码，或者没时间自己开发？','找过外包，报价高、改一次很难？','做出来以后，不知道怎么定价、怎么获客？'],
+      helps:['需求与商业模式：先判断值不值得做，砍掉不赚钱的功能','产品设计与开发：网站、小程序、插件、工作台都能做，一个人 + AI 完成','上线后的定价、内容与获客：按阶段合作，不一次性画大饼'],
+      proof:[['看产品是怎样诞生的','#/roadmap'],['看工作台与 AI营 Pro','#/home'],['看产品资产护照','passport.html']],
+      topic:'产品从 0 到 1 开发咨询',cta:'聊聊我想做的产品'
+    },
+    invest:{
+      k:'INVEST / 我是投资人',
+      t:'先看真实做出了什么，再谈为什么值得投',
+      d:'两款产品已公开定价、可体验或购买；猎虫在研发中。目前以个人创业项目形式运营，公司主体尚未注册，只做定向意向交流，不报价、不收款。',
+      probs:['想投早期项目，但不想只听概念和估值故事？','想知道钱到底花在哪、能拿到什么权益？','担心只有计划书，没有真实产品？','想知道失败了怎么办、想退出怎么办？'],
+      helps:['真实产品与进展：工作台、AI营 Pro 已公开定价；猎虫 V1.6.0 研发版本','清楚的边界：事业合作、独立产品、权益转让、未来增资分开讨论，不混在一起','可核验的信息：正式沟通后按季度提供经营报告与台账，公开页不写未核实数字'],
+      proof:[['看投资与资本合作','#/invest'],['先填一张投资意向卡','#/invest'],['为什么值得投','#/why']],
+      topic:'投资与资本合作',cta:'聊投资与资本合作'
+    },
+    channel:{
+      k:'CHANNEL / 我有客户或渠道',
+      t:'把你手里的客户和渠道，变成持续分成的产品生意',
+      d:'不用先囤货，也不用先投钱。先选一款适合你客群的产品，把授权范围、供货价格和结算方式谈清楚，再开始推荐。',
+      probs:['手里有客户、门店或渠道资源，但缺好产品？','想多一条收入线，又不想先压一大笔钱？','怕代理政策不透明，卖完拿不到钱？','有本地或海外资源，不知道怎么用起来？'],
+      helps:['代理与授权：按产品、区域、客群单独签合同，具体政策逐项确认','渠道分销：带来真实成交，按合同约定拿佣金，不预付、不自动得股','企业客户合作：有企业客户或行业资源，可以一起做项目与交付'],
+      proof:[['看代理与授权','#/agency'],['看三款产品适合谁','passport.html'],['看渠道合作','#/p/channel']],
+      topic:'产品代理与渠道合作',cta:'聊聊代理或渠道'
+    },
+    cofound:{
+      k:'CO-BUILD / 我有项目或创业想法',
+      t:'你带项目或场景，我带产品化和 AI 能力，先小步验证',
+      d:'一个创意、一家门店、一个行业方案或一支小团队都可以聊。先判断值不值得做，再决定是联合开发、共同经营还是技术合作。',
+      probs:['有一个想法或项目，缺技术和产品合伙人？','有门店、供应链或行业资源，不知道 AI 能怎么用？','试过找外包，做出来却没人用？','想先小成本验证，不想一开始就重投入？'],
+      helps:['把想法拆成可验证的第一步：先做原型或小范围试点，不直接铺大摊子','产品、开发与 AI 落地：从设计到上线，我来补齐','角色、投入、决策权和收益边界：先谈清楚再开始，不默认给股权或免费开发'],
+      proof:[['看未来实验室','lab.html'],['看产品是怎样诞生的','#/roadmap'],['看项目共创方向','#/biz']],
+      topic:'项目共创与联合创业',cta:'带着项目聊聊'
+    },
+    talent:{
+      k:'TEAM / 想邀请我加入团队',
+      t:'可以聊产品负责人、AI 商业化、联合创始人或顾问合作',
+      d:'不公开薪资要求，也不海投简历。先看作品和交付方式；方向匹配，再谈角色、投入方式、决策边界和合作形式。',
+      probs:['想找一个能把 AI 产品从 0 做出来的人？','团队里缺既懂产品、也懂商业化的人？','想请我加入团队，或担任长期顾问？','希望招到的人能实际交付，而不是只讲方向？'],
+      helps:['AI 产品与创新：从需求、设计到上线，能亲自把产品做出来','AI 商业化与增长：定价、内容、渠道与销售流程一起搭','企业 AI 落地 / FDE：把 AI 接进真实业务流程，不停在演示'],
+      proof:[['看完整作品','index.html#projects'],['看一路走来','index.html#about'],['看产品诞生过程','#/roadmap']],
+      topic:'职业机会与人才交流',cta:'聊聊团队与合作'
+    },
+    learn:{
+      k:'LEARN / 我想学习 AI 实战',
+      t:'不卖速成课，只做能落到你业务里的一对一实战',
+      d:'围绕你正在做的事：AI 工具选型、产品开发、商业变现或企业落地。拿你手里的真实问题拆解，按需选择一次咨询或阶段性陪跑。',
+      probs:['买了很多 AI 课，不知道怎么用在自己的生意上？','想用 AI 做副业或小产品，不知道从哪开始？','团队想用 AI，但没人能带着落地？','不想听理论，想拿自己的问题来拆？'],
+      helps:['一次咨询 / 一对一指导：先把方向和优先级理清','产品开发实战：从 0 到 1 跟着做一遍，做出能用的东西','企业 AI 工作流陪跑：边做边改，不灌理论；费用与范围先沟通'],
+      proof:[['看 AI营 Pro 每天在更什么','aiy.html'],['看这个网站怎么做出来','index.html#about'],['看产品诞生记录','#/roadmap']],
+      topic:'AI 实战咨询与陪跑',cta:'聊聊我想学什么'
+    }
+  };
+  function esc76(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function initIdentityMatch(){
+    var res=document.getElementById('sv-result'), chips=document.querySelectorAll('#matcher [data-svm]');
+    if(!res||!chips.length) return;
+    function renderMatch(key){
+      var m=V76_MATCH[key]; if(!m) return;
+      var probs=m.probs.map(function(g){return '<li>'+esc76(g)+'</li>';}).join('');
+      var gains=m.helps.map(function(g){return '<li>'+esc76(g)+'</li>';}).join('');
+      var proof=m.proof.map(function(l){return '<a href="'+esc76(l[1])+'">'+esc76(l[0])+' ↗</a>';}).join('');
+      res.innerHTML='<div class="ifr">'
+        +'<div class="ifr-probs"><div class="ifr-k2">你可能正在遇到</div><ul class="ifr-prob">'+probs+'</ul></div>'
+        +'<div class="ifr-main"><div class="k">'+esc76(m.k)+'</div><h4>'+esc76(m.t)+'</h4><p class="ifr-lead">'+esc76(m.d)+'</p><div class="ifr-k2">我能帮你解决什么</div><ul class="ifr-gains">'+gains+'</ul></div>'
+        +'<div class="ifr-side"><div><div class="ifr-k2">真实作品与能力证明</div><div class="ifr-proof">'+proof+'</div></div>'
+        +'<div><div class="ifr-k2">下一步</div><p class="ifr-next">不填表、不注册。加微信或发邮件，说一句你的情况即可。</p><div class="ifr-acts"><a class="primary" href="#/contact?t='+encodeURIComponent(m.topic)+'">'+esc76(m.cta)+' ↗</a></div></div></div></div>';
+      chips.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.svm===key));});
+    }
+    chips.forEach(function(b){b.addEventListener('click',function(){renderMatch(b.dataset.svm);});});
+  }
+
   /* ================= router ================= */
   function route(){
     if(!$('#view')) return;
@@ -2787,8 +3120,11 @@ var MATCH_Q = [
     else if(path.indexOf('p/')===0){ html=partnerHTML(path.slice(2)); sub=true; }
     else { path='home'; html=homeHTML(); nav='home'; }
     var view=$('#view');
+    if(v76HpTimer){clearTimeout(v76HpTimer);v76HpTimer=null;}
     view.innerHTML=html;
     window.scrollTo(0,0);
+    if(path==='prod/hunt') initHuntDemo();
+    if(path==='coop') initIdentityMatch();
     setChrome(nav,sub);
     updateSelUI();
     if(path==='contact'||path==='proposal') bindContact();

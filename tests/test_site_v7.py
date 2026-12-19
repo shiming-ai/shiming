@@ -1,5 +1,13 @@
 #!/usr/bin/env python3
-"""SHIMING 7.0 public site regression (Playwright).
+"""SHIMING V7.6 public site regression (Playwright).
+
+Covers the restored classic homepage (V7.6) plus the V7.5 features that moved
+to FRIDAY ROOM / product detail pages:
+  - homepage: hero copy, slogan, single FREIDAY entry, lazy images, AI营 dialog
+    with 「进入完整情报中心」, hidden 7x7 design lab, FAQ
+  - friday-room #/coop: 7-identity matcher (4-part result + contact prefill)
+  - friday-room #/prod/hunt: 4-step simulated opportunity demo
+  - passport / lab / aiy / signals / bugs / friday room invest
 
 Run: python3 tests/test_site_v7.py
 BASE env can override (default: live GitHub Pages).
@@ -28,75 +36,112 @@ def check(name: str, cond: bool, detail: str = "") -> None:
         raise AssertionError(name)
 
 
+def step_scroll(p) -> None:
+    p.evaluate("""(()=>{const step=Math.max(260,Math.floor(innerHeight*0.7));let y=0;while(y<=document.documentElement.scrollHeight){window.scrollTo({top:y,behavior:'instant'});y+=step;}window.scrollTo({top:0,behavior:'instant'});})()""")
+    p.wait_for_timeout(500)
+
+
 def main() -> int:
     with sync_playwright() as pw:
         b = pw.chromium.launch(headless=True)
         for width, height, mobile, tag in [(390, 844, True, "mobile"), (1440, 900, False, "desktop")]:
             ctx = b.new_context(viewport={"width": width, "height": height}, is_mobile=mobile, device_scale_factor=2 if mobile else 1)
 
-            # homepage
+            # ================= homepage (V7.6 restored classic homepage) =================
             p = ctx.new_page()
             errs: list[str] = []
             p.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
             p.on("pageerror", lambda e: errs.append("ERR " + str(e)))
             p.goto(BASE + "index.html", wait_until="domcontentloaded")
-            p.wait_for_timeout(2200)
+            p.wait_for_timeout(1600)
             check(f"{tag}: homepage 0 console errors", len(errs) == 0, str(errs[:2]))
             check(f"{tag}: homepage no horizontal overflow", not p.evaluate("document.documentElement.scrollWidth>window.innerWidth+1"))
-            check(f"{tag}: signals loaded", p.locator("#sv-sig-list .sv-sig").count() == 4)
             body = p.locator("body").inner_text()
-            for kw in ["商业信号", "产品资产护照", "未来实验室", "如果我们合作，会发生什么？", "猎虫图鉴", "正在造一家科技公司"]:
+            for kw in ["互联网创业者 · AI 商业化", "创造产品，验证需求，让技术转化为商业价值。", "一个人，一群 AI", "正在造一家科技公司", "精选作品", "常见问题"]:
                 check(f"{tag}: homepage contains {kw}", kw in body)
-            chips = p.locator("[data-svm]").count()
-            check(f"{tag}: matcher has 7 options", chips == 7)
-            check(f"{tag}: lab band 5 visuals", p.locator("#future-lab-band .sv-lab-row img").count() == 5)
-            for k in ["enterprise", "build", "invest", "channel", "cofound", "talent", "learn"]:
-                p.locator(f'[data-svm="{k}"]').click()
-                p.wait_for_timeout(60)
-                txt = p.locator("#sv-result .ifr-main").inner_text()
-                check(f"{tag}: matcher {k} renders", len(txt) > 30 and len(p.locator("#sv-result .ifr-gains li").all()) == 3 and p.locator("#sv-result .ifr-proof a").count() >= 2)
-            check(f"{tag}: matcher no overflow", not p.evaluate("document.documentElement.scrollWidth>window.innerWidth+1"))
-            p.locator('[data-svm="invest"]').click()
-            p.locator("#sv-result a[data-topic]").click()
-            p.wait_for_timeout(700)
-            check(f"{tag}: matcher contact prefill", "投资与资本合作" in p.locator("#brief-text").input_value())
-            # V7.3 hunt proof interactive demo
-            check(f"{tag}: hunt proof section", p.locator("#hunt-proof .hp-steps button").count() == 4 and "非真实客户" in p.locator("#hunt-proof").inner_text())
-            p.locator('#hunt-proof [data-hps="2"]').click()
-            p.wait_for_timeout(150)
-            check(f"{tag}: hunt proof step switches", "核验" in p.locator("#hp-out").inner_text() and "可跟进" in p.locator("#hp-out").inner_text())
-            # V7.3 hidden design lab: industry presets
-            p.locator("#hunt-proof").scroll_into_view_if_needed()
-            p.evaluate("document.querySelector('#living-lab').showModal()")
-            p.wait_for_timeout(200)
-            check(f"{tag}: design lab 7 industries", p.locator("#living-lab [data-ind]").count() == 7)
-            p.locator('#living-lab [data-ind="cafe"]').click()
-            p.wait_for_timeout(200)
+            check(f"{tag}: homepage single FRIDAY entry", p.locator('a[href="friday-room.html"]').count() == 1 and p.locator("a.footer-room").count() == 1)
+            check(f"{tag}: homepage no old V7.5-only modules", p.locator("#product-jobs, #hunt-proof, #product-birth, #future-lab-band, [data-svm]").count() == 0)
+            p.locator("details.more-works").evaluate("d=>d.open=true")
+            step_scroll(p)
+            p.wait_for_timeout(400)
+            check(f"{tag}: portrait loaded", p.evaluate("(()=>{const i=document.querySelector('.profile img');return !!i&&i.complete&&i.naturalWidth>0})()") or p.evaluate("(()=>{const i=[...document.querySelectorAll('img')].find(x=>/inl-/.test(x.getAttribute('src')||'')&&x.getClientRects().length);return !!i&&i.complete&&i.naturalWidth>0})()"))
+            broken = p.evaluate("[...document.images].filter(i=>i.getAttribute('src')&&i.closest('details:not([open])')===null&&!i.closest('dialog:not([open])')&&i.getClientRects().length&&!(i.complete&&i.naturalWidth>0)).length")
+            check(f"{tag}: homepage images loaded", broken == 0, f"broken={broken}")
+
+            # AI营 dialog + 进入完整情报中心 entry
+            p.locator("#pro-open").scroll_into_view_if_needed(); p.wait_for_timeout(150)
+            p.locator("#pro-open").click(); p.wait_for_timeout(400)
+            check(f"{tag}: pro dialog opens", p.locator("#pro-dialog").evaluate("d=>d.open"))
+            link = p.locator('#pro-dialog a[href="aiy.html"]')
+            check(f"{tag}: pro dialog intel center entry", link.count() == 1 and "进入完整情报中心" in link.inner_text())
+            p.locator("#pro-close").click(); p.wait_for_timeout(250)
+            check(f"{tag}: pro dialog closes", p.locator("#pro-dialog").evaluate("d=>!d.open"))
+
+            # FAQ
+            p.locator("#faq .faq-entry").scroll_into_view_if_needed(); p.wait_for_timeout(150)
+            p.locator("#faq .faq-entry").click(); p.wait_for_timeout(200)
+            p.locator("#faq details.faq-group summary").first.click(); p.wait_for_timeout(180)
+            p.locator("#faq details.faq-question summary").first.click(); p.wait_for_timeout(200)
+            check(f"{tag}: faq question opens", p.locator("#faq details.faq-question").first.evaluate("d=>d.open") and p.locator("#faq details.faq-question .faq-answer").first.is_visible())
+
+            # hidden design lab 7 industries (V7.5 upgraded, inside hidden lab entry)
+            p.locator(".lab-quiet").scroll_into_view_if_needed(); p.wait_for_timeout(150)
+            p.locator(".lab-quiet").click(); p.wait_for_timeout(450)
+            check(f"{tag}: design lab 7 industries", p.locator("#living-lab").evaluate("d=>d.open") and p.locator("#living-lab [data-ind]").count() == 7 and p.locator("#living-lab button[data-theme]").count() == 7)
+            p.locator('#living-lab [data-ind="cafe"]').click(); p.wait_for_timeout(200)
             check(f"{tag}: design lab cafe preset", p.locator("#ll-preview").get_attribute("data-theme") == "cream" and "咖啡" in p.locator("#ll-mini-title").inner_text())
-            p.locator('#living-lab [data-ind="beauty"]').click()
-            p.wait_for_timeout(200)
+            p.locator('#living-lab [data-ind="beauty"]').click(); p.wait_for_timeout(200)
             check(f"{tag}: design lab beauty preset", p.locator("#ll-preview").get_attribute("data-theme") == "rose" and "值得分享" in p.locator("#ll-mini-title").inner_text())
-            p.evaluate("document.querySelector('#living-lab').close()")
-            # V7.3 FAQ hot 3 opens target
-            check(f"{tag}: faq hot 3 visible", p.locator(".faq-hot [data-faq-open]").count() == 3)
-            p.locator(".faq-entry").click()
-            p.wait_for_timeout(200)
-            p.locator('[data-faq-open="faq-q-inv"]').click()
-            p.wait_for_timeout(500)
-            check(f"{tag}: faq hot opens question", p.locator("#faq-q-inv").evaluate("d=>d.open") and p.locator("#faq-q-inv .faq-answer").is_visible())
-            if mobile:
-                fs = p.evaluate("parseFloat(getComputedStyle(document.querySelector('.offer-card p')).fontSize)")
-                check(f"{tag}: mobile body text >= 14px", fs >= 13.5, f"{fs}px")
+            p.locator("#ll-close").click(); p.wait_for_timeout(150)
+            check(f"{tag}: design lab closes", p.locator("#living-lab").evaluate("d=>!d.open"))
             p.close()
 
-            # passport
+            # ================= FRIDAY ROOM: matcher (#/coop) =================
+            p = ctx.new_page()
+            errs = []
+            p.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
+            p.on("pageerror", lambda e: errs.append("ERR " + str(e)))
+            p.goto(BASE + "friday-room.html#/coop", wait_until="domcontentloaded")
+            p.wait_for_timeout(900)
+            chips = p.locator("#view [data-svm]").count()
+            check(f"{tag}: coop matcher has 7 options", chips == 7)
+            titles, probs = set(), set()
+            for k in ["enterprise", "build", "invest", "channel", "cofound", "talent", "learn"]:
+                p.locator(f'#view [data-svm="{k}"]').click()
+                p.wait_for_timeout(120)
+                titles.add(p.locator("#sv-result h4").inner_text())
+                probs.add(p.locator("#sv-result .ifr-prob li").first.inner_text())
+                check(f"{tag}: coop matcher {k} 4-part", len(p.locator("#sv-result .ifr-main").inner_text()) > 30 and p.locator("#sv-result .ifr-prob li").count() == 4 and p.locator("#sv-result .ifr-gains li").count() == 3 and p.locator("#sv-result .ifr-proof a").count() >= 2 and p.locator("#sv-result .ifr-acts a.primary").count() == 1)
+            check(f"{tag}: coop matcher 7 distinct", len(titles) == 7 and len(probs) == 7)
+            check(f"{tag}: coop matcher no overflow", not p.evaluate("document.documentElement.scrollWidth>window.innerWidth+1"))
+            p.locator('#view [data-svm="invest"]').click(); p.wait_for_timeout(120)
+            p.locator("#sv-result .ifr-acts a.primary").click(); p.wait_for_timeout(500)
+            check(f"{tag}: coop matcher contact prefill", "投资与资本合作" in p.locator("#cTopic").input_value())
+            check(f"{tag}: coop matcher 0 console errors", len(errs) == 0, str(errs[:2]))
+            p.close()
+
+            # ================= FRIDAY ROOM: hunt 4-step demo (#/prod/hunt) =================
+            p = ctx.new_page()
+            errs = []
+            p.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
+            p.on("pageerror", lambda e: errs.append("ERR " + str(e)))
+            p.goto(BASE + "friday-room.html#/prod/hunt", wait_until="domcontentloaded")
+            p.wait_for_timeout(800)
+            check(f"{tag}: hunt proof section (product page)", p.locator("#hunt-proof .hp-steps button").count() == 4 and p.locator("#hunt-proof [data-hps]").count() == 4 and "非真实客户" in p.locator("#hunt-proof").inner_text())
+            p.locator('#hunt-proof [data-hps="2"]').click(); p.wait_for_timeout(200)
+            check(f"{tag}: hunt proof step switches", "核验" in p.locator("#hp-out").inner_text() and "可跟进" in p.locator("#hp-out").inner_text())
+            check(f"{tag}: hunt proof no overflow", not p.evaluate("document.documentElement.scrollWidth>window.innerWidth+1"))
+            check(f"{tag}: hunt proof 0 console errors", len(errs) == 0, str(errs[:2]))
+            p.close()
+
+            # ================= passport =================
             p = ctx.new_page()
             errs = []
             p.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
             p.on("pageerror", lambda e: errs.append("ERR " + str(e)))
             p.goto(BASE + "passport.html", wait_until="domcontentloaded")
             p.wait_for_timeout(1200)
-            # V7.5: 产品护照新增懒加载图库，需滚动触发后再断言全部图片可用
+            # 懒加载图库，需滚动触发后再断言全部图片可用
             p.evaluate("window.scrollTo(0, document.body.scrollHeight)")
             p.wait_for_timeout(400)
             p.evaluate("window.scrollTo(0, 0)")
@@ -110,7 +155,7 @@ def main() -> int:
             check(f"{tag}: passport 0 console errors", len(errs) == 0, str(errs[:2]))
             p.close()
 
-            # lab
+            # ================= lab =================
             p = ctx.new_page()
             errs = []
             p.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
@@ -128,7 +173,7 @@ def main() -> int:
             check(f"{tag}: lab 0 console errors", len(errs) == 0, str(errs[:2]))
             p.close()
 
-            # AI营 Pro flagship page
+            # ================= AI营 Pro =================
             p = ctx.new_page()
             errs = []
             p.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
@@ -148,7 +193,7 @@ def main() -> int:
             check(f"{tag}: aiy 0 console errors", len(errs) == 0, str(errs[:2]))
             p.close()
 
-            # signals archive
+            # ================= signals archive =================
             p = ctx.new_page()
             p.goto(BASE + "signals.html", wait_until="domcontentloaded")
             p.wait_for_timeout(1800)
@@ -159,7 +204,7 @@ def main() -> int:
             check(f"{tag}: signals no overflow", not p.evaluate("document.documentElement.scrollWidth>window.innerWidth+1"))
             p.close()
 
-            # bugs guide
+            # ================= bugs guide =================
             p = ctx.new_page()
             p.goto(BASE + "bugs.html", wait_until="domcontentloaded")
             p.wait_for_timeout(800)
@@ -167,7 +212,7 @@ def main() -> int:
             check(f"{tag}: bugs no overflow", not p.evaluate("document.documentElement.scrollWidth>window.innerWidth+1"))
             p.close()
 
-            # friday room opens directly (no access code) — 2026-12-18
+            # ================= friday room opens directly (no access code) =================
             p = ctx.new_page()
             errs = []
             p.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
@@ -178,6 +223,7 @@ def main() -> int:
             check(f"{tag}: friday room direct (no gate)", p.locator("#gate").count() == 0 and p.locator("iframe").count() == 0)
             check(f"{tag}: friday room content", "发现好产品" in body and "做成好生意" in body and p.locator(".prod, article, section").count() > 3)
             check(f"{tag}: friday room no code form", p.locator("#gateCode, #l2Code").count() == 0 and "授权码" not in body)
+            check(f"{tag}: friday room footer public spaces", p.locator(".fmore-sp a").count() == 5)
             check(f"{tag}: friday room 0 console errors", len(errs) == 0, str(errs[:2]))
             p.goto(BASE + "friday-room.html#/invest", wait_until="domcontentloaded")
             p.wait_for_timeout(1200)
@@ -213,7 +259,7 @@ def main() -> int:
 
     passed = sum(1 for r in results if r["pass"])
     out = {
-        "suite": "SHIMING 7.0 public site regression",
+        "suite": "SHIMING 7.6 public site regression",
         "base": BASE,
         "ran_at": datetime.now(CST).strftime("%Y-%m-%d %H:%M:%S +08:00"),
         "total": len(results),
