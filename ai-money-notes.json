@@ -1,65 +1,83 @@
 {
   "schema": 2,
-  "issue": 20,
-  "slot": "晚报",
+  "issue": 21,
+  "slot": "早报",
   "mode": "draft",
-  "date": "2026-12-19",
-  "updated_at": "2026-12-19 19:06",
-  "lead": "主赛道：AI智能体开始拼'会赚钱'——经营评测73596美元估值领跑，语音全双工与Agent技能库成新杠杆。",
+  "date": "2026-12-20",
+  "updated_at": "2026-12-20 07:02",
+  "lead": "主赛道：多模态Agent落地加速——听声诊断、全双工语音与代码生成视频齐爆发，技能库成变现新杠杆。",
   "hot": [
     {
       "no": "01",
-      "title": "GPT-6.3 Astra以73596美元估值领跑AI经营评测",
-      "detail": "Andon Labs推出Vending-Bench 3，评测AI智能体经营企业能力；OpenAI GPT-6.3 Astra以平均73596美元企业估值登顶，以逾5倍优势领先第二名Claude Fable 5.2。",
-      "chance": "AI评测转向'会赚钱'：开发者做Agent经营工具、自动化脚本与评测解读内容→机会：抢占智能体变现评测内容位。",
+      "title": "GPT-6.3 Astra听汽车异响就能诊断故障",
+      "detail": "12月19日，海外网友把一段汽车异响录音扔给OpenAI GPT-6.3 Astra，它仅凭异响就判断故障源于外侧等速万向节磨损，还手搓了一个交互式3D模型。",
+      "chance": "AI诊断从图文走向声音：做汽修科普、故障诊断短视频或接第三方诊断API→机会：抢先做听声诊断内容与工具测评。",
       "source": "IT之家",
-      "url": "https://www.ithome.com/1/044/589.htm"
+      "url": "https://www.ithome.com/1/044/632.htm"
     },
     {
       "no": "02",
-      "title": "GPT-Live-1.2发布：ChatGPT可全双工视频通话",
-      "detail": "OpenAI发布GPT-Live-1.2，称迄今最智能、声音最自然的语音模型，原生支持全双工视频；ChatGPT可边听边看眼前世界边对话，并剧透首款硬件。",
-      "chance": "语音+视觉实时交互落地：做陪伴/客服Agent、教学视频或接入教程→机会：抢先做GPT-Live-1.2应用与教程内容。",
+      "title": "Gemini又上新：布林亲自下场调配算力",
+      "detail": "据《金融时报》报道，谷歌联合创始人谢尔盖·布林深度介入AI研发和算力分配，推动更多资源向Gemini倾斜，部分长期科研项目受影响，Jeff Dean、Noam Shazeer等多位资深AI研究员随之调整。",
+      "chance": "模型迭代左右选型性价比：做Gemini与主流模型实测对比、迁移教程→机会：产出选型省钱内容与咨询服务。",
       "source": "爱范儿",
-      "url": "https://www.ifanr.com/1702719?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
+      "url": "https://www.ifanr.com/1702691?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
     },
     {
       "no": "03",
-      "title": "摩根士丹利：Anthropic 76%算力投入训练研发",
-      "detail": "摩根士丹利研报按2026年底预测口径：Anthropic将76%算力投入模型训练、研发及内部使用，Meta约64%，谷歌仅40%，并给出2028年底预测。",
-      "chance": "算力分配左右模型性价比：内容/问答pipeline选型前先看算力投向→机会：做模型选型省钱的内容与咨询。",
-      "source": "IT之家",
-      "url": "https://www.ithome.com/1/044/588.htm"
+      "title": "MITNC-1.0：开源项目给Claude立禁令",
+      "detail": "MIT + NO CLAUDE License（MITNC-1.0）登上Hacker News热榜，拿下▲1519点、384条评论，引发开源社区对是否禁用Claude的广泛讨论。",
+      "chance": "开源许可证成新变量：做许可证选型解读、合规清单或条款咨询→机会：面向开发者卖开源合规咨询。",
+      "source": "Hacker News",
+      "url": "https://github.com/the-shop/mitnc"
     },
     {
       "no": "04",
-      "title": "实测4万网站：拒Cookie后41.9%仍被追踪",
-      "detail": "OpenDingo于2026年11-12月从欧盟视角检测40215个网站：显示Cookie横幅的9260个站点中，41.9%（3877个）在用户点'全部拒绝'后仍加载第三方追踪。",
-      "chance": "隐私合规成刚需：做网站追踪自检工具、合规改造服务或科普内容→机会：面向站长卖隐私合规诊断。",
-      "source": "IT之家",
-      "url": "https://www.ithome.com/1/044/567.htm"
+      "title": "陶哲轩用AI一天连发3篇论文",
+      "detail": "菲尔兹奖得主陶哲轩上车AI，一天连发3篇论文；他用35页篇幅解释AI给出的五页证明，并提出未来数学论文的价值更多体现在叙事上。",
+      "chance": "AI科研写作成新刚需：做论文解读、AI辅助证明教程与Prompt模板→机会：卖科研效率内容与方法课。",
+      "source": "量子位",
+      "url": "https://www.qbitai.com/2026/12/517995.html"
     },
     {
       "no": "05",
-      "title": "Anthropic宣布扩大AI研究安全护栏",
-      "detail": "Anthropic发布公告《Expanding our safeguards on AI research》，该消息在Hacker News获得▲538点、565条评论，登上热榜。",
-      "chance": "AI安全合规升温：做政策解读、合规清单或安全向工具内容→机会：产出AI安全合规解读赚流量与咨询。",
-      "source": "Hacker News",
-      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+      "title": "cinetic：让coding agent导演电影级发布片",
+      "detail": "GitHub Trending项目cinetic（Leonxlnx/cinetic）今日+1,319 stars，主打从代码生成电影级发布片与动态设计，由你的coding agent担任导演。",
+      "chance": "代码即片场：做产品发布片、动态海报接单，或录教程教人用agent出片→机会：用cinetic开视频代做副业。",
+      "source": "GitHub Trending",
+      "url": "https://github.com/Leonxlnx/cinetic"
     }
   ],
   "plays": [
     {
       "no": "01",
       "level": "轻量 · 当天可做",
-      "title": "挑现成Agent技能提速",
-      "body": "克隆agentic-awesome-skills（3823+可复用技能），用AAS Core本地目录发现挑技能，装进Claude Code、Cursor或Gemini CLI跑一个自动化任务。",
-      "cost": "开源免费，今日+83 stars；主要投入是筛选时间。",
+      "title": "装工程师技能库提效",
+      "body": "克隆mattpocock/skills，从真实工程师的.agents目录挑技能装进你的agent，跑一个重复任务自动化试试效果。",
+      "cost": "开源免费，今日+1,170 stars；主要投入是筛选时间。",
+      "source": "GitHub Trending",
+      "url": "https://github.com/mattpocock/skills"
+    },
+    {
+      "no": "02",
+      "level": "轻量 · 当天可做",
+      "title": "用GPT-Live-1.2做语音demo",
+      "body": "基于OpenAI新发布的GPT-Live-1.2原生全双工视频能力，搭一个边听边看眼前世界的语音客服或陪伴demo。",
+      "cost": "素材未提价格，先用现有API额度试水。",
+      "source": "爱范儿",
+      "url": "https://www.ifanr.com/1702719?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
+    },
+    {
+      "no": "03",
+      "level": "需要一点积累",
+      "title": "挑现成技能搭自动化",
+      "body": "克隆agentic-awesome-skills（3,823+可复用技能），用AAS Core本地目录发现挑技能，装进Claude Code、Cursor或Gemini CLI跑任务。",
+      "cost": "开源免费，今日+83 stars；需筛选与调试时间。",
       "source": "GitHub Trending",
       "url": "https://github.com/sickn33/agentic-awesome-skills"
     },
     {
-      "no": "02",
+      "no": "04",
       "level": "有门槛",
       "title": "用GNM做参数化数字人",
       "body": "克隆google/GNM开源生态，从GNM Head参数化人体模型入手生成定制形象，做数字人素材或教程变现。",
@@ -68,19 +86,10 @@
       "url": "https://github.com/google/GNM"
     },
     {
-      "no": "03",
-      "level": "轻量 · 当天可做",
-      "title": "给肖像上AI防盗锁",
-      "body": "看Product Hunt今日发布的HeyGen Identity Vault，给自己或客户肖像建档、防未授权AI分身，包装成肖像保护服务。",
-      "cost": "今日发布，定价素材未提，先试免费额度。",
-      "source": "Product Hunt",
-      "url": "https://www.producthunt.com/products/heygen"
-    },
-    {
-      "no": "04",
+      "no": "05",
       "level": "需要一点积累",
-      "title": "用knolo-core沉淀知识",
-      "body": "克隆knolo-core框架，把知识打包成可移植、可验证的Knowledge Image并按digest固定、本地挂载，给自己的agent搭共享知识库。",
+      "title": "用knolo-core搭共享知识库",
+      "body": "克隆knolo-core，把知识打包成可移植、可验证的Knowledge Image按digest固定并本地挂载，给自己的agent搭共享知识库。",
       "cost": "开源免费，今日+12 stars；早期项目需折腾。",
       "source": "GitHub Trending",
       "url": "https://github.com/HiveForensics-AI/knolo-core"
@@ -90,8 +99,8 @@
     "IT之家",
     "爱范儿",
     "Hacker News",
-    "GitHub Trending",
-    "Product Hunt"
+    "量子位",
+    "GitHub Trending"
   ],
   "seen": [
     "https://www.ithome.com/1/041/982.htm",
@@ -216,6 +225,9 @@
     "https://github.com/sickn33/agentic-awesome-skills",
     "https://github.com/google/GNM",
     "https://www.producthunt.com/products/heygen",
-    "https://github.com/HiveForensics-AI/knolo-core"
+    "https://github.com/HiveForensics-AI/knolo-core",
+    "https://www.ithome.com/1/044/632.htm",
+    "https://github.com/the-shop/mitnc",
+    "https://www.qbitai.com/2026/12/517995.html"
   ]
 }
