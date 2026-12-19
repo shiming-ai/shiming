@@ -1,96 +1,96 @@
 {
   "schema": 2,
-  "issue": 19,
-  "slot": "午报",
+  "issue": 20,
+  "slot": "晚报",
   "mode": "draft",
   "date": "2026-12-19",
-  "updated_at": "2026-12-19 12:07",
-  "lead": "主赛道：模型平权+开源工具下沉——AI内容拼信源质量，桌面助手与语音交互成一人公司新杠杆。",
+  "updated_at": "2026-12-19 19:06",
+  "lead": "主赛道：AI智能体开始拼'会赚钱'——经营评测73596美元估值领跑，语音全双工与Agent技能库成新杠杆。",
   "hot": [
     {
       "no": "01",
-      "title": "107万篇新闻研究：AI出稿提速7.6%、信源减少6%",
-      "detail": "卑诗大学尚德商学院研究覆盖107万篇新闻：记者用ChatGPT、Claude辅助写稿，出稿提速7.6%，但信源减少6%、评论区冷清23%。",
-      "chance": "AI写作红利转向质量：内容创作者用AI提速、人工补信源与互动→机会：做有信源的深度稿件建立差异化。",
+      "title": "GPT-6.3 Astra以73596美元估值领跑AI经营评测",
+      "detail": "Andon Labs推出Vending-Bench 3，评测AI智能体经营企业能力；OpenAI GPT-6.3 Astra以平均73596美元企业估值登顶，以逾5倍优势领先第二名Claude Fable 5.2。",
+      "chance": "AI评测转向'会赚钱'：开发者做Agent经营工具、自动化脚本与评测解读内容→机会：抢占智能体变现评测内容位。",
       "source": "IT之家",
-      "url": "https://www.ithome.com/1/044/412.htm"
+      "url": "https://www.ithome.com/1/044/589.htm"
     },
     {
       "no": "02",
-      "title": "Gemini又上新，布林亲自倾斜算力刷新AI斩杀线",
-      "detail": "据《金融时报》报道，谷歌联合创始人谢尔盖·布林深度介入AI研发与算力分配，推动更多资源向Gemini倾斜，Gemini再上新模型。",
-      "chance": "模型性价比持续刷新：开发者把内容、问答pipeline切到新Gemini→机会：用更低成本跑同类产品。",
+      "title": "GPT-Live-1.2发布：ChatGPT可全双工视频通话",
+      "detail": "OpenAI发布GPT-Live-1.2，称迄今最智能、声音最自然的语音模型，原生支持全双工视频；ChatGPT可边听边看眼前世界边对话，并剧透首款硬件。",
+      "chance": "语音+视觉实时交互落地：做陪伴/客服Agent、教学视频或接入教程→机会：抢先做GPT-Live-1.2应用与教程内容。",
       "source": "爱范儿",
-      "url": "https://www.ifanr.com/1702691?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
+      "url": "https://www.ifanr.com/1702719?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
     },
     {
       "no": "03",
-      "title": "美国零售商下架AI聊天玩具，消费测试不佳",
-      "detail": "美国主要零售商在消费者测试不佳后下架AI聊天玩具，涉及亚马逊、沃尔玛；该消息在Hacker News获▲110、58条评论。",
-      "chance": "AI硬件玩具遇冷：做儿童或陪伴AI产品先过真实体验关→机会：转向有明确实用场景的AI教育工具。",
-      "source": "Hacker News",
-      "url": "https://apnews.com/article/toys-artificial-intelligence-chatbots-amazon-walmart-136f07eec327f3bedce3e30873ad2bfc"
+      "title": "摩根士丹利：Anthropic 76%算力投入训练研发",
+      "detail": "摩根士丹利研报按2026年底预测口径：Anthropic将76%算力投入模型训练、研发及内部使用，Meta约64%，谷歌仅40%，并给出2028年底预测。",
+      "chance": "算力分配左右模型性价比：内容/问答pipeline选型前先看算力投向→机会：做模型选型省钱的内容与咨询。",
+      "source": "IT之家",
+      "url": "https://www.ithome.com/1/044/588.htm"
     },
     {
       "no": "04",
-      "title": "地平线征程7P发布，车规芯片出货破1700万套",
-      "detail": "地平线宣布车规芯片累计出货突破1700万套，覆盖超40个汽车品牌、近500款车型；面向L4的新一代征程7P冲击千公里一次接管。",
-      "chance": "智驾规模化落地：做车载AI应用或智驾科普内容→机会：借地平线生态热度涨粉接单。",
-      "source": "爱范儿",
-      "url": "https://www.ifanr.com/1702630?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
+      "title": "实测4万网站：拒Cookie后41.9%仍被追踪",
+      "detail": "OpenDingo于2026年11-12月从欧盟视角检测40215个网站：显示Cookie横幅的9260个站点中，41.9%（3877个）在用户点'全部拒绝'后仍加载第三方追踪。",
+      "chance": "隐私合规成刚需：做网站追踪自检工具、合规改造服务或科普内容→机会：面向站长卖隐私合规诊断。",
+      "source": "IT之家",
+      "url": "https://www.ithome.com/1/044/567.htm"
     },
     {
       "no": "05",
-      "title": "两位Meta华人仿真RSI创业，机器人短片获上万赞",
-      "detail": "两位Meta华人大牛仿真RSI创业，其机器人视频《献给爱丽丝》获得上万点赞。",
-      "chance": "机器人加仿真内容成流量密码：用AI做仿生机器人短片→机会：批量生产吸睛内容快速涨粉。",
-      "source": "量子位",
-      "url": "https://www.qbitai.com/2026/12/517873.html"
+      "title": "Anthropic宣布扩大AI研究安全护栏",
+      "detail": "Anthropic发布公告《Expanding our safeguards on AI research》，该消息在Hacker News获得▲538点、565条评论，登上热榜。",
+      "chance": "AI安全合规升温：做政策解读、合规清单或安全向工具内容→机会：产出AI安全合规解读赚流量与咨询。",
+      "source": "Hacker News",
+      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
     }
   ],
   "plays": [
     {
       "no": "01",
-      "level": "需要一点积累",
-      "title": "部署30MB桌面AI导师",
-      "body": "克隆开源项目Dive Makeup（内存约30MB，OpenAI电脑智能体Skydive的开源平替），本机搭一个桌面AI导师，录屏做教程或封装成小白工具。",
-      "cost": "开源免费，仅30MB内存占用，主要投入是部署时间。",
-      "source": "IT之家",
-      "url": "https://www.ithome.com/1/044/405.htm"
+      "level": "轻量 · 当天可做",
+      "title": "挑现成Agent技能提速",
+      "body": "克隆agentic-awesome-skills（3823+可复用技能），用AAS Core本地目录发现挑技能，装进Claude Code、Cursor或Gemini CLI跑一个自动化任务。",
+      "cost": "开源免费，今日+83 stars；主要投入是筛选时间。",
+      "source": "GitHub Trending",
+      "url": "https://github.com/sickn33/agentic-awesome-skills"
     },
     {
       "no": "02",
-      "level": "轻量 · 当天可做",
-      "title": "用tinytoken管好AI会话",
-      "body": "在Mac上装Product Hunt今日发布的tinytoken，从菜单栏追踪AI agent用量、随时恢复聊天，把多平台会话统一管理。",
-      "cost": "今日发布的新工具，定价素材未提，先用免费额度。",
-      "source": "Product Hunt",
-      "url": "https://www.producthunt.com/products/tinytoken"
+      "level": "有门槛",
+      "title": "用GNM做参数化数字人",
+      "body": "克隆google/GNM开源生态，从GNM Head参数化人体模型入手生成定制形象，做数字人素材或教程变现。",
+      "cost": "开源免费，今日+329 stars；需3D/建模基础。",
+      "source": "GitHub Trending",
+      "url": "https://github.com/google/GNM"
     },
     {
       "no": "03",
-      "level": "有门槛",
-      "title": "尝鲜Anthropic的Rattle语言",
-      "body": "克隆github.com/anthropics/rattle（Hacker News ▲605、368评论），研究其设计并产出解读文章或教程。",
-      "cost": "需编程基础；价格素材未提，先核调用成本。",
-      "source": "Hacker News",
-      "url": "https://github.com/anthropics/rattle"
+      "level": "轻量 · 当天可做",
+      "title": "给肖像上AI防盗锁",
+      "body": "看Product Hunt今日发布的HeyGen Identity Vault，给自己或客户肖像建档、防未授权AI分身，包装成肖像保护服务。",
+      "cost": "今日发布，定价素材未提，先试免费额度。",
+      "source": "Product Hunt",
+      "url": "https://www.producthunt.com/products/heygen"
     },
     {
       "no": "04",
-      "level": "轻量 · 当天可做",
-      "title": "切Gemini新模型跑内容A/B",
-      "body": "把批量内容、问答任务切到Gemini新上线的模型（《金融时报》称布林推动算力倾斜），先跑一批A/B对比效果。",
-      "cost": "素材未给价格，先走免费额度试。",
-      "source": "爱范儿",
-      "url": "https://www.ifanr.com/1702691?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
+      "level": "需要一点积累",
+      "title": "用knolo-core沉淀知识",
+      "body": "克隆knolo-core框架，把知识打包成可移植、可验证的Knowledge Image并按digest固定、本地挂载，给自己的agent搭共享知识库。",
+      "cost": "开源免费，今日+12 stars；早期项目需折腾。",
+      "source": "GitHub Trending",
+      "url": "https://github.com/HiveForensics-AI/knolo-core"
     }
   ],
   "sources": [
     "IT之家",
     "爱范儿",
     "Hacker News",
-    "量子位",
+    "GitHub Trending",
     "Product Hunt"
   ],
   "seen": [
@@ -207,6 +207,15 @@
     "https://www.qbitai.com/2026/12/517873.html",
     "https://www.ithome.com/1/044/405.htm",
     "https://www.producthunt.com/products/tinytoken",
-    "https://github.com/anthropics/rattle"
+    "https://github.com/anthropics/rattle",
+    "https://www.ithome.com/1/044/589.htm",
+    "https://www.ifanr.com/1702719?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
+    "https://www.ithome.com/1/044/588.htm",
+    "https://www.ithome.com/1/044/567.htm",
+    "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+    "https://github.com/sickn33/agentic-awesome-skills",
+    "https://github.com/google/GNM",
+    "https://www.producthunt.com/products/heygen",
+    "https://github.com/HiveForensics-AI/knolo-core"
   ]
 }
