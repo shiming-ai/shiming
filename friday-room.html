@@ -1244,6 +1244,49 @@ textarea.input{min-height:78px;resize:vertical}
   .sv-result-hint,.note,.inv-fine{font-size:12.5px !important}
   .nav-item,.tab{font-size:12.5px}
 }
+</style><style id="v74-read">
+@media(max-width:620px){
+  #view p,#view li,.prow span,.inv-card p,.inv-row p,.ip-row p,.way-item p{font-size:13.5px !important;line-height:1.72 !important}
+  .fold>summary{font-size:13.5px !important;padding:14px}
+  .prow{grid-template-columns:74px 1fr;padding:12px 13px}
+}
+</style><style id="v74-invest">
+.vhead h2 .vh-sub{display:block;font-size:.62em;letter-spacing:-.02em;color:var(--body);font-weight:650;margin-top:4px}
+.inv-cards{display:grid;gap:8px}
+.inv-card{display:block;border:1px solid var(--line);border-radius:18px;background:var(--surface);padding:14px;text-decoration:none;color:inherit;transition:border-color .18s,transform .18s}
+.inv-card:active{transform:scale(.995)}
+.inv-card.feat{border-color:rgba(200,255,61,.34);background:linear-gradient(160deg,rgba(200,255,61,.07),#0c0f0b 60%)}
+.ic-k{display:block;font-size:10.5px;letter-spacing:.08em;color:var(--lime);font-weight:650;text-transform:uppercase}
+.inv-card h4{margin:5px 0 5px;font-size:16px;letter-spacing:-.02em;color:var(--ink)}
+.inv-card p{margin:0 0 8px;font-size:13px;line-height:1.65;color:var(--body)}
+.ic-foot{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--lime);font-weight:600}
+.inv-rows{display:grid;gap:8px}
+.inv-row{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:13px 14px}
+.ir-k{display:inline-block;font-size:10.5px;letter-spacing:.05em;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 8px;margin-bottom:6px}
+.inv-row b{display:block;font-size:14px;color:var(--ink);margin-bottom:3px}
+.inv-row p{margin:0;font-size:13px;line-height:1.65;color:var(--body)}
+.inv-plan{display:grid;gap:8px}
+.ip-row{display:grid;grid-template-columns:40px 1fr;gap:11px;border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:13px 14px}
+.ip-q{display:flex;align-items:center;justify-content:center;height:28px;border-radius:9px;background:rgba(200,255,61,.1);border:1px solid var(--line2);color:var(--lime);font-size:11px;font-weight:700;letter-spacing:.04em}
+.ip-row b{display:block;font-size:14px;color:var(--ink);margin-bottom:3px}
+.ip-row p{margin:0;font-size:13px;line-height:1.65;color:var(--body)}
+.inv-ways{display:grid;gap:8px}
+.way-item{border:1px solid var(--line);border-radius:18px;background:var(--surface);padding:14px}
+.wi-k{display:block;font-size:10.5px;letter-spacing:.06em;color:var(--lime);font-weight:650;margin-bottom:4px}
+.way-item h4{margin:0 0 5px;font-size:15px;letter-spacing:-.015em;color:var(--ink)}
+.way-item p{margin:0 0 10px;font-size:13px;line-height:1.65;color:var(--body)}
+.inv-faq{display:grid;gap:0}
+.inv-talk{margin-top:12px;border:1px solid var(--line);border-radius:18px;background:var(--surface);padding:14px}
+.inv-talk b{display:block;font-size:14.5px;color:var(--ink);margin-bottom:4px}
+.inv-talk p{margin:0 0 10px;font-size:13px;line-height:1.65;color:var(--body)}
+@media(max-width:620px){
+  .vhead h2{font-size:26px !important}
+  .inv-card p,.inv-row p,.ip-row p,.way-item p,.inv-talk p{font-size:13.5px !important;line-height:1.7 !important;color:#c6cec8 !important}
+  .inv-card h4,.way-item h4{font-size:15.5px}
+}
+.inv-card .invh-media{margin:-14px -14px 12px;border-radius:17px 17px 0 0;overflow:hidden;position:relative;background:#080808}
+.inv-card .invh-media img{display:block;width:100%;height:128px;object-fit:cover;object-position:left top}
+.inv-card .invh-media .shotag{position:absolute;right:8px;bottom:8px;font-size:9.5px;letter-spacing:.04em;color:#ffd49b;border:1px solid #5c4526;border-radius:999px;padding:1px 7px;background:rgba(9,9,9,.7)}
 </style></head>
 <body>
 <header class="top">
@@ -1317,9 +1360,9 @@ var DIRECTIONS = [
     id:'cf', no:'01', icon:'building', title:'事业入股', sub:'创始人权益转让 / 企业未来增资；明确主体、资产与权益范围',
     status:'拟议研究 · 未开放交易', statusCls:'mech',
     lead:'入股 Crazy Friday 整体有两种路径：创始人转让已有权益，或未来公司增资。事业入股必须明确对应主体、产品资产与权益范围，不默认涵盖创始人现在及未来开发的全部产品。',
-    kpis:[['5–10%','创始人拟转让研究区间（非报价）'],['待确认','三款产品是否纳入事业股待定'],['面谈','估值口径按需说明']],
+    kpis:[['比例未定','创始人拟转让研究区间（非报价）'],['待确认','三款产品是否纳入事业股待定'],['面谈','估值口径按需说明']],
     rows:[
-      ['路径一 · 创始人权益转让','由创始人转让其持有的 5%–10% 权益，转让对价依法归创始人个人；公司账户不因此增加资金，总股本不变。拟议研究区间，不是报价。'],
+      ['路径一 · 创始人权益转让','由创始人转让其持有的事业权益（比例未定），转让对价依法归创始人个人；公司账户不因此增加资金，总股本不变。拟议研究区间，不是报价。'],
       ['路径二 · 企业增资','未来根据产品进展引入天使 / A 轮等资本，资金进入公司用于研发与增长，公司发行新股。轮次、金额、估值均未确定。'],
       ['资产范围','事业入股必须明确对应主体、产品资产及权益范围，并逐项列入书面清单；不默认涵盖创始人现在及未来开发的全部产品。三款对外产品是否纳入，当前均未确定，由创始人后续逐项决定。'],
       ['权限分别管理','产品展示、产品销售、代理与授权、独立投资、事业入股分别管理。未纳入事业入股范围的产品仍可正常展示、销售与运营；未开放投资的产品不出现在投资标的列表。'],
@@ -1395,7 +1438,7 @@ var DIRECTIONS = [
     kpis:[['研究示例','首单佣金比例待确认'],['90 天','客户保护期示例'],['T+30','月结周期示例']],
     rows:[
       ['适合谁','有客户资源、互联网渠道、企业客户、实体商家或销售能力，愿意做一线服务的人。'],
-      ['佣金结构（示例，待确认）','首单 20–30%（按产品与等级）；企业客户 10–15%；续费 5–10%。具体比例待书面确认。'],
+      ['佣金结构（示例，待确认）','首单 20–30%（按产品与等级）；企业客户 10–15%；续费 比例未定。具体比例待书面确认。'],
       ['有效成交','客户付款到账且度过退款期（建议 7 天）；退款、拒付、刷单不计佣金，已结算的从后续佣金扣回。'],
       ['客户归属','报备制：首次有效报备 + 实际跟进记录，保护 90 天；逾期未成交可释放，避免长期占位。'],
       ['支持与责任','提供产品资料、演示环境与培训；渠道负责一线沟通与售后协调，产品与二线支持由我们承担。'],
@@ -1608,14 +1651,14 @@ var FAQS = [
   ['q26','合作','如果现有合作方式不适合我，能否共同商议？','可以。用开放式提案写清你能投入什么、希望获得什么，我们共同设计。标准方案只是参考，不是套餐。'],
   ['q27','股权','为什么整体和单品要分开估值？','整体与猎虫单品分别有内部研究目标（面谈按需说明），均非报价；两者不对同一资产重复计价：猎虫单独融资时，整体估值中剔除或按持股折算。'],
   ['q28','股权','现在还没有注册公司，怎么入股？','现阶段是 OPC + AI，尚未注册公司。正式股权交易属于拟议安排：签约前完成主体设立、资产归属与协议文件，并如实披露后再由投资人决定。在此之前只做意向登记，不收款。'],
-  ['q29','渠道','渠道佣金怎么算？','首单建议 20–30%（按产品与等级，示例、待确认），续费 5–10%；有效成交 = 回款且过退款期；退款扣回；月结 T+30。具体以合同为准。'],
+  ['q29','渠道','渠道佣金怎么算？','首单建议 20–30%（按产品与等级，示例、待确认），续费 比例未定；有效成交 = 回款且过退款期；退款扣回；月结 T+30。具体以合同为准。'],
   ['q30','授权','授权名额卖不完怎么办？','未激活名额到期可申请延期一次，或按约定比例退回；已激活不可退。具体比例在授权协议中确认。'],
   ['q31','资源','资源入股怎么定价？','优先用现金合作或项目分成；确需折股时由第三方评估或双方书面确认，按里程碑分期归属。不接受永久无条件分成。'],
   ['q32','服务','培训能保证我赚钱吗？','不能。培训与咨询交付方法、工具与陪跑，不承诺成功、不保本、不送股权。任何收益取决于你的投入与市场。'],
   ['q33','服务','接受一对一指导后能投资吗？','不自动获得投资资格。投资仍需符合准入条件并签署正式协议；培训与投资是两条独立的线。'],
   ['q34','风险','FRIDAY ROOM 的资料安全吗？','页面只放可公开的产品与商业资料，敏感数据、核心技术与客户隐私默认不上线。信息随进展更新，具体条件以创始人书面确认为准；也不承诺 100% 防截图或转发。'],
   ['q35','股权','为什么不是所有人都能入股？','整体入股门槛较高：需要理解资产边界、接受长期锁定、具备相应资金或资源。小额可以通过产品投资、渠道、代理或授权参与。'],
-  ['q36','股权','创始人权益转让和企业增资有什么区别？','权益转让是老股转让：对价依法归创始人个人，公司账户不增加资金，总股本不变；企业增资是公司发行新股，资金进入公司用于发展，现有股东按比例稀释。两者不能混为一谈。5%–10% 是研究区间，不是报价。'],
+  ['q36','股权','创始人权益转让和企业增资有什么区别？','权益转让是老股转让：对价依法归创始人个人，公司账户不增加资金，总股本不变；企业增资是公司发行新股，资金进入公司用于发展，现有股东按比例稀释。两者不能混为一谈。转让比例尚未确定，不是报价。'],
   ['q37','授权','官方代理和商业授权有什么区别？','商业授权偏采购名额、赚销售差价；官方代理偏代表产品开展区域/行业经营，通常含品牌、培训与技术支持，具体按产品单独确定。猎虫代理政策暂未确定，当前只登记意向、不报价。'],
   ['q38','合作','方向匹配能代表创始人作承诺吗？','不能。它不使用大模型，只按你勾选的偏好用预设规则给出方向参考，不构成报价、投资条件或任何承诺；最终合作方式由创始人与你一对一确认。'],
   ['q39','投资','三款产品都开放投资或纳入事业入股吗？','不默认。产品展示、销售、代理与授权、独立投资及事业入股分别管理；每款产品由创始人单独决定开放哪些权限。未纳入投资洽谈的产品仍可正常展示、销售与运营，公开展示不等于开放投资。投资合作采用定向洽谈，具体开放标的、主体、资产范围与权益由创始人逐项确认，未确认前不开放任何产品权益。目前三款产品均未确定是否纳入事业入股范围。']
@@ -1727,7 +1770,7 @@ var MATCH_Q = [
 
   /* ================= shared blocks ================= */
   function footHTML(){
-    return '<footer class="foot"><div class="fin"><div class="fmore"><a href="#/founder">创始人</a><a href="#/why">为什么值得投</a><a href="#/rights">权益说明</a><a href="#/roadmap">发展路线</a><a href="#/faq">常见问题</a><a href="#/system">制度与边界</a><a href="#/space">专属空间（演示）</a></div><div class="fend"><span>FRIDAY ROOM · 私人会客厅 · 信息更新于 2026-12-18</span><button type="button" class="lockbtn" id="lockBtn">返回首页</button></div><span>标注「研究示例 / 待确认 / 未定价」的内容不构成正式商业条件，以创始人书面确认为准。</span><span>产品展示、销售、代理授权、独立投资与事业入股分别管理；投资按定向洽谈推进，具体标的与权益由创始人确认。</span><span>商业资料随进展更新 · 具体条件以创始人书面确认为准</span></div></footer>';
+    return '<footer class="foot"><div class="fin"><div class="fmore"><a href="#/founder">创始人</a><a href="#/why">为什么值得投</a><a href="#/rights">权益说明</a><a href="#/roadmap">发展路线</a><a href="#/faq">常见问题</a><a href="#/system">制度与边界</a><a href="#/space">专属空间（演示）</a></div><div class="fend"><span>FRIDAY ROOM · 私人会客厅 · 信息更新于 2026-12-19</span><button type="button" class="lockbtn" id="lockBtn">返回首页</button></div><span>标注「研究示例 / 待确认 / 未定价」的内容不构成正式商业条件，以创始人书面确认为准。</span><span>产品展示、销售、代理授权、独立投资与事业入股分别管理；投资按定向洽谈推进，具体标的与权益由创始人确认。</span><span>商业资料随进展更新 · 具体条件以创始人书面确认为准</span></div></footer>';
   }
 
   function sec(title, body, right){
@@ -1826,7 +1869,7 @@ var MATCH_Q = [
       +'<div class="out"><span>公司获得资金</span><b id="'+p+'Company">¥0</b></div>'
       +'<div class="out"><span>转让后创始人持股</span><b id="'+p+'Founder"></b></div>'
       +'</div>'
-      +'<p class="note">老股转让不改变公司总股本，公司账户不增加资金；对价依法归创始人个人并依法纳税。未考虑公司历史融资、税费与登记成本。5%–10% 是研究区间，不是报价；正式交易前须完成主体设立、协议、登记及专业审核。</p></div>';
+      +'<p class="note">老股转让不改变公司总股本，公司账户不增加资金；对价依法归创始人个人并依法纳税。未考虑公司历史融资、税费与登记成本。比例未定 是研究区间，不是报价；正式交易前须完成主体设立、协议、登记及专业审核。</p></div>';
   }
   function initTransfer(box){
     var p=box.id;
@@ -2237,7 +2280,7 @@ var MATCH_Q = [
       +sec('三条产品线，钱从哪里来', logic, '<span class="small">点击看产品证据</span>')
       +sec('创始人与组织', '<div class="founderband" style="margin-top:0"><div class="fmono">时</div><div class="fmeta"><b>时铭</b><span class="frole">CRAZY FRIDAY 创始人 · OPC + AI</span><p>8 年互联网商业实操，经历过从 0 到 1 的营收与团队；现在用一人 + AI 做产品研发、内容与商业化。</p></div><a class="flink" href="#/founder"><span>看完整经历与做事原则</span>'+icon('chevron')+'</a></div>')
       +sec('边界与风险', honest)
-      +'<a class="nextband" href="#/invest"><div><b>接下来：了解怎么投资</b><small>创始人权益转让 5%–10% / 企业增资 / 独立产品投资</small></div><span class="btn">怎么投资 '+icon('chevron')+'</span></a>'
+      +'<a class="nextband" href="#/invest"><div><b>接下来：了解怎么投资</b><small>创始人权益转让 / 企业增资 / 独立产品投资</small></div><span class="btn">怎么投资 '+icon('chevron')+'</span></a>'
       +'<div style="margin-top:10px"><a class="btn ghost" href="#/home" style="width:100%;justify-content:center">看三种合作方式</a></div>'
       +footHTML();
   }
@@ -2295,7 +2338,7 @@ var MATCH_Q = [
     var extra='';
     if(d.id==='cf'){
       extra='<div class="psec"><h3>两条资本路径，先分清</h3><div class="grid2">'
-        +'<div class="minicard"><span class="num">路径一 · 老股转让</span><h4>创始人权益转让（拟议）</h4><p>创始人转让 5%–10% 已有权益，对价依法归创始人个人；公司账户不增加资金，总股本不变。</p><div class="tagrow"><span class="badge a">拟议研究</span><span class="badge">非报价</span></div></div>'
+        +'<div class="minicard"><span class="num">路径一 · 老股转让</span><h4>创始人权益转让（拟议）</h4><p>创始人转让其持有的事业权益（比例未定），对价依法归创始人个人；公司账户不增加资金，总股本不变。</p><div class="tagrow"><span class="badge a">拟议研究</span><span class="badge">非报价</span></div></div>'
         +'<div class="minicard"><span class="num">路径二 · 新股增资</span><h4>企业增资（未来轮次）</h4><p>天使 / A 轮等资金进入公司用于研发与增长，公司发行新股，原股东按比例稀释。</p><div class="tagrow"><span class="badge b">未来轮次</span><span class="badge">条件未定</span></div></div>'
         +'</div><div class="note-box"><b>资产边界</b> · 事业入股必须明确对应主体、产品资产及权益范围，不默认涵盖创始人现在及未来开发的全部产品；三款对外产品是否纳入，当前均未确定，由创始人逐项决定。</div><a class="pcalc" href="#/invest"><span class="pcalc-ic">'+icon('chart')+'</span><span class="pcalc-mid"><b>对比三种资本合作与增资测算</b><small>资金流向图 · 对比表 · 企业增资计算</small></span>'+icon('chevron')+'</a></div>';
     }
@@ -2332,7 +2375,7 @@ var MATCH_Q = [
       extra='<div class="note-box"><b>权益边界</b> · 渠道合伙人只按有效成交拿合同约定佣金，不自动获得股权、分红，也不自动升级为代理或授权。</div><div class="psec"><h3>结算示例</h3><div class="prows">'
         +'<div class="prow"><b>首单</b><span>客户支付 499 元，过 7 天退款期后，按 20% 计佣约 99.8 元（示例）。</span></div>'
         +'<div class="prow"><b>退款</b><span>若第 3 天退款，该单不计佣；已结算的从下月佣金扣回。</span></div>'
-        +'<div class="prow"><b>续费</b><span>次年续费按 5–10% 计佣，无需重复获客。</span></div>'
+        +'<div class="prow"><b>续费</b><span>次年续费按 比例未定 计佣，无需重复获客。</span></div>'
         +'<div class="prow"><b>企业单</b><span>按合同金额与回款节点结算，比例另议（示例 10–15%）。</span></div>'
         +'</div></div>';
     }
@@ -2387,7 +2430,7 @@ var MATCH_Q = [
         +'<input class="input ivf-amtin" id="ivAmtOther" type="text" inputmode="decimal" maxlength="8" placeholder="或自填：__ 万" aria-label="自填可投入资金，单位万元"></div></div>'
       +'<div class="field"><label>资金准备情况（单选，可跳过；自述即可，不要求证明）</label>'+ivChips('ivReady',IV_READY,false)+'</div>'
       +'<div class="field"><label>你能带来的资源（可多选，可跳过）</label>'+ivChips('ivRes',IV_RES,true)+'</div>'
-      +'<div class="field"><label>最想先确认的问题（可选）</label><input class="input" id="ivQ" maxlength="160" placeholder="例如：5%–10% 怎么定价 / 猎虫什么时候开放合作 / 资金少能不能先小规模聊"></div>'
+      +'<div class="field"><label>最想先确认的问题（可选）</label><input class="input" id="ivQ" maxlength="160" placeholder="例如：合作比例怎么定 / 猎虫什么时候开放合作 / 资金少能不能先小规模聊"></div>'
       +'<div class="ivf-row"><button type="button" class="btn" id="ivGen">生成意向卡 '+icon('chevron')+'</button><button type="button" class="btn ghost" id="ivReset">清空重填</button></div>'
       +'<p class="ivf-note"><b>不说死：</b>资金区间和资源只用于第一次沟通，不是门槛、不是报价，也不代表已经确认投资。具体比例、价格与结构，可以按你的资金规模和实际资源再商议；不确定就先填「暂不确定」，一样可以聊。</p>'
       +'<div class="ivf-res" id="ivResult" hidden><div class="ivf-res-h"><b>你的投资意向卡</b><span>复制后微信发我，或直接发邮件</span></div><pre class="cout" id="ivOut"></pre><div class="ivf-acts"><button type="button" class="btn sm" id="ivCopy">复制意向卡</button><a class="btn ghost sm" id="ivMail" href="mailto:shim16506@gmail.com">用邮箱发送</a><a class="btn ghost sm" href="#/contact">去联系页</a></div><div class="ivf-wx"><span>微信（点击复制）：</span><button type="button" class="chip" data-copy="R26184352Y">R26184352Y</button><button type="button" class="chip" data-copy="Yshim16506">Yshim16506</button></div></div>'
@@ -2455,126 +2498,98 @@ var MATCH_Q = [
   }
 
   function investHTML(){
-    var targets=approvedInvest();
-    var targetSec=targets.length
-      ? sec('公开投资标的', '<div class="hp-grid">'+targets.map(function(id){ return homeProdCard(PRODUCTS[id]); }).join('')+'</div>', '<span class="small">已批准开放</span>')
-      : '';
+    var cta='<div class="inv-cta"><a class="btn" href="#/contact?t='+encodeURIComponent('投资与资本合作')+'">发起投资与资本合作洽谈 '+icon('chevron')+'</a><button type="button" class="btn ghost" id="invToForm">先填一张意向卡 '+icon('chevron')+'</button><a class="btn ghost" href="#/system">完整制度与边界 '+icon('chevron')+'</a></div>';
 
     var verdict='<div class="inv-verdict">'
-      +'<div class="ivv ok"><em>现在能谈入股吗？</em><b>能，定向一对一沟通</b></div>'
-      +'<div class="ivv warn"><em>公司注册了吗？</em><b>尚未，目前均为拟议方案</b></div>'
-      +'<div class="ivv"><em>有报价、能直接打款吗？</em><b>没有，先登记意向、不收款</b></div>'
+      +'<div class="ivv ok"><em>现在可以做什么？</em><b>定向交流合作意向，先看事实</b></div>'
+      +'<div class="ivv warn"><em>公司注册了吗？</em><b>尚未注册，目前以个人创业项目形式运营</b></div>'
+      +'<div class="ivv"><em>有报价、能直接打款吗？</em><b>没有。不报价、不收款、不提供线上认购</b></div>'
       +'</div>';
 
-    var cta='<div class="inv-cta"><a class="btn" href="#/contact?t='+encodeURIComponent('投资与资本合作')+'">发起投资与资本合作洽谈 '+icon('chevron')+'</a><button type="button" class="btn ghost" id="invToForm">直接填意向表 '+icon('chevron')+'</button><a class="btn ghost" href="#/p/cf">先看事业入股 '+icon('chevron')+'</a></div>';
-
-    var capcards='<div class="inv-paths">'
-      +'<a class="capcard" href="#/p/cf"><div class="capno">路径一</div><h4>事业入股</h4><p>看好 Crazy Friday 整体：创始人老股转让（5%–10% 研究区间），或未来企业增资。须书面列明主体、产品资产与权益，不默认包含全部产品。</p><div class="tagrow"><span class="badge a">拟议研究</span><span class="badge">非报价</span></div><span class="waygo">看事业入股 '+icon('chevron')+'</span></a>'
-      +'<a class="capcard" href="#/p/product"><div class="capno">路径二</div><h4>独立产品投资</h4><p>只看好一款产品：单独核算、单独融资，拿产品层权益，不与整体股权重复计价。旗舰方向是猎虫，具体标的逐项确认。</p><div class="tagrow"><span class="badge b">定向洽谈</span><span class="badge">逐项确认</span></div><span class="waygo">看独立产品投资 '+icon('chevron')+'</span></a>'
-      +'<a class="capcard" href="#/contact?t='+encodeURIComponent('战略资本合作')+'"><div class="capno">路径三</div><h4>未来增资与战略资本</h4><p>产品跑出数据后再启动下一轮增资，或引入产业型战略资本。资金与资源可分别约定；轮次、金额、估值都未定。</p><div class="tagrow"><span class="badge p">未来轮次</span><span class="badge">条件未定</span></div><span class="waygo">聊战略资本 '+icon('chevron')+'</span></a>'
-      +'</div>';
-
-    var glance='<div class="inv-cmp">'
-      +'<div class="ivrow"><div class="ivname"><b>① 创始人老股转让</b><span class="badge a">拟议研究 · 非报价</span></div><div class="ivcell"><em>钱去哪</em><span>创始人个人，依法纳税；公司账户不增加资金</span></div><div class="ivcell"><em>你拿到</em><span>公司股权（总股本不变），按协议分红与知情</span></div></div>'
-      +'<div class="ivrow"><div class="ivname"><b>② 企业增资</b><span class="badge p">未来轮次 · 未定</span></div><div class="ivcell"><em>钱去哪</em><span>公司账户，用于产品研发与增长</span></div><div class="ivcell"><em>你拿到</em><span>公司新股，原股东按比例稀释</span></div></div>'
-      +'<div class="ivrow"><div class="ivname"><b>③ 独立产品投资</b><span class="badge b">定向洽谈 · 逐项确认</span></div><div class="ivcell"><em>钱去哪</em><span>对应产品主体 / 项目，不进公司整体账户</span></div><div class="ivcell"><em>你拿到</em><span>产品层权益，不混同整体股权</span></div></div>'
-      +'</div>';
-
-    var hunt='<div class="inv-hunt">'
-      +'<div class="invh-media"><img src="assets/hunt-screen.jpg" alt="猎虫 HUNT BUG V1.6.0 研发截图" loading="lazy"><span class="shotag">研发截图 · V1.6.0</span></div>'
-      +'<div class="invh-body">'
-      +'<div class="invh-k">独立产品投资 · 旗舰方向</div>'
-      +'<div class="invh-t"><img src="assets/hunt-logo.svg" alt=""><h3>HUNT BUG 猎虫</h3></div>'
-      +'<p class="invh-lead">面向商家与企业的 AI 自主获客：寻找潜在客户、发现公开商机、识别需求、核验线索、辅助跟进。对应有主动获客预算的商家与企业（待验证），和面向个人的工作台、AI营 Pro 是不同生意。</p>'
-      +'<div class="tagrow"><span class="badge b">研发中 · V1.6.0</span><span class="badge">未开放试点</span><span class="badge">未定价</span></div>'
-      +'<div class="invh-rows">'
-      +'<div><b>怎么投</b><span>只看好猎虫时，按产品单独沟通、单独核算、单独融资；与公司整体估值不对同一资产重复计价。</span></div>'
-      +'<div><b>现在到哪步</b><span>研发中、未开放试点、未定价；未列入公开标的，暂不报价。是否开放独立投资、开放多少权益，由创始人逐项确认，确认前不开放任何产品权益。</span></div>'
+    var s01='<div class="inv-cards">'
+      +'<a class="inv-card inv-hunt feat" href="#/prod/hunt"><div class="invh-media"><img src="assets/hunt-screen.jpg" alt="猎虫 HUNT BUG V1.6.0 研发截图" loading="lazy"><span class="shotag">研发截图 · V1.6.0</span></div><span class="ic-k">01 / 研发中 · V1.6.0</span><h4>HUNT BUG 猎虫</h4><p>旗舰独立产品方向：面向商家与企业的 AI 自主获客。已公开研发截图与四步协作演示；未开放试点、未定价、不收费。</p><span class="ic-foot">看产品档案 '+icon('chevron')+'</span></a>'
+      +'<a class="inv-card" href="#/prod/xhs"><span class="ic-k">02 / 已上线 · V7.9.6</span><h4>小红书 AI 运营工作台</h4><p>把选题、创作、发布与复盘做成流程。可先免费体验，公开价 ¥499/年（老客户续费 ¥299/年）。</p><span class="ic-foot">看产品档案 '+icon('chevron')+'</span></a>'
+      +'<a class="inv-card" href="#/prod/aiy"><span class="ic-k">03 / 已上线 · v7.0</span><h4>AI营 Pro</h4><p>AI 变现工作台与每日商业情报。公开价 ¥299/年；内容每天 07:00 / 12:00 / 19:00 自动更新。</p><span class="ic-foot">看产品档案 '+icon('chevron')+'</span></a>'
       +'</div>'
-      +'<div class="tagrow"><a class="btn sm" href="#/contact?t='+encodeURIComponent('猎虫产品投资')+'">聊猎虫产品投资 '+icon('chevron')+'</a><a class="btn ghost sm" href="#/prod/hunt">看猎虫产品页 '+icon('chevron')+'</a></div>'
-      +'</div></div>';
+      +'<div class="note-box"><b>实际经营进展</b> · 两款产品已公开定价，可体验或购买；猎虫处于研发阶段。具体付费用户、订单量与营收，公开页不写未经核实的数字；进入正式沟通后，以真实经营台账为准。</div>';
 
-    var steps='<div class="inv-steps">'
-      +'<div class="ivstep"><i>STEP 01</i><b>选一条路</b><span>整体入股、只投猎虫，还是先聊战略资源合作；不确定也可以直接问。</span></div>'
-      +'<div class="ivstep"><i>STEP 02</i><b>发起洽谈</b><span>在联系页选方向留信息，或往下直接填一张「投资意向卡」（30 秒、可跳过）。</span></div>'
-      +'<div class="ivstep"><i>STEP 03</i><b>一对一确认</b><span>创始人回复约时间，逐项确认标的、主体、资产与权益边界；确认前不报价、不收款、不作承诺。</span></div>'
+    var s02='<div class="prows">'
+      +'<div class="prow"><b>8 年+</b><span>互联网商业实操：从市场运营、商家服务到内容与流量运营，知道生意怎么赚钱、成本从哪里省出来。</span></div>'
+      +'<div class="prow"><b>6 年+</b><span>连续创业经历：经历过从 0 到 1 的营收、团队与现金流，也经历过需要收缩和调整的时候。</span></div>'
+      +'<div class="prow"><b>能亲手做</b><span>一个人 + 多个 AI 工具，把需求判断、产品设计、开发上线、内容获客与收费走完；这个网站、工作台、AI营 Pro 与猎虫都出自同一套做法。</span></div>'
+      +'<div class="prow"><b>持续迭代</b><span>网站从 V1 做到 V7.4；小红书工作台 V7.9.6；AI营 Pro v7.0 每日更新；猎虫 V1.6.0。不是一份停在 PPT 里的计划。</span></div>'
+      +'</div>'
+      +'<div class="tagrow" style="margin-top:10px"><a class="btn ghost sm" href="#/founder">完整经历 '+icon('chevron')+'</a><a class="btn ghost sm" href="#/why">更详细的判断依据 '+icon('chevron')+'</a><a class="btn ghost sm" href="#/roadmap">发展路线 '+icon('chevron')+'</a></div>';
+
+    var s03='<div class="inv-rows">'
+      +'<div class="inv-row"><span class="ir-k">已发生 · 订阅</span><b>产品年度订阅</b><p>AI营 Pro ¥299/年；小红书 AI 运营工作台 ¥499/年（老客户续费 ¥299/年）。一人一码，365 天，先体验再决定。</p></div>'
+      +'<div class="inv-row"><span class="ir-k">在聊 · 未公开报价</span><b>企业服务与定制</b><p>围绕企业真实流程做 AI 落地、内部工具与自动化。先看场景是否值得做，再按范围、交付物与验收标准评估。</p></div>'
+      +'<div class="inv-row"><span class="ir-k">政策逐项确认</span><b>商业授权与渠道合作</b><p>官方代理、授权名额、渠道分销按产品单独约定。贡献报酬与股权分开核算，不自动获得股权。</p></div>'
+      +'<div class="inv-row"><span class="ir-k">研究中 · 未定价</span><b>独立产品与未来模式</b><p>猎虫试点后可能采用订阅、席位或企业服务；其他探索方向未定价、不预售。验证之前不写收入预期。</p></div>'
+      +'</div>'
+      +'<p class="note">已经公开的是订阅价格；收入规模、利润与续费率未公开，正式沟通时以台账为准。这里说的是收入来源，不是收益承诺。</p>';
+
+    var s04='<div class="inv-plan">'
+      +'<div class="ip-row"><span class="ip-q">Q1</span><div><b>把猎虫的问题问清楚</b><p>做 10–20 次商家与企业访谈，确认痛点是“没时间找客户”还是“线索真假难辨”；定下需求识别与线索核验的验收标准。工作台与 AI营 Pro 保持更新。</p></div></div>'
+      +'<div class="ip-row"><span class="ip-q">Q2</span><div><b>用真实样本验证猎虫</b><p>用公开需求样本检验识别与核验质量；达到约定标准后，做 5–10 家封闭试点（不收费）。试点只为验证，不承诺效果。</p></div></div>'
+      +'<div class="ip-row"><span class="ip-q">Q3</span><div><b>决定哪条线加大投入</b><p>根据试点数据决定猎虫是否继续产品化、是否定价；同时看工作台的续费与转介绍，整理可复用的企业服务案例。</p></div></div>'
+      +'<div class="ip-row"><span class="ip-q">Q4</span><div><b>为下一阶段做准备</b><p>视验证结果决定是否启动公司主体注册、是否讨论首轮增资；把获客、交付与内容流程整理成可复用的 SOP。</p></div></div>'
+      +'</div><p class="note">以上是当前计划，不是承诺；会根据验证结果调整，不预设融资时间、金额或估值。</p>';
+
+    var s05='<div class="inv-ways">'
+      +'<div class="way-item"><span class="wi-k">01 · 长期</span><h4>整体事业合作</h4><p>看好 Crazy Friday 的长期方向，愿意和“一个人 + 一群 AI”的组织一起走长线。合作范围、资产与权益逐项书面确认；当前不涉及公开股权交易。</p><a class="btn ghost sm" href="#/contact?t='+encodeURIComponent('整体事业合作')+'">聊聊长期合作 '+icon('chevron')+'</a></div>'
+      +'<div class="way-item"><span class="wi-k">02 · 逐项确认</span><h4>独立产品投资</h4><p>只看好一款产品时，按产品单独核算、单独沟通，不与整体估值重复计价。目前尚未批准任何公开投资标的；猎虫为旗舰候选方向，未开放独立投资。</p><a class="btn ghost sm" href="#/contact?t='+encodeURIComponent('独立产品投资')+'">聊独立产品投资 '+icon('chevron')+'</a></div>'
+      +'<div class="way-item"><span class="wi-k">03 · 拟议研究</span><h4>创始人权益转让</h4><p>创始人转让其持有的事业权益，对价依法归创始人个人、不进公司账户；比例与价格未定，不作报价。公司主体注册并完成书面确认前不交易。</p><a class="btn ghost sm" href="#/contact?t='+encodeURIComponent('创始人权益转让')+'">了解权益转让 '+icon('chevron')+'</a></div>'
+      +'<div class="way-item"><span class="wi-k">04 · 未来轮次</span><h4>未来企业增资</h4><p>资金进入公司账户，用于产品研发、增长与合规；公司发行新股，原股东按比例稀释。轮次、金额与估值均未定，条件成熟后再谈。</p><a class="btn ghost sm" href="#/contact?t='+encodeURIComponent('未来企业增资')+'">聊未来增资 '+icon('chevron')+'</a></div>'
+      +'<div class="way-item"><span class="wi-k">05 · 可不涉股权</span><h4>战略与产业合作</h4><p>客户、渠道、场景、供应链等资源可以单独谈，不一定涉及股权。资源贡献与实际报酬单独核算，按合同约定。</p><a class="btn ghost sm" href="#/contact?t='+encodeURIComponent('战略与产业合作')+'">聊资源合作 '+icon('chevron')+'</a></div>'
+      +'</div>'
+      +'<p class="note">想入股或先合作，都可以从一次具体交流开始；未确认前不构成任何承诺。</p>';
+
+    var s06='<div class="inv-cmp">'
+      +'<div class="ivrow"><div class="ivname"><b>① 创始人权益转让</b><span class="badge a">拟议研究 · 非报价</span></div><div class="ivcell"><em>钱去哪</em><span>创始人个人，依法纳税；公司账户不增加资金</span></div><div class="ivcell"><em>你拿到</em><span>公司股权（总股本不变），按协议分红与知情</span></div></div>'
+      +'<div class="ivrow"><div class="ivname"><b>② 企业增资</b><span class="badge p">未来轮次 · 未定</span></div><div class="ivcell"><em>钱去哪</em><span>公司账户，用于产品研发、增长与合规储备</span></div><div class="ivcell"><em>你拿到</em><span>公司新股，原股东按比例稀释</span></div></div>'
+      +'<div class="ivrow"><div class="ivname"><b>③ 独立产品投资</b><span class="badge b">定向洽谈 · 逐项确认</span></div><div class="ivcell"><em>钱去哪</em><span>对应产品主体 / 项目，不进公司整体账户</span></div><div class="ivcell"><em>你拿到</em><span>产品层权益，不混同整体股权</span></div></div>'
+      +'</div>'
+      +'<div class="prows" style="margin-top:10px">'
+      +'<div class="prow"><b>三款产品</b><span>猎虫、小红书工作台、AI营 Pro 不自动纳入整体事业分红范围；是否纳入由书面资产清单确认。</span></div>'
+      +'<div class="prow"><b>分别管理</b><span>展示、销售、代理授权、独立投资、事业入股分别管理，互不默认绑定；公开展示不等于开放投资。</span></div>'
+      +'<div class="prow"><b>不自动得股</b><span>代理、授权、渠道与资源合作只享有对应合同约定的商业报酬，不自动获得股权。</span></div>'
+      +'<div class="prow"><b>分别核算</b><span>资本权益与实际贡献报酬分别核算；如需差异化分红权，须在入股前依法书面约定。</span></div>'
+      +'<div class="prow"><b>未批准不邀请</b><span>未批准开放投资的产品，只登记意向，不出现投资邀请，也不开放任何产品权益。</span></div>'
       +'</div>';
 
-    var flow='<div class="capflow">'
-      +'<div class="cfrow"><span class="cfl">创始人权益转让</span><div class="cfbar"><em class="tofounder">投资人 → 创始人个人</em><i>依法纳税</i><i>公司账户 +¥0</i><i>总股本不变</i></div></div>'
-      +'<div class="cfrow"><span class="cfl">企业增资</span><div class="cfbar"><em class="tocompany">投资人 → 公司账户</em><i>用于研发与增长</i><i>发行新股</i><i>原股东稀释</i></div></div>'
-      +'<div class="cfrow"><span class="cfl">独立产品投资</span><div class="cfbar"><em class="toprod">投资人 → 产品主体 / 项目</em><i>独立核算</i><i>不重复计价</i></div></div>'
-      +'</div><p class="note">同样是「入股」，钱去哪完全不同：老股转让的钱不进公司；增资的钱进公司；产品投资只对应某一款已批准开放的产品。当前尚未注册公司，所有股权转让 / 增资均为拟议方案，正式交易前依法设立主体、明确资产并完成相关手续。</p>';
+    var qa=[
+      ['为什么值得投资时铭？','不要求你现在下结论。可以先核实：两款产品公开定价，可体验或购买；AI营 Pro 每天三次自动更新；猎虫完成 V1.6.0 研发版本；网站与产品都在持续迭代。更长远的是把需求做成产品、再做成生意的能力，这仍需要时间验证。'],
+      ['为什么这些产品具有商业潜力？','工作台和 AI营 Pro 卖的是“持续要做的事”（内容运营、找机会），按年订阅，有续费和复购的可能；猎虫面向企业主动获客，如果试点能验证识别准确率与有效沟通率，可以走订阅、席位或企业服务。潜力是判断，不是承诺。'],
+      ['资金准备如何使用？','如果未来启动企业增资，资金主要用于产品研发（猎虫试点与迭代、工作台、AI营 Pro）、增长与渠道、合规/财务/法务与现金储备；具体预算在启动前给出并写入协议。创始人权益转让的对价归创始人个人，不进入公司账户。'],
+      ['投资人能够获得什么权益？','如果未来以增资方式参与：公司股权、按持股比例的分红权、季度经营报告与知情权、后续融资的优先认购权，以及协议约定的退出安排。不参与日常经营，除非另有约定。具体以正式协议为准。'],
+      ['如何了解后续经营情况？','正式合作后按季度提供经营报告：产品收入、成本、利润、现金与重大事项；年度做一次汇总。明细订单做脱敏汇总或现场查阅，不提供客户原始数据。'],
+      ['如果失败怎么办？','早期项目可能失败，股权投资以出资额为限，不保本、不承诺收益。亏损由公司承担、股东不分红；清算按协议分配剩余财产。这也是为什么现在只做定向交流，不建议任何人投入影响生活的资金。'],
+      ['如果希望退出怎么办？','早期没有公开市场。可以约定：老股转让（其他股东有优先购买权）、后续融资时部分退出、协议约定的回购、清算分配。不承诺随时变现，也不承诺回购价格。'],
+      ['为什么未来部分产品不属于整体事业投资范围？','有些产品由创始人个人或独立项目主体孵化，使用的资源与承担的风险不同。为了让每一笔投资对应清楚的资产，哪些纳入整体、哪些单独融资，都以书面资产清单为准。三款重点产品目前均未默认纳入；不纳入不影响它们正常展示、销售与运营。']
+    ];
+    var faq='<div class="inv-faq">'+qa.map(function(x,i){ return '<details class="fold"><summary><span>'+x[0]+'</span><em>0'+(i+1)+'</em></summary><div class="fold-b"><p>'+x[1]+'</p></div></details>'; }).join('')+'</div>'
+      +'<div class="inv-talk"><b>不想先填表？直接聊。</b><p>加微信备注「投资 / 合作」和你的方向，或发邮件说明你关注的问题。第一次交流只交换事实与判断，不需要任何承诺。</p><div class="tagrow"><button type="button" class="btn sm" data-copy="R26184352Y">复制微信 R26184352Y</button><a class="btn ghost sm" href="mailto:shim16506@gmail.com">发邮件</a><a class="btn ghost sm" href="#/contact?t='+encodeURIComponent('投资与资本合作')+'">在联系页留一句 '+icon('chevron')+'</a></div></div>';
 
-    var cmp='<div class="cmp">'
-      +'<div class="cmprow"><div class="ct">创始人权益转让</div><div class="cv"><b>资金去向</b><span>创始人个人（依法纳税）</span><b>公司是否获得资金</b><span>否，公司账户不增加资金</span><b>股权变化</b><span>老股转让，总股本不变，仅股东变更</span><b>适用阶段</b><span>现在可研究；主体设立前只做意向登记</span><b>当前状态</b><span>拟议研究方向，不是报价</span></div></div>'
-      +'<div class="cmprow"><div class="ct">企业增资融资</div><div class="cv"><b>资金去向</b><span>公司账户</span><b>公司是否获得资金</b><span>是，用于产品研发与增长</span><b>股权变化</b><span>公司发行新股，原股东按比例稀释</span><b>适用阶段</b><span>未来根据产品数据与需要启动</span><b>当前状态</b><span>未来轮次，金额与估值未定</span></div></div>'
-      +'<div class="cmprow"><div class="ct">独立产品投资</div><div class="cv"><b>资金去向</b><span>对应产品主体 / 项目</span><b>公司是否获得资金</b><span>对应产品主体获得，不进入整体公司账户</span><b>股权变化</b><span>产品层权益，不混同整体股权</span><b>适用阶段</b><span>按项目定向洽谈，不公开展示标的列表</span><b>当前状态</b><span>具体标的与权益由创始人逐项确认</span></div></div>'
+    var deep='<div data-invpanels>'
+      +foldHTML('深层资料：制度、治理与完整问答在哪看', '<p class="note">更细的治理原则、资产边界、风险说明与完整问答放在独立页面；涉及估值、比例与交易结构的讨论只在双方确认意向并明确保密边界后进行，不在公开页展示。</p><div class="tagrow"><a class="btn ghost sm" href="#/system">制度与边界</a><a class="btn ghost sm" href="#/faq">完整问答</a><a class="btn ghost sm" href="#/rights">权益说明</a><a class="btn ghost sm" href="#/space">专属空间（演示）</a></div>', '4 个入口')
+      +foldHTML('不涉及股权，还能怎么合作？', '<div class="prows"><div class="prow"><b>渠道合作</b><span>带来真实客户与成交，按合同约定拿佣金；不需要预付或投资，不自动升级为代理或股东。</span></div><div class="prow"><b>代理与授权</b><span>按产品、区域与客群单独签合同，具体政策逐项确认；不自动获得股权或其他产品分红。</span></div><div class="prow"><b>项目共创</b><span>你出场景、客户或行业能力，我出产品与 AI 能力；角色、投入与收益边界先写清楚。</span></div></div>', '3 种方式')
       +'</div>';
 
-    var transferRows='<div class="prows">'
-      +'<div class="prow"><b>研究区间</b><span>创始人拟转让其持有的 5%–10% 权益。是老股转让，不是公司增发，也不是企业融资；该区间为研究口径，不是报价。</span></div>'
-      +'<div class="prow"><b>资金去向</b><span>转让对价依法归创始人个人，由创始人依法纳税；公司账户不增加资金。</span></div>'
-      +'<div class="prow"><b>公司变化</b><span>公司总股本与注册资本不变，仅股东变更；公司不因老股转让获得现金。</span></div>'
-      +'<div class="prow"><b>对应资产</b><span>对应 Crazy Friday 事业主体及其书面列明的资产清单；不默认涵盖创始人现在及未来开发的全部产品，三款对外产品是否纳入当前未定。</span></div>'
-      +'<div class="prow"><b>当前边界</b><span>拟议研究，不是报价。公司尚未注册；正式交易前需完成主体设立、资产确认、协议签署、变更登记与专业审核。</span></div>'
-      +'</div>';
+    var fine='<div class="inv-fine"><b>口径与风险提示</b><span>页面所有比例、金额、测算与时间表均为研究方向，不构成报价、要约、投资建议或收益承诺。公司主体尚未注册，目前以个人创业项目形式运营；现阶段只做定向意向沟通，本页不提供认购或收款功能。正式合作前需完成主体注册、资产确认、协议签署与专业审核。早期项目可能失败甚至归零，请自行评估风险并咨询专业顾问。</span></div>';
 
-    var equityRows='<div class="prows">'
-      +'<div class="prow"><b>触发条件</b><span>根据产品数据、试点结果与资金需要决定是否启动，不预设时间表。</span></div>'
-      +'<div class="prow"><b>资金用途</b><span>仅讨论企业增资时：产品研发 50–60%、增长与渠道 20–25%、合规/财务/法务 10%、现金储备 10–15%（建议，待确认）。</span></div>'
-      +'<div class="prow"><b>股权变化</b><span>公司发行新股，投资资金进入公司，原股东按持股比例稀释；后续融资可约定优先认购。</span></div>'
-      +'<div class="prow"><b>当前边界</b><span>轮次、金额、估值、出让比例均未确定；正式条款以创始人确认与书面协议为准。</span></div>'
-      +'<div class="prow"><b>复杂条款后置</b><span>期权池、董事会、清算优先权、竞业、回购、反稀释等条款留到实际深度洽谈阶段，由专业律师按当时情况起草；当前不作约定。</span></div>'
-      +'</div>';
-
-    var types='<div class="types">'+INVEST_TYPES.map(function(t){
-      return '<div class="type"><div class="tt"><b>'+t[0]+'</b><span>'+t[3]+'</span></div><p><em>投入：</em>'+t[1]+'　<em>获得：</em>'+t[2]+'</p></div>';
-    }).join('')+'</div><p class="note">原则：资本看股权，渠道看成交，资源看转化，经营看绩效。贡献报酬不改变已约定的股权权益；如需差异化分红权，须在入股前依法约定。</p>';
-
-    var gov='<div class="prows">'
-      +'<div class="prow"><b>创始人选择权</b><span>创始人保留对合作对象、合作方式、产品开放范围、权益与价格的最终决定权；任何条款未经书面确认不生效。</span></div>'
-      +'<div class="prow"><b>经营主导</b><span>创始人保持日常经营与产品决策主导；投资人按协议享有知情权、分红权与约定事项的表决权。</span></div>'
-      +'<div class="prow"><b>股东知情权</b><span>季度经营报告、年度数据、产品收入/成本/利润汇总、分红记录、重大事项通报；明细订单脱敏或现场查阅。</span></div>'
-      +'<div class="prow"><b>分红原则</b><span>不承诺固定分红；建议先留足 6–12 个月运营资金，再由股东会决定可分配利润的分红比例，具体写入协议。</span></div>'
-      +'<div class="prow"><b>复杂条款后置</b><span>期权池、董事会、清算优先权、竞业、回购、反稀释等留到实际深度洽谈阶段，由专业律师起草，不在当前页面预设。</span></div>'
-      +'</div>';
-
-    var assetSep='<div class="prows">'
-      +'<div class="prow"><b>权限分别管理</b><span>产品展示、产品销售、代理与授权、独立投资、事业入股分别管理；每款产品由创始人单独决定开放哪些权限。</span></div>'
-      +'<div class="prow"><b>事业入股范围</b><span>必须明确对应主体、产品资产及权益范围，并以书面清单列明；不默认涵盖创始人现在及未来开发的全部产品。三款对外产品是否纳入，当前均未确定。</span></div>'
-      +'<div class="prow"><b>非公开标的</b><span>未列入定向洽谈标的的产品，仍可正常展示、销售与运营；投资合作只按项目定向沟通，具体标的与权益由创始人确认，未确认前不开放任何产品权益。</span></div>'
-      +'<div class="prow"><b>创始人独立空间</b><span>保留创始人独立持有其他产品、独立孵化品牌及未来独立融资的空间；资产归属与关联交易依法明确。</span></div>'
-      +'</div>';
-
-    var moreCards=[
-      ['创始人权益转让','创始人个人持有的老股转让，对价依法归创始人个人，公司账户不增加资金；比例、价格、主体与标的由创始人决定。','拟议研究 · 非报价'],
-      ['战略资本合作','产业资本或企业战略方，资金与产业资源可分别约定；按项目定向洽谈，不预设条件。','可交流 · 逐项确认'],
-      ['优质外部项目推荐','欢迎推荐优秀产品、创业项目或产业项目；现阶段只接收推荐与表达意向，不承诺实际投资。','可登记 · 推荐'],
-      ['未来对外投资','未来在具备资金实力与合法经营条件后，才可能投资其他优秀项目；当前不代表已设立基金或开展投资业务。','长期方向']
-    ].map(function(x){ return '<div class="incub"><b>'+x[0]+'</b><span>'+x[1]+'</span><em class="incub-tag">'+x[2]+'</em></div>'; }).join('');
-
-    var panels='<div data-invpanels>'
-      +seci('计算器与完整对比', foldHTML('资金流向图 + 三种路径完整对比', flow+cmp, '图 + 表')
-        + foldHTML('创始人老股转让 · 5%–10% 测算（假设示例）', transferRows+transferCalcHTML('trA',300,5,'创始人权益转让测算','只算老股转让：钱归创始人个人，公司不增加资金。'), '可改数字')
-        + foldHTML('企业增资 · 未来轮次测算（假设示例）', equityRows+equityCalcHTML('eqA',300,30,'企业增资测算','资金进入公司，公司发行新股，原股东按比例稀释。','未考虑可转债、分批交割与后续轮次；这些复杂条款留到实际深度洽谈阶段。'), '可改数字')
-        + foldHTML('8 类投资人：投入什么，拿到什么', types, '8 类')
-        + foldHTML('治理、资产边界与创始人选择权', gov+assetSep, '边界')
-        + foldHTML('其他可聊的资本合作（4 项）', '<div class="incub-grid inv-more">'+moreCards+'</div>', '战略 · 推荐'))
-      +'</div>';
-
-    var fine='<div class="inv-fine"><b>口径与风险提示</b><span>5%–10% 为创始人拟转让研究区间；页面所有比例、估值与测算均为假设示例，不构成报价、要约、投资建议或收益承诺。公司尚未注册，当前只做定向意向沟通，本页不提供认购或收取股权投资款功能；正式交易前需完成主体设立、资产确认、协议签署与专业审核。早期股权投资可能亏损甚至归零，请自行尽职调查并咨询专业顾问。更完整的估值逻辑与尽调索引不在页面公开，面谈时按需说明。</span></div>';
-
-    return '<section class="vhead"><div class="eyebrow"><span class="edot"></span>INVESTMENT &amp; CAPITAL</div><h2>想入股？<br>先看这三条路。</h2><p>现在可以谈，但公司主体还在设立中（尚未注册）、暂不报价：目前只做定向一对一沟通，由创始人逐项说明。下面把「怎么投、钱去哪、到哪一步」一次讲清。</p></section>'
+    return '<section class="vhead"><div class="eyebrow"><span class="edot"></span>INVESTMENT &amp; CAPITAL</div><h2>投资与资本合作<br><span class="vh-sub">一起参与下一款有商业价值的产品。</span></h2><p>从独立产品到 Crazy Friday 的长期发展，我们愿意与具备资金、产业资源和长期共识的伙伴交流。目前以个人创业项目形式运营，公司主体尚未注册；现阶段只接受定向合作意向交流，不报价、不收款、不承诺股权。</p></section>'
       +verdict+cta
-      +sec('三条路径（现在与未来）', capcards)
-      +sec('钱去哪，一眼分清', glance, '<span class="small">三种方式对比</span>')
-      +targetSec
-      +sec('如果只看好一款：猎虫', hunt, '<span class="small">旗舰独立产品</span>')
-      +sec('现在怎么开始', steps, '<span class="small">3 步</span>')
-      +sec('不想先聊？直接填一张意向卡', investFormHTML(), '<span class="small">30 秒 · 可跳过 · 可再商议</span>')
-      +panels
-      +'<div class="inv-cta" style="margin-top:16px"><a class="btn" href="#/contact?t='+encodeURIComponent('投资与资本合作')+'">发起投资与资本合作洽谈 '+icon('chevron')+'</a><a class="btn ghost" href="#/system">完整制度 '+icon('chevron')+'</a><a class="btn ghost" href="#/why">为什么值得投</a></div>'
+      +sec('01 / 我们已经做出了什么', s01, '<span class="small">产品与进展</span>')
+      +sec('02 / 为什么值得进一步了解', s02, '<span class="small">人与能力</span>')
+      +sec('03 / 我们如何创造收入', s03, '<span class="small">收入来源</span>')
+      +sec('04 / 未来 12 个月准备做什么', s04, '<span class="small">计划 · 未开始</span>')
+      +sec('05 / 可以通过什么方式参与', s05, '<span class="small">双向选择</span>')
+      +sec('06 / 资金去向与权益范围', s06, '<span class="small">先分清</span>')
+      +sec('07 / 常见问题及直接交流', faq, '<span class="small">8 个问题</span>')
+      +sec('不想先聊？填一张意向卡', investFormHTML(), '<span class="small">30 秒 · 可跳过 · 可再商议</span>')
+      +deep
+      +'<div class="inv-cta" style="margin-top:16px"><a class="btn" href="#/contact?t='+encodeURIComponent('投资与资本合作')+'">发起投资与资本合作洽谈 '+icon('chevron')+'</a><a class="btn ghost" href="#/system">完整制度 '+icon('chevron')+'</a></div>'
       +fine
       +footHTML();
   }
@@ -2987,7 +3002,7 @@ var MATCH_Q = [
       ['已核实：产品价格','小红书 AI 运营工作台购买页 ¥499/年（老客户续费 ¥299/年）；AI营 Pro 官网公开 ¥299/年，年度订阅，v7.0。'],
       ['已核实：版本与经营数据','工作台 V7.9.6、猎虫 V1.6.0（public-products.json，2026-12-15 更新）；AI营 Pro 40 模块 / 232 章 / 100 玩法 / 300 工具 / 10,000 案例（251 精选 + 9,749 结构化范式）；每日 JSON 于 2026-12-17 10:55 更新：今日 +32 / 累计 126 / 连续 3 天 / 8 个公开来源。客户端已改为运行时读取公开 JSON 自动同步。'],
       ['权限分离（4.3 定型）','产品展示、产品销售、代理与授权、独立投资、事业入股分别管理；每款产品由创始人单独决定开放哪些权限。投资合作采用定向洽谈，不公开展示标的列表，具体开放标的、主体、资产范围与权益由创始人逐项确认，未确认前不开放任何产品权益。当前三款产品均未确定是否纳入事业入股；未列入公开标的的产品正常展示与销售。'],
-      ['研究示例（不构成条件）','创始人拟转让 5%–10% 权益；渠道首单 20–30% 等比例；授权三模型与 30% 服务费；FRIDAY ONE 三档示例价；增资资金用途比例；整体与单品的估值口径仅面谈时按需提供。'],
+      ['研究示例（不构成条件）','创始人拟转让权益（比例未定，非报价）；渠道佣金示例；授权三模型与 30% 服务费示例；FRIDAY ONE 三档示例价；增资资金用途比例；整体与单品的估值口径仅面谈时按需提供。'],
       ['待确认','首期资产范围（是否含各产品及相关代码、内容资产）；公司主体设立；三款产品各自开放的商业权限；代理政策（猎虫暂不定价）；渠道等级与结算；授权价格；融资轮次、金额与估值；期权池、董事会、清算优先权等复杂条款。'],
       ['核实方法','页面链接直达官网、公开 JSON 与购买页；订单、收入、退款等经营台账不公开，确认意向并按权限提供；不把预测写成实际。']
     ]);
@@ -3016,7 +3031,7 @@ var MATCH_Q = [
     h+=accBlock('04 · 渠道与授权',[
       ['权益边界','代理商、授权合伙人及渠道合伙人只享有对应合同约定的商业权益，不自动获得股权及其他产品分红；三种身份分别签署、分别核算，不自动升级。'],
       ['渠道等级（示例）','认证渠道（无预付，首单 20% 示例）、战略渠道（年有效成交 ≥ ¥30 万，首单 25–30%、续费 8% 示例）。企业客户 10–15% 示例。均待确认。'],
-      ['有效成交与扣回','回款到账且过 7 天退款期；退款/拒付/刷单不计佣，已结算从后续佣金扣回；续费 5–10%（示例）。'],
+      ['有效成交与扣回','回款到账且过 7 天退款期；退款/拒付/刷单不计佣，已结算从后续佣金扣回；续费 比例未定（示例）。'],
       ['客户归属','报备制 + 90 天保护；首次有效报备 + 实际跟进记录；逾期未成交释放；跨渠道冲突由创始人按记录裁定。'],
       ['授权三模型（研究）','A 名额包（100 起，阶梯价，未激活可延期/按比例退）；B 区域/行业（年保底 + 超额 60/40 分成示例）；C 企业授权（按席位/年）。'],
       ['售后与数据','授权方一线服务、平台二线支持；客户数据归平台，授权方仅有服务权，不得导出转售；终止后平台兜底服务至到期。'],

@@ -1,0 +1,1705 @@
+{
+  "suite": "SHIMING V7.4 preview regression (320/375/390/430/1440)",
+  "base": "http://localhost:8766/",
+  "ran_at": "2026-12-19 10:12:12 +08:00",
+  "total": 339,
+  "passed": 339,
+  "failed": 0,
+  "results": [
+    {
+      "name": "320: home 0 console errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "320: home no overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: hero positioning",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: portrait loaded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: home all images loaded",
+      "pass": true,
+      "detail": "broken=0"
+    },
+    {
+      "name": "320: share title/meta",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: 3 product jobs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: product birth 8 steps",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: product birth fold opens",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: matcher 7 options",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: matcher enterprise 4-part",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: matcher build 4-part",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: matcher invest 4-part",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: matcher channel 4-part",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: matcher cofound 4-part",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: matcher talent 4-part",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: matcher learn 4-part",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: matcher 7 distinct",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: matcher learn specific",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: matcher no overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: hunt demo marked simulated",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: hunt step 3",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: hunt opp card",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: hunt back hides card",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: hunt play auto advances",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: hunt play ends with card",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: hunt no overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: lab 7 industries + 7 themes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: lab marked preset",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: lab preview before controls",
+      "pass": true,
+      "detail": "stage=271.921875 ctl=750.8125"
+    },
+    {
+      "name": "320: lab cafe template",
+      "pass": true,
+      "detail": "tpl t-cafe"
+    },
+    {
+      "name": "320: lab beauty template",
+      "pass": true,
+      "detail": "tpl t-beauty"
+    },
+    {
+      "name": "320: lab food template",
+      "pass": true,
+      "detail": "tpl t-food"
+    },
+    {
+      "name": "320: lab tech template",
+      "pass": true,
+      "detail": "tpl t-tech"
+    },
+    {
+      "name": "320: lab person template",
+      "pass": true,
+      "detail": "tpl t-person"
+    },
+    {
+      "name": "320: lab service template",
+      "pass": true,
+      "detail": "tpl t-service"
+    },
+    {
+      "name": "320: lab store template",
+      "pass": true,
+      "detail": "tpl t-store"
+    },
+    {
+      "name": "320: lab 7 distinct templates",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: lab brand input",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: lab theme switch",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: lab overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: lab closes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: home load reasonable",
+      "pass": true,
+      "detail": "{'dcl': 131, 'res': 13, 'bytes': 471098}"
+    },
+    {
+      "name": "320: aiy 0 errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "320: aiy no overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: aiy desk answers",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: aiy intel + source link",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: aiy case/tool marked unverified",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: aiy feed links",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: aiy frame text",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: lab page hero",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: lab page cards+scene visuals",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: lab page no overflow/errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "320: invest 0 errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "320: invest no overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: invest title",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: invest status wording",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: invest no equity numbers",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: invest 01-07",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: invest 8 questions",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: invest three verdicts",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: invest folds collapsed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: invest hunt image",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: invest fold opens",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: invest form generates",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: invest form resets",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: friday home three ways",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: friday home no overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: home 0 console errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "375: home no overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: hero positioning",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: portrait loaded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: home all images loaded",
+      "pass": true,
+      "detail": "broken=0"
+    },
+    {
+      "name": "375: share title/meta",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: 3 product jobs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: product birth 8 steps",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: product birth fold opens",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: matcher 7 options",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: matcher enterprise 4-part",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: matcher build 4-part",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: matcher invest 4-part",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: matcher channel 4-part",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: matcher cofound 4-part",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: matcher talent 4-part",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: matcher learn 4-part",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: matcher 7 distinct",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: matcher learn specific",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: matcher no overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: hunt demo marked simulated",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: hunt step 3",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: hunt opp card",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: hunt back hides card",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: hunt play auto advances",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: hunt play ends with card",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: hunt no overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: lab 7 industries + 7 themes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: lab marked preset",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: lab preview before controls",
+      "pass": true,
+      "detail": "stage=252.34375 ctl=678.4375"
+    },
+    {
+      "name": "375: lab cafe template",
+      "pass": true,
+      "detail": "tpl t-cafe"
+    },
+    {
+      "name": "375: lab beauty template",
+      "pass": true,
+      "detail": "tpl t-beauty"
+    },
+    {
+      "name": "375: lab food template",
+      "pass": true,
+      "detail": "tpl t-food"
+    },
+    {
+      "name": "375: lab tech template",
+      "pass": true,
+      "detail": "tpl t-tech"
+    },
+    {
+      "name": "375: lab person template",
+      "pass": true,
+      "detail": "tpl t-person"
+    },
+    {
+      "name": "375: lab service template",
+      "pass": true,
+      "detail": "tpl t-service"
+    },
+    {
+      "name": "375: lab store template",
+      "pass": true,
+      "detail": "tpl t-store"
+    },
+    {
+      "name": "375: lab 7 distinct templates",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: lab brand input",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: lab theme switch",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: lab overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: lab closes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: home load reasonable",
+      "pass": true,
+      "detail": "{'dcl': 120, 'res': 13, 'bytes': 471098}"
+    },
+    {
+      "name": "375: aiy 0 errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "375: aiy no overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: aiy desk answers",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: aiy intel + source link",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: aiy case/tool marked unverified",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: aiy feed links",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: aiy frame text",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: lab page hero",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: lab page cards+scene visuals",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: lab page no overflow/errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "375: invest 0 errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "375: invest no overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: invest title",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: invest status wording",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: invest no equity numbers",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: invest 01-07",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: invest 8 questions",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: invest three verdicts",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: invest folds collapsed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: invest hunt image",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: invest fold opens",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: invest form generates",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: invest form resets",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: friday home three ways",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: friday home no overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: home 0 console errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "390: home no overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: hero positioning",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: portrait loaded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: home all images loaded",
+      "pass": true,
+      "detail": "broken=0"
+    },
+    {
+      "name": "390: share title/meta",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: 3 product jobs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: product birth 8 steps",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: product birth fold opens",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: matcher 7 options",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: matcher enterprise 4-part",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: matcher build 4-part",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: matcher invest 4-part",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: matcher channel 4-part",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: matcher cofound 4-part",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: matcher talent 4-part",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: matcher learn 4-part",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: matcher 7 distinct",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: matcher learn specific",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: matcher no overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: hunt demo marked simulated",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: hunt step 3",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: hunt opp card",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: hunt back hides card",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: hunt play auto advances",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: hunt play ends with card",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: hunt no overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: lab 7 industries + 7 themes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: lab marked preset",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: lab preview before controls",
+      "pass": true,
+      "detail": "stage=257.640625 ctl=683.734375"
+    },
+    {
+      "name": "390: lab cafe template",
+      "pass": true,
+      "detail": "tpl t-cafe"
+    },
+    {
+      "name": "390: lab beauty template",
+      "pass": true,
+      "detail": "tpl t-beauty"
+    },
+    {
+      "name": "390: lab food template",
+      "pass": true,
+      "detail": "tpl t-food"
+    },
+    {
+      "name": "390: lab tech template",
+      "pass": true,
+      "detail": "tpl t-tech"
+    },
+    {
+      "name": "390: lab person template",
+      "pass": true,
+      "detail": "tpl t-person"
+    },
+    {
+      "name": "390: lab service template",
+      "pass": true,
+      "detail": "tpl t-service"
+    },
+    {
+      "name": "390: lab store template",
+      "pass": true,
+      "detail": "tpl t-store"
+    },
+    {
+      "name": "390: lab 7 distinct templates",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: lab brand input",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: lab theme switch",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: lab overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: lab closes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: home load reasonable",
+      "pass": true,
+      "detail": "{'dcl': 119, 'res': 13, 'bytes': 471098}"
+    },
+    {
+      "name": "390: aiy 0 errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "390: aiy no overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: aiy desk answers",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: aiy intel + source link",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: aiy case/tool marked unverified",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: aiy feed links",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: aiy frame text",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: lab page hero",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: lab page cards+scene visuals",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: lab page no overflow/errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "390: invest 0 errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "390: invest no overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: invest title",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: invest status wording",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: invest no equity numbers",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: invest 01-07",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: invest 8 questions",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: invest three verdicts",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: invest folds collapsed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: invest hunt image",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: invest fold opens",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: invest form generates",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: invest form resets",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: friday home three ways",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: friday home no overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: home 0 console errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "430: home no overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: hero positioning",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: portrait loaded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: home all images loaded",
+      "pass": true,
+      "detail": "broken=0"
+    },
+    {
+      "name": "430: share title/meta",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: 3 product jobs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: product birth 8 steps",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: product birth fold opens",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: matcher 7 options",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: matcher enterprise 4-part",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: matcher build 4-part",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: matcher invest 4-part",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: matcher channel 4-part",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: matcher cofound 4-part",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: matcher talent 4-part",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: matcher learn 4-part",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: matcher 7 distinct",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: matcher learn specific",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: matcher no overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: hunt demo marked simulated",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: hunt step 3",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: hunt opp card",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: hunt back hides card",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: hunt play auto advances",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: hunt play ends with card",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: hunt no overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: lab 7 industries + 7 themes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: lab marked preset",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: lab preview before controls",
+      "pass": true,
+      "detail": "stage=260.28125 ctl=670.375"
+    },
+    {
+      "name": "430: lab cafe template",
+      "pass": true,
+      "detail": "tpl t-cafe"
+    },
+    {
+      "name": "430: lab beauty template",
+      "pass": true,
+      "detail": "tpl t-beauty"
+    },
+    {
+      "name": "430: lab food template",
+      "pass": true,
+      "detail": "tpl t-food"
+    },
+    {
+      "name": "430: lab tech template",
+      "pass": true,
+      "detail": "tpl t-tech"
+    },
+    {
+      "name": "430: lab person template",
+      "pass": true,
+      "detail": "tpl t-person"
+    },
+    {
+      "name": "430: lab service template",
+      "pass": true,
+      "detail": "tpl t-service"
+    },
+    {
+      "name": "430: lab store template",
+      "pass": true,
+      "detail": "tpl t-store"
+    },
+    {
+      "name": "430: lab 7 distinct templates",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: lab brand input",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: lab theme switch",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: lab overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: lab closes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: home load reasonable",
+      "pass": true,
+      "detail": "{'dcl': 115, 'res': 13, 'bytes': 471098}"
+    },
+    {
+      "name": "430: aiy 0 errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "430: aiy no overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: aiy desk answers",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: aiy intel + source link",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: aiy case/tool marked unverified",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: aiy feed links",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: aiy frame text",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: lab page hero",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: lab page cards+scene visuals",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: lab page no overflow/errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "430: invest 0 errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "430: invest no overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: invest title",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: invest status wording",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: invest no equity numbers",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: invest 01-07",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: invest 8 questions",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: invest three verdicts",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: invest folds collapsed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: invest hunt image",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: invest fold opens",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: invest form generates",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: invest form resets",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: friday home three ways",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: friday home no overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: home 0 console errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "desktop: home no overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: hero positioning",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: portrait loaded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: home all images loaded",
+      "pass": true,
+      "detail": "broken=0"
+    },
+    {
+      "name": "desktop: share title/meta",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: 3 product jobs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: product birth 8 steps",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: product birth fold opens",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: matcher 7 options",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: matcher enterprise 4-part",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: matcher build 4-part",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: matcher invest 4-part",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: matcher channel 4-part",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: matcher cofound 4-part",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: matcher talent 4-part",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: matcher learn 4-part",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: matcher 7 distinct",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: matcher learn specific",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: matcher no overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: hunt demo marked simulated",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: hunt step 3",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: hunt opp card",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: hunt back hides card",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: hunt play auto advances",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: hunt play ends with card",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: hunt no overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: lab 7 industries + 7 themes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: lab marked preset",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: lab cafe template",
+      "pass": true,
+      "detail": "tpl t-cafe"
+    },
+    {
+      "name": "desktop: lab beauty template",
+      "pass": true,
+      "detail": "tpl t-beauty"
+    },
+    {
+      "name": "desktop: lab food template",
+      "pass": true,
+      "detail": "tpl t-food"
+    },
+    {
+      "name": "desktop: lab tech template",
+      "pass": true,
+      "detail": "tpl t-tech"
+    },
+    {
+      "name": "desktop: lab person template",
+      "pass": true,
+      "detail": "tpl t-person"
+    },
+    {
+      "name": "desktop: lab service template",
+      "pass": true,
+      "detail": "tpl t-service"
+    },
+    {
+      "name": "desktop: lab store template",
+      "pass": true,
+      "detail": "tpl t-store"
+    },
+    {
+      "name": "desktop: lab 7 distinct templates",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: lab brand input",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: lab theme switch",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: lab overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: lab closes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: home load reasonable",
+      "pass": true,
+      "detail": "{'dcl': 125, 'res': 13, 'bytes': 471098}"
+    },
+    {
+      "name": "desktop: aiy 0 errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "desktop: aiy no overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: aiy desk answers",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: aiy intel + source link",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: aiy case/tool marked unverified",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: aiy feed links",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: aiy frame text",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: lab page hero",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: lab page cards+scene visuals",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: lab page no overflow/errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "desktop: invest 0 errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "desktop: invest no overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: invest title",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: invest status wording",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: invest no equity numbers",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: invest 01-07",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: invest 8 questions",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: invest three verdicts",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: invest folds collapsed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: invest hunt image",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: invest fold opens",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: invest form generates",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: invest form resets",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: friday home three ways",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: friday home no overflow",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}
