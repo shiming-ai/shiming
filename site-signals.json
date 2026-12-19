@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "generated_by": "scripts/build_signals.py",
-  "generated_at": "2026-12-19 01:23:56 +08:00",
+  "generated_at": "2026-12-19 09:46:40 +08:00",
   "note": "由站内已核实公开数据生成；不包含访客数据、未公开经营数据或预测。",
   "sources": {
     "product-assets.json": "2026-12-18",
-    "ai-money-notes.json": "2026-12-19 00:36",
-    "aiy-pro-daily.json": "2026-12-19 00:36",
+    "ai-money-notes.json": "2026-12-19 07:02",
+    "aiy-pro-daily.json": "2026-12-19 09:46",
     "future-lab.json": "2026-12-19"
   },
   "warnings": [],
@@ -15,8 +15,8 @@
       "date": "2026-12-19",
       "kind": "brief",
       "kicker": "商业情报",
-      "title": "AI 变现日报 · 第 17 期",
-      "summary": "今日 AI 一线动态（早报，自动抓取）",
+      "title": "AI 变现日报 · 第 18 期",
+      "summary": "主赛道：推理降价叠加智能体落地——AI视频拼演技、搜索与建站交给agent，一人公司的变现成本被压到新低。",
       "href": "index.html#notes",
       "source": "ai-money-notes.json"
     },
