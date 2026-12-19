@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "generated_by": "scripts/site_evolve.py",
-  "ran_at": "2026-12-19 15:03:19 +08:00",
+  "ran_at": "2026-12-19 15:25:08 +08:00",
   "mode": "site_evolve",
   "offline_health_check": true,
   "overall": "healthy",
@@ -10,15 +10,15 @@
   "steps": [
     {
       "name": "build_signals",
-      "command": "/root/.pyenv/versions/3.11.1/bin/python3 scripts/build_signals.py",
+      "command": "python3 scripts/build_signals.py",
       "ok": true,
       "attempts": 1,
-      "duration_ms": 28,
+      "duration_ms": 25,
       "log": [
         {
           "attempt": 1,
           "returncode": 0,
-          "duration_ms": 28,
+          "duration_ms": 25,
           "stdout": "OK site-signals.json items=8 warnings=0",
           "stderr": ""
         }
@@ -26,15 +26,15 @@
     },
     {
       "name": "sync_manifest",
-      "command": "/root/.pyenv/versions/3.11.1/bin/python3 scripts/sync_manifest.py",
+      "command": "python3 scripts/sync_manifest.py",
       "ok": true,
       "attempts": 1,
-      "duration_ms": 27,
+      "duration_ms": 26,
       "log": [
         {
           "attempt": 1,
           "returncode": 0,
-          "duration_ms": 27,
+          "duration_ms": 26,
           "stdout": "manifest updated: 4 products, 0 reconciled, 0 conflicts",
           "stderr": ""
         }
@@ -42,15 +42,15 @@
     },
     {
       "name": "build_intel_briefs",
-      "command": "/root/.pyenv/versions/3.11.1/bin/python3 scripts/build_intel_briefs.py",
+      "command": "python3 scripts/build_intel_briefs.py",
       "ok": true,
       "attempts": 1,
-      "duration_ms": 28,
+      "duration_ms": 29,
       "log": [
         {
           "attempt": 1,
           "returncode": 0,
-          "duration_ms": 28,
+          "duration_ms": 29,
           "stdout": "intel briefs: 8 items, 0 skipped, updated_at=2026-12-19 12:07, editorial=8",
           "stderr": ""
         }
@@ -58,15 +58,15 @@
     },
     {
       "name": "check_site",
-      "command": "/root/.pyenv/versions/3.11.1/bin/python3 scripts/check_site.py --no-external",
+      "command": "python3 scripts/check_site.py --no-external",
       "ok": true,
       "attempts": 1,
-      "duration_ms": 348,
+      "duration_ms": 298,
       "log": [
         {
           "attempt": 1,
           "returncode": 0,
-          "duration_ms": 348,
+          "duration_ms": 298,
           "stdout": "HEALTHY failures=0 warnings=0 local_links=192 external=0",
           "stderr": ""
         }
@@ -76,11 +76,11 @@
   "outputs": {
     "site-signals.json": {
       "exists": true,
-      "sha256_16": "39e5c8f98bc1c5b9"
+      "sha256_16": "22a704a0bcecc760"
     },
     "site-manifest.json": {
       "exists": true,
-      "sha256_16": "150da2fbce1878fa"
+      "sha256_16": "4f26eefb3cd29f9b"
     },
     "intel-briefs.json": {
       "exists": true,
@@ -88,7 +88,7 @@
     },
     "site-health.json": {
       "exists": true,
-      "sha256_16": "7d64cf43205e45b5"
+      "sha256_16": "a15eeff22a1d2249"
     },
     "public-products.json": {
       "exists": true,

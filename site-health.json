@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "generated_by": "scripts/check_site.py",
-  "generated_at": "2026-12-19 15:18:42 +08:00",
+  "generated_at": "2026-12-19 15:25:08 +08:00",
   "status": "healthy",
-  "duration_ms": 184,
+  "duration_ms": 236,
   "failures": [],
   "warnings": [],
   "details": {
@@ -11,7 +11,7 @@
     "local_links_checked": 192,
     "broken_local": [],
     "secret_scan": {
-      "files": 95,
+      "files": 94,
       "hits": [],
       "mode": "patterns"
     },
@@ -19,7 +19,7 @@
     "freshness": {
       "aiy_daily_date": "2026-12-19",
       "aiy_daily_age_days": 0,
-      "signals_generated_at": "2026-12-19 15:03:19 +08:00",
+      "signals_generated_at": "2026-12-19 15:25:08 +08:00",
       "signals_count": 8
     },
     "external": {

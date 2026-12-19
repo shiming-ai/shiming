@@ -62,9 +62,10 @@ def run_step(name: str, cmd: list[str], retries: int) -> dict:
             ok = True
             break
         time.sleep(0.4)
+    display_cmd = " ".join(["python3", *cmd[1:]]) if cmd and Path(cmd[0]).name.lower().startswith("python") else " ".join(cmd)
     return {
         "name": name,
-        "command": " ".join(cmd),
+        "command": display_cmd,
         "ok": ok,
         "attempts": len(attempts),
         "duration_ms": round((time.time() - t0) * 1000),
