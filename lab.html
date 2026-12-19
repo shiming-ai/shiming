@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>未来实验室：下一款产品，正在这里诞生 · SHIMING</title>
-<meta name="description" content="SHIMING 未来实验室：正在研究、尚未发布的创新方向。明确标注探索阶段，开放兴趣表达、需求提交与内测申请。">
+<meta name="description" content="SHIMING 未来实验室：正在研究、尚未发布的创新方向。明确标注探索阶段，开放兴趣表达、需求提交与试点意向交流。">
 <link rel="canonical" href="https://shiming-ai.github.io/shiming/lab.html">
 <link rel="stylesheet" href="assets/seven.css">
 <style>
@@ -97,7 +97,7 @@ textarea:focus{outline:none;border-color:rgba(197,249,74,.5)}
   <div class="lab-legend" aria-label="阶段说明">
     <span><b>场景示意</b> 概念场景，非产品界面</span>
     <span><b>未发布</b> 不代表已上线或可购买</span>
-    <span><b>可参与</b> 内测 / 共创 / 合作</span>
+    <span><b>可参与</b> 试点意向 / 共创 / 合作</span>
   </div>
 </div></section>
 
@@ -108,10 +108,10 @@ textarea:focus{outline:none;border-color:rgba(197,249,74,.5)}
   <div class="card interest" id="interest">
     <div>
       <div class="eyebrow">EXPRESS INTEREST</div>
-      <h3>表达兴趣 / 申请内测</h3>
+      <h3>表达兴趣 / 试点意向</h3>
       <p class="muted" style="font-size:13px;margin:0">选一个你感兴趣的方向，生成一段沟通提纲，复制后通过微信或邮件发给时铭。信息<strong>不会提交到服务器</strong>，也不会进入任何自动营销名单。</p>
       <div class="chips" id="lab-chips" role="group" aria-label="选择感兴趣的方向"></div>
-      <p class="note" style="margin-top:12px">当前不提供在线支付或自动开通。所有合作、内测与授权均由时铭本人确认。</p>
+      <p class="note" style="margin-top:12px">当前不提供在线支付或自动开通。所有合作、试点与授权均由时铭本人确认。</p>
     </div>
     <div>
       <textarea id="lab-brief" aria-label="沟通提纲" spellcheck="false"></textarea>
@@ -138,7 +138,7 @@ textarea:focus{outline:none;border-color:rgba(197,249,74,.5)}
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function buildBrief(){
     var it=items.filter(function(x){return x.id===picked;})[0];
-    brief.value='你好，时铭。\n我在未来实验室看到「'+(it?it.name:'（请填写方向）')+'」，想进一步了解。\n我的角色 / 资源：\n我能提供的场景或帮助：\n我希望参与的方式（内测 / 共创 / 合作）：\n我的联系方式：';
+    brief.value='你好，时铭。\n我在未来实验室看到「'+(it?it.name:'（请填写方向）')+'」，想进一步了解。\n我的角色 / 资源：\n我能提供的场景或帮助：\n我希望参与的方式（试点意向 / 共创 / 合作）：\n我的联系方式：';
   }
   function render(data){
     items=data.items||[];
@@ -185,7 +185,7 @@ textarea:focus{outline:none;border-color:rgba(197,249,74,.5)}
     function fallback(){brief.select();try{document.execCommand('copy');done();}catch(err){status.textContent='请手动全选复制';}}
   });
   fetch('future-lab.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw Error('http '+r.status);return r.json();}).then(render).catch(function(){
-    grid.innerHTML='<div class="loading">实验室数据读取失败：请通过网站地址访问，或稍后刷新。数据文件：<a class="lime" href="future-lab.json">future-lab.json</a></div>';
+    grid.innerHTML='<div class="loading">实验室内容暂时无法读取，请通过正式网址访问或稍后刷新。</div>';
   });
 })();
 </script>

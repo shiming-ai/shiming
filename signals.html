@@ -87,7 +87,7 @@
     render();
   }
   fetch('site-signals.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw Error('http '+r.status);return r.json();}).then(boot).catch(function(){
-    list.innerHTML='<div class="loading">信号读取失败：请通过网站地址访问，或稍后刷新。数据文件：<a class="lime" href="site-signals.json">site-signals.json</a></div>';
+    list.innerHTML='<div class="loading">商业信号暂时无法读取，请通过正式网址访问或稍后刷新。</div>';
   });
 })();
 </script>

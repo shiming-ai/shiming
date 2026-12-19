@@ -176,7 +176,7 @@ def main() -> int:
             p.wait_for_timeout(1500)
             body = p.inner_text("body")
             check(f"{tag}: friday room direct (no gate)", p.locator("#gate").count() == 0 and p.locator("iframe").count() == 0)
-            check(f"{tag}: friday room content", "先把生意做出来" in body and p.locator(".prod, article, section").count() > 3)
+            check(f"{tag}: friday room content", "发现好产品" in body and "做成好生意" in body and p.locator(".prod, article, section").count() > 3)
             check(f"{tag}: friday room no code form", p.locator("#gateCode, #l2Code").count() == 0 and "授权码" not in body)
             check(f"{tag}: friday room 0 console errors", len(errs) == 0, str(errs[:2]))
             p.goto(BASE + "friday-room.html#/invest", wait_until="domcontentloaded")

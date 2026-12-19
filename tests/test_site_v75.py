@@ -50,12 +50,14 @@ def static_checks() -> None:
     check("static: aiy stats version synced", stats["version"] == ap["aiy"]["version"])
     check("static: product archive fields", all(ap[k].get("difference") and ap[k].get("next_step") for k in ap) and len(ap["aiy"].get("gallery", [])) == 3)
 
-    check("static: intel briefs shape", briefs["schema"] == 1 and len(briefs["items"]) >= 5 and briefs["source_updated_at"] == daily["updated_at"])
+    check("static: intel briefs shape", briefs["schema"] == 1 and len(briefs["items"]) == 8 and briefs["total"] == 8 and briefs["updated_at"] == daily["updated_at"])
     check("static: intel briefs fields + https", all(
         all(isinstance(it.get(k), str) and len(it[k]) >= 6 for k in ("title", "value", "why", "how", "judge"))
         and all(isinstance(it.get(k), str) and len(it[k]) >= 2 for k in ("source", "cat", "pub"))
         and it["url"].startswith("https://") for it in briefs["items"]))
-    check("static: intel marked rule-based editorial", "规则化" in briefs.get("basis", "") and "不构成投资建议" in briefs.get("basis", ""))
+    check("static: intel editorial unique (no shared template)", all(it.get("analysis") == "editorial" for it in briefs["items"]) and all(len({it[k] for it in briefs["items"]}) == len(briefs["items"]) for k in ("value", "why", "how", "judge")) and len({it["value"] for it in briefs["items"]}) == 8)
+    check("static: intel basis + no tech fields", "编辑判断" in briefs.get("basis", "") and "不构成投资建议" in briefs.get("basis", "") and all(k not in briefs for k in ("generated_by", "generated_at", "source_file", "skipped")))
+    check("static: intel english item has zh title + original", any(it.get("original_lang") == "en" and it.get("title_original") and "a16z" in it["title"] and len(it["summary"]) > 30 and it["url"].startswith("https://techcrunch.com/") for it in briefs["items"]))
     check("static: intel urls unique", len({it["url"] for it in briefs["items"]}) == len(briefs["items"]))
 
     check("static: automation healthy 4 steps", auto.get("overall") == "healthy" and len(auto.get("steps", [])) == 4 and all(s["ok"] for s in auto["steps"]) and auto.get("rolled_back") is False)
@@ -67,6 +69,15 @@ def static_checks() -> None:
     html = (ROOT / "index.html").read_text(encoding="utf-8")
     check("static: homepage HTML slimmed", (ROOT / "index.html").stat().st_size < 600_000 and "data:image/" not in html)
     check("static: homepage SEO/social meta", all(x in html for x in ['rel="canonical"', 'property="og:url"', 'property="og:image"', 'name="twitter:card"', 'name="twitter:title"', 'og-cover.png']))
+    # privacy / public-facing hygiene
+    pages = {p.name: p.read_text(encoding="utf-8") for p in ROOT.glob("*.html")}
+    check("static: no FRIDAY PRIVATE / internal paths on pages", all("FRIDAY PRIVATE" not in h and "/root/" not in h and "/tmp/" not in h for h in pages.values()))
+    check("static: no public automation log / secret-scan panel", all("自动化与数据状态" not in h and "automation-status.json" not in h and "密钥扫描" not in h for h in pages.values()))
+    check("static: no 未开放试点 / open 内测 wording", all("未开放试点" not in h and "申请内测" not in h for h in pages.values()))
+    aiy_html = pages["aiy.html"]
+    visible_bar = aiy_html[aiy_html.index('id="intel-briefs"'):aiy_html.index('id="ib-list"')]
+    check("static: aiy bar visitor-facing only", all(x in visible_bar for x in ["更新时间", "精选", "内容来源", "公开信息源"]) and all(x not in visible_bar for x in ["json", "管线", "生成", "+08:00", "规则化"]))
+    check("static: public pages no generic tech file names in visible markup", all("product-assets.json</a>" not in h and "future-lab.json</a>" not in h and "site-signals.json</a>" not in h for h in pages.values()))
     # every assets/inl-* referenced in index exists
     import re
     refs = set(re.findall(r"assets/inl-[a-z0-9]+\.[a-z]+", html))
@@ -167,8 +178,8 @@ def main() -> int:
             check(f"{tag}: passport 0 errors/no overflow", len(errs) == 0 and not p.evaluate("document.documentElement.scrollWidth>window.innerWidth+1"), str(errs[:2]))
             p.evaluate("window.scrollTo(0,document.body.scrollHeight)"); p.wait_for_timeout(600); p.evaluate("window.scrollTo(0,0)"); p.wait_for_timeout(400)
             check(f"{tag}: passport 4 assets + diff + next", p.locator("article.asset").count() == 4 and p.locator(".asset-diff").count() == 4 and p.locator("article.asset .row small", has_text="下一步计划（公开）").count() == 4)
-            check(f"{tag}: passport gallery + boundary", p.locator(".asset-gallery img").count() == 3 and p.evaluate("[...document.querySelectorAll('.asset-gallery img')].every(i=>i.complete&&i.naturalWidth>0)") and "FRIDAY PRIVATE 服务端鉴权" in p.inner_text("body") and "尚未部署接入" in p.inner_text("body"))
-            check(f"{tag}: passport sync line", "product-assets.json" in p.inner_text("#p-sync") and "档案更新 2026-12-19" in p.inner_text("#p-sync"))
+            check(f"{tag}: passport gallery + boundary", p.locator(".asset-gallery img").count() == 3 and p.evaluate("[...document.querySelectorAll('.asset-gallery img')].every(i=>i.complete&&i.naturalWidth>0)") and "单独沟通" in p.inner_text("body") and "FRIDAY PRIVATE" not in p.inner_text("body"))
+            check(f"{tag}: passport sync line", "档案更新 2026-12-19" in p.inner_text("#p-sync") and "product-assets.json" not in p.inner_text("#p-sync"))
             p.close()
 
             # ================= AI营 Pro =================
@@ -183,9 +194,11 @@ def main() -> int:
             # new brief section
             check(f"{tag}: intel briefs 8 cards x 4 questions", p.locator("#ib-list .ib-card").count() >= 6 and p.locator("#ib-list .ib-card").first.locator(".ib-q").count() == 4 and p.locator("#ib-list .ib-link").count() >= 6)
             first = p.locator("#ib-list .ib-card").first.inner_text()
-            check(f"{tag}: intel brief labels + source", all(x in first for x in ["核心价值", "为何关注", "可以怎么用", "机会判断", "查看原文"]) and "编辑判断" in first)
-            check(f"{tag}: intel brief updated + pipeline", "2026-12-19" in p.inner_text("#ib-updated") and "正常" in p.inner_text("#ib-pipe"))
-            check(f"{tag}: intel brief boundary wording", "不构成投资建议" in p.inner_text("#ib-basis") and "规则化" in p.inner_text("#ib-basis"))
+            check(f"{tag}: intel brief labels + source", all(x in first for x in ["核心价值", "为何关注", "可以怎么用", "机会判断", "查看原文"]) and "分析为编辑判断" in first)
+            check(f"{tag}: intel bar visitor-facing", "2026-12-19" in p.inner_text("#ib-updated") and p.inner_text("#ib-count").strip() == "8" and p.locator("#ib-pipe").count() == 0 and all(x in p.inner_text(".ib-bar") for x in ["更新时间", "精选", "内容来源"]) and all(x not in p.inner_text("#intel-briefs") for x in ["aiy-pro-daily.json", "管线", "+08:00", "规则化"]))
+            check(f"{tag}: intel brief boundary wording", "不构成投资建议" in p.inner_text("#ib-basis") and "编辑判断" in p.inner_text("#ib-basis") and "规则化" not in p.inner_text("#ib-basis"))
+            en = p.locator("#ib-list .ib-card:has(.ib-orig)")
+            check(f"{tag}: intel english zh title + original", en.count() == 1 and "a16z" in en.inner_text() and "中文译述" in en.inner_text() and "Martin Casado" in en.inner_text())
             # copy (permissions granted) — clipboard may still be blocked in headless; accept status text either way but must not throw
             p.locator("#ib-list .ib-card").first.scroll_into_view_if_needed(); p.wait_for_timeout(100)
             p.locator("#ib-list .ib-card").first.locator(".ib-copy").click(); p.wait_for_timeout(250)
@@ -214,9 +227,8 @@ def main() -> int:
             p.on("pageerror", lambda e: errs.append("ERR " + str(e)))
             p.goto(BASE + "dev.html", wait_until="domcontentloaded"); p.wait_for_timeout(1500)
             check(f"{tag}: dev 0 errors/no overflow", len(errs) == 0 and not p.evaluate("document.documentElement.scrollWidth>window.innerWidth+1"), str(errs[:2]))
-            check(f"{tag}: dev 4 automation cards", p.locator("#auto-grid .auto-card").count() == 4)
-            grid = p.inner_text("#auto-grid")
-            check(f"{tag}: dev automation real status", all(x in grid for x in ["站点进化管线", "站点健康检查", "产品单一数据源", "AI营情报简报", "正常", "V7.5", "V7.9.6", "V1.6.0", "待接入"]))
+            dev_body = p.inner_text("body")
+            check(f"{tag}: dev no public ops panel", p.locator("#auto-grid").count() == 0 and all(x not in dev_body for x in ["自动化与数据状态", "密钥扫描", "automation-status", "site-health.json"]))
             p.close()
 
             # ================= FRIDAY ROOM (public views) =================
@@ -226,7 +238,8 @@ def main() -> int:
             p.goto(BASE + "friday-room.html", wait_until="domcontentloaded"); p.wait_for_timeout(1000)
             fb = p.inner_text("body")
             check(f"{tag}: friday home 3 ways + no gate", "投资与资本合作" in fb and "代理与商业授权" in fb and "商业合作与共创" in fb and p.locator("#gate").count() == 0)
-            check(f"{tag}: friday footer boundary", "FRIDAY PRIVATE 服务端鉴权" in fb and "当前待部署接入" in fb)
+            check(f"{tag}: friday hero title + subtitle", "发现好产品，" in fb and "做成好生意。" in fb and "这里是时铭与 Crazy Friday 的私人商业会客厅" in fb and "一个值得实现的想法" in fb and "发现好产品，做成好生意" in p.title())
+            check(f"{tag}: friday footer boundary", "FRIDAY PRIVATE" not in fb and "当前待部署接入" not in fb and "公开页不包含内部经营" in fb and "单独沟通" in fb)
             p.close()
 
             if tag not in ("390", "desktop"):
@@ -239,24 +252,27 @@ def main() -> int:
             p.on("pageerror", lambda e: errs.append("ERR " + str(e)))
             p.goto(BASE + "friday-room.html#/coop", wait_until="domcontentloaded"); p.wait_for_timeout(800)
             check(f"{tag}: coop 0 errors/no overflow", len(errs) == 0 and not p.evaluate("document.documentElement.scrollWidth>window.innerWidth+1"), str(errs[:2]))
-            check(f"{tag}: coop brief UI present", p.locator("#coopBrief").count() == 1 and p.locator("#cbDirs .chip").count() >= 6 and p.locator("#cbProds .chip").count() >= 4 and p.locator("#cbRes .chip").count() >= 5)
+            check(f"{tag}: coop brief slim default + direct contact", p.locator("#coopBrief").count() == 1 and p.locator("#cbDirs .chip").count() == 4 and p.locator("#cbDirs .chip:visible").count() == 4 and p.locator("#cbProds .chip").count() == 5 and p.locator("#cbProds .chip:visible").count() == 0 and p.locator("#cbRes .chip:visible").count() == 0 and p.locator('#coopBrief [data-copy="R26184352Y"]').count() == 1 and p.locator("#cbReset").count() == 1)
+            p.locator("#coopBrief details.cbmore summary").click(); p.wait_for_timeout(120)
             p.fill("#cbName", "王女士")
-            p.click('#cbDirs .chip[data-cbd="渠道销售"]')
+            p.click('#cbDirs .chip[data-cbd="渠道 / 代理销售"]')
             p.click('#cbProds .chip[data-cbp="小红书 AI 运营工作台"]')
             p.click('#cbRes .chip[data-cbr="企业客户"]')
             p.fill("#cbMsg", "我有本地商家客户，想了解渠道合作 <b>x</b>")
             p.click("#cbGen"); p.wait_for_timeout(150)
             out = p.input_value("#cbOut")
-            check(f"{tag}: coop brief generates", all(x in out for x in ["称呼：王女士", "合作方向：渠道销售", "感兴趣的产品：小红书 AI 运营工作台", "企业客户", "我有本地商家客户", "不构成报价、承诺或股权安排"]))
+            check(f"{tag}: coop brief generates", all(x in out for x in ["称呼：王女士", "合作方向：渠道 / 代理销售", "感兴趣的产品：小红书 AI 运营工作台", "我可以带来：企业客户", "想法：我有本地商家客户", "不构成报价、承诺或股权安排"]))
             check(f"{tag}: coop brief no html injection", p.locator("#cbOut").evaluate("e=>e.tagName") == "TEXTAREA" and p.locator("#coopBrief b:has-text('x')").count() == 0)
             p.click("#cbCopy"); p.wait_for_timeout(250)
             st = p.inner_text("#cbStatus")
-            check(f"{tag}: coop brief copy feedback", "已复制" in st or "复制" in st, st)
+            check(f"{tag}: coop brief copy feedback", "已复制" in st or "复制失败" in st, st)
+            p.click("#cbReset"); p.wait_for_timeout(120)
+            check(f"{tag}: coop brief reset", p.input_value("#cbOut") == "" and p.input_value("#cbMsg") == "" and p.locator("#coopBrief .chip.on").count() == 0 and "已清空" in p.inner_text("#cbStatus"))
             # empty state (fresh page: browsers may restore form values on reload of the same URL)
             p2 = ctx.new_page()
             p2.goto(BASE + "friday-room.html#/coop", wait_until="domcontentloaded"); p2.wait_for_timeout(650)
             p2.click("#cbGen"); p2.wait_for_timeout(100)
-            check(f"{tag}: coop brief empty guarded", p2.input_value("#cbOut") == "" and "请先选" in p2.inner_text("#cbStatus"))
+            check(f"{tag}: coop brief empty guarded", p2.input_value("#cbOut") == "" and "选 1 个方向或写一句想法" in p2.inner_text("#cbStatus"))
             p2.close(); p.close()
 
             # ================= FRIDAY invest full =================
@@ -269,7 +285,7 @@ def main() -> int:
             check(f"{tag}: invest 0 errors/no overflow", len(errs) == 0 and not p.evaluate("document.documentElement.scrollWidth>window.innerWidth+1"), str(errs[:2]))
             check(f"{tag}: invest same-origin GET only", all(r["method"] == "GET" and r["url"].startswith(BASE.rstrip('/')) for r in reqs))
             check(f"{tag}: invest title/status", "投资与资本合作" in vh and "一起参与下一款有商业价值的产品" in vh and "公司主体尚未注册" in vh and "个人创业项目形式运营" in vh and "设立中" not in body)
-            check(f"{tag}: invest public/private boundary visible", p.locator("#invBoundary").is_visible() and "公开页 / 受邀资料分离" in p.inner_text("#invBoundary") and "FRIDAY PRIVATE 服务端鉴权" in p.inner_text("#invBoundary") and "待部署接入" in p.inner_text("#invBoundary"))
+            check(f"{tag}: invest public/private boundary visible", p.locator("#invBoundary").is_visible() and "公开页 / 受邀资料分离" in p.inner_text("#invBoundary") and "单独沟通" in p.inner_text("#invBoundary") and "FRIDAY PRIVATE" not in p.inner_text("#invBoundary"))
             check(f"{tag}: invest no equity numbers", all(x not in body for x in ["5%–10%", "5–10%", "目标估值", "¥216", "¥108 万"]))
             check(f"{tag}: invest 01-07", all(x in body for x in ["01 / 我们已经做出了什么", "02 / 为什么值得进一步了解", "03 / 我们如何创造收入", "04 / 未来 12 个月准备做什么", "05 / 可以通过什么方式参与", "06 / 资金去向与权益范围", "07 / 常见问题及直接交流"]))
             qs = ["为什么值得投资时铭", "为什么这些产品具有商业潜力", "资金准备如何使用", "投资人能够获得什么权益", "如何了解后续经营情况", "如果失败怎么办", "如果希望退出怎么办", "为什么未来部分产品不属于整体事业投资范围"]
@@ -307,9 +323,9 @@ def main() -> int:
                 check("desktop: friday 22 routes no overflow/errors", bad_overflow == 0 and len(errs) == 0 and not bad_err, str(errs[:2] + bad_err[:2]))
                 p.goto(BASE + "friday-room.html#/space", wait_until="domcontentloaded"); p.wait_for_timeout(500)
                 stxt = p.inner_text("#app")
-                check("desktop: space gate + no demo money", p.locator("#spaceGate").is_visible() and "服务端鉴权" in stxt and "¥" not in stxt and "示例" in stxt)
+                check("desktop: space gate + no demo money", p.locator("#spaceGate").is_visible() and "暂未开放线上专属空间" in stxt and "不开放线上账号" in stxt and "¥" not in stxt and "示例" in stxt and "FRIDAY PRIVATE" not in stxt)
                 p.goto(BASE + "friday-room.html#/rights", wait_until="domcontentloaded"); p.wait_for_timeout(500)
-                check("desktop: rights shows invite-only block", "受邀查看" in p.inner_text("#app") and p.locator(".calcbox").count() == 0 and "多重身份权益与边界" in p.inner_text("#app"))
+                check("desktop: rights shows boundary block", "不在公开页" in p.inner_text("#app") and p.locator(".calcbox").count() == 0 and "多重身份权益与边界" in p.inner_text("#app"))
                 p.close()
 
                 # ================= AI营 fallback (abort intel-briefs.json) =================
@@ -318,7 +334,7 @@ def main() -> int:
                 p.on("pageerror", lambda e: errs.append("ERR " + str(e)))
                 p.route("**/intel-briefs.json", lambda route: route.abort())
                 p.goto(BASE + "aiy.html", wait_until="domcontentloaded"); p.wait_for_timeout(1800)
-                check("desktop: intel fallback shows raw items + mode", p.locator("#ib-list .ib-card").count() >= 6 and "简报读取失败" in p.inner_text("#ib-mode") and "—" in p.locator("#ib-list .ib-card").first.inner_text())
+                check("desktop: intel fallback shows raw items + note", p.locator("#ib-list .ib-card").count() >= 6 and "暂时读取失败" in p.inner_text("#ib-basis") and p.locator("#ib-mode").count() == 0 and "—" in p.locator("#ib-list .ib-card").first.inner_text() and "aiy-pro-daily.json" not in p.inner_text("#intel-briefs"))
                 real_errs = [e for e in errs if "Failed to load resource" not in e and "ERR_FAILED" not in e]
                 check("desktop: intel fallback no crash", len(real_errs) == 0, str(real_errs[:2]))
                 p.close()

@@ -90,7 +90,7 @@
 
 <section class="section"><div class="wrap">
   <div id="passport-list"><div class="loading">正在读取公开产品档案…</div></div>
-  <p class="note" style="margin-top:18px">资产边界：这里只展示可公开的产品档案。涉及内部经营、财务、估值、股权或具体授权条款的资料不放在公开页——受邀资料由 <a class="lime" href="friday-room.html">FRIDAY ROOM</a> 对接的 FRIDAY PRIVATE 服务端鉴权空间承载，当前尚未部署接入。所有版本与状态以本页核对日期为准，并由统一清单同步核对。</p>
+  <p class="note" style="margin-top:18px">资产边界：这里只展示可公开的产品档案。涉及内部经营、财务、估值、股权或具体授权条款的资料不放在公开页，仅在双方确认意向后通过 <a class="lime" href="friday-room.html">FRIDAY ROOM</a> 单独沟通。所有版本与状态以本页显示日期为准。</p>
 </div></section>
 </main>
 
@@ -110,7 +110,7 @@
     document.getElementById('p-count').textContent=ps.length+' 份';
     document.getElementById('p-updated').textContent=data.updated||'—';
     var syncAt=document.getElementById('p-sync-at');
-    if(syncAt) syncAt.textContent='· 主数据源 product-assets.json'+(data.archive_updated?' · 档案更新 '+data.archive_updated:'');
+    if(syncAt) syncAt.textContent=(data.archive_updated?'档案更新 '+data.archive_updated:'内容随产品进展同步');
     document.getElementById('p-age').innerHTML=ps.map(function(p){return '<a href="#'+esc(p.id)+'">'+esc(p.name)+'</a>';}).join('');
     list.innerHTML=ps.map(function(p){
       var logo=p.logo?'<img src="'+esc(p.logo)+'" alt="'+esc(p.name)+' 标志" loading="lazy">':'<span class="mono-badge">'+esc(p.monogram||p.brand||'P')+'</span>';
@@ -149,7 +149,7 @@
     }).join('');
   }
   fetch('product-assets.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw Error('http '+r.status);return r.json();}).then(render).catch(function(){
-    list.innerHTML='<div class="loading">档案读取失败：请通过网站地址访问，或稍后刷新。数据文件：<a class="lime" href="product-assets.json">product-assets.json</a></div>';
+    list.innerHTML='<div class="loading">产品档案暂时无法读取，请通过正式网址访问或稍后刷新。</div>';
   });
 })();
 </script>

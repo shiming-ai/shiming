@@ -1,60 +1,97 @@
 {
   "schema": 2,
-  "issue": 17,
-  "slot": "早报",
-  "mode": "rules",
+  "issue": 19,
+  "slot": "午报",
+  "mode": "draft",
   "date": "2026-12-19",
-  "updated_at": "2026-12-19 00:36",
-  "lead": "今日 AI 一线动态（早报，自动抓取）",
+  "updated_at": "2026-12-19 12:07",
+  "lead": "主赛道：模型平权+开源工具下沉——AI内容拼信源质量，桌面助手与语音交互成一人公司新杠杆。",
   "hot": [
     {
       "no": "01",
-      "title": "B站基于华为昇腾 NPU，完成 IndexTTS 2.5 语音模型原生训练",
-      "detail": "IT之家 12 月 18 日消息，哔哩哔哩今日介绍了此前已发布的多语言情感语音模型 IndexTTS 2.5，该模型的训练基于华为昇腾 NP",
-      "chance": "",
+      "title": "107万篇新闻研究：AI出稿提速7.6%、信源减少6%",
+      "detail": "卑诗大学尚德商学院研究覆盖107万篇新闻：记者用ChatGPT、Claude辅助写稿，出稿提速7.6%，但信源减少6%、评论区冷清23%。",
+      "chance": "AI写作红利转向质量：内容创作者用AI提速、人工补信源与互动→机会：做有信源的深度稿件建立差异化。",
       "source": "IT之家",
-      "url": "https://www.ithome.com/1/044/341.htm"
+      "url": "https://www.ithome.com/1/044/412.htm"
     },
     {
       "no": "02",
-      "title": "刚刚，Seedance 2.6 首发上线 LibTV！不卷特效卷「演技」，连「忍住不哭」",
-      "detail": "今年 10 月，前 OpenAI 联合创始人 Andrej Karpathy 发过一条刷屏的帖子：别再只盯着大模型吐出来的长篇文字了，未来最",
-      "chance": "",
+      "title": "Gemini又上新，布林亲自倾斜算力刷新AI斩杀线",
+      "detail": "据《金融时报》报道，谷歌联合创始人谢尔盖·布林深度介入AI研发与算力分配，推动更多资源向Gemini倾斜，Gemini再上新模型。",
+      "chance": "模型性价比持续刷新：开发者把内容、问答pipeline切到新Gemini→机会：用更低成本跑同类产品。",
       "source": "爱范儿",
-      "url": "https://www.ifanr.com/1702652?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
+      "url": "https://www.ifanr.com/1702691?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
     },
     {
       "no": "03",
-      "title": "cinetic",
-      "detail": "Cinematic launch films and motion design from code, directed by your c",
-      "chance": "",
-      "source": "GitHub Trending",
-      "url": "https://github.com/Leonxlnx/cinetic"
+      "title": "美国零售商下架AI聊天玩具，消费测试不佳",
+      "detail": "美国主要零售商在消费者测试不佳后下架AI聊天玩具，涉及亚马逊、沃尔玛；该消息在Hacker News获▲110、58条评论。",
+      "chance": "AI硬件玩具遇冷：做儿童或陪伴AI产品先过真实体验关→机会：转向有明确实用场景的AI教育工具。",
+      "source": "Hacker News",
+      "url": "https://apnews.com/article/toys-artificial-intelligence-chatbots-amazon-walmart-136f07eec327f3bedce3e30873ad2bfc"
     },
     {
       "no": "04",
-      "title": "Lies, Damned Lies, and AI Benchmarks",
-      "detail": "",
-      "chance": "",
-      "source": "Hacker News",
-      "url": "https://hamel.dev/blog/posts/benchmarks/"
+      "title": "地平线征程7P发布，车规芯片出货破1700万套",
+      "detail": "地平线宣布车规芯片累计出货突破1700万套，覆盖超40个汽车品牌、近500款车型；面向L4的新一代征程7P冲击千公里一次接管。",
+      "chance": "智驾规模化落地：做车载AI应用或智驾科普内容→机会：借地平线生态热度涨粉接单。",
+      "source": "爱范儿",
+      "url": "https://www.ifanr.com/1702630?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
     },
     {
       "no": "05",
-      "title": "派早报：富士 X-T6 相机正式开售、大疆发布 Osmo Mobile 9 手机云台等",
-      "detail": "Anthropic 与 Arm 合作推进 MHS 标准、一加发布 Turbo 7 系列等。 查看全文",
-      "chance": "",
-      "source": "少数派",
-      "url": "https://sspai.com/post/120954"
+      "title": "两位Meta华人仿真RSI创业，机器人短片获上万赞",
+      "detail": "两位Meta华人大牛仿真RSI创业，其机器人视频《献给爱丽丝》获得上万点赞。",
+      "chance": "机器人加仿真内容成流量密码：用AI做仿生机器人短片→机会：批量生产吸睛内容快速涨粉。",
+      "source": "量子位",
+      "url": "https://www.qbitai.com/2026/12/517873.html"
     }
   ],
-  "plays": [],
+  "plays": [
+    {
+      "no": "01",
+      "level": "需要一点积累",
+      "title": "部署30MB桌面AI导师",
+      "body": "克隆开源项目Dive Makeup（内存约30MB，OpenAI电脑智能体Skydive的开源平替），本机搭一个桌面AI导师，录屏做教程或封装成小白工具。",
+      "cost": "开源免费，仅30MB内存占用，主要投入是部署时间。",
+      "source": "IT之家",
+      "url": "https://www.ithome.com/1/044/405.htm"
+    },
+    {
+      "no": "02",
+      "level": "轻量 · 当天可做",
+      "title": "用tinytoken管好AI会话",
+      "body": "在Mac上装Product Hunt今日发布的tinytoken，从菜单栏追踪AI agent用量、随时恢复聊天，把多平台会话统一管理。",
+      "cost": "今日发布的新工具，定价素材未提，先用免费额度。",
+      "source": "Product Hunt",
+      "url": "https://www.producthunt.com/products/tinytoken"
+    },
+    {
+      "no": "03",
+      "level": "有门槛",
+      "title": "尝鲜Anthropic的Rattle语言",
+      "body": "克隆github.com/anthropics/rattle（Hacker News ▲605、368评论），研究其设计并产出解读文章或教程。",
+      "cost": "需编程基础；价格素材未提，先核调用成本。",
+      "source": "Hacker News",
+      "url": "https://github.com/anthropics/rattle"
+    },
+    {
+      "no": "04",
+      "level": "轻量 · 当天可做",
+      "title": "切Gemini新模型跑内容A/B",
+      "body": "把批量内容、问答任务切到Gemini新上线的模型（《金融时报》称布林推动算力倾斜），先跑一批A/B对比效果。",
+      "cost": "素材未给价格，先走免费额度试。",
+      "source": "爱范儿",
+      "url": "https://www.ifanr.com/1702691?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
+    }
+  ],
   "sources": [
     "IT之家",
     "爱范儿",
-    "GitHub Trending",
     "Hacker News",
-    "少数派"
+    "量子位",
+    "Product Hunt"
   ],
   "seen": [
     "https://www.ithome.com/1/041/982.htm",
@@ -158,6 +195,18 @@
     "https://www.ifanr.com/1702652?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
     "https://github.com/Leonxlnx/cinetic",
     "https://hamel.dev/blog/posts/benchmarks/",
-    "https://sspai.com/post/120954"
+    "https://sspai.com/post/120954",
+    "https://www.ithome.com/1/044/349.htm",
+    "https://www.qbitai.com/2026/12/517972.html",
+    "https://openai.com/index/introducing-gpt-live-1-2/",
+    "https://www.ithome.com/1/044/345.htm",
+    "https://www.ithome.com/1/044/412.htm",
+    "https://www.ifanr.com/1702691?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
+    "https://apnews.com/article/toys-artificial-intelligence-chatbots-amazon-walmart-136f07eec327f3bedce3e30873ad2bfc",
+    "https://www.ifanr.com/1702630?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
+    "https://www.qbitai.com/2026/12/517873.html",
+    "https://www.ithome.com/1/044/405.htm",
+    "https://www.producthunt.com/products/tinytoken",
+    "https://github.com/anthropics/rattle"
   ]
 }

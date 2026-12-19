@@ -186,7 +186,8 @@
 <style id="v75-aiy">
 .ib-bar{display:flex;flex-wrap:wrap;gap:7px 18px;align-items:center;font-size:11px;color:#8d9a94;margin:0 0 16px;border-top:1px solid #1f2725;border-bottom:1px solid #1f2725;padding:10px 0;line-height:1.6}
 .ib-bar b{color:var(--lime);font-weight:600}
-.ib-mode{border:1px solid #2a3a30;border-radius:999px;padding:2px 9px;color:#b9c7bd}
+.ib-orig{margin:-3px 0 9px;font-size:11.5px;color:#7f8c86;line-height:1.6}
+.ib-orig span{display:inline-block;border:1px solid #2a3832;border-radius:999px;padding:0 7px;margin-right:6px;color:#a9b8b0;font-size:10px}
 .ib-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .ib-card{border:1px solid #222d2a;background:linear-gradient(180deg,#0d1213,#0a0e0f 70%);border-radius:12px;padding:20px 20px 16px;min-width:0;position:relative}
 .ib-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font:500 10.5px/1.4 ui-monospace,monospace;color:#89978f;letter-spacing:.03em}
@@ -329,17 +330,16 @@
   <div class="aiy-sec-head">
     <div class="eyebrow">INTEL BRIEFS · 机会卡片</div>
     <h2>一条消息，<br>拆成<em>四问</em>再看。</h2>
-    <p>真实公开条目的标题、来源、时间与原文链接原样保留；「编辑判断」四问由固定规则生成，帮你从「看到消息」走到「判断和我有什么关系」。</p>
+    <p>从公开信息源精选今天值得关注的商业信号：发生了什么、为什么值得看、可以怎么用、机会在哪里。原文链接与来源都保留。</p>
   </div>
   <div class="ib-bar">
-    <span>数据来源 <b>aiy-pro-daily.json / 公开信息源</b></span>
-    <span>内容更新 <b id="ib-updated">—</b></span>
-    <span>最近管线运行 <b id="ib-pipe">—</b></span>
-    <span class="ib-mode" id="ib-mode">编辑判断 · 非事实断言</span>
+    <span>更新时间 <b id="ib-updated">—</b></span>
+    <span>精选 <b id="ib-count">—</b> 条</span>
+    <span>内容来源 <b>公开信息源</b></span>
   </div>
   <div class="ib-grid" id="ib-list"><div class="td-loading">正在读取情报简报…</div></div>
   <div class="ib-note">
-    <span id="ib-basis">事实以原文链接为准；「为什么值得关注 / 可以怎么用 / 机会判断」为规则化编辑提示，不构成投资建议。</span>
+    <span id="ib-basis">事实与来源以原文链接为准；四问中的分析为编辑判断，不构成投资建议。</span>
     <span><button type="button" class="ib-copyall" id="ib-copyall">复制本期简报</button> <span id="ib-copy-status" role="status"></span></span>
   </div>
 </div></section>
@@ -455,13 +455,14 @@
   function briefText(it,idx){
     return '['+String(idx+1).padStart(2,'0')+'] '+it.title+'\n'
       +'来源：'+it.source+' · '+it.pub+' · '+it.cat+'\n'
-      +(it.summary?'原文摘要：'+it.summary+'\n':'')
+      +(it.title_original?'原文标题：'+it.title_original+'\n':'')
+      +(it.summary?'摘要：'+it.summary+'\n':'')
       +'核心价值：'+(it.value||'—')+'\n'
       +'为什么值得关注：'+(it.why||'—')+'\n'
       +'可以怎么用：'+(it.how||'—')+'\n'
       +'机会判断（编辑判断）：'+(it.judge||'—')+'\n'
       +'原文：'+it.url+'\n'
-      +'（编辑判断为规则化分析，不是事实断言，不构成投资建议）';
+      +'（四问中的分析为编辑判断，不是事实断言，不构成投资建议）';
   }
   function render(){
     var list=$('ib-list');
@@ -473,6 +474,7 @@
         +'<div class="ib-top"><span class="ib-no">'+String(i+1).padStart(2,'0')+' / '+String(items.length).padStart(2,'0')+'</span>'
         +'<span class="ib-cat">'+esc(it.cat||'情报')+'</span><span>'+esc(it.source||'公开来源')+' · '+esc(it.pub||'')+'</span></div>'
         +'<h3>'+title+'</h3>'
+        +(it.title_original?'<p class="ib-orig"><span>英文原文 · 中文译述</span>'+esc(it.title_original)+'</p>':'')
         +(it.summary?'<p class="ib-sum">'+esc(it.summary)+'</p>':'')
         +'<div class="ib-qs">'
         +'<div class="ib-q"><em>核心价值</em><p>'+esc(it.value||'—')+'</p></div>'
@@ -480,7 +482,7 @@
         +'<div class="ib-q"><em>可以怎么用</em><p>'+esc(it.how||'—')+'</p></div>'
         +'<div class="ib-q ib-judge"><em>机会判断</em><p>'+esc(it.judge||'—')+'</p></div>'
         +'</div>'
-        +'<div class="ib-foot"><span class="ib-src">来源：'+esc(it.source||'公开来源')+' · 编辑判断为规则化提示</span>'
+        +'<div class="ib-foot"><span class="ib-src">来源：'+esc(it.source||'公开来源')+' · 分析为编辑判断</span>'
         +'<span>'+(u?'<a class="ib-link" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">查看原文 ↗</a> ':'')+'<button type="button" class="ib-copy" data-ibcopy="'+i+'">复制此条</button></span></div>'
         +'</article>';
     }).join('');
@@ -501,20 +503,19 @@
   });
   fetch('intel-briefs.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw Error('http '+r.status);return r.json();}).then(function(d){
     items=Array.isArray(d.items)?d.items:[];
-    $('ib-updated').textContent=(d.source_updated_at||d.date||'—')+' · 生成 '+(d.generated_at||'—');
+    $('ib-updated').textContent=d.updated_at||d.date||'—';
+    $('ib-count').textContent=String(items.length);
     if(d.basis) $('ib-basis').textContent=d.basis;
     render();
   }).catch(function(){
-    $('ib-mode').textContent='简报读取失败 · 仅显示原始条目';
+    $('ib-basis').textContent='简报分析暂时读取失败，以下仅显示原始条目。';
     fetch('aiy-pro-daily.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw Error('http '+r.status);return r.json();}).then(function(d){
-      items=(d.new_items||[]).filter(function(x){return x&&x.title&&safe(x.url);}).map(function(x){return {title:x.title,summary:x.summary||'',source:x.source||'公开来源',pub:x.pub||d.date||'',cat:x.cat||'',url:x.url,value:'—（简报分析读取失败，仅保留原始条目）',why:'—',how:'—',judge:'—',raw:true};});
-      $('ib-updated').textContent=(d.updated_at||d.date||'—')+' · 原始条目';
+      items=(d.new_items||[]).filter(function(x){return x&&x.title&&safe(x.url);}).map(function(x){return {title:x.title,summary:x.summary||'',source:x.source||'公开来源',pub:x.pub||d.date||'',cat:x.cat||'',url:x.url,value:'—',why:'—',how:'—',judge:'—',raw:true};});
+      $('ib-updated').textContent=d.updated_at||d.date||'—';
+      $('ib-count').textContent=String(items.length);
       render();
     }).catch(function(){ $('ib-list').innerHTML='<div class="ib-empty">情报简报读取失败，请刷新页面重试。</div>'; });
   });
-  fetch('automation-status.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw Error('http');return r.json();}).then(function(s){
-    $('ib-pipe').textContent=(s.ran_at||'—')+' · '+({healthy:'正常',degraded:'有提醒',failed:'失败'}[s.overall]||s.overall||'—');
-  }).catch(function(){ $('ib-pipe').textContent='尚未读取到运行记录'; });
 })();
 </script>
 </body>

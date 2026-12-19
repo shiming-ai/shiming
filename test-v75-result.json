@@ -1,9 +1,9 @@
 {
   "suite": "SHIMING V7.5 regression (320/375/390/430/1440)",
   "base": "http://localhost:8767/",
-  "ran_at": "2026-12-19 12:23:48 +08:00",
-  "total": 260,
-  "passed": 260,
+  "ran_at": "2026-12-19 15:16:12 +08:00",
+  "total": 274,
+  "passed": 274,
   "failed": 0,
   "results": [
     {
@@ -42,7 +42,17 @@
       "detail": ""
     },
     {
-      "name": "static: intel marked rule-based editorial",
+      "name": "static: intel editorial unique (no shared template)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: intel basis + no tech fields",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: intel english item has zh title + original",
       "pass": true,
       "detail": ""
     },
@@ -82,6 +92,31 @@
       "detail": ""
     },
     {
+      "name": "static: no FRIDAY PRIVATE / internal paths on pages",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: no public automation log / secret-scan panel",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: no 未开放试点 / open 内测 wording",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: aiy bar visitor-facing only",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: public pages no generic tech file names in visible markup",
+      "pass": true,
+      "detail": ""
+    },
+    {
       "name": "static: referenced inline assets exist",
       "pass": true,
       "detail": "refs=24"
@@ -114,7 +149,7 @@
     {
       "name": "320: homepage section order kept",
       "pass": true,
-      "detail": "[62, 1954, 4246, 5899, 7264, 9003]"
+      "detail": "[62, 1954, 4246, 5899, 7286, 9049]"
     },
     {
       "name": "320: portrait loaded",
@@ -189,7 +224,7 @@
     {
       "name": "320: home DCL < 6000 + slim html",
       "pass": true,
-      "detail": "{'dcl': 93, 'html': 385619}"
+      "detail": "{'dcl': 36, 'html': 388100}"
     },
     {
       "name": "320: passport 0 errors/no overflow",
@@ -237,12 +272,17 @@
       "detail": ""
     },
     {
-      "name": "320: intel brief updated + pipeline",
+      "name": "320: intel bar visitor-facing",
       "pass": true,
       "detail": ""
     },
     {
       "name": "320: intel brief boundary wording",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: intel english zh title + original",
       "pass": true,
       "detail": ""
     },
@@ -272,17 +312,17 @@
       "detail": "[]"
     },
     {
-      "name": "320: dev 4 automation cards",
-      "pass": true,
-      "detail": ""
-    },
-    {
-      "name": "320: dev automation real status",
+      "name": "320: dev no public ops panel",
       "pass": true,
       "detail": ""
     },
     {
       "name": "320: friday home 3 ways + no gate",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: friday hero title + subtitle",
       "pass": true,
       "detail": ""
     },
@@ -319,7 +359,7 @@
     {
       "name": "375: homepage section order kept",
       "pass": true,
-      "detail": "[62, 1934, 4321, 5800, 7043, 8580]"
+      "detail": "[62, 1934, 4321, 5800, 7043, 8605]"
     },
     {
       "name": "375: portrait loaded",
@@ -394,7 +434,7 @@
     {
       "name": "375: home DCL < 6000 + slim html",
       "pass": true,
-      "detail": "{'dcl': 35, 'html': 385610}"
+      "detail": "{'dcl': 83, 'html': 388091}"
     },
     {
       "name": "375: passport 0 errors/no overflow",
@@ -442,12 +482,17 @@
       "detail": ""
     },
     {
-      "name": "375: intel brief updated + pipeline",
+      "name": "375: intel bar visitor-facing",
       "pass": true,
       "detail": ""
     },
     {
       "name": "375: intel brief boundary wording",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: intel english zh title + original",
       "pass": true,
       "detail": ""
     },
@@ -477,17 +522,17 @@
       "detail": "[]"
     },
     {
-      "name": "375: dev 4 automation cards",
-      "pass": true,
-      "detail": ""
-    },
-    {
-      "name": "375: dev automation real status",
+      "name": "375: dev no public ops panel",
       "pass": true,
       "detail": ""
     },
     {
       "name": "375: friday home 3 ways + no gate",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: friday hero title + subtitle",
       "pass": true,
       "detail": ""
     },
@@ -524,7 +569,7 @@
     {
       "name": "390: homepage section order kept",
       "pass": true,
-      "detail": "[62, 1900, 4293, 5747, 6990, 8478]"
+      "detail": "[62, 1900, 4293, 5747, 6990, 8503]"
     },
     {
       "name": "390: portrait loaded",
@@ -599,7 +644,7 @@
     {
       "name": "390: home DCL < 6000 + slim html",
       "pass": true,
-      "detail": "{'dcl': 76, 'html': 385619}"
+      "detail": "{'dcl': 86, 'html': 388100}"
     },
     {
       "name": "390: passport 0 errors/no overflow",
@@ -647,12 +692,17 @@
       "detail": ""
     },
     {
-      "name": "390: intel brief updated + pipeline",
+      "name": "390: intel bar visitor-facing",
       "pass": true,
       "detail": ""
     },
     {
       "name": "390: intel brief boundary wording",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: intel english zh title + original",
       "pass": true,
       "detail": ""
     },
@@ -682,17 +732,17 @@
       "detail": "[]"
     },
     {
-      "name": "390: dev 4 automation cards",
-      "pass": true,
-      "detail": ""
-    },
-    {
-      "name": "390: dev automation real status",
+      "name": "390: dev no public ops panel",
       "pass": true,
       "detail": ""
     },
     {
       "name": "390: friday home 3 ways + no gate",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: friday hero title + subtitle",
       "pass": true,
       "detail": ""
     },
@@ -707,7 +757,7 @@
       "detail": "[]"
     },
     {
-      "name": "390: coop brief UI present",
+      "name": "390: coop brief slim default + direct contact",
       "pass": true,
       "detail": ""
     },
@@ -725,6 +775,11 @@
       "name": "390: coop brief copy feedback",
       "pass": true,
       "detail": "已复制，可直接粘贴到微信或邮件"
+    },
+    {
+      "name": "390: coop brief reset",
+      "pass": true,
+      "detail": ""
     },
     {
       "name": "390: coop brief empty guarded",
@@ -809,7 +864,7 @@
     {
       "name": "430: homepage section order kept",
       "pass": true,
-      "detail": "[62, 1926, 4386, 5677, 6897, 8360]"
+      "detail": "[62, 1926, 4386, 5677, 6897, 8385]"
     },
     {
       "name": "430: portrait loaded",
@@ -884,7 +939,7 @@
     {
       "name": "430: home DCL < 6000 + slim html",
       "pass": true,
-      "detail": "{'dcl': 81, 'html': 385619}"
+      "detail": "{'dcl': 34, 'html': 388100}"
     },
     {
       "name": "430: passport 0 errors/no overflow",
@@ -932,12 +987,17 @@
       "detail": ""
     },
     {
-      "name": "430: intel brief updated + pipeline",
+      "name": "430: intel bar visitor-facing",
       "pass": true,
       "detail": ""
     },
     {
       "name": "430: intel brief boundary wording",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: intel english zh title + original",
       "pass": true,
       "detail": ""
     },
@@ -967,17 +1027,17 @@
       "detail": "[]"
     },
     {
-      "name": "430: dev 4 automation cards",
-      "pass": true,
-      "detail": ""
-    },
-    {
-      "name": "430: dev automation real status",
+      "name": "430: dev no public ops panel",
       "pass": true,
       "detail": ""
     },
     {
       "name": "430: friday home 3 ways + no gate",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: friday hero title + subtitle",
       "pass": true,
       "detail": ""
     },
@@ -1014,7 +1074,7 @@
     {
       "name": "desktop: homepage section order kept",
       "pass": true,
-      "detail": "[73, 1622, 3552, 4186, 4925, 5634]"
+      "detail": "[73, 1622, 3552, 4186, 4925, 5656]"
     },
     {
       "name": "desktop: portrait loaded",
@@ -1084,7 +1144,7 @@
     {
       "name": "desktop: home DCL < 6000 + slim html",
       "pass": true,
-      "detail": "{'dcl': 100, 'html': 385610}"
+      "detail": "{'dcl': 89, 'html': 388091}"
     },
     {
       "name": "desktop: passport 0 errors/no overflow",
@@ -1132,12 +1192,17 @@
       "detail": ""
     },
     {
-      "name": "desktop: intel brief updated + pipeline",
+      "name": "desktop: intel bar visitor-facing",
       "pass": true,
       "detail": ""
     },
     {
       "name": "desktop: intel brief boundary wording",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: intel english zh title + original",
       "pass": true,
       "detail": ""
     },
@@ -1167,17 +1232,17 @@
       "detail": "[]"
     },
     {
-      "name": "desktop: dev 4 automation cards",
-      "pass": true,
-      "detail": ""
-    },
-    {
-      "name": "desktop: dev automation real status",
+      "name": "desktop: dev no public ops panel",
       "pass": true,
       "detail": ""
     },
     {
       "name": "desktop: friday home 3 ways + no gate",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: friday hero title + subtitle",
       "pass": true,
       "detail": ""
     },
@@ -1192,7 +1257,7 @@
       "detail": "[]"
     },
     {
-      "name": "desktop: coop brief UI present",
+      "name": "desktop: coop brief slim default + direct contact",
       "pass": true,
       "detail": ""
     },
@@ -1210,6 +1275,11 @@
       "name": "desktop: coop brief copy feedback",
       "pass": true,
       "detail": "已复制，可直接粘贴到微信或邮件"
+    },
+    {
+      "name": "desktop: coop brief reset",
+      "pass": true,
+      "detail": ""
     },
     {
       "name": "desktop: coop brief empty guarded",
@@ -1292,12 +1362,12 @@
       "detail": ""
     },
     {
-      "name": "desktop: rights shows invite-only block",
+      "name": "desktop: rights shows boundary block",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "desktop: intel fallback shows raw items + mode",
+      "name": "desktop: intel fallback shows raw items + note",
       "pass": true,
       "detail": ""
     },

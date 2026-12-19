@@ -106,21 +106,6 @@
     .bar i{transition:none}
   }
 
-  /* automation status (V7.5) */
-  .auto-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  .auto-card{padding:16px 18px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);min-width:0}
-  .auto-card h3{margin:0 0 4px;font-size:13.5px;font-weight:600;letter-spacing:-.01em}
-  .auto-card .auto-sub{display:block;font-size:11px;color:var(--muted);line-height:1.6;margin-bottom:10px}
-  .auto-kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:11.5px;color:var(--muted);line-height:1.65}
-  .auto-kv b{color:var(--ink2);font-weight:500}
-  .auto-ok{color:var(--lime)!important}
-  .auto-warn{color:#e8b45a!important}
-  .auto-steps{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:4px}
-  .auto-steps li{display:flex;gap:8px;align-items:baseline;font-size:11.5px;color:var(--muted)}
-  .auto-steps em{font-style:normal;font-family:ui-monospace,monospace;font-size:10px;color:var(--lime-d)}
-  .auto-link{display:inline-block;margin-top:10px;font-size:11px;color:var(--lime);border-bottom:1px solid rgba(197,249,61,.35)}
-  .auto-note{margin:12px 0 0;font-size:11.5px;line-height:1.7;color:var(--dim)}
-  @media(max-width:680px){.auto-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -165,11 +150,6 @@
     <div class="shipped" id="shipped"></div>
   </section>
 
-  <section aria-labelledby="auto-title">
-    <div class="sec-head"><h2 id="auto-title">自动化与数据状态</h2><span class="mono">AUTOMATION · REAL RUNS ONLY</span></div>
-    <div class="auto-grid" id="auto-grid"><div class="err">正在读取真实运行记录…</div></div>
-    <p class="auto-note">数据来自 automation-status.json、site-health.json、site-manifest.json 与 intel-briefs.json。这里只显示真实运行产物；定时触发由外部调度器执行（WorkBuddy 定时任务为主，GitHub Actions 作手动兜底），本页不伪造实时状态。</p>
-  </section>
 </div>
 
 <footer>
@@ -273,59 +253,6 @@
     });
 })();
 </script>
-<script>
-(function(){
-  var grid=document.getElementById('auto-grid'); if(!grid) return;
-  function el(tag,cls,text){var n=document.createElement(tag); if(cls)n.className=cls; if(text!=null)n.textContent=text; return n;}
-  function get(u){return fetch(u,{cache:'no-cache'}).then(function(r){if(!r.ok)throw Error('http '+r.status);return r.json();});}
-  function card(title,sub){
-    var c=el('article','auto-card'); c.appendChild(el('h3',null,title)); if(sub)c.appendChild(el('span','auto-sub',sub)); return c;
-  }
-  function kv(c,rows){var d=el('div','auto-kv'); rows.forEach(function(r){d.appendChild(el('b',null,r[0]));d.appendChild(el('span',r[2]||'',String(r[1])));});c.appendChild(d);return d;}
-  function link(c,href,text){var a=el('a','auto-link',text);a.href=href;a.target='_blank';a.rel='noopener';c.appendChild(a);return a;}
-  Promise.all([
-    get('automation-status.json').catch(function(){return null;}),
-    get('site-health.json').catch(function(){return null;}),
-    get('site-manifest.json').catch(function(){return null;}),
-    get('intel-briefs.json').catch(function(){return null;})
-  ]).then(function(res){
-    var st=res[0], hl=res[1], mf=res[2], ib=res[3];
-    grid.textContent='';
-    // pipeline
-    var c1=card('站点进化管线','build_signals → sync_manifest → build_intel_briefs → check_site');
-    if(st){
-      kv(c1,[['最近运行',st.ran_at||'—'],['结果',({healthy:'正常',degraded:'有提醒',failed:'失败'}[st.overall]||st.overall||'—'),st.overall==='healthy'?'auto-ok':'auto-warn'],['异常回滚',st.rolled_back?'已回滚':'未触发'],['步骤',(st.steps||[]).length+' 步'],['调度',(st.schedule&&st.schedule.primary)||'外部调度（以实际记录为准）']]);
-      var ul=el('ul','auto-steps');
-      (st.steps||[]).forEach(function(x){var li=el('li');li.appendChild(el('em',null,(x.ok?'OK':'FAIL')+' · '+x.attempts+'x · '+x.duration_ms+'ms'));li.appendChild(el('span',null,x.name));ul.appendChild(li);});
-      c1.appendChild(ul); link(c1,'automation-status.json','automation-status.json ↗');
-    } else { c1.appendChild(el('span','auto-sub','尚无有效运行记录（自动更新失败时会保留上一次有效内容）。')); }
-    grid.appendChild(c1);
-    // health
-    var c2=card('站点健康检查','链接 / 数据 Schema / 版本一致性 / 密钥扫描');
-    if(hl){
-      var det=hl.details||{};
-      kv(c2,[['状态',hl.status==='healthy'?'healthy':(hl.status||'—'),hl.status==='healthy'?'auto-ok':'auto-warn'],['检查时间',hl.generated_at||'—'],['页面',det.pages_checked!=null?det.pages_checked+' 页':'—'],['站内链接',det.local_links_checked!=null?det.local_links_checked+' 条':'—'],['失败 / 提醒',(hl.failures||[]).length+' / '+(hl.warnings||[]).length],['FRIDAY PRIVATE',(det.services&&det.services.friday_private&&det.services.friday_private.connected)?'已接入':'待接入'],['密钥扫描',det.secret_scan?((det.secret_scan.hits||[]).length+' 命中 / '+det.secret_scan.files+' 文件'):'—']]);
-      link(c2,'site-health.json','site-health.json ↗');
-    } else { c2.appendChild(el('span','auto-sub','健康检查读取失败。')); }
-    grid.appendChild(c2);
-    // manifest
-    var c3=card('产品单一数据源','版本、状态与核对日期以 product-assets.json 为主源，清单同步核对');
-    if(mf){
-      kv(c3,[['清单生成',mf.generated_at||'—'],['主源',mf.single_source||'product-assets.json'],['已同步变更',((mf.reconciled||[]).length)+' 项'],['站点版本',(mf.site&&mf.site.version)||'—']]);
-      var list=el('div','auto-kv');
-      (mf.products||[]).forEach(function(p){list.appendChild(el('b',null,p.name));list.appendChild(el('span',null,(p.version||'—')+' · '+(p.status_label||p.status||'—')));});
-      c3.appendChild(list); link(c3,'site-manifest.json','site-manifest.json ↗');
-    } else { c3.appendChild(el('span','auto-sub','统一清单读取失败。')); }
-    grid.appendChild(c3);
-    // intel briefs
-    var c4=card('AI营情报简报','真实公开条目 + 规则化编辑判断，不伪造实时数据');
-    if(ib){
-      kv(c4,[['内容更新',ib.source_updated_at||'—'],['简报生成',ib.generated_at||'—'],['条目',((ib.items||[]).length)+' 条 / 跳过 '+(ib.skipped||[]).length+' 条'],['来源文件',ib.source_file||'aiy-pro-daily.json']]);
-      link(c4,'intel-briefs.json','intel-briefs.json ↗');
-    } else { c4.appendChild(el('span','auto-sub','情报简报读取失败（页面会降级显示原始条目）。')); }
-    grid.appendChild(c4);
-  });
-})();
-</script>
+
 </body>
 </html>
