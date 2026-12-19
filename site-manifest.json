@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "generated_by": "scripts/sync_manifest.py",
+  "generated_at": "2026-12-19 12:21:57 +08:00",
+  "site": {
+    "name": "SHIMING",
+    "owner": "时铭",
+    "version": "V7.5",
+    "release": "内核进化版",
+    "stage": "preview",
+    "public_site": "https://shiming-ai.github.io/shiming/"
+  },
+  "single_source": "product-assets.json",
+  "sync_rules": [
+    "产品名称、版本、状态、日期以 product-assets.json 为唯一主源",
+    "public-products.json、aiy-pro-stats.json、aiy-pro-daily.json 的版本字段由本脚本同步",
+    "研发中/探索中条目不宣称已上线、已定价或已产生收入",
+    "任何页面不展示未核实的客户、收入、订单、融资或估值数字"
+  ],
+  "sources": {
+    "product-assets.json": "2026-12-18",
+    "dev-status.json": "2026-12-17 17:30",
+    "aiy-pro-daily.json": "2026-12-19 00:36",
+    "future-lab.json": "2026-12-19",
+    "aiy-pro-feed.json": "2026-12-19 00:36"
+  },
+  "products": [
+    {
+      "id": "hunt",
+      "name": "猎虫 HUNT BUG",
+      "brand": "HUNT BUG",
+      "version": "V1.6.0",
+      "status": "research",
+      "status_label": "研发中",
+      "updated": "2026-12-15",
+      "archive": "passport.html#hunt"
+    },
+    {
+      "id": "xhs",
+      "name": "小红书 AI 运营工作台",
+      "brand": "CRAZY FRIDAY",
+      "version": "V7.9.6",
+      "status": "live",
+      "status_label": "已上线",
+      "updated": "2026-12-15",
+      "archive": "passport.html#xhs"
+    },
+    {
+      "id": "aiy",
+      "name": "AI营 Pro",
+      "brand": "AIY PRO",
+      "version": "v7.0",
+      "status": "live",
+      "status_label": "年度订阅",
+      "updated": "2026-12-15",
+      "archive": "passport.html#aiy"
+    },
+    {
+      "id": "you",
+      "name": "有了 YOLLA",
+      "brand": "YOLLA",
+      "version": null,
+      "status": "concept",
+      "status_label": "探索中",
+      "updated": "2026-12-15",
+      "archive": "passport.html#you"
+    }
+  ],
+  "pages": {
+    "home": "index.html",
+    "products": "passport.html",
+    "aiy": "aiy.html",
+    "lab": "lab.html",
+    "bugs": "bugs.html",
+    "signals": "signals.html",
+    "dev": "dev.html",
+    "friday_room": "friday-room.html"
+  },
+  "friday_private": {
+    "server_side_auth": true,
+    "connected": false,
+    "status": "待部署接入",
+    "note": "涉及内部经营、财务、估值与股权的资料不放在公开静态页面；受邀空间使用 FRIDAY PRIVATE（Cloudflare Worker + D1）服务端鉴权，尚未接入线上，公开页不提供敏感数据。"
+  },
+  "reconciled": [],
+  "page_version_sync": [],
+  "conflicts": []
+}

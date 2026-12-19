@@ -182,6 +182,35 @@
   .intel-item b{font-size:14px}
   .today-foot{font-size:11.5px}
 }
+
+<style id="v75-aiy">
+.ib-bar{display:flex;flex-wrap:wrap;gap:7px 18px;align-items:center;font-size:11px;color:#8d9a94;margin:0 0 16px;border-top:1px solid #1f2725;border-bottom:1px solid #1f2725;padding:10px 0;line-height:1.6}
+.ib-bar b{color:var(--lime);font-weight:600}
+.ib-mode{border:1px solid #2a3a30;border-radius:999px;padding:2px 9px;color:#b9c7bd}
+.ib-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ib-card{border:1px solid #222d2a;background:linear-gradient(180deg,#0d1213,#0a0e0f 70%);border-radius:12px;padding:20px 20px 16px;min-width:0;position:relative}
+.ib-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font:500 10.5px/1.4 ui-monospace,monospace;color:#89978f;letter-spacing:.03em}
+.ib-no{color:var(--lime);font-weight:700}
+.ib-cat{border:1px solid #2a3832;border-radius:999px;padding:2px 8px;color:#b9c7bd}
+.ib-card h3{font-size:17px;line-height:1.45;margin:10px 0 8px;letter-spacing:-.01em;font-weight:700}
+.ib-card h3 a:hover{color:var(--lime)}
+.ib-sum{margin:0 0 12px;color:#b6c1bb;font-size:13px;line-height:1.72}
+.ib-qs{display:grid;gap:8px;border-top:1px solid #222d2a;padding-top:12px}
+.ib-q{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px;align-items:start}
+.ib-q em{font-style:normal;font-size:10.5px;color:var(--lime);letter-spacing:.06em;line-height:1.75;padding-top:1px}
+.ib-q p{margin:0;font-size:12.5px;line-height:1.7;color:#cfd8d2}
+.ib-q.ib-judge em{color:#e8b45a}
+.ib-q.ib-judge p{color:#d9d2c2}
+.ib-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.ib-src{font-size:11px;color:#8d9a94}
+.ib-link{color:var(--lime);font-size:11.5px;text-decoration:none;border-bottom:1px solid rgba(197,249,74,.4)}
+.ib-copy,.ib-copyall{background:transparent;border:1px solid #2a342f;border-radius:6px;color:#aab6b0;font-size:10.5px;padding:3px 8px;cursor:pointer}
+.ib-copyall{font-size:11.5px;padding:6px 11px;border-color:#30403a;color:#c8d4cd}
+.ib-copy:hover,.ib-copyall:hover{border-color:var(--lime);color:var(--lime)}
+.ib-note{margin:14px 0 0;font-size:11px;line-height:1.7;color:#7f8c87;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.ib-empty{border:1px dashed #2a352f;border-radius:10px;padding:18px;color:#8d9a94;font-size:12.5px}
+@media(max-width:900px){.ib-grid{grid-template-columns:1fr}}
+@media(max-width:620px){.ib-card{padding:16px 14px 14px}.ib-card h3{font-size:16px}.ib-q{grid-template-columns:1fr;gap:2px}.ib-q em{font-size:10px}.ib-q p,.ib-sum{font-size:13px!important;line-height:1.72!important}}
 </style>
 </head>
 <body>
@@ -295,6 +324,25 @@
   <p class="today-foot"><span id="td-updated">内容更新日期读取中…</span><span>今日内容为真实数据的公开节选，完整库仅在订阅后可见；收入数字为内容库参考区间，非平台实测，不构成收益承诺。</span></p>
 </div></section>
 
+
+<section class="aiy-sec" id="intel-briefs"><div class="wrap">
+  <div class="aiy-sec-head">
+    <div class="eyebrow">INTEL BRIEFS · 机会卡片</div>
+    <h2>一条消息，<br>拆成<em>四问</em>再看。</h2>
+    <p>真实公开条目的标题、来源、时间与原文链接原样保留；「编辑判断」四问由固定规则生成，帮你从「看到消息」走到「判断和我有什么关系」。</p>
+  </div>
+  <div class="ib-bar">
+    <span>数据来源 <b>aiy-pro-daily.json / 公开信息源</b></span>
+    <span>内容更新 <b id="ib-updated">—</b></span>
+    <span>最近管线运行 <b id="ib-pipe">—</b></span>
+    <span class="ib-mode" id="ib-mode">编辑判断 · 非事实断言</span>
+  </div>
+  <div class="ib-grid" id="ib-list"><div class="td-loading">正在读取情报简报…</div></div>
+  <div class="ib-note">
+    <span id="ib-basis">事实以原文链接为准；「为什么值得关注 / 可以怎么用 / 机会判断」为规则化编辑提示，不构成投资建议。</span>
+    <span><button type="button" class="ib-copyall" id="ib-copyall">复制本期简报</button> <span id="ib-copy-status" role="status"></span></span>
+  </div>
+</div></section>
 <section class="aiy-sec" id="how"><div class="wrap how-grid">
   <div>
     <div class="eyebrow">HOW TO OPEN</div>
@@ -396,6 +444,77 @@
   }).catch(function(){
     $('td-feed').innerHTML='<li><span class="ft">今日情报读取失败，请刷新页面重试</span></li>';
   });
+})();
+</script>
+<script id="v75-intel">
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function safe(u){return (typeof u==='string'&&/^https:\/\//i.test(u))?u:'';}
+  var items=[];
+  function briefText(it,idx){
+    return '['+String(idx+1).padStart(2,'0')+'] '+it.title+'\n'
+      +'来源：'+it.source+' · '+it.pub+' · '+it.cat+'\n'
+      +(it.summary?'原文摘要：'+it.summary+'\n':'')
+      +'核心价值：'+(it.value||'—')+'\n'
+      +'为什么值得关注：'+(it.why||'—')+'\n'
+      +'可以怎么用：'+(it.how||'—')+'\n'
+      +'机会判断（编辑判断）：'+(it.judge||'—')+'\n'
+      +'原文：'+it.url+'\n'
+      +'（编辑判断为规则化分析，不是事实断言，不构成投资建议）';
+  }
+  function render(){
+    var list=$('ib-list');
+    if(!items.length){list.innerHTML='<div class="ib-empty">今日暂无可展示的情报简报；稍后再看，或直接查看原文来源。</div>';return;}
+    list.innerHTML=items.map(function(it,i){
+      var u=safe(it.url);
+      var title=u?('<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(it.title)+'</a>'):esc(it.title);
+      return '<article class="ib-card" data-ib="'+i+'">'
+        +'<div class="ib-top"><span class="ib-no">'+String(i+1).padStart(2,'0')+' / '+String(items.length).padStart(2,'0')+'</span>'
+        +'<span class="ib-cat">'+esc(it.cat||'情报')+'</span><span>'+esc(it.source||'公开来源')+' · '+esc(it.pub||'')+'</span></div>'
+        +'<h3>'+title+'</h3>'
+        +(it.summary?'<p class="ib-sum">'+esc(it.summary)+'</p>':'')
+        +'<div class="ib-qs">'
+        +'<div class="ib-q"><em>核心价值</em><p>'+esc(it.value||'—')+'</p></div>'
+        +'<div class="ib-q"><em>为何关注</em><p>'+esc(it.why||'—')+'</p></div>'
+        +'<div class="ib-q"><em>可以怎么用</em><p>'+esc(it.how||'—')+'</p></div>'
+        +'<div class="ib-q ib-judge"><em>机会判断</em><p>'+esc(it.judge||'—')+'</p></div>'
+        +'</div>'
+        +'<div class="ib-foot"><span class="ib-src">来源：'+esc(it.source||'公开来源')+' · 编辑判断为规则化提示</span>'
+        +'<span>'+(u?'<a class="ib-link" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">查看原文 ↗</a> ':'')+'<button type="button" class="ib-copy" data-ibcopy="'+i+'">复制此条</button></span></div>'
+        +'</article>';
+    }).join('');
+  }
+  function copy(str,done){
+    var ok=function(){done&&done(true);};
+    var bad=function(){done&&done(false);};
+    var fallback=function(){
+      try{var t=document.createElement('textarea');t.value=str;t.setAttribute('readonly','');t.style.position='fixed';t.style.top='-999px';t.style.opacity='0';document.body.appendChild(t);t.focus();t.select();var r=document.execCommand('copy');document.body.removeChild(t);r?ok():bad();}catch(e){bad();}
+    };
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(str).then(ok,fallback);return;}
+    fallback();
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-ibcopy]');
+    if(b){var i=+b.getAttribute('data-ibcopy');var it=items[i];if(!it)return;var st=$('ib-copy-status');copy(briefText(it,i),function(ok){if(st){st.textContent=ok?'已复制此条':'复制失败，请手动选择文本';}});return;}
+    if(e.target.closest('#ib-copyall')){var s2=$('ib-copy-status');var txt=items.length?items.map(briefText).join('\n\n'):'';if(!txt){return;}copy(txt,function(ok){if(s2) s2.textContent=ok?'已复制本期 '+items.length+' 条简报':'复制失败，请手动选择文本';});}
+  });
+  fetch('intel-briefs.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw Error('http '+r.status);return r.json();}).then(function(d){
+    items=Array.isArray(d.items)?d.items:[];
+    $('ib-updated').textContent=(d.source_updated_at||d.date||'—')+' · 生成 '+(d.generated_at||'—');
+    if(d.basis) $('ib-basis').textContent=d.basis;
+    render();
+  }).catch(function(){
+    $('ib-mode').textContent='简报读取失败 · 仅显示原始条目';
+    fetch('aiy-pro-daily.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw Error('http '+r.status);return r.json();}).then(function(d){
+      items=(d.new_items||[]).filter(function(x){return x&&x.title&&safe(x.url);}).map(function(x){return {title:x.title,summary:x.summary||'',source:x.source||'公开来源',pub:x.pub||d.date||'',cat:x.cat||'',url:x.url,value:'—（简报分析读取失败，仅保留原始条目）',why:'—',how:'—',judge:'—',raw:true};});
+      $('ib-updated').textContent=(d.updated_at||d.date||'—')+' · 原始条目';
+      render();
+    }).catch(function(){ $('ib-list').innerHTML='<div class="ib-empty">情报简报读取失败，请刷新页面重试。</div>'; });
+  });
+  fetch('automation-status.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw Error('http');return r.json();}).then(function(s){
+    $('ib-pipe').textContent=(s.ran_at||'—')+' · '+({healthy:'正常',degraded:'有提醒',failed:'失败'}[s.overall]||s.overall||'—');
+  }).catch(function(){ $('ib-pipe').textContent='尚未读取到运行记录'; });
 })();
 </script>
 </body>

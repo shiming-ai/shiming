@@ -34,6 +34,8 @@ DATA = {
     "aiy-pro-daily.json": {"date": str, "play": dict},
     "ai-money-notes.json": {"hot": list},
     "aiy-pro-stats.json": {"stats": dict},
+    "site-manifest.json": {"products": list, "site": dict, "pages": dict},
+    "intel-briefs.json": {"items": list},
 }
 SECRET_PATTERNS = [
     ("cloudflare_token_like", re.compile(r"fpi_(?!invalid)[A-Za-z0-9_-]{24,}")),
@@ -111,6 +113,25 @@ def main() -> int:
         allowed = {1, 2} if name == "ai-money-notes.json" else {1}
         if d.get("schema", 1) not in allowed:
             failures.append(f"{name} unsupported schema: {d.get('schema')}")
+
+    # 1b. single-source product version consistency (manifest vs public data)
+    try:
+        man = json.loads((ROOT / "site-manifest.json").read_text(encoding="utf-8"))
+        mp = {x.get("id"): x for x in man.get("products", [])}
+        pubd = json.loads((ROOT / "public-products.json").read_text(encoding="utf-8"))
+        for item in pubd.get("products", []):
+            src = mp.get(item.get("id"))
+            if not src:
+                failures.append(f"manifest missing public product: {item.get('id')}")
+                continue
+            for key in ("version", "status", "updated"):
+                if item.get(key) != src.get(key):
+                    failures.append(f"version drift [{item.get('id')}] {key}: public={item.get(key)!r} manifest={src.get(key)!r}")
+        statsd = json.loads((ROOT / "aiy-pro-stats.json").read_text(encoding="utf-8"))
+        if mp.get("aiy", {}).get("version") and statsd.get("version") != mp["aiy"]["version"]:
+            failures.append(f"version drift [aiy] aiy-pro-stats={statsd.get('version')!r} manifest={mp['aiy']['version']!r}")
+    except Exception as exc:  # noqa: BLE001
+        failures.append(f"version consistency check failed: {type(exc).__name__}")
 
     # 2. local links / assets / anchors
     asset_ids = set()
@@ -278,10 +299,12 @@ def main() -> int:
 
     # 7. automation services actually connected?
     details["services"] = {
-        "cloudflare_private": {"connected": False, "note": "已取消接入：FRIDAY ROOM 自 2026-12-18 起无需访问码、直接访问"},
+        "friday_private": {"connected": False, "note": "FRIDAY PRIVATE 服务端受邀空间尚未部署接入；公开页不包含内部经营/财务/估值/股权数据"},
+        "cloudflare_private": {"connected": False, "note": "未接入 Cloudflare 服务端；FRIDAY ROOM 公开页可直接访问，敏感资料仅由 FRIDAY PRIVATE 服务端鉴权后提供"},
         "alert_webhook": {"connected": bool(os.environ.get("FR_ALERT_WEBHOOK")), "note": "未配置外部告警通道；失败通过 GitHub Actions 运行状态暴露" if not os.environ.get("FR_ALERT_WEBHOOK") else "已配置"},
         "github_actions_schedule": {"connected": None, "note": "schedule 触发稳定性需按运行记录确认，不能假定已连接"},
-        "site_data_generation": {"connected": True, "note": "scripts/build_signals.py 本地与 Actions 可运行"},
+        "site_data_generation": {"connected": True, "note": "scripts/site_evolve.py 本地可运行（build_signals → sync_manifest → build_intel_briefs → check_site）"},
+        "intel_briefs": {"connected": True, "note": "intel-briefs.json 由 scripts/build_intel_briefs.py 从真实公开每日条目生成；四段判断标注为规则化编辑判断"},
     }
 
     status = "healthy" if not failures and not warnings else ("critical" if failures else "degraded")

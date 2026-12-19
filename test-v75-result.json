@@ -1,0 +1,1310 @@
+{
+  "suite": "SHIMING V7.5 regression (320/375/390/430/1440)",
+  "base": "http://localhost:8767/",
+  "ran_at": "2026-12-19 12:23:48 +08:00",
+  "total": 260,
+  "passed": 260,
+  "failed": 0,
+  "results": [
+    {
+      "name": "static: manifest site V7.5",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: manifest products match source",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: public-products versions synced",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: aiy stats version synced",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: product archive fields",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: intel briefs shape",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: intel briefs fields + https",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: intel marked rule-based editorial",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: intel urls unique",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: automation healthy 4 steps",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: automation.log valid jsonl",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: health healthy + no failures",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: friday_private marked not connected",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: homepage HTML slimmed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: homepage SEO/social meta",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: referenced inline assets exist",
+      "pass": true,
+      "detail": "refs=24"
+    },
+    {
+      "name": "320: home 0 console errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "320: home no overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: home only same-origin GET",
+      "pass": true,
+      "detail": "[{'url': 'http://localhost:8767/index.html', 'method': 'GET'}, {'url': 'http://localhost:8767/assets/inl-3af77e00909f.jpg', 'method': 'GET'}]"
+    },
+    {
+      "name": "320: hero positioning kept",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: core expression kept",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: homepage section order kept",
+      "pass": true,
+      "detail": "[62, 1954, 4246, 5899, 7264, 9003]"
+    },
+    {
+      "name": "320: portrait loaded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: home all images loaded",
+      "pass": true,
+      "detail": "broken=0"
+    },
+    {
+      "name": "320: offscreen lazy loading present",
+      "pass": true,
+      "detail": "lazy=9"
+    },
+    {
+      "name": "320: 8 hunt bugs kept",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: bug character images set",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: 3 product jobs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: product birth 8 steps",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: matcher 7 options",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: matcher 7 distinct 4-part",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: hunt simulated card",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: lab 7x7 preset",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: lab preview before controls",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: lab closes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: faq present",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: home DCL < 6000 + slim html",
+      "pass": true,
+      "detail": "{'dcl': 93, 'html': 385619}"
+    },
+    {
+      "name": "320: passport 0 errors/no overflow",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "320: passport 4 assets + diff + next",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: passport gallery + boundary",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: passport sync line",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: aiy 0 errors/no overflow",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "320: aiy legacy intel section",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: aiy case/tool unverified",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: intel briefs 8 cards x 4 questions",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: intel brief labels + source",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: intel brief updated + pipeline",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: intel brief boundary wording",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: intel copy gives feedback",
+      "pass": true,
+      "detail": "已复制此条"
+    },
+    {
+      "name": "320: lab 0 errors/no overflow",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "320: lab 5 cards/images/scene labels",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: lab next validation",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: dev 0 errors/no overflow",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "320: dev 4 automation cards",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: dev automation real status",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: friday home 3 ways + no gate",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: friday footer boundary",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: home 0 console errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "375: home no overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: home only same-origin GET",
+      "pass": true,
+      "detail": "[{'url': 'http://localhost:8767/index.html', 'method': 'GET'}, {'url': 'http://localhost:8767/assets/inl-3af77e00909f.jpg', 'method': 'GET'}]"
+    },
+    {
+      "name": "375: hero positioning kept",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: core expression kept",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: homepage section order kept",
+      "pass": true,
+      "detail": "[62, 1934, 4321, 5800, 7043, 8580]"
+    },
+    {
+      "name": "375: portrait loaded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: home all images loaded",
+      "pass": true,
+      "detail": "broken=0"
+    },
+    {
+      "name": "375: offscreen lazy loading present",
+      "pass": true,
+      "detail": "lazy=9"
+    },
+    {
+      "name": "375: 8 hunt bugs kept",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: bug character images set",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: 3 product jobs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: product birth 8 steps",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: matcher 7 options",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: matcher 7 distinct 4-part",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: hunt simulated card",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: lab 7x7 preset",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: lab preview before controls",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: lab closes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: faq present",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: home DCL < 6000 + slim html",
+      "pass": true,
+      "detail": "{'dcl': 35, 'html': 385610}"
+    },
+    {
+      "name": "375: passport 0 errors/no overflow",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "375: passport 4 assets + diff + next",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: passport gallery + boundary",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: passport sync line",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: aiy 0 errors/no overflow",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "375: aiy legacy intel section",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: aiy case/tool unverified",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: intel briefs 8 cards x 4 questions",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: intel brief labels + source",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: intel brief updated + pipeline",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: intel brief boundary wording",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: intel copy gives feedback",
+      "pass": true,
+      "detail": "已复制此条"
+    },
+    {
+      "name": "375: lab 0 errors/no overflow",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "375: lab 5 cards/images/scene labels",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: lab next validation",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: dev 0 errors/no overflow",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "375: dev 4 automation cards",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: dev automation real status",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: friday home 3 ways + no gate",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "375: friday footer boundary",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: home 0 console errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "390: home no overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: home only same-origin GET",
+      "pass": true,
+      "detail": "[{'url': 'http://localhost:8767/index.html', 'method': 'GET'}, {'url': 'http://localhost:8767/assets/inl-3af77e00909f.jpg', 'method': 'GET'}]"
+    },
+    {
+      "name": "390: hero positioning kept",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: core expression kept",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: homepage section order kept",
+      "pass": true,
+      "detail": "[62, 1900, 4293, 5747, 6990, 8478]"
+    },
+    {
+      "name": "390: portrait loaded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: home all images loaded",
+      "pass": true,
+      "detail": "broken=0"
+    },
+    {
+      "name": "390: offscreen lazy loading present",
+      "pass": true,
+      "detail": "lazy=9"
+    },
+    {
+      "name": "390: 8 hunt bugs kept",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: bug character images set",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: 3 product jobs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: product birth 8 steps",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: matcher 7 options",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: matcher 7 distinct 4-part",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: hunt simulated card",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: lab 7x7 preset",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: lab preview before controls",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: lab closes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: faq present",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: home DCL < 6000 + slim html",
+      "pass": true,
+      "detail": "{'dcl': 76, 'html': 385619}"
+    },
+    {
+      "name": "390: passport 0 errors/no overflow",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "390: passport 4 assets + diff + next",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: passport gallery + boundary",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: passport sync line",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: aiy 0 errors/no overflow",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "390: aiy legacy intel section",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: aiy case/tool unverified",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: intel briefs 8 cards x 4 questions",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: intel brief labels + source",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: intel brief updated + pipeline",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: intel brief boundary wording",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: intel copy gives feedback",
+      "pass": true,
+      "detail": "已复制此条"
+    },
+    {
+      "name": "390: lab 0 errors/no overflow",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "390: lab 5 cards/images/scene labels",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: lab next validation",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: dev 0 errors/no overflow",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "390: dev 4 automation cards",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: dev automation real status",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: friday home 3 ways + no gate",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: friday footer boundary",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: coop 0 errors/no overflow",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "390: coop brief UI present",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: coop brief generates",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: coop brief no html injection",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: coop brief copy feedback",
+      "pass": true,
+      "detail": "已复制，可直接粘贴到微信或邮件"
+    },
+    {
+      "name": "390: coop brief empty guarded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: invest 0 errors/no overflow",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "390: invest same-origin GET only",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: invest title/status",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: invest public/private boundary visible",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: invest no equity numbers",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: invest 01-07",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: invest 8 questions",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: invest folds 10 collapsed + hunt image",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: invest zero calcboxes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: invest fold opens",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: home 0 console errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "430: home no overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: home only same-origin GET",
+      "pass": true,
+      "detail": "[{'url': 'http://localhost:8767/index.html', 'method': 'GET'}, {'url': 'http://localhost:8767/assets/inl-3af77e00909f.jpg', 'method': 'GET'}]"
+    },
+    {
+      "name": "430: hero positioning kept",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: core expression kept",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: homepage section order kept",
+      "pass": true,
+      "detail": "[62, 1926, 4386, 5677, 6897, 8360]"
+    },
+    {
+      "name": "430: portrait loaded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: home all images loaded",
+      "pass": true,
+      "detail": "broken=0"
+    },
+    {
+      "name": "430: offscreen lazy loading present",
+      "pass": true,
+      "detail": "lazy=9"
+    },
+    {
+      "name": "430: 8 hunt bugs kept",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: bug character images set",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: 3 product jobs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: product birth 8 steps",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: matcher 7 options",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: matcher 7 distinct 4-part",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: hunt simulated card",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: lab 7x7 preset",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: lab preview before controls",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: lab closes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: faq present",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: home DCL < 6000 + slim html",
+      "pass": true,
+      "detail": "{'dcl': 81, 'html': 385619}"
+    },
+    {
+      "name": "430: passport 0 errors/no overflow",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "430: passport 4 assets + diff + next",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: passport gallery + boundary",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: passport sync line",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: aiy 0 errors/no overflow",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "430: aiy legacy intel section",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: aiy case/tool unverified",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: intel briefs 8 cards x 4 questions",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: intel brief labels + source",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: intel brief updated + pipeline",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: intel brief boundary wording",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: intel copy gives feedback",
+      "pass": true,
+      "detail": "已复制此条"
+    },
+    {
+      "name": "430: lab 0 errors/no overflow",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "430: lab 5 cards/images/scene labels",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: lab next validation",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: dev 0 errors/no overflow",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "430: dev 4 automation cards",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: dev automation real status",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: friday home 3 ways + no gate",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "430: friday footer boundary",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: home 0 console errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "desktop: home no overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: home only same-origin GET",
+      "pass": true,
+      "detail": "[{'url': 'http://localhost:8767/index.html', 'method': 'GET'}, {'url': 'http://localhost:8767/assets/inl-3af77e00909f.jpg', 'method': 'GET'}]"
+    },
+    {
+      "name": "desktop: hero positioning kept",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: core expression kept",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: homepage section order kept",
+      "pass": true,
+      "detail": "[73, 1622, 3552, 4186, 4925, 5634]"
+    },
+    {
+      "name": "desktop: portrait loaded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: home all images loaded",
+      "pass": true,
+      "detail": "broken=0"
+    },
+    {
+      "name": "desktop: offscreen lazy loading present",
+      "pass": true,
+      "detail": "lazy=9"
+    },
+    {
+      "name": "desktop: 8 hunt bugs kept",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: bug character images set",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: 3 product jobs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: product birth 8 steps",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: matcher 7 options",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: matcher 7 distinct 4-part",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: hunt simulated card",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: lab 7x7 preset",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: lab closes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: faq present",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: home DCL < 6000 + slim html",
+      "pass": true,
+      "detail": "{'dcl': 100, 'html': 385610}"
+    },
+    {
+      "name": "desktop: passport 0 errors/no overflow",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "desktop: passport 4 assets + diff + next",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: passport gallery + boundary",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: passport sync line",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: aiy 0 errors/no overflow",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "desktop: aiy legacy intel section",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: aiy case/tool unverified",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: intel briefs 8 cards x 4 questions",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: intel brief labels + source",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: intel brief updated + pipeline",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: intel brief boundary wording",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: intel copy gives feedback",
+      "pass": true,
+      "detail": "已复制此条"
+    },
+    {
+      "name": "desktop: lab 0 errors/no overflow",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "desktop: lab 5 cards/images/scene labels",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: lab next validation",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: dev 0 errors/no overflow",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "desktop: dev 4 automation cards",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: dev automation real status",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: friday home 3 ways + no gate",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: friday footer boundary",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: coop 0 errors/no overflow",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "desktop: coop brief UI present",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: coop brief generates",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: coop brief no html injection",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: coop brief copy feedback",
+      "pass": true,
+      "detail": "已复制，可直接粘贴到微信或邮件"
+    },
+    {
+      "name": "desktop: coop brief empty guarded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: invest 0 errors/no overflow",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "desktop: invest same-origin GET only",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: invest title/status",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: invest public/private boundary visible",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: invest no equity numbers",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: invest 01-07",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: invest 8 questions",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: invest folds 10 collapsed + hunt image",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: invest zero calcboxes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: invest fold opens",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: invest form still generates",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: invest form resets",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: friday 22 routes no calculators",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: friday 22 routes no overflow/errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "desktop: space gate + no demo money",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: rights shows invite-only block",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: intel fallback shows raw items + mode",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: intel fallback no crash",
+      "pass": true,
+      "detail": "[]"
+    }
+  ]
+}

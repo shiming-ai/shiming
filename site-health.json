@@ -1,17 +1,17 @@
 {
   "schema": 1,
   "generated_by": "scripts/check_site.py",
-  "generated_at": "2026-12-19 10:12:47 +08:00",
+  "generated_at": "2026-12-19 12:23:51 +08:00",
   "status": "healthy",
-  "duration_ms": 190,
+  "duration_ms": 178,
   "failures": [],
   "warnings": [],
   "details": {
     "pages_checked": 8,
-    "local_links_checked": 175,
+    "local_links_checked": 192,
     "broken_local": [],
     "secret_scan": {
-      "files": 58,
+      "files": 93,
       "hits": [],
       "mode": "patterns"
     },
@@ -19,7 +19,7 @@
     "freshness": {
       "aiy_daily_date": "2026-12-19",
       "aiy_daily_age_days": 0,
-      "signals_generated_at": "2026-12-19 00:36:32 +08:00",
+      "signals_generated_at": "2026-12-19 12:21:57 +08:00",
       "signals_count": 8
     },
     "external": {
@@ -29,9 +29,13 @@
       "skipped": true
     },
     "services": {
+      "friday_private": {
+        "connected": false,
+        "note": "FRIDAY PRIVATE 服务端受邀空间尚未部署接入；公开页不包含内部经营/财务/估值/股权数据"
+      },
       "cloudflare_private": {
         "connected": false,
-        "note": "已取消接入：FRIDAY ROOM 自 2026-12-18 起无需访问码、直接访问"
+        "note": "未接入 Cloudflare 服务端；FRIDAY ROOM 公开页可直接访问，敏感资料仅由 FRIDAY PRIVATE 服务端鉴权后提供"
       },
       "alert_webhook": {
         "connected": false,
@@ -43,7 +47,11 @@
       },
       "site_data_generation": {
         "connected": true,
-        "note": "scripts/build_signals.py 本地与 Actions 可运行"
+        "note": "scripts/site_evolve.py 本地可运行（build_signals → sync_manifest → build_intel_briefs → check_site）"
+      },
+      "intel_briefs": {
+        "connected": true,
+        "note": "intel-briefs.json 由 scripts/build_intel_briefs.py 从真实公开每日条目生成；四段判断标注为规则化编辑判断"
       }
     }
   }

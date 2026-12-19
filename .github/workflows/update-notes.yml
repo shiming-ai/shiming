@@ -45,6 +45,12 @@ jobs:
       - name: Build business signals (real data only)
         run: python3 scripts/build_signals.py
 
+      - name: Sync product manifest (single source of versions)
+        run: python3 scripts/sync_manifest.py
+
+      - name: Build intel briefs (facts + rule-based editorial prompts)
+        run: python3 scripts/build_intel_briefs.py
+
       - name: Site health check (links, schemas, secret scan)
         run: python3 scripts/check_site.py
 
@@ -75,7 +81,7 @@ jobs:
           python3 -c "import json;d=json.load(open('aiy-pro-feed.json',encoding='utf-8'));assert isinstance(d.get('items'),list),'bad feed'"
           git config user.name "notes-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add ai-money-notes.json aiy-pro-feed.json aiy-pro-daily.json site-signals.json site-health.json
+          git add ai-money-notes.json aiy-pro-feed.json aiy-pro-daily.json site-signals.json site-health.json site-manifest.json intel-briefs.json public-products.json aiy-pro-stats.json
           if git diff --cached --quiet; then
             echo "no change"
           else

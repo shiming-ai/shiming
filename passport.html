@@ -43,7 +43,16 @@
 .p-age{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
 .p-age a{font-size:11.5px;padding:5px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted)}
 .p-age a:hover{border-color:var(--lime);color:var(--lime)}
+.asset-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:9px}
+.asset-gallery figure{margin:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#0a0d0f}
+.asset-gallery img{display:block;width:100%;height:auto;aspect-ratio:1000/656;object-fit:cover}
+.asset-gallery figcaption{font-size:10px;line-height:1.45;color:var(--dim);padding:5px 7px}
+.asset-diff{background:rgba(197,249,74,.045)}
+.asset-diff small{color:var(--lime)!important}
+.p-sync{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:10px;font-size:11px;color:var(--dim)}
+.p-sync b{color:var(--muted);font-weight:500}
 @media (max-width:860px){
+  .asset-gallery{grid-template-columns:1fr}
   .asset{grid-template-columns:1fr}
   .asset-media{border-right:0;border-bottom:1px solid var(--line);min-height:0;padding:20px}
   .asset-body{padding:20px 18px 20px}
@@ -75,12 +84,13 @@
     <span>最近核对 <b id="p-updated">—</b></span>
     <span>状态说明 <b>研发中 ≠ 已上线 · 探索中 ≠ 已定价</b></span>
   </div>
+  <p class="p-sync" id="p-sync"><b>数据口径</b> 公开产品档案 · 版本与状态统一核对 <span id="p-sync-at">—</span></p>
   <div class="p-age" id="p-age" aria-label="产品快捷跳转"></div>
 </div></section>
 
 <section class="section"><div class="wrap">
   <div id="passport-list"><div class="loading">正在读取公开产品档案…</div></div>
-  <p class="note" style="margin-top:18px">资产边界：这里只展示可公开的产品档案。单产品投资、授权条款、估值假设与深度经营资料，仅在 <a class="lime" href="friday-room.html">FRIDAY ROOM · 私人会客厅</a> 定向沟通。所有版本与状态以本页核对日期为准。</p>
+  <p class="note" style="margin-top:18px">资产边界：这里只展示可公开的产品档案。涉及内部经营、财务、估值、股权或具体授权条款的资料不放在公开页——受邀资料由 <a class="lime" href="friday-room.html">FRIDAY ROOM</a> 对接的 FRIDAY PRIVATE 服务端鉴权空间承载，当前尚未部署接入。所有版本与状态以本页核对日期为准，并由统一清单同步核对。</p>
 </div></section>
 </main>
 
@@ -99,10 +109,13 @@
     var ps=data.products||[];
     document.getElementById('p-count').textContent=ps.length+' 份';
     document.getElementById('p-updated').textContent=data.updated||'—';
+    var syncAt=document.getElementById('p-sync-at');
+    if(syncAt) syncAt.textContent='· 主数据源 product-assets.json'+(data.archive_updated?' · 档案更新 '+data.archive_updated:'');
     document.getElementById('p-age').innerHTML=ps.map(function(p){return '<a href="#'+esc(p.id)+'">'+esc(p.name)+'</a>';}).join('');
     list.innerHTML=ps.map(function(p){
       var logo=p.logo?'<img src="'+esc(p.logo)+'" alt="'+esc(p.name)+' 标志" loading="lazy">':'<span class="mono-badge">'+esc(p.monogram||p.brand||'P')+'</span>';
       var shot=p.cover?'<div class="asset-shot"><img src="'+esc(p.cover)+'" alt="'+esc(p.cover_alt||p.name)+'" loading="lazy"><span>'+esc(p.cover_alt||'开发过程截图')+'</span></div>':'<div class="placeholder">该产品当前没有可公开的界面截图。<br>不展示设计稿充当已上线产品。</div>';
+      var gallery=(p.gallery||[]).length?'<div class="asset-gallery">'+p.gallery.map(function(g){return '<figure><img src="'+esc(g.src)+'" alt="'+esc(g.alt||'')+'" loading="lazy"><figcaption>'+esc(g.caption||'')+'</figcaption></figure>';}).join('')+'</div>':'';
       var caps=(p.capabilities||[]).map(function(c){return '<li>'+esc(c)+'</li>';}).join('');
       var coop=(p.cooperation||[]).map(function(c){return '<li>'+esc(c)+'</li>';}).join('');
       var aud=(p.audience||[]).map(function(c){return '<li>'+esc(c)+'</li>';}).join('');
@@ -115,7 +128,7 @@
       if(p.experience&&p.experience.url&&!/^https:/.test(p.experience.url)) ctas=ctas.replace('<a class="btn" href="index.html#cooperate">聊聊合作 ↗</a>','<a class="btn" href="'+esc(p.experience.url)+'">'+esc(p.experience.label||'查看')+' ↗</a><a class="btn" href="index.html#cooperate">聊聊合作 ↗</a>');
       var logs=(p.changelog||[]).map(function(l){return '<li><time>'+esc(l.date)+'</time><span>'+esc(l.version?l.version+' · ':'')+esc(l.note)+'</span></li>';}).join('');
       return '<article class="card asset" id="'+esc(p.id)+'">'
-        +'<div class="asset-media"><div class="asset-logo">'+logo+'<b>'+esc(p.brand||'')+'</b></div>'+shot+'</div>'
+        +'<div class="asset-media"><div class="asset-logo">'+logo+'<b>'+esc(p.brand||'')+'</b></div>'+shot+gallery+'</div>'
         +'<div class="asset-body">'
         +'<div class="asset-head"><span class="pill '+(STATUS[p.status]||'concept')+'"><i></i>'+esc(p.status_label||p.status)+'</span>'
         +(p.version?'<span class="pill mono">'+esc(p.version)+'</span>':'')
@@ -126,6 +139,8 @@
         +'<div class="row"><small>核心能力</small><ul>'+caps+'</ul>'+(p.capability_note?'<p class="note" style="margin-top:7px">'+esc(p.capability_note)+'</p>':'')+'</div>'
         +'<div class="row"><small>商业模式</small><p>'+esc(p.business_model||'')+'</p></div>'
         +'<div class="row"><small>适合谁</small><ul>'+aud+'</ul></div>'
+        +(p.difference?'<div class="row full asset-diff"><small>差异化优势</small><p>'+esc(p.difference)+'</p></div>':'')
+        +(p.next_step?'<div class="row full"><small>下一步计划（公开）</small><p>'+esc(p.next_step)+'</p></div>':'')
         +'<div class="row full"><small>开放的合作方向</small><ul>'+coop+'</ul></div>'
         +'</div>'
         +'<div class="asset-cta">'+ctas+'<span class="note">支付、合同与授权均需创始人确认</span></div>'

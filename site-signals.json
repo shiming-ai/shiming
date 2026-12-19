@@ -1,13 +1,13 @@
 {
   "schema": 1,
   "generated_by": "scripts/build_signals.py",
-  "generated_at": "2026-12-19 00:36:32 +08:00",
+  "generated_at": "2026-12-19 12:21:57 +08:00",
   "note": "由站内已核实公开数据生成；不包含访客数据、未公开经营数据或预测。",
   "sources": {
     "product-assets.json": "2026-12-18",
     "ai-money-notes.json": "2026-12-19 00:36",
     "aiy-pro-daily.json": "2026-12-19 00:36",
-    "future-lab.json": "2026-12-18"
+    "future-lab.json": "2026-12-19"
   },
   "warnings": [],
   "items": [
@@ -30,7 +30,7 @@
       "source": "aiy-pro-daily.json"
     },
     {
-      "date": "2026-12-18",
+      "date": "2026-12-19",
       "kind": "lab",
       "kicker": "未来实验室",
       "title": "5 个探索方向开放共创",
@@ -39,7 +39,7 @@
       "source": "future-lab.json"
     },
     {
-      "date": "2026-12-18",
+      "date": "2026-12-19",
       "kind": "cooperation",
       "kicker": "正在寻找",
       "title": "共创资源与首批内测伙伴",

@@ -67,6 +67,10 @@ textarea:focus{outline:none;border-color:rgba(197,249,74,.5)}
   .lab-body{padding:18px 16px 20px}
 }
 .lab-qa{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+
+.lab-next{margin:9px 0 4px;font-size:12.5px;line-height:1.7;color:#bfc9c3;border-left:2px solid var(--lime);padding:4px 0 4px 10px;background:rgba(197,249,74,.035)}
+.lab-next b{display:block;font-size:10px;letter-spacing:.08em;color:var(--lime);font-weight:600;margin-bottom:1px}
+.lab-media-note{font-size:10.5px}
 </style>
 </head>
 <body>
@@ -143,7 +147,7 @@ textarea:focus{outline:none;border-color:rgba(197,249,74,.5)}
     grid.innerHTML=items.map(function(x,i){
       var wants=(x.looking_for||[]).map(function(w){return '<span class="tag">'+esc(w)+'</span>';}).join('');
       var media=x.image
-        ?'<div class="lab-media"><img src="'+esc(x.image)+'" alt="'+esc(x.image_alt||(x.name+' 概念主视觉'))+'" loading="'+(i===0?'eager':'lazy')+'"><div class="lab-tags"><span class="lab-code">'+esc(x.code||'')+'</span><span class="pill concept"><i></i>'+esc(x.stage)+'</span></div><span class="lab-media-note">概念主视觉 · 方向示意，非产品界面</span></div>'
+        ?'<div class="lab-media"><img src="'+esc(x.image)+'" alt="'+esc(x.image_alt||(x.name+' 场景示意'))+'" loading="'+(i===0?'eager':'lazy')+'"><div class="lab-tags"><span class="lab-code">'+esc(x.code||'')+'</span><span class="pill concept"><i></i>'+esc(x.stage)+'</span></div><span class="lab-media-note">场景示意 · 概念场景，非产品界面</span></div>'
         :'<div class="lab-media"><div class="lab-tags"><span class="lab-code">'+esc(x.code||'')+'</span><span class="pill concept"><i></i>'+esc(x.stage)+'</span></div></div>';
       return '<article class="card lab-card" id="'+esc(x.id)+'" data-code="'+esc(x.code||'')+'">'
         +media
@@ -151,6 +155,7 @@ textarea:focus{outline:none;border-color:rgba(197,249,74,.5)}
         +'<div><span class="pill">'+esc(x.category)+'</span></div>'
         +'<h3>'+esc(x.name)+'</h3><p class="sum">'+esc(x.summary)+'</p>'
         +(x.hook?'<p class="hook">'+esc(x.hook)+'</p>':'')
+        +(x.qa&&x.qa.validate?'<p class="lab-next"><b>下一步验证</b> '+esc(x.qa.validate)+'</p>':'')
         +'<details class="lab-more"><summary>正在探索什么 · 寻找的伙伴 · 阶段说明</summary>'
         +'<div class="lab-kv"><div><small>正在探索</small><p>'+esc(x.exploring)+'</p></div>'
         +'<div><small>寻找的伙伴</small><div class="tagrow">'+wants+'</div></div>'

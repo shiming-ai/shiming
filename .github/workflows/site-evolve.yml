@@ -23,11 +23,8 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Build signals from verified public data
-        run: python3 scripts/build_signals.py
-
-      - name: Check site health (real links, schemas, secrets)
-        run: python3 scripts/check_site.py
+      - name: Run site evolution pipeline (signals → manifest → intel briefs → health)
+        run: python3 scripts/site_evolve.py --external
 
       - name: Show health summary
         if: always()
@@ -48,6 +45,10 @@ jobs:
           path: |
             site-health.json
             site-signals.json
+            site-manifest.json
+            intel-briefs.json
+            automation-status.json
+            automation.log
           retention-days: 14
 
       - name: Commit if changed
@@ -55,7 +56,7 @@ jobs:
           set -e
           git config user.name "site-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add site-signals.json site-health.json
+          git add site-signals.json site-health.json site-manifest.json intel-briefs.json automation-status.json automation.log public-products.json aiy-pro-stats.json aiy-pro-daily.json
           if git diff --cached --quiet; then
             echo "no change"
           else

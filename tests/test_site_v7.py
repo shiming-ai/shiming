@@ -96,6 +96,10 @@ def main() -> int:
             p.on("pageerror", lambda e: errs.append("ERR " + str(e)))
             p.goto(BASE + "passport.html", wait_until="domcontentloaded")
             p.wait_for_timeout(1200)
+            # V7.5: 产品护照新增懒加载图库，需滚动触发后再断言全部图片可用
+            p.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+            p.wait_for_timeout(400)
+            p.evaluate("window.scrollTo(0, 0)")
             try:
                 p.wait_for_function("[...document.images].length>0 && [...document.images].every(i=>i.complete&&i.naturalWidth>0)", timeout=10000)
             except Exception:

@@ -1287,7 +1287,29 @@ textarea.input{min-height:78px;resize:vertical}
 .inv-card .invh-media{margin:-14px -14px 12px;border-radius:17px 17px 0 0;overflow:hidden;position:relative;background:#080808}
 .inv-card .invh-media img{display:block;width:100%;height:128px;object-fit:cover;object-position:left top}
 .inv-card .invh-media .shotag{position:absolute;right:8px;bottom:8px;font-size:9.5px;letter-spacing:.04em;color:#ffd49b;border:1px solid #5c4526;border-radius:999px;padding:1px 7px;background:rgba(9,9,9,.7)}
-</style></head>
+</style><style id="v75-friday">
+.inv-boundary{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:flex-start;margin:14px 0 0;padding:12px 14px;border:1px solid rgba(200,255,61,.25);border-radius:12px;background:rgba(200,255,61,.045);font-size:12.5px;line-height:1.65;color:#c9d3c6}
+.inv-boundary b{color:var(--lime);font-weight:650}
+.inv-boundary span{flex:1;min-width:220px}
+.invitebox{border:1px solid #2a352c;border-radius:14px;background:rgba(200,255,61,.03);padding:18px}
+.invitebox h3{margin:0 0 6px;font-size:17px}
+.cbbrief{border:1px solid #24302a;border-radius:14px;background:linear-gradient(160deg,#101613,#0a0f0d 70%);padding:18px}
+.cbbrief .cbh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.cbbrief .cbh b{font-size:16px;letter-spacing:-.01em}
+.cbbrief .cbh span{font-size:11.5px;color:#8f9c94}
+.cbbrief .cbrow{margin:11px 0}
+.cbbrief .cbrow>label{display:block;font-size:11.5px;color:#aab6ad;margin-bottom:6px;letter-spacing:.02em}
+.cbbrief .chips{display:flex;flex-wrap:wrap;gap:6px}
+.cbbrief .chip{border:1px solid #2b3731;background:#0d1310;color:#b8c4bb;border-radius:999px;padding:5px 11px;font-size:11.5px;line-height:1.4;cursor:pointer}
+.cbbrief .chip.on{border-color:var(--lime);color:#0e1407;background:var(--lime);font-weight:650}
+.cbbrief input,.cbbrief textarea{width:100%;box-sizing:border-box;border:1px solid #2b3731;border-radius:9px;background:#0a0f0d;color:#e6ede4;padding:9px 10px;font:13px/1.55 inherit;resize:vertical}
+.cbbrief input:focus,.cbbrief textarea:focus{outline:1px solid rgba(200,255,61,.55);border-color:rgba(200,255,61,.55)}
+.cbbrief .cbacts{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+.cbbrief .cbout{min-height:140px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.7;color:#d8e1d5}
+.cbbrief .note{font-size:11.5px;color:#87948c;line-height:1.65;margin:8px 0 0}
+@media(max-width:640px){.cbbrief{padding:14px}.cbbrief .chip{font-size:12px;padding:6px 10px}}
+</style>
+</head>
 <body>
 <header class="top">
   <div class="topin">
@@ -1419,10 +1441,10 @@ var DIRECTIONS = [
     kpis:[['3 种','研究模型'],['分产品','授权政策不同'],['未定价','当前不报价']],
     rows:[
       ['适合谁','有稳定客户群、销售团队或区域 / 行业资源，愿意承担采购与售后的人。'],
-      ['模型 A · 名额包（研究案例）','一次采购若干激活名额（示例 100 起），阶梯采购价；按建议零售价销售赚差价；未激活名额可延期或按比例退。'],
+      ['模型 A · 名额包（研究案例）','按名额包采购与销售赚取差价；具体名额、价格与未激活处理以书面授权协议为准，公开页不展示示例数字。'],
       ['模型 B · 区域 / 行业（研究案例）','年度保底采购 + 超额分成；限定区域或行业；一年一签，不自动续。'],
       ['模型 C · 企业授权（研究案例）','按席位 / 年授权，适合企业客户与机构，不支持转售。'],
-      ['续费与售后','授权方服务客户并赚续费差价；平台收取少量服务费（示例 30%）；一线售后由授权方负责，平台提供二线支持。'],
+      ['续费与售后','授权方服务客户并赚续费差价；平台服务费比例与续费政策待确认，公开页不报具体比例；一线售后由授权方负责，平台提供二线支持。'],
       ['客户与数据','客户数据归平台（合规与产品改进），授权方获得服务权；不得导出、转售或用于其他产品。'],
       ['权益边界','授权合伙人只享有对应合同约定的授权权益与差价，不自动获得股权、其他产品分红或代理身份。']
     ],
@@ -1435,12 +1457,12 @@ var DIRECTIONS = [
     id:'channel', no:'05', icon:'megaphone', title:'渠道合作', sub:'带来真实客户与成交，按结果获得佣金',
     status:'可交流 · 无预付', statusCls:'live',
     lead:'不需要投资，也不需要购买授权。你带来客户、促成真实成交，我们按结果支付佣金。没有拉人头，没有多级返利。',
-    kpis:[['研究示例','首单佣金比例待确认'],['90 天','客户保护期示例'],['T+30','月结周期示例']],
+    kpis:[['研究示例','首单佣金比例待确认'],['待确认','客户保护期与结算周期'],['未公开','佣金与结算规则']],
     rows:[
       ['适合谁','有客户资源、互联网渠道、企业客户、实体商家或销售能力，愿意做一线服务的人。'],
-      ['佣金结构（示例，待确认）','首单 20–30%（按产品与等级）；企业客户 10–15%；续费 比例未定。具体比例待书面确认。'],
-      ['有效成交','客户付款到账且度过退款期（建议 7 天）；退款、拒付、刷单不计佣金，已结算的从后续佣金扣回。'],
-      ['客户归属','报备制：首次有效报备 + 实际跟进记录，保护 90 天；逾期未成交可释放，避免长期占位。'],
+      ['佣金结构（未公开）','首单、企业客户与续费佣金比例均待书面确认，公开页不展示具体百分比；以正式合同为准。'],
+      ['有效成交','客户付款到账且度过约定退款期；退款、拒付、刷单不计佣金，已结算的从后续佣金扣回。'],
+      ['客户归属','报备制：首次有效报备 + 实际跟进记录，按约定期限保护；逾期未成交可释放，避免长期占位。'],
       ['支持与责任','提供产品资料、演示环境与培训；渠道负责一线沟通与售后协调，产品与二线支持由我们承担。'],
       ['权益边界','渠道合伙人只按有效成交获得合同约定佣金，不自动获得股权、分红，也不自动升级为代理或授权。'],
       ['常见红线','不做多级分销、不收入门费、不以下级拉人头为主要收入；违规立即终止。']
@@ -1476,7 +1498,7 @@ var DIRECTIONS = [
       ['服务范围','一对一 AI 商业诊断、工作流搭建、产品从 0 到 1 指导、OPC 陪跑、企业 AI 落地；不含代运营与结果承诺。'],
       ['三层服务','① 诊断 90 分钟（含 1 页行动清单）；② 陪跑 3 个月（每月 2 次 1v1 + 工作流搭建 + 复盘）；③ 企业落地项目制。'],
       ['合作伙伴培训','已签约渠道 / 代理 / 授权伙伴的基础产品培训作为合作支持，不单独收费。'],
-      ['定价逻辑','按创始人时间成本 + 交付物 + 机会成本定价；页面中的价格为研究示例，正式价格确认后发布。'],
+      ['定价逻辑','按创始人时间成本 + 交付物 + 机会成本定价；具体价格尚未发布，不在公开页展示。'],
       ['边界','培训不等于投资，不自动获得股权或投资资格；不承诺创业成功、收入或固定收益；优先面向已有合作意向的人。']
     ],
     limits:['服务与价格待确认，当前不报价','每月名额有限，先约先排','不替代法律、财务、税务意见'],
@@ -1572,7 +1594,7 @@ var PRODUCTS = {
       ['商业模式','方向为订阅 / 席位 / 企业服务，尚未定价；先用真实场景验证，再决定产品化路径。'],
       ['收入来源','当前不收费、不预售；收费方式与价格待试点后确认。'],
       ['现在阶段','研发中，V1.6.0；官网截图与交互模拟展示研发形态，不代表真实获客效果。'],
-      ['增长空间','旗舰独立产品，可独立估值与融资；与产业场景结合；前提是试点验证留存与复购。']
+      ['增长空间','旗舰独立产品，长期可独立讨论资本合作；与产业场景结合；前提是试点验证留存与复购。']
     ],
     flow:['潜在客户发现','公开商机识别','需求与线索核验','跟进辅助'],
     flowNote:'商业闭环待验证：真实场景 → 试点使用 → 付费意愿 → 复购。当前不收费、不承诺效果。',
@@ -1587,7 +1609,7 @@ var PRODUCTS = {
       ['info','官网猎虫行为为交互模拟，不代表真实获客效果','公开页面','https://shiming-ai.github.io/shiming/'],
       ['no','客户、订单、收入与试点数据','未开放试点，暂无公开数据','']
     ],
-    evidenceNote:'不展示虚构订单与客户；内部研究目标与估值口径不在公开页，面谈时按需说明，不是报价。',
+    evidenceNote:'不展示虚构订单与客户；内部研究目标与估值口径不在公开页，属于受邀资料（FRIDAY PRIVATE 服务端鉴权，当前待部署接入），不是报价。',
     partner:'旗舰独立产品：代理价格、经营权限、技术服务与商业生态暂不最终确定，当前只保留合作意向入口。',
     rel:['cf','industry'],
     calc:['prod']
@@ -1631,16 +1653,16 @@ var FAQS = [
   ['q6','产品','哪些仍在研发？','猎虫研发中、未开放试点；有了、既有等为探索或候选资产，阶段与归属待确认。未发布产品不预售、不承诺上线时间。'],
   ['q7','投资','未来商业版图是什么？','三级：WORLD VARIABLE 作为顶层商业版图；Crazy Friday 作为事业主体与孵化品牌；独立产品、联合项目作为第三层。这是规划，不是已成立的集团。'],
   ['q8','投资','为什么需要融资？','如果融资，用于把已验证产品放大、把猎虫从研发推到试点、建立渠道与合规体系，不是用于覆盖日常开销。是否融资、融多少、什么时候融，由创始人决定。'],
-  ['q9','投资','投资的钱具体用在哪里？','仅讨论企业增资时：建议比例产品研发 50–60%、增长与渠道 20–25%、合规/财务/法务 10%、现金储备 10–15%。最终以商业计划与协议为准；创始人权益转让的对价不进入公司。'],
-  ['q10','股权','你的估值依据是什么？','整体与猎虫单品的内部研究目标都不是市场认可估值，也不是报价。依据：已有公开定价的产品、三条产品线、可复用的生产与分发系统、孵化机制、创始人能力。更完整的测算口径在面谈时按需说明；最终由尽调与谈判定价。'],
+  ['q9','投资','投资的钱具体用在哪里？','仅讨论企业增资时，资金用于产品研发、增长与渠道、合规/财务/法务及现金储备；具体分配比例待商业计划与协议确认，公开页不预设数字；创始人权益转让的对价不进入公司。'],
+  ['q10','股权','你的估值依据是什么？','具体估值口径、测算依据与结构属于受邀沟通资料，不在公开页展示；公开页不提供估值、金额或比例，也不把这些当作报价。受邀资料由 FRIDAY PRIVATE 服务端鉴权空间提供（当前待部署接入）；最终以尽职调查与谈判为准。'],
   ['q11','股权','投资后可以获得什么？','股权、按持股的利润分配权、季度经营报告与知情权、后续融资优先认购权、协议约定的退出安排。不参与日常经营，除非另有约定。具体以正式协议为准。'],
   ['q12','投资','我没有资源，只出钱可以吗？','可以。纯资金投资人的权益完全按股权与章程执行，不要求带资源，也不因不带资源被降低已约定的股权权益。'],
   ['q13','投资','我有资源又出钱，能获得额外收益吗？','能，但通过单独协议：渠道佣金、资源转化奖励、项目分成。不改变已有股权；资源没有实际转化，不产生长期分成。'],
   ['q14','股权','以后新增产品，我有没有相应权益？','使用 Crazy Friday 的资金、品牌、客户或渠道开发的新产品，默认归 Crazy Friday，股东间接受益。完全不使用这些资源的创始人个人项目归个人，但须披露并给 Crazy Friday 优先投资权。'],
   ['q15','产品','为什么有些产品独立融资？','不同产品阶段、风险和投资人偏好不同。独立融资让看好单一产品的人不必为整个组合付费。前提是资产唯一登记，同一资产不在整体和产品两层重复承诺。'],
-  ['q16','分红','公司赚钱后什么时候分红？','不承诺固定分红。建议每年由股东会决定：先留足 6–12 个月运营资金，再将可分配利润的 0–30% 用于分红，其余再投资。政策写入协议，不事后随意改。'],
+  ['q16','分红','公司赚钱后什么时候分红？','不承诺固定分红。运营资金留存与可分配利润的分红/再投资安排，由股东会按当时情况决定并写入协议；公开页不预设固定比例。'],
   ['q17','分红','为什么公司有利润却不一定全部分红？','早期业务需要现金做研发、渠道与风险储备；全部分红会削弱增长和抗风险能力。分红与再投资的比例每年在股东会说明。'],
-  ['q18','股权','我怎么知道真实经营情况？','签约后开通专属空间：季度经营报告、产品收入/成本/利润、分红记录。数据来自台账与支付/订单系统，并标注真实、在研或预测。当前原型中的空间为演示界面。'],
+  ['q18','股权','我怎么知道真实经营情况？','签约后开通专属空间：季度经营报告、产品收入/成本/利润、分红记录。数据来自台账与支付/订单系统，并标注真实、在研或预测。受邀空间由 FRIDAY PRIVATE 服务端鉴权提供（当前待部署接入），公开页不展示经营数据。'],
   ['q19','股权','我能不能查看订单及财务报告？','股东可看汇总与经复核的财务报告；明细订单涉及客户隐私，按脱敏汇总或现场查阅方式提供，不提供原始客户数据。'],
   ['q20','股权','以后继续融资，我的股权会不会被稀释？','增资会稀释现有股东，但公司同时获得资金、估值与资产增加；融资时会按协议约定优先认购权。具体反稀释等复杂条款在实际深度洽谈阶段由专业律师起草。'],
   ['q21','股权','如果你开发了新的独立公司，我是否拥有权益？','取决于是否使用 Crazy Friday 的资源。使用则 Crazy Friday 持股或收许可费，股东间接受益；不使用则归创始人个人，须披露并给优先投资权。重大剥离须按协议决策。'],
@@ -1649,14 +1671,14 @@ var FAQS = [
   ['q24','渠道','如果我只想做渠道或者授权怎么办？','可以，不需要投资。渠道按有效成交拿佣金；授权按采购名额赚差价；两者都不自动获得股权，做得好可以再申请成为股东。'],
   ['q25','合作','如果我想参与经营怎么办？','可以按项目合作、顾问、全职或兼职加入。报酬由薪酬、项目分成、约定的长期激励构成，具体条件书面确认，不口头承诺股权。'],
   ['q26','合作','如果现有合作方式不适合我，能否共同商议？','可以。用开放式提案写清你能投入什么、希望获得什么，我们共同设计。标准方案只是参考，不是套餐。'],
-  ['q27','股权','为什么整体和单品要分开估值？','整体与猎虫单品分别有内部研究目标（面谈按需说明），均非报价；两者不对同一资产重复计价：猎虫单独融资时，整体估值中剔除或按持股折算。'],
+  ['q27','股权','为什么整体和单品要分开估值？','整体与猎虫单品分别有内部研究目标（属于受邀沟通资料，不在公开页展示），均非报价；两者不对同一资产重复计价：猎虫单独融资时，整体估值中剔除或按持股折算。'],
   ['q28','股权','现在还没有注册公司，怎么入股？','现阶段是 OPC + AI，尚未注册公司。正式股权交易属于拟议安排：签约前完成主体设立、资产归属与协议文件，并如实披露后再由投资人决定。在此之前只做意向登记，不收款。'],
-  ['q29','渠道','渠道佣金怎么算？','首单建议 20–30%（按产品与等级，示例、待确认），续费 比例未定；有效成交 = 回款且过退款期；退款扣回；月结 T+30。具体以合同为准。'],
+  ['q29','渠道','渠道佣金怎么算？','佣金比例按产品、等级与合同逐项确认，公开页不提供示例百分比或结算周期；有效成交、退款扣回与结算方式以正式协议为准。'],
   ['q30','授权','授权名额卖不完怎么办？','未激活名额到期可申请延期一次，或按约定比例退回；已激活不可退。具体比例在授权协议中确认。'],
   ['q31','资源','资源入股怎么定价？','优先用现金合作或项目分成；确需折股时由第三方评估或双方书面确认，按里程碑分期归属。不接受永久无条件分成。'],
   ['q32','服务','培训能保证我赚钱吗？','不能。培训与咨询交付方法、工具与陪跑，不承诺成功、不保本、不送股权。任何收益取决于你的投入与市场。'],
   ['q33','服务','接受一对一指导后能投资吗？','不自动获得投资资格。投资仍需符合准入条件并签署正式协议；培训与投资是两条独立的线。'],
-  ['q34','风险','FRIDAY ROOM 的资料安全吗？','页面只放可公开的产品与商业资料，敏感数据、核心技术与客户隐私默认不上线。信息随进展更新，具体条件以创始人书面确认为准；也不承诺 100% 防截图或转发。'],
+  ['q34','风险','FRIDAY ROOM 的资料安全吗？','页面只放可公开的产品与商业资料，敏感数据、核心技术与客户隐私默认不上线。信息随进展更新，具体条件以创始人书面确认为准；也不承诺绝对防截图或转发。'],
   ['q35','股权','为什么不是所有人都能入股？','整体入股门槛较高：需要理解资产边界、接受长期锁定、具备相应资金或资源。小额可以通过产品投资、渠道、代理或授权参与。'],
   ['q36','股权','创始人权益转让和企业增资有什么区别？','权益转让是老股转让：对价依法归创始人个人，公司账户不增加资金，总股本不变；企业增资是公司发行新股，资金进入公司用于发展，现有股东按比例稀释。两者不能混为一谈。转让比例尚未确定，不是报价。'],
   ['q37','授权','官方代理和商业授权有什么区别？','商业授权偏采购名额、赚销售差价；官方代理偏代表产品开展区域/行业经营，通常含品牌、培训与技术支持，具体按产品单独确定。猎虫代理政策暂未确定，当前只登记意向、不报价。'],
@@ -1674,8 +1696,8 @@ var ASSETS_HOLD = ['洗了么','AI 宠物守护神','村口情报站','其他未
 
 var OWN_RULES = [
   ['A','Crazy Friday 全资','使用 Crazy Friday 的资金、品牌、客户、渠道、代码或工作时间开发 → 默认归 Crazy Friday，计入整体资产，股东间接受益。'],
-  ['B','Crazy Friday 控股合资','外部伙伴以资源/资金参与 → 设项目公司或协议分股，Crazy Friday 建议持股 ≥ 51%，按股权或权益法核算。'],
-  ['C','创始人个人独立项目','完全不使用 Crazy Friday 资源、在事业之外独立开发 → 归创始人个人；须书面披露，Crazy Friday 享有 30 天优先投资/合作权。'],
+  ['B','Crazy Friday 控股合资','外部伙伴以资源/资金参与 → 设项目公司或协议分股，持股与治理安排按书面协议确认（公开页不预设比例），按股权或权益法核算。'],
+  ['C','创始人个人独立项目','完全不使用 Crazy Friday 资源、在事业之外独立开发 → 归创始人个人；须书面披露，Crazy Friday 享有优先投资/合作安排（期限与条件按协议）。'],
   ['D','剥离 / 出售','按协议约定的重大事项程序批准，独立估值、优先购买权、书面交割；程序与定价留痕。']
 ];
 
@@ -1770,7 +1792,7 @@ var MATCH_Q = [
 
   /* ================= shared blocks ================= */
   function footHTML(){
-    return '<footer class="foot"><div class="fin"><div class="fmore"><a href="#/founder">创始人</a><a href="#/why">为什么值得投</a><a href="#/rights">权益说明</a><a href="#/roadmap">发展路线</a><a href="#/faq">常见问题</a><a href="#/system">制度与边界</a><a href="#/space">专属空间（演示）</a></div><div class="fend"><span>FRIDAY ROOM · 私人会客厅 · 信息更新于 2026-12-19</span><button type="button" class="lockbtn" id="lockBtn">返回首页</button></div><span>标注「研究示例 / 待确认 / 未定价」的内容不构成正式商业条件，以创始人书面确认为准。</span><span>产品展示、销售、代理授权、独立投资与事业入股分别管理；投资按定向洽谈推进，具体标的与权益由创始人确认。</span><span>商业资料随进展更新 · 具体条件以创始人书面确认为准</span></div></footer>';
+    return '<footer class="foot"><div class="fin"><div class="fmore"><a href="#/founder">创始人</a><a href="#/why">为什么值得投</a><a href="#/rights">权益说明</a><a href="#/roadmap">发展路线</a><a href="#/faq">常见问题</a><a href="#/system">制度与边界</a><a href="#/space">专属空间（受邀）</a></div><div class="fend"><span>FRIDAY ROOM · 私人会客厅 · 信息更新于 2026-12-19</span><button type="button" class="lockbtn" id="lockBtn">返回首页</button></div><span>标注「待确认 / 未定价 / 受邀沟通」的内容不构成正式商业条件，以创始人书面确认为准。</span><span>产品展示、销售、代理授权、独立投资与事业入股分别管理；投资按定向洽谈推进，具体标的与权益由创始人确认。</span><span>公开页不包含内部经营、财务、估值与股权数据；受邀资料由 FRIDAY PRIVATE 服务端鉴权提供（当前待部署接入）。</span><span>商业资料随进展更新 · 具体条件以创始人书面确认为准</span></div></footer>';
   }
 
   function sec(title, body, right){
@@ -1788,60 +1810,6 @@ var MATCH_Q = [
     if(window.parent && window.parent!==window){ hostPost({source:'fr42',type:'lock'}); }
     else { location.href='index.html'; }
   }
-  function requestL2(code){
-    code=String(code||'').trim();
-    var el=$('#l2Err');
-    if(!code){ L2ERR='请通过面谈索取'; if(el) el.textContent=L2ERR; return; }
-    if(!(window.parent && window.parent!==window)){ L2ERR='此页面不提供线上解锁'; if(el) el.textContent=L2ERR; return; }
-    L2ERR='验证中…'; if(el) el.textContent=L2ERR;
-    hostPost({source:'fr42',type:'l2-unlock',code:code});
-  }
-  function l2KV(rows){
-    return rows.map(function(r){ return '<div class="l2kv"><b>'+r[0]+'</b><span>'+r[1]+'</span></div>'; }).join('');
-  }
-  function l2DataHTML(){
-    var v=L2DATA.valuation||{}, eq=L2DATA.equity||{}, lic=L2DATA.licensing||{}, dd=L2DATA.dd||{};
-    var targets=(v.targets||[]).map(function(x){ return '<div class="l2target"><b>$'+Math.round(x.usd/10000)+' 万</b><span>'+x.name+' · '+x.label+'</span></div>'; }).join('');
-    var vrows=(v.rows||[]).map(function(r){ return '<div class="l2vrow"><b>'+r.target+' · '+r.at+'</b><span>'+r.need+'</span></div>'; }).join('');
-    var eqrows=(eq.items||[]).slice();
-    var licrows=(lic.items||[]).slice();
-    var ddrows=(dd.rows||[]).map(function(r){ return [r[0], r[1]+'（'+r[2]+'）']; });
-    return '<p class="l2note">'+esc(L2DATA.disclaimer||'')+'</p><div class="l2data">'
-      +'<div class="l2targets">'+targets+'</div>'
-      +'<div class="l2grid" style="margin-top:8px">'
-      +'<div class="l2card"><h4>'+esc(v.title||'估值逻辑')+'</h4><p class="note" style="margin:0 0 7px">'+esc(v.caveat||'')+'</p>'+vrows+'<p class="note">'+esc(v.logic||'')+'</p></div>'
-      +'<div class="l2card"><h4>'+esc(eq.title||'股权与融资框架')+'</h4><p class="note" style="margin:0 0 7px">'+esc(eq.note||'')+'</p>'+l2KV(eqrows)+'</div>'
-      +'<div class="l2card"><h4>'+esc(lic.title||'授权与合作框架')+'</h4><p class="note" style="margin:0 0 7px">'+esc(lic.note||'')+'</p>'+l2KV(licrows)+'</div>'
-      +'<div class="l2card"><h4>'+esc(dd.title||'尽调索引')+'</h4>'+l2KV(ddrows)+'<p class="note">'+esc(dd.ledger||'')+'</p></div>'
-      +'</div></div>';
-  }
-  function l2BoxHTML(){ return ''; }
-  function bindL2(){
-    var b=$('#l2Btn'), inp=$('#l2Code');
-    if(b&&inp){
-      b.addEventListener('click',function(){ requestL2(inp.value); });
-      inp.addEventListener('keydown',function(e){ if(e.key==='Enter') requestL2(inp.value); });
-    }
-  }
-  window.addEventListener('message',function(e){
-    var d=e.data||{}; if(d.source!=='fr-host') return;
-    if(d.type==='invite-mode'){
-      INV_MODE=!!d.active;
-      if(location.hash.indexOf('#/contact')===0) route();
-      return;
-    }
-    if(d.type==='intent-result'){
-      var sb=$('#cSubmit'); if(sb){ sb.disabled=false; sb.textContent=sb.getAttribute('data-label')||'提交给创始人'; }
-      var st=$('#cStatus'); if(st){ st.hidden=false; st.textContent=d.message||(d.ok?'已提交，仅创始人可见':'提交失败，可复制文本微信发送'); }
-      toast(d.ok?'已提交，仅创始人可见':'提交失败，可复制后发送');
-      return;
-    }
-    if(d.type==='l2-result'){
-      if(d.ok){ L2DATA=d.data||{}; L2ERR=''; if(location.hash.indexOf('#/invest')===0){ route(); toast('L2 已解锁'); } }
-      else { L2ERR=d.message||'解锁失败'; var el=$('#l2Err'); if(el) el.textContent=L2ERR; }
-    }
-  });
-
   function faqListHTML(list,openFirst){
     return list.map(function(f,i){
       return '<div class="faq'+(openFirst&&i===0?' on':'')+'" data-q="'+f[0]+'"><button class="fq" data-acc="1"><span>'+esc(f[2])+'</span><span class="fi">'+icon('plus')+'</span></button><div class="fa">'+esc(f[3])+'</div></div>';
@@ -1852,276 +1820,6 @@ var MATCH_Q = [
   }
 
   /* ================= calculators ================= */
-  function slider(host,id,label,min,max,step,val,unit){
-    return '<div class="sl"><label for="'+host+id+'">'+label+'</label><output id="'+host+id+'Out"></output><input type="range" id="'+host+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+val+'" data-unit="'+unit+'"></div>';
-  }
-  function transferCalcHTML(p,val,share,title,lead){
-    return '<div class="panel calcbox" data-calc="transfer" id="'+p+'">'
-      +'<h3>'+title+'</h3><p class="lead">'+lead+'</p>'
-      +'<div class="assume"><b>假设推演</b> · 仅演示「创始人转让老股」的资金去向，不是报价、估值承诺或交易条款。</div>'
-      +'<div class="sliders">'
-      +slider(p,'Val','公司整体估值（万美元）',100,600,10,val,' 万')
-      +slider(p,'Share','创始拟转让权益比例',5,10,0.5,share,'%')
-      +'</div>'
-      +'<div class="outs">'
-      +'<div class="out"><span>转让对价（约）</span><b id="'+p+'Cash" class="pos"></b></div>'
-      +'<div class="out"><span>对价归属</span><b>创始人个人</b></div>'
-      +'<div class="out"><span>公司获得资金</span><b id="'+p+'Company">¥0</b></div>'
-      +'<div class="out"><span>转让后创始人持股</span><b id="'+p+'Founder"></b></div>'
-      +'</div>'
-      +'<p class="note">老股转让不改变公司总股本，公司账户不增加资金；对价依法归创始人个人并依法纳税。未考虑公司历史融资、税费与登记成本。比例未定 是研究区间，不是报价；正式交易前须完成主体设立、协议、登记及专业审核。</p></div>';
-  }
-  function initTransfer(box){
-    var p=box.id;
-    function upd(){
-      var val=+$('#'+p+'Val').value, sh=+$('#'+p+'Share').value;
-      $('#'+p+'ValOut').textContent='$'+val+' 万';
-      $('#'+p+'ShareOut').textContent=sh+'%';
-      var cash=val*sh/100;
-      $('#'+p+'Cash').textContent='$'+cash.toFixed(1)+' 万 / ¥'+Math.round(cash*7.2)+' 万';
-      $('#'+p+'Founder').textContent=(100-sh).toFixed(1)+'%';
-    }
-    $$('input[type=range]',box).forEach(function(el){ el.addEventListener('input',upd); });
-    upd();
-  }
-  function equityCalcHTML(p,pre,inv,title,lead,note){
-    return '<div class="panel calcbox" data-calc="equity" id="'+p+'">'
-      +'<h3>'+title+'</h3><p class="lead">'+lead+'</p>'
-      +'<div class="assume"><b>假设推演</b> · 仅演示「企业增资」的股权比例变化，不是估值报价或收益承诺。</div>'
-      +'<div class="sliders">'
-      +slider(p,'Pre','投前估值（万美元）',80,600,10,pre,' 万')
-      +slider(p,'Inv','本轮增资额（万美元）',5,100,5,inv,' 万')
-      +'</div>'
-      +'<div class="outs">'
-      +'<div class="out"><span>投后估值</span><b id="'+p+'Post"></b></div>'
-      +'<div class="out"><span>投资人持股</span><b id="'+p+'Pct" class="pos"></b></div>'
-      +'<div class="out"><span>原股东稀释后持股</span><b id="'+p+'Founder"></b></div>'
-      +'<div class="out"><span>进入公司的资金</span><b id="'+p+'Rmb"></b></div>'
-      +'</div>'
-      +'<p class="note">'+note+'</p></div>';
-  }
-  function initEquity(box){
-    var p=box.id;
-    function upd(){
-      var pre=+$('#'+p+'Pre').value, inv=+$('#'+p+'Inv').value;
-      $('#'+p+'PreOut').textContent='$'+pre+' 万';
-      $('#'+p+'InvOut').textContent='$'+inv+' 万';
-      var post=pre+inv, invPct=inv/post*100, founder=100-invPct;
-      $('#'+p+'Post').textContent='$'+post+' 万';
-      $('#'+p+'Pct').textContent=pct(invPct);
-      $('#'+p+'Founder').textContent=pct(Math.max(founder,0));
-      $('#'+p+'Rmb').textContent='¥'+Math.round(inv*7.2)+' 万';
-    }
-    $$('input[type=range]',box).forEach(function(el){ el.addEventListener('input',upd); });
-    upd();
-  }
-  function dividendCalcHTML(p,profit,ratio,stake,title,lead){
-    return '<div class="panel calcbox" data-calc="dividend" id="'+p+'">'
-      +'<h3>'+title+'</h3><p class="lead">'+lead+'</p>'
-      +'<div class="assume"><b>假设推演</b> · 分红不是承诺，需由股东会按协议与当年现金流决定。</div>'
-      +'<div class="sliders">'
-      +slider(p,'Profit','当年可分配利润（万元）',0,500,10,profit,' 万')
-      +slider(p,'Ratio','股东会决定的分红比例',0,100,5,ratio,'%')
-      +slider(p,'Stake','你的持股比例',0,30,0.5,stake,'%')
-      +'</div>'
-      +'<div class="outs">'
-      +'<div class="out"><span>分红总额</span><b id="'+p+'Total"></b></div>'
-      +'<div class="out"><span>对应你的分红</span><b id="'+p+'Mine" class="pos"></b></div>'
-      +'<div class="out"><span>留存再投资</span><b id="'+p+'Retain"></b></div>'
-      +'<div class="out"><span>单位持股分红（每 1%）</span><b id="'+p+'Per"></b></div>'
-      +'</div>'
-      +'<p class="note">未考虑个人所得税、法定公积金与累计亏损弥补；实际以公司章程与股东会决议为准。</p></div>';
-  }
-  function initDividend(box){
-    var p=box.id;
-    function upd(){
-      var profit=+$('#'+p+'Profit').value, ratio=+$('#'+p+'Ratio').value, stake=+$('#'+p+'Stake').value;
-      $('#'+p+'ProfitOut').textContent=profit+' 万';
-      $('#'+p+'RatioOut').textContent=ratio+'%';
-      $('#'+p+'StakeOut').textContent=stake+'%';
-      var total=profit*ratio/100, mine=total*stake/100;
-      $('#'+p+'Total').textContent=money(total*10000);
-      $('#'+p+'Mine').textContent=money(mine*10000);
-      $('#'+p+'Retain').textContent=money((profit-total)*10000);
-      $('#'+p+'Per').textContent=money(total*10000/100);
-    }
-    $$('input[type=range]',box).forEach(function(el){ el.addEventListener('input',upd); });
-    upd();
-  }
-  function initSimple(box,fn){
-    var p=box.id;
-    function upd(){
-      var v={};
-      $$('input[type=range]',box).forEach(function(el){
-        var k=el.id.slice(p.length); v[k]=+el.value;
-        var out=$('#'+el.id+'Out'); if(out) out.textContent=v[k]+(el.getAttribute('data-unit')||'');
-      });
-      fn(p,v);
-    }
-    $$('input[type=range]',box).forEach(function(el){ el.addEventListener('input',upd); });
-    upd();
-  }
-  function channelCalcHTML(){
-    return '<div class="panel calcbox" data-calc="channel" id="ch">'
-      +'<h3>渠道收益测算</h3><p class="lead">按真实成交算，不按口头承诺算。</p>'
-      +'<div class="assume"><b>假设推演</b> · 佣金比例、退款率与成交量为示例，具体以渠道协议为准。</div>'
-      +'<div class="sliders">'
-      +slider('ch','Price','产品公开价（元）',299,999,10,499,' 元')
-      +slider('ch','Orders','年度成交订单',0,300,5,100,' 单')
-      +slider('ch','Rate','首单佣金比例',10,30,1,20,'%')
-      +slider('ch','Refund','退款率',0,20,1,5,'%')
-      +'</div>'
-      +'<div class="outs">'
-      +'<div class="out"><span>有效成交订单</span><b id="chValid"></b></div>'
-      +'<div class="out"><span>有效销售额</span><b id="chGmv"></b></div>'
-      +'<div class="out"><span>预计佣金</span><b id="chComm" class="pos"></b></div>'
-      +'<div class="out"><span>退款扣回（约）</span><b id="chClaw"></b></div>'
-      +'</div>'
-      +'<p class="note">未计续费佣金、税费与团队分成；退款扣回按原佣金比例估算；有效成交 = 回款且过退款期。</p></div>';
-  }
-  function initChannel(box){
-    initSimple(box,function(p,v){
-      var valid=Math.round(v.Orders*(1-v.Refund/100));
-      var gmv=valid*v.Price, comm=gmv*v.Rate/100;
-      var claw=Math.round(v.Orders*v.Refund/100)*v.Price*v.Rate/100;
-      $('#'+p+'Valid').textContent=valid+' 单';
-      $('#'+p+'Gmv').textContent=money(gmv);
-      $('#'+p+'Comm').textContent=money(comm);
-      $('#'+p+'Claw').textContent=money(claw);
-    });
-  }
-  function licenseCalcHTML(){
-    return '<div class="panel calcbox" data-calc="license" id="lc">'
-      +'<h3>授权经营测算</h3><p class="lead">采购名额、卖出去、扣成本，剩下才是你的。</p>'
-      +'<div class="assume"><b>假设推演</b> · 价格、售出比例与成本为示例，不是正式授权政策。</div>'
-      +'<div class="sliders">'
-      +slider('lc','Qty','采购名额',50,500,10,100,' 个')
-      +slider('lc','Cost','采购单价（元/个）',79,159,5,119,' 元')
-      +slider('lc','Retail','你设定的零售价（元）',299,599,10,499,' 元')
-      +slider('lc','Sold','实际售出比例',30,100,5,70,'%')
-      +slider('lc','Promo','推广成本（元/单）',0,60,5,20,' 元')
-      +slider('lc','After','售后成本（元/单）',0,50,5,10,' 元')
-      +'</div>'
-      +'<div class="outs">'
-      +'<div class="out"><span>采购成本</span><b id="lcCost"></b></div>'
-      +'<div class="out"><span>销售收入</span><b id="lcRev"></b></div>'
-      +'<div class="out"><span>净收益（税后）</span><b id="lcNet" class="pos"></b></div>'
-      +'<div class="out"><span>投入回报率</span><b id="lcRoi"></b></div>'
-      +'</div>'
-      +'<p class="note">税费按 6% 简化估算，未计企业所得税与个人所得税；未激活名额可延期/退回规则待确认。</p></div>';
-  }
-  function initLicense(box){
-    initSimple(box,function(p,v){
-      var sold=Math.round(v.Qty*v.Sold/100);
-      var rev=sold*v.Retail, cost=v.Qty*v.Cost;
-      var promo=sold*v.Promo, after=sold*v.After, tax=rev*0.06;
-      var net=rev-cost-promo-after-tax, roi=cost>0?net/cost*100:0;
-      $('#'+p+'Cost').textContent=money(cost);
-      $('#'+p+'Rev').textContent=money(rev);
-      var n=$('#'+p+'Net'); n.textContent=money(net); n.className=net>=0?'pos':'neg';
-      $('#'+p+'Roi').textContent=(net>=0?'':'')+Math.round(roi)+'%';
-    });
-  }
-  function jointCalcHTML(){
-    return '<div class="panel calcbox" data-calc="joint" id="jt">'
-      +'<h3>联合项目测算</h3><p class="lead">先算清项目本身，再谈各自分多少。</p>'
-      +'<div class="assume"><b>假设推演</b> · 默认按投入比例分配；实际可按书面约定调整。</div>'
-      +'<div class="sliders">'
-      +slider('jt','Rev','项目年收入（万元）',0,300,10,80,' 万')
-      +slider('jt','Cost','项目运营成本（万元）',0,100,5,30,' 万')
-      +slider('jt','Mine','我方投入（资金/资源折价）',0,100,5,30,' 万')
-      +slider('jt','Theirs','对方投入（资金/资源折价）',0,100,5,20,' 万')
-      +'</div>'
-      +'<div class="outs">'
-      +'<div class="out"><span>项目利润</span><b id="jtProfit"></b></div>'
-      +'<div class="out"><span>我方分成</span><b id="jtMine" class="pos"></b></div>'
-      +'<div class="out"><span>我方回报率</span><b id="jtRoi"></b></div>'
-      +'<div class="out"><span>对方分成</span><b id="jtTheirs"></b></div>'
-      +'</div>'
-      +'<p class="note">资源折价需双方书面确认或第三方评估；建议设置期限与里程碑，不做永久无条件分成。</p></div>';
-  }
-  function initJoint(box){
-    initSimple(box,function(p,v){
-      var profit=v.Rev-v.Cost, sum=v.Mine+v.Theirs;
-      var share=sum>0? v.Mine/sum : 0;
-      var mine=profit*share, theirs=profit-mine;
-      var n=$('#'+p+'Profit'); n.textContent=money(profit*10000); n.className=profit>=0?'pos':'neg';
-      $('#'+p+'Mine').textContent=money(mine*10000);
-      $('#'+p+'Theirs').textContent=money(theirs*10000);
-      $('#'+p+'Roi').textContent=v.Mine>0? Math.round(mine/v.Mine*100)+'%' : '—';
-    });
-  }
-  function multiCalcHTML(){
-    return '<div class="panel calcbox" data-calc="multi" id="mu">'
-      +'<h3>多重身份收益测算</h3><p class="lead">同一笔钱、同一笔订单，分开算，不重复算。</p>'
-      +'<div class="assume"><b>假设推演</b> · 分红为全公司口径；佣金/差价来自对应订单；薪酬为税前示例。</div>'
-      +'<div class="scen four" id="muPresets">'
-      +'<button type="button" data-mu="0" class="on">纯股东</button>'
-      +'<button type="button" data-mu="1">股东+渠道</button>'
-      +'<button type="button" data-mu="2">+经营</button>'
-      +'<button type="button" data-mu="3">授权+渠道</button>'
-      +'</div>'
-      +'<div class="sliders">'
-      +slider('mu','Stake','持股比例',0,20,0.5,5,'%')
-      +slider('mu','Profit','年可分配利润（万元）',0,500,10,100,' 万')
-      +slider('mu','Payout','分红比例',0,100,5,30,'%')
-      +slider('mu','Gmv','渠道有效成交额（万元）',0,200,5,0,' 万')
-      +slider('mu','Rate','渠道佣金比例',10,30,1,20,'%')
-      +slider('mu','Units','授权年销量（每名额差价 ¥180）',0,300,10,0,' 个')
-      +slider('mu','Salary','经营薪酬/绩效（万元/年）',0,60,2,0,' 万')
-      +'</div>'
-      +'<div class="outs">'
-      +'<div class="out"><span>股东分红</span><b id="muDiv"></b></div>'
-      +'<div class="out"><span>渠道佣金</span><b id="muComm"></b></div>'
-      +'<div class="out"><span>授权差价</span><b id="muLic"></b></div>'
-      +'<div class="out"><span>经营薪酬</span><b id="muSal"></b></div>'
-      +'<div class="out" style="grid-column:1/-1"><span>合计（示例，税前）</span><b id="muTotal" class="pos"></b></div>'
-      +'</div>'
-      +'<p class="note">同一订单只计一个销售角色（授权方 &gt; 渠道 &gt; 股东推荐），不重复计佣；股东分红来自公司利润，不再对单笔订单另计。</p></div>';
-  }
-  function initMulti(box){
-    var presets=[[5,100,30,0,20,0,0],[5,100,30,30,20,0,0],[5,100,30,30,20,0,18],[0,100,30,30,20,100,0]];
-    function setPreset(i){
-      var vals=presets[i]; var ids=['Stake','Profit','Payout','Gmv','Rate','Units','Salary'];
-      ids.forEach(function(k,j){ var el=$('#mu'+k); if(el) el.value=vals[j]; });
-      $$('#muPresets button').forEach(function(b,j){ b.classList.toggle('on',j===i); });
-      upd();
-    }
-    function upd(){
-      var v={};
-      ['Stake','Profit','Payout','Gmv','Rate','Units','Salary'].forEach(function(k){
-        var el=$('#mu'+k); v[k]=+el.value; var out=$('#mu'+k+'Out'); if(out) out.textContent=v[k]+(el.getAttribute('data-unit')||'');
-      });
-      var div=v.Profit*v.Payout/100*v.Stake/100;
-      var comm=v.Gmv*v.Rate/100;
-      var lic=v.Units*180/10000;
-      var sal=v.Salary;
-      var total=div+comm+lic+sal;
-      $('#muDiv').textContent=money(div*10000);
-      $('#muComm').textContent=money(comm*10000);
-      $('#muLic').textContent=money(lic*10000);
-      $('#muSal').textContent=money(sal*10000);
-      $('#muTotal').textContent=money(total*10000);
-    }
-    $$('input[type=range]',box).forEach(function(el){ el.addEventListener('input',function(){ $$('#muPresets button').forEach(function(b){ b.classList.remove('on'); }); upd(); }); });
-    $$('#muPresets button').forEach(function(b){ b.addEventListener('click',function(){ setPreset(+b.getAttribute('data-mu')); }); });
-    upd();
-  }
-  function initCalcs(){
-    $$('.calcbox').forEach(function(box){
-      if(box.dataset.inited) return; box.dataset.inited='1';
-      var t=box.getAttribute('data-calc');
-      if(t==='transfer') initTransfer(box);
-      else if(t==='equity') initEquity(box);
-      else if(t==='dividend') initDividend(box);
-      else if(t==='channel') initChannel(box);
-      else if(t==='license') initLicense(box);
-      else if(t==='joint') initJoint(box);
-      else if(t==='multi') initMulti(box);
-    });
-  }
-
-  /* ================= home ================= */
   function pcardMeta(p){
     if(p.id==='xhs') return ['¥499/年','公开价 · 年订阅', verOf(p)+' · 已上线 · 可体验'];
     if(p.id==='aiy') return ['¥299/年','官网公开 · 年度订阅', '今日 +'+AIY_STATS.today+' · 累计 '+AIY_STATS.total+' 条 · '+String(AIY_STATS.updated||'').slice(11)];
@@ -2215,10 +1913,43 @@ var MATCH_Q = [
       +'<div class="contactband"><div><b>不用注册，也不用填问卷。</b><span>直接看产品、了解合作方式，或者加微信聊。</span></div><div class="cb-acts"><a class="btn" href="#/contact">联系我 '+icon('chevron')+'</a><button class="btn ghost" type="button" data-copy="R26184352Y">复制微信</button></div></div>'
       +footHTML();
   }
+  function coopBriefHTML(){
+    var dirs=['产品合作','官方代理','商业授权','渠道销售','企业服务合作','行业及产业合作','创意 / 项目共创','投资与资本合作'];
+    var prods=['猎虫 HUNT BUG（研发中）','小红书 AI 运营工作台','AI营 Pro','有了 YOLLA（探索中）','未来实验室方向','还不确定'];
+    var res=['企业客户','销售渠道','实体门店 / 产业场景','技术 / 研发','内容 / 品牌','资金 / 资本交流','行业资源','暂时没有，先了解'];
+    function chips(arr,attr){ return arr.map(function(x){ return '<button type="button" class="chip" data-'+attr+'="'+esc(x)+'" aria-pressed="false">'+esc(x)+'</button>'; }).join(''); }
+    return '<div class="cbbrief" id="coopBrief">'
+      +'<div class="cbh"><b>合作意向简报</b><span>选几项，生成一段可直接复制的话 · 无需注册 · 不提交后台</span></div>'
+      +'<div class="cbrow"><label for="cbName">怎么称呼（可选）</label><input id="cbName" maxlength="30" placeholder="名字 / 公司 / 微信昵称"></div>'
+      +'<div class="cbrow"><label>合作方向（可多选）</label><div class="chips" id="cbDirs">'+chips(dirs,'cbd')+'</div></div>'
+      +'<div class="cbrow"><label>感兴趣的产品（可多选）</label><div class="chips" id="cbProds">'+chips(prods,'cbp')+'</div></div>'
+      +'<div class="cbrow"><label>你能带来的资源 / 能力（可多选）</label><div class="chips" id="cbRes">'+chips(res,'cbr')+'</div></div>'
+      +'<div class="cbrow"><label for="cbMsg">你的想法 / 希望怎么开始（可选）</label><textarea id="cbMsg" rows="3" maxlength="300" placeholder="例如：我有本地商家客户，想了解小红书工作台的渠道合作怎么开始"></textarea></div>'
+      +'<div class="cbacts"><button type="button" class="btn" id="cbGen">生成意向简报</button><button type="button" class="btn ghost" id="cbCopy">复制简报</button><span class="note" id="cbStatus" role="status"></span></div>'
+      +'<textarea id="cbOut" class="cbout" rows="8" readonly aria-label="合作意向简报" placeholder="点击「生成意向简报」后，可复制的内容会出现在这里。"></textarea>'
+      +'<p class="note">全部在本机生成，不上传、不提交；不构成报价、承诺或股权安排。发送请直接通过微信或邮件联系我。</p>'
+      +'</div>';
+  }
+  function buildCoopBrief(){
+    var val=function(id){var e=$('#'+id);return e?(e.value||'').trim():'';};
+    var picked=function(sel){return $$(sel).map(function(x){return x.getAttribute('data-cbd')||x.getAttribute('data-cbp')||x.getAttribute('data-cbr')||x.textContent||'';}).filter(Boolean);};
+    var name=val('cbName'), msg=val('cbMsg');
+    var dirs=picked('#cbDirs .chip.on'), prods=picked('#cbProds .chip.on'), res=picked('#cbRes .chip.on');
+    if(!dirs.length&&!prods.length&&!res.length&&!msg&&!name){ return ''; }
+    var lines=['你好，时铭。我在 FRIDAY ROOM 生成了一份合作意向简报：'];
+    if(name) lines.push('称呼：'+name);
+    lines.push('合作方向：'+(dirs.join('、')||'先了解，未确定'));
+    lines.push('感兴趣的产品：'+(prods.join('、')||'还不确定'));
+    lines.push('可带来的资源 / 能力：'+(res.join('、')||'先了解，暂未确定'));
+    if(msg) lines.push('我的想法：'+msg);
+    lines.push('（本简报仅作沟通参考，不构成报价、承诺或股权安排；发送请直接通过微信或邮件联系）');
+    return lines.join('\n');
+  }
   function coopHTML(){
     return '<section class="vhead"><div class="eyebrow"><span class="edot"></span>COOPERATION</div><h2>三种合作方式，<br>按你有的来选。</h2><p>不需要注册，不需要先填问卷。先看哪一种适合你，点进去了解边界，再直接联系我。</p></section>'
       +wayCardsHTML()
       +'<div class="assume" style="margin-top:14px"><b>双向选择</b> · 所有合作都可以由你提出个性化方案，最终由创始人决定是否接受；标准方案只是参考，不是套餐。代理、授权与渠道只享有对应合同约定的商业权益，不自动获得股权或其他产品分红。</div>'
+      +'<div class="sect">'+coopBriefHTML()+'</div>'
       +'<div class="sect">'+foldHTML('不确定从哪开始？可选做个 3 题方向匹配','<p class="note">按固定规则给出 1–2 个方向参考，不使用大模型，也不是 AI 顾问；不填也可以直接看上面的合作方式。</p><a class="btn ghost" href="#/match">开始 3 题匹配 '+icon('chevron')+'</a>','可选 · 规则匹配')+'</div>'
       +'<div class="sect"><a class="pcalc" href="#/contact"><span class="pcalc-ic">'+icon('chat')+'</span><span class="pcalc-mid"><b>都不想选？直接说说你的想法</b><small>不用填表，加微信或复制一句话发我</small></span>'+icon('chevron')+'</a></div>'
       +footHTML();
@@ -2274,7 +2005,7 @@ var MATCH_Q = [
       +'<a class="logicrow" href="#/prod/aiy" style="text-decoration:none;color:inherit"><div class="lt"><b>AI营 Pro · AI 变现工作台</b><span>谁付钱：想把 AI 变成生意的人。年度订阅，一人一码；内容每天更新，订阅期内持续解锁。</span></div><div class="lv">¥299/年<small>官网公开 · 年订阅</small></div></a>'
       +'<a class="logicrow" href="#/prod/hunt" style="text-decoration:none;color:inherit"><div class="lt"><b>HUNT BUG 猎虫</b><span>谁付钱：有主动获客预算的商家与企业（待验证）。方向为订阅 / 席位 / 企业服务；当前不收费。</span></div><div class="lv" style="color:#a9dcff">未定价<small>研发中 · 未开放试点</small></div></a>'
       +'</div>';
-    var honest='<div class="honest"><b>我们不写的：</b>不承诺任何收入、利润或投资回报；不展示虚构订单；未确认的价格、佣金、代理与授权政策只作研究示例；猎虫未开放试点；整体与单品的估值口径不在公开页，面谈时按需说明。<br><b>权限边界：</b>产品不默认开放投资，也不默认纳入事业入股；投资合作采用定向洽谈，具体标的由创始人逐项确认，未确认前不开放任何产品权益；公开展示的产品仍可正常展示与销售。公开页只写可核验的事。</div>';
+    var honest='<div class="honest"><b>我们不写的：</b>不承诺任何收入、利润或投资回报；不展示虚构订单；未确认的价格、佣金、代理与授权政策只作研究示例；猎虫未开放试点；整体与单品的估值口径不在公开页；受邀资料由 FRIDAY PRIVATE 服务端鉴权空间提供（当前待部署接入）。<br><b>权限边界：</b>产品不默认开放投资，也不默认纳入事业入股；投资合作采用定向洽谈，具体标的由创始人逐项确认，未确认前不开放任何产品权益；公开展示的产品仍可正常展示与销售。公开页只写可核验的事。</div>';
     return '<section class="vhead"><div class="eyebrow"><span class="edot"></span>WHY INVEST</div><h2>为什么值得投？<br>先看已经发生的事。</h2><p>不要求你现在做决定。先看三件事：有产品在公开定价、有系统在持续迭代、有一套能复用的生产与分发方式。</p>'+statusLegend()+'</section>'
       +sec('四个判断依据', pillars)
       +sec('三条产品线，钱从哪里来', logic, '<span class="small">点击看产品证据</span>')
@@ -2315,21 +2046,12 @@ var MATCH_Q = [
   }
 
   /* ================= partner detail ================= */
-  function calcBlock(d){
-    if(!d.calc||!d.calc.length) return '';
-    var inner='';
-    d.calc.forEach(function(c){
-      if(c==='transfer') inner+=transferCalcHTML('trA',300,5,'创始人权益转让测算','只算老股转让：钱归创始人个人，公司不增加资金。');
-      if(c==='equity') inner+=equityCalcHTML('eqA',300,30,'企业增资测算','资金进入公司，公司发行新股，原股东按比例稀释。','未考虑可转债、分批交割与后续轮次；这些复杂条款留到实际深度洽谈阶段。');
-      if(c==='prod') inner+=equityCalcHTML('eqB',150,15,'产品投资测算','只投一只产品时，看投后估值与持股比例。','金额与估值均为研究假设，不是融资报价；未考虑团队激励与后续轮次。');
-      if(c==='dividend') inner+=dividendCalcHTML('dvA',100,30,5,'股东分红测算','有利润不等于全部分红。调整利润、分红比例与持股，看大致金额。');
-      if(c==='channel') inner+=channelCalcHTML();
-      if(c==='license') inner+=licenseCalcHTML();
-      if(c==='joint') inner+=jointCalcHTML();
-    });
-    return '<div class="psec"><h3>假设测算</h3>'+foldHTML('打开测算（研究用，非承诺）', inner, '可调假设')+'</div>';
+  function inviteCalcHTML(){
+    return '<div class="panel invitebox" data-invite="1"><h3>测算与权益结构 · 受邀查看</h3><p class="lead">转让对价、增资、分红、渠道收益、授权与联合项目的具体测算和假设，属于受邀沟通资料。为避免把研究假设误读为报价，公开页不展示任何测算值、比例或收益示例。</p><p class="note">受邀资料计划由 FRIDAY PRIVATE 服务端鉴权空间提供，当前尚未部署接入；公开页不提供估值、金额、比例或收益数字，也不提供线上认购或收款。</p></div>';
   }
-
+  function calcBlock(d){
+    return inviteCalcHTML();
+  }
   function partnerHTML(id){
     var d=dir(id); if(!d) return '<div class="vhead"><h2>没有找到</h2><p><a class="inline-link" href="#/home">返回合作方式</a></p></div>';
     var on=ST.sel.indexOf(d.id)>=0;
@@ -2361,7 +2083,7 @@ var MATCH_Q = [
     }
     if(d.id==='license'){
       extra='<div class="note-box"><b>权益边界</b> · 授权合伙人只享有对应合同约定的授权权益与差价，不自动获得股权、其他产品分红或代理身份。</div><div class="psec"><h3>三种授权模型（研究案例）</h3><div class="rules">'
-        +'<div class="rule"><div class="rt"><i>A</i><b>名额包</b></div><p>一次采购若干激活名额（示例 100 起），阶梯价；赚零售差价；未激活可延期或按比例退。适合有销售团队的人。</p></div>'
+        +'<div class="rule"><div class="rt"><i>A</i><b>名额包</b></div><p>按名额包采购与销售赚取差价；名额、价格与未激活处理以书面协议为准，公开页不展示示例数字。适合有销售团队的人。</p></div>'
         +'<div class="rule"><div class="rt"><i>B</i><b>区域 / 行业</b></div><p>年度保底采购 + 超额分成；限定区域或行业；一年一签，不自动续。适合有本地 / 行业资源的人。</p></div>'
         +'<div class="rule"><div class="rt"><i>C</i><b>企业授权</b></div><p>按席位 / 年，提供管理后台；适合企业客户与机构，不支持转售。</p></div>'
         +'</div></div>'
@@ -2372,11 +2094,11 @@ var MATCH_Q = [
         +'</div><p class="note">以上为研究案例，不是正式政策；费用、名额、分成与期限均需创始人确认。</p></div>';
     }
     if(d.id==='channel'){
-      extra='<div class="note-box"><b>权益边界</b> · 渠道合伙人只按有效成交拿合同约定佣金，不自动获得股权、分红，也不自动升级为代理或授权。</div><div class="psec"><h3>结算示例</h3><div class="prows">'
-        +'<div class="prow"><b>首单</b><span>客户支付 499 元，过 7 天退款期后，按 20% 计佣约 99.8 元（示例）。</span></div>'
-        +'<div class="prow"><b>退款</b><span>若第 3 天退款，该单不计佣；已结算的从下月佣金扣回。</span></div>'
-        +'<div class="prow"><b>续费</b><span>次年续费按 比例未定 计佣，无需重复获客。</span></div>'
-        +'<div class="prow"><b>企业单</b><span>按合同金额与回款节点结算，比例另议（示例 10–15%）。</span></div>'
+      extra='<div class="note-box"><b>权益边界</b> · 渠道合伙人只按有效成交拿合同约定佣金，不自动获得股权、分红，也不自动升级为代理或授权。</div><div class="psec"><h3>结算原则</h3><div class="prows">'
+        +'<div class="prow"><b>首单</b><span>按有效成交与合同约定比例计佣；具体比例、退款期与结算周期待确认，公开页不展示示例金额。</span></div>'
+        +'<div class="prow"><b>退款</b><span>在约定退款期内退款，该单不计佣；已结算的按合同约定从后续佣金扣回。</span></div>'
+        +'<div class="prow"><b>续费</b><span>次年续费按约定比例计佣（比例待确认），无需重复获客。</span></div>'
+        +'<div class="prow"><b>企业单</b><span>按合同金额与回款节点结算，比例另议，公开页不展示具体百分比。</span></div>'
         +'</div></div>';
     }
     if(d.id==='industry'){
@@ -2388,10 +2110,10 @@ var MATCH_Q = [
         +'</div></div>';
     }
     if(d.id==='advisory'){
-      extra='<div class="psec"><h3>服务与示例价（未正式发布）</h3><div class="rules">'
-        +'<div class="rule"><div class="rt"><i>01</i><b>诊断 · 90 分钟</b><span class="badge">¥1,980 示例</span></div><p>梳理现状、产品与变现路径，输出 1 页行动清单。适合先判断方向的人。</p></div>'
-        +'<div class="rule"><div class="rt"><i>02</i><b>陪跑 · 3 个月</b><span class="badge">¥19,800 示例</span></div><p>每月 2 次 1v1、工作流搭建、阶段复盘。每月最多 4 人。</p></div>'
-        +'<div class="rule"><div class="rt"><i>03</i><b>企业落地 · 项目制</b><span class="badge">¥50,000 起 示例</span></div><p>企业 AI 场景诊断、流程改造与团队培训，按项目交付。</p></div>'
+      extra='<div class="psec"><h3>服务范围与交付（未正式发布）</h3><div class="rules">'
+        +'<div class="rule"><div class="rt"><i>01</i><b>诊断 · 90 分钟</b><span class="badge">价格待确认</span></div><p>梳理现状、产品与变现路径，输出 1 页行动清单。适合先判断方向的人。</p></div>'
+        +'<div class="rule"><div class="rt"><i>02</i><b>陪跑 · 3 个月</b><span class="badge">价格待确认</span></div><p>每月 2 次 1v1、工作流搭建、阶段复盘。每月最多 4 人。</p></div>'
+        +'<div class="rule"><div class="rt"><i>03</i><b>企业落地 · 项目制</b><span class="badge">价格待确认</span></div><p>企业 AI 场景诊断、流程改造与团队培训，按项目交付。</p></div>'
         +'<div class="rule"><div class="rt"><i>04</i><b>伙伴培训</b><span class="badge g">合作支持</span></div><p>已签约渠道 / 代理 / 授权伙伴的产品与销售培训，不单独收费。</p></div>'
         +'</div><p class="note">价格为内部研究示例，待创始人确认后发布；服务不等于投资，不送股权，不承诺收益。</p></div>';
     }
@@ -2500,6 +2222,7 @@ var MATCH_Q = [
   function investHTML(){
     var cta='<div class="inv-cta"><a class="btn" href="#/contact?t='+encodeURIComponent('投资与资本合作')+'">发起投资与资本合作洽谈 '+icon('chevron')+'</a><button type="button" class="btn ghost" id="invToForm">先填一张意向卡 '+icon('chevron')+'</button><a class="btn ghost" href="#/system">完整制度与边界 '+icon('chevron')+'</a></div>';
 
+    var boundary='<div class="inv-boundary" id="invBoundary"><b>公开页 / 受邀资料分离</b><span>本页只展示商业模式、阶段进展与合作边界。内部经营数据、财务测算、估值口径与股权结构属于受邀资料，计划由 FRIDAY PRIVATE 服务端鉴权空间提供（当前待部署接入）；公开页不展示这些数据，也不提供线上认购或收款。</span></div>';
     var verdict='<div class="inv-verdict">'
       +'<div class="ivv ok"><em>现在可以做什么？</em><b>定向交流合作意向，先看事实</b></div>'
       +'<div class="ivv warn"><em>公司注册了吗？</em><b>尚未注册，目前以个人创业项目形式运营</b></div>'
@@ -2572,14 +2295,14 @@ var MATCH_Q = [
       +'<div class="inv-talk"><b>不想先填表？直接聊。</b><p>加微信备注「投资 / 合作」和你的方向，或发邮件说明你关注的问题。第一次交流只交换事实与判断，不需要任何承诺。</p><div class="tagrow"><button type="button" class="btn sm" data-copy="R26184352Y">复制微信 R26184352Y</button><a class="btn ghost sm" href="mailto:shim16506@gmail.com">发邮件</a><a class="btn ghost sm" href="#/contact?t='+encodeURIComponent('投资与资本合作')+'">在联系页留一句 '+icon('chevron')+'</a></div></div>';
 
     var deep='<div data-invpanels>'
-      +foldHTML('深层资料：制度、治理与完整问答在哪看', '<p class="note">更细的治理原则、资产边界、风险说明与完整问答放在独立页面；涉及估值、比例与交易结构的讨论只在双方确认意向并明确保密边界后进行，不在公开页展示。</p><div class="tagrow"><a class="btn ghost sm" href="#/system">制度与边界</a><a class="btn ghost sm" href="#/faq">完整问答</a><a class="btn ghost sm" href="#/rights">权益说明</a><a class="btn ghost sm" href="#/space">专属空间（演示）</a></div>', '4 个入口')
+      +foldHTML('深层资料：制度、治理与完整问答在哪看', '<p class="note">更细的治理原则、资产边界、风险说明与完整问答放在独立页面；涉及估值、比例与交易结构的讨论只在双方确认意向并明确保密边界后进行，不在公开页展示。</p><div class="tagrow"><a class="btn ghost sm" href="#/system">制度与边界</a><a class="btn ghost sm" href="#/faq">完整问答</a><a class="btn ghost sm" href="#/rights">权益说明</a><a class="btn ghost sm" href="#/space">专属空间（受邀）</a></div>', '4 个入口')
       +foldHTML('不涉及股权，还能怎么合作？', '<div class="prows"><div class="prow"><b>渠道合作</b><span>带来真实客户与成交，按合同约定拿佣金；不需要预付或投资，不自动升级为代理或股东。</span></div><div class="prow"><b>代理与授权</b><span>按产品、区域与客群单独签合同，具体政策逐项确认；不自动获得股权或其他产品分红。</span></div><div class="prow"><b>项目共创</b><span>你出场景、客户或行业能力，我出产品与 AI 能力；角色、投入与收益边界先写清楚。</span></div></div>', '3 种方式')
       +'</div>';
 
     var fine='<div class="inv-fine"><b>口径与风险提示</b><span>页面所有比例、金额、测算与时间表均为研究方向，不构成报价、要约、投资建议或收益承诺。公司主体尚未注册，目前以个人创业项目形式运营；现阶段只做定向意向沟通，本页不提供认购或收款功能。正式合作前需完成主体注册、资产确认、协议签署与专业审核。早期项目可能失败甚至归零，请自行评估风险并咨询专业顾问。</span></div>';
 
     return '<section class="vhead"><div class="eyebrow"><span class="edot"></span>INVESTMENT &amp; CAPITAL</div><h2>投资与资本合作<br><span class="vh-sub">一起参与下一款有商业价值的产品。</span></h2><p>从独立产品到 Crazy Friday 的长期发展，我们愿意与具备资金、产业资源和长期共识的伙伴交流。目前以个人创业项目形式运营，公司主体尚未注册；现阶段只接受定向合作意向交流，不报价、不收款、不承诺股权。</p></section>'
-      +verdict+cta
+      +verdict+boundary+cta
       +sec('01 / 我们已经做出了什么', s01, '<span class="small">产品与进展</span>')
       +sec('02 / 为什么值得进一步了解', s02, '<span class="small">人与能力</span>')
       +sec('03 / 我们如何创造收入', s03, '<span class="small">收入来源</span>')
@@ -2769,9 +2492,9 @@ var MATCH_Q = [
       +sec('四条原则',principle)
       +sec('一笔订单的结算顺序',wf)
       +sec('多重身份怎么叠加',up)
-      +'<div class="sect">'+foldHTML('多重身份收益测算', multiCalcHTML(), '研究示例')+'</div>'
+      +'<div class="sect">'+foldHTML('多重身份权益与边界', inviteCalcHTML(), '受邀查看')+'</div>'
       +sec('权益与数据矩阵',perm)
-      +'<div class="sect"><div class="shead"><h2>正式合作后</h2><span class="small">第三阶段</span></div><a class="pcalc" href="#/space"><span class="pcalc-ic">'+icon('lock')+'</span><span class="pcalc-mid"><b>专属经营空间（预览）</b><small>股东 / 产品投资人 / 渠道 / 授权 / 产业，各看各的</small></span>'+icon('chevron')+'</a></div>'
+      +'<div class="sect"><div class="shead"><h2>正式合作后</h2><span class="small">第三阶段</span></div><a class="pcalc" href="#/space"><span class="pcalc-ic">'+icon('lock')+'</span><span class="pcalc-mid"><b>专属空间（受邀）</b><small>股东 / 产品投资人 / 渠道 / 授权 / 产业，各看各的</small></span>'+icon('chevron')+'</a></div>'
       +footHTML();
   }
 
@@ -2944,65 +2667,34 @@ var MATCH_Q = [
   }
 
   /* ================= space ================= */
-  var ROLES={
-    shareholder:{name:'股东',title:'Crazy Friday 股东空间',sub:'看自己投资的主体、资产、利润与分红；看不到其他合伙人的资料。',
-      stats:[['¥216 万','投资金额（示例）'],['5.0%','持股比例'],['¥60 万','年可分配利润（示例）'],['¥1.5 万','本年分红（示例）']],
-      list:[['首期资产清单','已授权 ✓'],['各产品研发进展','可见 ✓'],['季度经营报告','2026 Q4 待出'],['分红记录','1 条 ✓'],['后续融资与重大事项','可见 ✓'],['渠道/客户明细','脱敏汇总']]},
-    product:{name:'产品投资',title:'猎虫 · 产品投资人空间',sub:'只看所投产品的经营与权益，不看公司其他产品。',
-      stats:[['¥108 万','投资金额（示例）'],['15.0%','产品持股'],['¥86 万','产品年收入（示例）'],['¥19 万','产品年利润（示例）']],
-      list:[['猎虫研发进展','周更 ✓'],['试点与订单情况','0 家（未开放）'],['产品收入/成本/利润','月度 ✓'],['产品资金使用','可见 ✓'],['后续融资与优先跟投','可见 ✓'],['公司其他产品数据','不可见']]},
-    channel:{name:'渠道',title:'渠道合伙人空间',sub:'只看自己的客户、订单、佣金与续费。',
-      stats:[['120 单','累计有效成交'],['¥7,176','累计佣金（示例）'],['¥1,196','待结算'],['18 单','本月新增']],
-      list:[['我的客户归属','90 天保护'],['订单与退款状态','可见 ✓'],['佣金明细','可见 ✓'],['结算记录','月结 T+30'],['续费佣金','自动计算'],['其他渠道数据','不可见']]},
-    license:{name:'授权',title:'授权合伙人空间',sub:'看名额、激活、销售、收益与售后工单。',
-      stats:[['100 个','采购名额'],['62 个','已激活'],['38 个','剩余名额'],['¥9,864','累计净收益（示例）']],
-      list:[['授权名额与到期日','可见 ✓'],['激活与销售明细','可见 ✓'],['经营收益与结算','可见 ✓'],['产品升级权益','可见 ✓'],['售后工单','2 单处理中'],['平台客户原始数据','不可导出']]},
-    industry:{name:'产业',title:'产业合作项目空间',sub:'看双方合作项目的投入、收入、成本与里程碑。',
-      stats:[['1 个','合作项目'],['¥80 万','项目年收入（示例）'],['¥30 万','我方分成（示例）'],['2 / 4','里程碑完成']],
-      list:[['项目协议与附件','可见 ✓'],['项目收入/成本','月度 ✓'],['里程碑与验收','进行中'],['分成与结算','季度 ✓'],['其他项目数据','不可见'],['公司股权结构','仅汇总']]}
-  };
+  var ROLES={}; // V7.5: 公开页不再包含股东/订单/分红等示例数据
   function spaceHTML(){
-    var r=ROLES[ST.role]||ROLES.shareholder;
-    var tabs=Object.keys(ROLES).map(function(k){ return '<button type="button" data-role="'+k+'" class="'+(ST.role===k?'on':'')+'">'+ROLES[k].name+'</button>'; }).join('');
-    var perm='<div class="permwrap"><table class="perm"><thead><tr><th>内容</th><th>股东</th><th>产品投资</th><th>渠道</th><th>授权</th><th>产业</th></tr></thead><tbody>'
-      +'<tr><td>公司汇总经营</td><td class="y">✓</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>'
-      +'<tr><td>对应产品数据</td><td class="y">汇总</td><td class="y">本品</td><td class="n">—</td><td class="y">本品</td><td class="y">项目</td></tr>'
-      +'<tr><td>自己的订单/客户</td><td class="y">脱敏</td><td class="y">脱敏</td><td class="y">✓</td><td class="y">✓</td><td class="y">项目</td></tr>'
-      +'<tr><td>佣金/分红/结算</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>'
-      +'<tr><td>源码/核心算法</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>'
-      +'<tr><td>他人资料</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>'
-      +'</tbody></table></div>';
-    return '<section class="vhead"><div class="eyebrow"><span class="edot"></span>MEMBER SPACE · 第三阶段</div><h2>签约之后，<br>各看各的。</h2><p>正式合作后开通的专属空间。不同身份看到不同数据；以下为界面与权限示意，全部数字为演示，不是真实经营数据。</p></section>'+'<div class="demobar">'+icon('shield')+'<span><b>演示界面</b> · 股东、订单、分红及经营记录均为示例，不代表真实业绩</span></div>'
-      +'<div class="roletabs">'+tabs+'</div>'
-      +'<div class="spacehero"><div class="st">'+r.name+' VIEW <span class="demotag">DEMO 演示</span></div><h3>'+r.title+'</h3><p>'+r.sub+'</p></div>'
-      +'<div class="spacegrid">'+r.stats.map(function(s){ return '<div class="spcard"><i class="demotag">示例</i><b'+(s[0].indexOf('¥')===0?' class="lime"':'')+'>'+s[0]+'</b><span>'+s[1]+'</span></div>'; }).join('')+'</div>'
-      +'<div class="slist">'+r.list.map(function(x){ var ok=x[1].indexOf('✓')>=0||x[1].indexOf('可见')>=0; return '<div class="srow"><span>'+x[0]+'</span><b class="'+(ok?'ok':'')+'">'+x[1]+'</b></div>'; }).join('')+'</div>'
-      +'<div class="sect"><div class="shead"><h2>谁能看到什么</h2><span class="small">最小必要</span></div>'+perm+'</div>'
-      +'<div class="sect"><div class="shead"><h2>技术实现（建议）</h2></div><div class="prows">'
-      +'<div class="prow"><b>身份</b><span>Cloudflare Access（免费 50 席位）按邮箱一次性验证；或签名链接 + 独立口令，按角色发放。</span></div>'
-      +'<div class="prow"><b>数据</b><span>敏感数据不进公开仓库；经营数据在内部台账维护，页面只展示可公开字段。</span></div>'
-      +'<div class="prow"><b>水印与日志</b><span>页面叠加动态水印（邮箱/日期）；记录访问日志；可单独撤销某个人的权限。</span></div>'
-      +'<div class="prow"><b>边界</b><span>不能 100% 防截图或转发；源码、核心技术、客户原始数据默认不进入该空间。现有 GitHub Pages 不足以做账号级鉴权，需接入上述服务。</span></div>'
-      +'</div></div>'
-      +'<div class="assume" style="margin-top:18px"><b>演示数据声明</b> · 本页股东、订单、分红与经营记录全部为界面示例，不代表任何真实业绩或承诺；第三阶段在正式签约、法律主体与权益确定后开放，当前不接入真实数据。</div>'
-      +'<div style="margin-top:12px"><a class="btn ghost" href="#/contact">回到提案 '+icon('chevron')+'</a></div>'
+    var rows='<div class="prows">'
+      +'<div class="prow"><b>股东空间</b><span>只看到自己投资的主体、资产、利润与分红；看不到其他合伙人的资料。</span></div>'
+      +'<div class="prow"><b>产品投资空间</b><span>只看所投产品的经营与权益，不看公司其他产品数据。</span></div>'
+      +'<div class="prow"><b>渠道 / 授权空间</b><span>只看自己的客户、订单、佣金或授权明细；他人数据不可导出。</span></div>'
+      +'<div class="prow"><b>产业合作空间</b><span>只看双方合作项目的投入、收入、成本与里程碑。</span></div>'
+      +'</div>';
+    return '<section class="vhead"><div class="eyebrow"><span class="edot"></span>MEMBER SPACE · 受邀之后</div><h2>签约之后，<br>各看各的。</h2><p>正式合作后的专属空间按身份分别授权：不同身份看到不同数据。公开页只说明权限边界，不展示任何经营、订单、分红或股权数字。</p></section>'
+      +'<div class="inv-boundary" id="spaceGate"><b>受邀空间由 FRIDAY PRIVATE 服务端鉴权提供</b><span>数据权限在服务端校验，不依赖前端隐藏、访问码动画或静态页面折叠。当前服务端尚未部署接入线上，因此这里不提供登录入口、演示界面或模拟数据。</span></div>'
+      +'<div class="sect">'+rows+'</div>'
+      +'<div class="note-box"><b>边界</b> · 本页不含示例金额、持股比例、订单或分红数字；正式资料的查看范围、有效期与撤销由受邀时创建的服务端账号决定。</div>'
+      +'<div class="sect"><a class="pcalc" href="#/contact"><span class="pcalc-ic">'+icon('chat')+'</span><span class="pcalc-mid"><b>想谈合作？直接联系我</b><small>公开页不存放受邀数据；先沟通方向与边界</small></span>'+icon('chevron')+'</a></div>'
       +footHTML();
   }
-
-  /* ================= system ================= */
   function accBlock(title,items){
     return foldHTML(title, '<div class="prows">'+items.map(function(it){ return '<div class="prow"><b>'+it[0]+'</b><span>'+it[1]+'</span></div>'; }).join('')+'</div>', items.length+' 条');
   }
 
   function systemHTML(){
     var h='<section class="vhead"><div class="eyebrow"><span class="edot"></span>SYSTEM &amp; GOVERNANCE</div><h2>制度与边界，<br>给需要看细节的人。</h2><p>未确认的内容只作研究记录，不构成对外政策或承诺。复杂制度折叠展示，按需展开。</p>'+statusLegend()+'</section>'
-      +'<div class="assume" style="margin-top:12px"><b>状态说明</b> · 当前为 OPC + AI，尚未注册公司。标注「待确认 / 研究示例」的内容未经创始人书面确认不生效，正式条款需律师与财务审核。</div>';
+      +'<div class="assume" style="margin-top:12px"><b>状态说明</b> · 当前为 OPC + AI，尚未注册公司。标注「待确认 / 未发布 / 受邀沟通」的内容未经创始人书面确认不生效，正式条款需律师与财务审核。</div>';
 
     h+=accBlock('00 · 资料核实与口径（截至 2026-12-17）',[
       ['已核实：产品价格','小红书 AI 运营工作台购买页 ¥499/年（老客户续费 ¥299/年）；AI营 Pro 官网公开 ¥299/年，年度订阅，v7.0。'],
       ['已核实：版本与经营数据','工作台 V7.9.6、猎虫 V1.6.0（public-products.json，2026-12-15 更新）；AI营 Pro 40 模块 / 232 章 / 100 玩法 / 300 工具 / 10,000 案例（251 精选 + 9,749 结构化范式）；每日 JSON 于 2026-12-17 10:55 更新：今日 +32 / 累计 126 / 连续 3 天 / 8 个公开来源。客户端已改为运行时读取公开 JSON 自动同步。'],
       ['权限分离（4.3 定型）','产品展示、产品销售、代理与授权、独立投资、事业入股分别管理；每款产品由创始人单独决定开放哪些权限。投资合作采用定向洽谈，不公开展示标的列表，具体开放标的、主体、资产范围与权益由创始人逐项确认，未确认前不开放任何产品权益。当前三款产品均未确定是否纳入事业入股；未列入公开标的的产品正常展示与销售。'],
-      ['研究示例（不构成条件）','创始人拟转让权益（比例未定，非报价）；渠道佣金示例；授权三模型与 30% 服务费示例；FRIDAY ONE 三档示例价；增资资金用途比例；整体与单品的估值口径仅面谈时按需提供。'],
+      ['受邀资料边界（不构成条件）','转让比例、渠道佣金、授权价格、FRIDAY ONE 档位、增资用途比例及估值口径等具体测算，不在公开页展示；计划由 FRIDAY PRIVATE 服务端鉴权空间在受邀后提供（当前待部署接入）。'],
       ['待确认','首期资产范围（是否含各产品及相关代码、内容资产）；公司主体设立；三款产品各自开放的商业权限；代理政策（猎虫暂不定价）；渠道等级与结算；授权价格；融资轮次、金额与估值；期权池、董事会、清算优先权等复杂条款。'],
       ['核实方法','页面链接直达官网、公开 JSON 与购买页；订单、收入、退款等经营台账不公开，确认意向并按权限提供；不把预测写成实际。']
     ]);
@@ -3012,28 +2704,28 @@ var MATCH_Q = [
       ['事业入股资产范围','事业入股必须明确对应主体、产品资产及权益范围，并以书面清单逐项列明；不默认涵盖创始人个人现在及未来开发的全部产品。三款对外产品是否全部纳入事业入股范围目前均未确定，由创始人后续决定。'],
       ['对外展示 vs 投资标的','三款对外产品（猎虫 HUNT BUG、小红书 AI 运营工作台、AI营 Pro）是现阶段商业能力的展示，不代表全部开放投资或纳入事业入股；孵化中项目单列于未来商业版图，不与三款产品混合。'],
       ['创始人独立空间','创始人保留独立持有其他产品、独立孵化品牌及未来独立融资的空间；如使用 Crazy Friday 的资金、品牌、客户、渠道或工作时间，须签书面协议并按公允价格结算，明确资产归属与关联交易。'],
-      ['新增产品归属','四条规则：A 使用 CF 资源默认归 CF；B 外部资源合资，CF 建议持股 ≥ 51%；C 完全不使用 CF 资源的个人项目归个人，须披露并给 CF 30 天优先投资权；D 剥离/出售须股东会批准。'],
+      ['新增产品归属','四条规则：A 使用 CF 资源默认归 CF；B 外部资源合资按书面协议约定持股与治理；C 完全不使用 CF 资源的个人项目归个人，须披露并给 CF 优先合作安排；D 剥离/出售须股东会批准。具体比例不在公开页预设。'],
       ['知识产权','代码、商标、域名、课程内容、客户合同统一登记在 IP 台账；员工/外包/合伙人签署 IP 归属协议；开源与第三方组件单独记录许可。']
     ]);
     h+=accBlock('02 · 治理与创始人选择权',[
       ['创始人选择权','创始人保留合作对象、合作方式、产品开放范围、权益与价格的最终决定权；未书面确认的条款不生效。所有合作双向选择，允许对方提出个性化方案。'],
       ['经营主导','创始人保持日常经营与产品决策主导；投资人按协议享有知情权、分红权与约定事项的表决权。'],
       ['股东知情权','季度经营报告、年度数据、分红记录、重大事项通报；明细订单脱敏或现场查阅。'],
-      ['分红与留存','不承诺固定分红；建议先留足 6–12 个月运营资金，再由股东会决定可分配利润的分红比例，写入协议。'],
+      ['分红与留存','不承诺固定分红；先留足运营资金，再由股东会决定可分配利润的分红与再投资安排，写入协议；公开页不预设固定比例。'],
       ['复杂条款后置','期权池、董事会、清算优先权、竞业、回购、反稀释、领售 / 随售等留到实际深度洽谈阶段，由专业律师按当时情况起草，本页不预设。']
     ]);
     h+=accBlock('03 · 分红与亏损',[
-      ['分红政策','不承诺固定分红。建议每年由股东会决定：先留足 6–12 个月运营资金，再将可分配利润的 0–30% 分红，其余再投资。'],
+      ['分红政策','不承诺固定分红；每年由股东会决定运营资金留存与可分配利润的分红/再投资安排，并写入协议；公开页不预设固定比例。'],
       ['分红顺序','弥补亏损 → 法定公积金 → 股东会决议分红 → 按持股比例（或章程约定的差异化权利）分配。'],
       ['亏损承担','以出资额为限；未弥补亏损前不分红；清算按正式协议约定分配剩余财产。'],
       ['独立产品利润','独立产品先扣除自身成本、团队激励与平台服务费，再按产品层持股分配；不重复计入整体分红。仅已批准开放投资的产品适用。']
     ]);
     h+=accBlock('04 · 渠道与授权',[
       ['权益边界','代理商、授权合伙人及渠道合伙人只享有对应合同约定的商业权益，不自动获得股权及其他产品分红；三种身份分别签署、分别核算，不自动升级。'],
-      ['渠道等级（示例）','认证渠道（无预付，首单 20% 示例）、战略渠道（年有效成交 ≥ ¥30 万，首单 25–30%、续费 8% 示例）。企业客户 10–15% 示例。均待确认。'],
-      ['有效成交与扣回','回款到账且过 7 天退款期；退款/拒付/刷单不计佣，已结算从后续佣金扣回；续费 比例未定（示例）。'],
-      ['客户归属','报备制 + 90 天保护；首次有效报备 + 实际跟进记录；逾期未成交释放；跨渠道冲突由创始人按记录裁定。'],
-      ['授权三模型（研究）','A 名额包（100 起，阶梯价，未激活可延期/按比例退）；B 区域/行业（年保底 + 超额 60/40 分成示例）；C 企业授权（按席位/年）。'],
+      ['渠道等级（受邀沟通）','渠道等级、佣金比例与结算周期属于商业条款，不在公开页展示；由 FRIDAY PRIVATE 服务端鉴权空间在受邀后提供（当前待部署接入）。'],
+      ['有效成交与扣回','回款到账且过约定退款期；退款/拒付/刷单不计佣，已结算从后续佣金扣回；续费比例待确认。'],
+      ['客户归属','报备制 + 约定保护期；首次有效报备 + 实际跟进记录；逾期未成交释放；跨渠道冲突由创始人按记录裁定。'],
+      ['授权三模型（研究）','A 名额包（阶梯采购）；B 区域/行业（年保底 + 超额分成）；C 企业授权（按席位/年）。具体名额、价格与分成待确认，公开页不展示示例数字。'],
       ['售后与数据','授权方一线服务、平台二线支持；客户数据归平台，授权方仅有服务权，不得导出转售；终止后平台兜底服务至到期。'],
       ['合规红线','不做多级分销、不收入门费、不以下级招募为主要收入；授权不得转授权；违规即终止并停止结算。']
     ]);
@@ -3041,8 +2733,8 @@ var MATCH_Q = [
       ['资源计价','优先现金合作/项目分成；确需折股时第三方评估或双方书面确认，按里程碑分期归属；不接受永久无条件分成。'],
       ['联合项目','项目公司或协议 SPV；明确投入、分工、IP、成本、分配、期限、退出；项目结束剩余资产按约定处置。'],
       ['AI + 实体','商家年度授权、复购、平台新增客户佣金、联合经营；按真实投入与成果分配，不承诺商家获客效果。'],
-      ['FRIDAY ONE（示例，未发布）','诊断 90 分钟 ¥1,980 示例；陪跑 3 个月 ¥19,800 示例；企业落地 ¥50,000 起示例；伙伴培训为合作支持。'],
-      ['服务边界','不承诺成功/收益；不送股权；不自动获得投资资格；每月陪跑上限 4 人；服务收入建议不超过总营收 20%。']
+      ['FRIDAY ONE（未发布）','服务包括诊断、陪跑与企业落地；具体价格与名额未公开，公开页不展示示例价格；伙伴培训为合作支持。'],
+      ['服务边界','不承诺成功/收益；不送股权；不自动获得投资资格；服务名额与定价待确认；服务收入占比属于内部经营原则，不在公开页展示。']
     ]);
     h+=accBlock('06 · 结算、台账与权限',[
       ['一笔订单的结算','客户付款 → 税费/通道 → 销售角色收益（只计一个） → 履约/售后 → 经营成本 → 公司利润 → 留存/分红。'],
@@ -3051,7 +2743,7 @@ var MATCH_Q = [
       ['商业权限配置','每款产品的展示 / 销售 / 代理授权 / 独立投资 / 事业入股权限以内部配置逐项管理（静态配置，不增加后台）；投资按项目定向洽谈，公开展示不等于开放投资，未确认前不开放任何产品权益。'],
       ['自动化原则','订单/支付/授权码/合同为数据源；每周生成快照，页面只读；股权、分红、权益变更必须创始人确认后写入。'],
       ['数据状态','每条数据标注：真实经营 / 已完成 / 在研 / 未验证 / 预测 / 目标。禁止把预测写成实际。'],
-      ['权限分层','公开官网 → FRIDAY ROOM 商业资料 → 面谈按需提供。敏感数据不进公开仓库；不承诺 100% 防截图。']
+      ['权限分层','公开官网 → FRIDAY ROOM 公开商业资料 → FRIDAY PRIVATE 服务端受邀空间（当前待部署接入）。敏感数据不进公开仓库；不承诺绝对防截图。']
     ]);
     h+=accBlock('07 · 需要专业审核的事项',[
       ['法律','公司设立与章程、股东协议、增资/股权激励、渠道与授权合同、IP 归属、数据合规（个人信息保护法）、争议解决、关联交易。'],
@@ -3062,7 +2754,7 @@ var MATCH_Q = [
       ['35 项待确认清单','作为内部研究资料保留，不需要现在逐项确认，也不会自动变成正式商业制度。'],
       ['复杂融资条款','期权池、董事会、清算优先权、竞业、回购、反稀释、领售 / 随售等，留到实际深度洽谈阶段。'],
       ['未确认的示例','页面中的价格、佣金、分成、授权模型与测算均为假设或研究案例；未确认前不对外报价。'],
-      ['演示数据','专属空间中的股东、订单、分红与经营记录全部为演示数据，不代表真实业绩。']
+      ['公开 / 受邀分离','公开页不含经营、订单、分红、估值或持股数据；受邀空间由 FRIDAY PRIVATE 服务端鉴权提供（当前待部署接入），这里不展示模拟数据。']
     ]);
     h+='<div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap"><a class="btn ghost" href="#/invest">回到投资页 '+icon('chevron')+'</a><a class="btn ghost" href="#/home">回到首页 '+icon('chevron')+'</a></div>'+footHTML();
     return h;
@@ -3097,11 +2789,10 @@ var MATCH_Q = [
     view.innerHTML=html;
     window.scrollTo(0,0);
     setChrome(nav,sub);
-    initCalcs();
     updateSelUI();
     if(path==='contact'||path==='proposal') bindContact();
     if(path==='match') bindMatch();
-    if(path==='invest'){ bindL2(); bindInvest(); }
+    if(path==='invest'){ bindInvest(); }
     if(path==='faq' && params.q){
       var el=$('[data-q="'+params.q+'"]'); if(el){ el.classList.add('on'); setTimeout(function(){ el.scrollIntoView({behavior:'smooth',block:'center'}); },80); }
     }
@@ -3188,6 +2879,25 @@ var MATCH_Q = [
     if(e.key==='Enter'||e.key===' '){
       var c=document.activeElement;
       if(c&&c.classList&&c.classList.contains('dcard')){ e.preventDefault(); location.hash='#/p/'+c.getAttribute('data-dir'); }
+    }
+  });
+  document.addEventListener('click',function(e){
+    var chip=e.target.closest?e.target.closest('#coopBrief .chip'):null;
+    if(chip){
+      var on=!chip.classList.contains('on');
+      chip.classList.toggle('on',on);
+      chip.setAttribute('aria-pressed',on?'true':'false');
+      return;
+    }
+    var gen=e.target.closest?e.target.closest('#cbGen'):null;
+    var cp=e.target.closest?e.target.closest('#cbCopy'):null;
+    if(gen||cp){
+      var out=$('#cbOut'), st=$('#cbStatus');
+      if(!out) return;
+      var text=cp && out.value ? out.value : buildCoopBrief();
+      if(!text){ if(st) st.textContent='请先选至少一项，或写一句你的想法'; out.value=''; return; }
+      if(gen){ out.value=text; if(st) st.textContent='已生成，可复制或修改后发送'; }
+      if(cp){ if(!out.value) out.value=text; copyText(out.value,'已复制合作意向简报'); if(st) st.textContent='已复制，可直接粘贴到微信或邮件'; }
     }
   });
   window.addEventListener('hashchange',route);

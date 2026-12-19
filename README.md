@@ -306,3 +306,35 @@
 - **FRIDAY ROOM 投资页**：重写为 `01–07` 结构（做出了什么 / 为什么值得了解 / 如何创造收入 / 未来 12 个月计划 / 参与方式 / 资金去向与权益 / 8 个 FAQ + 直接交流）；统一「目前以个人创业项目形式运营，公司主体尚未注册」；公开页移除 `5%–10%`、`5–10%` 与估值口径；保留投资意向卡（本机生成）。
 - **未来实验室**：`lab.html` 标题「下一款产品，正在这里诞生。」；5 张场景概念图（`assets/lab-*-v74.jpg`）替换抽象球体 / 圆环，旧图保留；`future-lab.json` alt 与描述同步。
 - **手机排版**：五档宽度 320 / 375 / 390 / 430 / 1440 均无横向溢出；正文 14px、辅助 12–13px；`test_site_v74.py` 339 项通过；原 `test_site_v7.py` 133 项通过；`check_site.py --no-external` healthy。
+
+## SHIMING 7.5 · 内核进化版（2026-12-19，独立预览，未部署正式站）
+
+> 本节只描述 `/tmp/gh/preview-v75` 预览副本（分支 `v7.5-preview`）；正式 GitHub Pages 仍为 V7.3（commit `305d246`）。确认后再推送。原则：**外表保持稳定，内部持续进化**——主页保留 V7.4 视觉、首屏、导航、模块顺序、字体色彩、虫子 IP、隐藏入口；升级集中在内部页、数据层与自动化。
+
+### 数据层（统一数据源）
+
+- `product-assets.json` 为产品名称 / 版本 / 状态 / 日期的唯一主源；新增 `difference`（差异化优势）、`next_step`（下一步公开计划）、`gallery`（多图），顶层 `updated` 2026-12-18、`archive_updated` 2026-12-19。
+- `scripts/sync_manifest.py`：生成 `site-manifest.json`（`site` / `products` / `pages` / `friday_private` / `reconciled` / `conflicts`），并对齐 `public-products.json`、`aiy-pro-stats.json`、`aiy-pro-daily.json` 的版本 / 状态 / 日期；版本变更时可自动替换页面中旧版本号 token。
+- `scripts/build_intel_briefs.py`：从 `aiy-pro-daily.json` 的真实 `new_items` 生成 `intel-briefs.json`（8 条：工具上新 4 / AI 动态 1 / 行业信号 1 / 商业案例 1 / 实操方法 1）；事实字段原样保留，四问（核心价值 / 为何关注 / 可以怎么用 / 机会判断）由固定规则生成并标注「编辑判断 · 非事实断言，不构成投资建议」；https 校验 + URL 去重。
+- `scripts/site_evolve.py`：一键管线 `build_signals → sync_manifest → build_intel_briefs → check_site`，每步默认重试 2 次，任何硬失败即把 `SNAPSHOT` 文件恢复为运行前字节（异常回滚）；写 `automation-status.json` 与 JSONL `automation.log`。
+- `scripts/check_site.py`：新增 `site-manifest.json` / `intel-briefs.json` schema 校验、版本一致性检查（manifest vs 公共 JSON）、`services` 真实连接状态（`friday_private.connected=false`、`site_data_generation.connected=true` 等）。
+- `.github/workflows/update-notes.yml`、`site-evolve.yml`：接入新脚本与产物提交；schedule 能否自动触发需以真实运行记录为准（曾实测未触发，目前以 WorkBuddy 定时任务为主、手动 workflow 兜底）。
+
+### 页面升级
+
+- **首页 `index.html`**：结构 / 文案 / DOM 未改；仅将 25 张内联 base64 图片外提为 `assets/inl-*`，`index.html` 从 2,011,028 B 降到 412,292 B（-79.5%）；补齐 `author` / `canonical` / `og:url` / `og:site_name` / `og:locale` / `twitter:title|description|image`。视觉回归：桌面 10425px、手机 13831px 与 V7.4 完全一致。
+- **AI营 Pro `aiy.html`**：新增 `#intel-briefs` 情报简报区（来源 / 时间 / 原文链接 / 四问 / 编辑判断标注 / 复制单条 / 复制全部）；顶部显示来源、内容更新时间、简报生成时间、最近管线运行状态；读取 `intel-briefs.json` 失败时降级为 `aiy-pro-daily.json` 原始条目并明示「简报分析读取失败，仅保留原始条目」；既有 `#today` 情报中心保留。
+- **产品护照 `passport.html`**：新增差异化优势、下一步计划（公开）、多图图库、`#p-sync` 同步说明、边界说明（提及 FRIDAY PRIVATE 服务端鉴权待部署）。
+- **未来实验室 `lab.html`**：占位图明确标注「场景示意 · 概念场景，非产品界面」；卡片新增「下一步验证」。
+- **开发工作台 `dev.html`**：新增「自动化与数据状态」面板（管线 / 健康检查 / 单一数据源 / 情报简报），只读真实产物，不伪造实时。
+- **FRIDAY ROOM `friday-room.html`**：
+  - 公开 / 受邀分离：公开页移除全部测算器、前端 L2 访问码解锁逻辑与演示数据（估值、转让比例、财务测算、佣金 / 分成 / 股权 / 资金分配示例数字全部删除）；受邀资料改由 FRIDAY PRIVATE（Cloudflare Worker + D1）服务端鉴权提供，页面明示「当前待部署接入」。
+  - `#/coop` 新增「合作意向简报器」：选合作方向 / 产品 / 资源 + 一句想法 → 本机生成可复制简报，不上传、不提交、不构成报价或股权安排。
+
+### 验收（本地预览环境实测）
+
+- `tests/test_site_v75.py`：**260/260**（static 数据层 + 320 / 375 / 390 / 430 / 1440 五视口）。结果写入 `test-v75-result.json`。
+- 兼容回归：`tests/test_site_v74.py` **339/339**、`tests/test_site_v7.py` **133/133**（V7.0 测试的护照图片断言补充分步滚动以适配懒加载图库）。
+- `python3 scripts/site_evolve.py`：**healthy**，4/4 步通过，`rolled_back=false`；`scripts/check_site.py --no-external`：healthy，8 页、192 个站内链接、密钥扫描 0 命中 / 93 文件。
+- 视觉回归：V7.5 与 V7.4 基准各 44 张（桌面 1440×900 + 手机 390×844，reduced-motion）：30 张逐像素一致；首页 4 张差异 ≤0.0047%（高度、结构完全一致）；10 张内部页整页因有意升级而变高（aiy / dev / friday / friday-invest / lab 双端）。
+- 未接入：FRIDAY PRIVATE 服务端鉴权空间（Cloudflare Worker + D1 未部署）、外部告警通道、GitHub Actions schedule 自动触发；均已标注 `connected=false` / 待接入，不伪造。
