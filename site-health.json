@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "generated_by": "scripts/check_site.py",
-  "generated_at": "2026-12-19 15:36:22 +08:00",
+  "generated_at": "2026-12-19 15:37:55 +08:00",
   "status": "healthy",
-  "duration_ms": 4915,
+  "duration_ms": 182,
   "failures": [],
   "warnings": [],
   "details": {
@@ -11,7 +11,7 @@
     "local_links_checked": 192,
     "broken_local": [],
     "secret_scan": {
-      "files": 92,
+      "files": 94,
       "hits": [],
       "mode": "patterns"
     },
@@ -23,10 +23,10 @@
       "signals_count": 8
     },
     "external": {
-      "checked": 8,
-      "ok": 8,
+      "checked": 0,
+      "ok": 0,
       "issues": [],
-      "skipped": false
+      "skipped": true
     },
     "services": {
       "friday_private": {

@@ -132,7 +132,22 @@ def main() -> int:
         return 1
     editorial = load_editorial()
 
-    raw = daily.get("new_items") or []
+    # Curated briefs first: items with an editorial entry from the real public
+    # feed (newest first), then today's new items to fill any remaining slots.
+    # If the editor has not covered an item yet, the rule-based fallback applies.
+    try:
+        feed = json.loads((ROOT / "aiy-pro-feed.json").read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        feed = {}
+    feed_items = [x for x in (feed.get("items") or []) if isinstance(x, dict)]
+    curated: list[dict] = []
+    if isinstance(editorial, dict) and editorial:
+        curated = sorted(
+            [x for x in feed_items if str(x.get("url") or "") in editorial],
+            key=lambda x: (x.get("ts") or 0),
+            reverse=True,
+        )
+    raw = curated + list(daily.get("new_items") or [])
     seen: set[str] = set()
     items: list[dict] = []
     skipped = 0

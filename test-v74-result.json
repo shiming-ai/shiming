@@ -1,7 +1,7 @@
 {
   "suite": "SHIMING V7.4 preview regression (320/375/390/430/1440)",
   "base": "http://127.0.0.1:8768/",
-  "ran_at": "2026-12-19 15:31:54 +08:00",
+  "ran_at": "2026-12-19 15:41:36 +08:00",
   "total": 339,
   "passed": 339,
   "failed": 0,
@@ -219,7 +219,7 @@
     {
       "name": "320: home load reasonable",
       "pass": true,
-      "detail": "{'dcl': 126, 'res': 33, 'bytes': 1586306}"
+      "detail": "{'dcl': 104, 'res': 33, 'bytes': 1586512}"
     },
     {
       "name": "320: aiy 0 errors",
@@ -559,7 +559,7 @@
     {
       "name": "375: home load reasonable",
       "pass": true,
-      "detail": "{'dcl': 92, 'res': 33, 'bytes': 1586306}"
+      "detail": "{'dcl': 67, 'res': 33, 'bytes': 1586512}"
     },
     {
       "name": "375: aiy 0 errors",
@@ -899,7 +899,7 @@
     {
       "name": "390: home load reasonable",
       "pass": true,
-      "detail": "{'dcl': 97, 'res': 33, 'bytes': 1586306}"
+      "detail": "{'dcl': 66, 'res': 33, 'bytes': 1586512}"
     },
     {
       "name": "390: aiy 0 errors",
@@ -1239,7 +1239,7 @@
     {
       "name": "430: home load reasonable",
       "pass": true,
-      "detail": "{'dcl': 106, 'res': 33, 'bytes': 1586306}"
+      "detail": "{'dcl': 68, 'res': 33, 'bytes': 1586512}"
     },
     {
       "name": "430: aiy 0 errors",
@@ -1574,7 +1574,7 @@
     {
       "name": "desktop: home load reasonable",
       "pass": true,
-      "detail": "{'dcl': 120, 'res': 33, 'bytes': 1586306}"
+      "detail": "{'dcl': 98, 'res': 33, 'bytes': 1586512}"
     },
     {
       "name": "desktop: aiy 0 errors",

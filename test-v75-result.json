@@ -1,7 +1,7 @@
 {
   "suite": "SHIMING V7.5 regression (320/375/390/430/1440)",
   "base": "http://127.0.0.1:8768/",
-  "ran_at": "2026-12-19 15:30:04 +08:00",
+  "ran_at": "2026-12-19 15:39:46 +08:00",
   "total": 274,
   "passed": 274,
   "failed": 0,
@@ -224,7 +224,7 @@
     {
       "name": "320: home DCL < 6000 + slim html",
       "pass": true,
-      "detail": "{'dcl': 96, 'html': 388100}"
+      "detail": "{'dcl': 99, 'html': 388016}"
     },
     {
       "name": "320: passport 0 errors/no overflow",
@@ -434,7 +434,7 @@
     {
       "name": "375: home DCL < 6000 + slim html",
       "pass": true,
-      "detail": "{'dcl': 81, 'html': 388091}"
+      "detail": "{'dcl': 35, 'html': 388007}"
     },
     {
       "name": "375: passport 0 errors/no overflow",
@@ -644,7 +644,7 @@
     {
       "name": "390: home DCL < 6000 + slim html",
       "pass": true,
-      "detail": "{'dcl': 35, 'html': 388100}"
+      "detail": "{'dcl': 33, 'html': 388016}"
     },
     {
       "name": "390: passport 0 errors/no overflow",
@@ -939,7 +939,7 @@
     {
       "name": "430: home DCL < 6000 + slim html",
       "pass": true,
-      "detail": "{'dcl': 83, 'html': 388100}"
+      "detail": "{'dcl': 79, 'html': 388016}"
     },
     {
       "name": "430: passport 0 errors/no overflow",
@@ -1144,7 +1144,7 @@
     {
       "name": "desktop: home DCL < 6000 + slim html",
       "pass": true,
-      "detail": "{'dcl': 91, 'html': 388091}"
+      "detail": "{'dcl': 33, 'html': 388007}"
     },
     {
       "name": "desktop: passport 0 errors/no overflow",
