@@ -189,7 +189,7 @@ def main() -> int:
             check(f"{tag}: intel briefs 8 cards x 4 questions", p.locator("#ib-list .ib-card").count() >= 6 and p.locator("#ib-list .ib-card").first.locator(".ib-q").count() == 4 and p.locator("#ib-list .ib-link").count() >= 6)
             first = p.locator("#ib-list .ib-card").first.inner_text()
             check(f"{tag}: intel brief labels + source", all(x in first for x in ["核心价值", "为何关注", "可以怎么用", "机会判断", "查看原文"]) and "分析为编辑判断" in first)
-            check(f"{tag}: intel bar visitor-facing", "2026-12-19" in p.inner_text("#ib-updated") and p.inner_text("#ib-count").strip() == "8" and p.locator("#ib-pipe").count() == 0 and all(x in p.inner_text(".ib-bar") for x in ["更新时间", "精选", "内容来源"]) and all(x not in p.inner_text("#intel-briefs") for x in ["aiy-pro-daily.json", "管线", "+08:00", "规则化"]))
+            check(f"{tag}: intel bar visitor-facing", jload("intel-briefs.json")["updated_at"][:10] in p.inner_text("#ib-updated") and p.inner_text("#ib-count").strip() == "8" and p.locator("#ib-pipe").count() == 0 and all(x in p.inner_text(".ib-bar") for x in ["更新时间", "精选", "内容来源"]) and all(x not in p.inner_text("#intel-briefs") for x in ["aiy-pro-daily.json", "管线", "+08:00", "规则化"]))
             check(f"{tag}: intel brief boundary wording", "不构成投资建议" in p.inner_text("#ib-basis") and "编辑判断" in p.inner_text("#ib-basis") and "规则化" not in p.inner_text("#ib-basis"))
             en = p.locator("#ib-list .ib-card:has(.ib-orig)")
             check(f"{tag}: intel english zh title + original", en.count() == 1 and "a16z" in en.inner_text() and "中文译述" in en.inner_text() and "Martin Casado" in en.inner_text())
