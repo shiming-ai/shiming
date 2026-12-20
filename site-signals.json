@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "generated_by": "scripts/build_signals.py",
-  "generated_at": "2026-12-20 17:51:11 +08:00",
+  "generated_at": "2026-12-20 23:56:43 +08:00",
   "note": "由站内已核实公开数据生成；不包含访客数据、未公开经营数据或预测。",
   "sources": {
     "product-assets.json": "2026-12-18",
-    "ai-money-notes.json": "2026-12-20 12:07",
-    "aiy-pro-daily.json": "2026-12-20 17:51",
+    "ai-money-notes.json": "2026-12-20 19:06",
+    "aiy-pro-daily.json": "2026-12-20 23:56",
     "future-lab.json": "2026-12-19"
   },
   "warnings": [],
@@ -15,8 +15,8 @@
       "date": "2026-12-20",
       "kind": "brief",
       "kicker": "商业情报",
-      "title": "AI 变现日报 · 第 22 期",
-      "summary": "AI变现主线从「模型秀肌肉」切到付费与技能溢价：会用工具的人正把能力直接兑现在收入上。",
+      "title": "AI 变现日报 · 第 23 期",
+      "summary": "AI变现主线转向「降本+落地」：本地与低价模型替掉昂贵API，机器人和开源工具把能力直接兑成生意。",
       "href": "index.html#notes",
       "source": "ai-money-notes.json"
     },
