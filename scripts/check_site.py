@@ -299,8 +299,8 @@ def main() -> int:
 
     # 7. automation services actually connected?
     details["services"] = {
-        "friday_private": {"connected": False, "note": "FRIDAY PRIVATE 服务端受邀空间尚未部署接入；公开页不包含内部经营/财务/估值/股权数据"},
-        "cloudflare_private": {"connected": False, "note": "未接入 Cloudflare 服务端；FRIDAY ROOM 公开页可直接访问，敏感资料仅由 FRIDAY PRIVATE 服务端鉴权后提供"},
+        "friday_private": {"connected": True, "note": "FRIDAY PRIVATE 邀请后端已上线（WorkBuddy 常驻 Node.js 服务 + 本地 SQLite）；公开页只含接口地址配置，邀请令牌在服务端校验，不含内部经营/财务/估值/股权数据"},
+        "cloudflare_private": {"connected": False, "note": "未使用 Cloudflare；受邀后端使用 WorkBuddy 常驻服务 + 本地 SQLite，密钥与管理员口令只保存在服务器本地"},
         "alert_webhook": {"connected": bool(os.environ.get("FR_ALERT_WEBHOOK")), "note": "未配置外部告警通道；失败通过 GitHub Actions 运行状态暴露" if not os.environ.get("FR_ALERT_WEBHOOK") else "已配置"},
         "github_actions_schedule": {"connected": None, "note": "schedule 触发稳定性需按运行记录确认，不能假定已连接"},
         "site_data_generation": {"connected": True, "note": "scripts/site_evolve.py 本地可运行（build_signals → sync_manifest → build_intel_briefs → check_site）"},

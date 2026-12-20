@@ -2134,6 +2134,48 @@ body:not(.is-home) .foot .fin>span{font-size:10px}
 }
 
 </style>
+<style id="v78-invite">
+/* ===== V7.8 FRIDAY PRIVATE · 受邀访问（仅受邀访客可见） ===== */
+.rm-invpill{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(6px);z-index:88;display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 13px 0 11px;border-radius:999px;border:1px solid rgba(200,255,61,.26);background:rgba(6,12,9,.84);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);color:#e9f1ea;font-size:11px;letter-spacing:.03em;line-height:1;box-shadow:0 10px 28px rgba(0,0,0,.46),inset 0 1px 0 rgba(255,255,255,.06);opacity:0;pointer-events:none;transition:opacity .3s ease,transform .3s ease;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;white-space:nowrap}
+.rm-invpill[hidden]{display:none}
+.rm-invpill i{width:6px;height:6px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px rgba(200,255,61,.72);flex:0 0 auto}
+.rm-invpill span{font-weight:650}
+.rm-invpill em{font-style:normal;color:#9fb4a5;font-size:10.5px;padding-left:7px;border-left:1px solid rgba(255,255,255,.12)}
+.rm-invpill:hover{border-color:rgba(200,255,61,.5);color:#fff}
+body.has-invite .rm-invpill{opacity:1;transform:translateX(-50%);pointer-events:auto}
+body.has-invite .foot{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+.rm-invdlg{border:0;padding:0;margin:auto;background:transparent;max-width:none;max-height:none;overflow:visible;color:var(--ink);font-family:inherit}
+.rm-invdlg::backdrop{background:rgba(2,6,4,.74);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.rm-invcard{position:relative;width:min(430px,calc(100vw - 32px));max-height:min(88dvh,680px);overflow:auto;border-radius:26px;border:1px solid rgba(200,255,61,.16);padding:24px 22px 20px;background:linear-gradient(160deg,rgba(17,26,21,.975) 0%,rgba(6,11,8,.99) 100%);box-shadow:0 34px 100px rgba(0,0,0,.68),inset 0 1px 0 rgba(255,255,255,.07);transform:translateY(12px) scale(.985);opacity:0;transition:transform .38s cubic-bezier(.2,.8,.25,1),opacity .3s ease;-webkit-overflow-scrolling:touch}
+.rm-invdlg.open .rm-invcard{transform:none;opacity:1}
+.rm-invcard-sm{padding-bottom:22px}
+.rm-invx{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:#c9d6cd;display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rm-invx svg{width:15px;height:15px}
+.rm-invx:hover{border-color:rgba(200,255,61,.4);color:#fff}
+.rm-inveye{display:flex;align-items:center;gap:8px;font-size:10px;letter-spacing:.15em;color:#b9c9be;font-weight:650;margin:0 34px 12px 0;text-transform:uppercase}
+.rm-invcard h2{font-size:clamp(21px,5.6vw,25px);line-height:1.24;letter-spacing:-.02em;margin:0 0 10px;font-weight:720;color:#f2f6f1}
+.rm-invlead{font-size:13px;line-height:1.72;color:#c4d0c7;margin:0 0 14px}
+.rm-invscope{display:flex;flex-direction:column;gap:8px;margin:0 0 14px}
+.rm-invscope>div{padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.032);border:1px solid rgba(255,255,255,.06)}
+.rm-invscope b{display:block;font-size:10.5px;color:var(--lime);letter-spacing:.08em;margin-bottom:4px;font-weight:650}
+.rm-invscope span{display:block;font-size:12px;line-height:1.66;color:#b6c3b9}
+.rm-invint{margin:0 0 14px}
+.rm-invint-l{display:block;font-size:11.5px;color:#a9b9ad;line-height:1.5}
+.rm-invchips{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.rm-invchips button{height:32px;padding:0 12px;border-radius:999px;border:1px solid rgba(200,255,61,.22);background:rgba(200,255,61,.05);color:#e2eccf;font-size:11.5px;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s,border-color .2s,color .2s}
+.rm-invchips button:hover{border-color:rgba(200,255,61,.52);background:rgba(200,255,61,.1);color:#fff}
+.rm-invchips button:disabled{opacity:.5;cursor:default}
+.rm-invgo{display:flex;width:100%;height:46px;align-items:center;justify-content:center;border-radius:14px;background:var(--lime);color:#0b1305;font-weight:750;font-size:14px;border:0;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent;letter-spacing:.01em}
+.rm-invgo:hover{filter:brightness(1.04)}
+.rm-invgo:focus{outline:none}
+.rm-invgo:focus-visible{outline:2px solid rgba(255,255,255,.72);outline-offset:2px}
+.rm-invgo.ghost{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:#e7efe8;font-weight:650}
+.rm-invgo.ghost:hover{border-color:rgba(200,255,61,.4);color:#fff;filter:none}
+.rm-invacts{display:flex;flex-direction:column;gap:8px}
+.rm-invfoot{font-size:10.5px;color:#7d8e82;text-align:center;margin:10px 0 0;line-height:1.5}
+@media(max-width:520px){.rm-invcard{width:calc(100vw - 24px);border-radius:24px;padding:22px 18px 18px}}
+@media(prefers-reduced-motion:reduce){.rm-invpill,.rm-invcard,.rm-invchips button{transition:none!important}.rm-invcard{transform:none;opacity:1}}
+</style>
 </head>
 <body>
 <header class="rm-top" id="rmTop">
@@ -2152,6 +2194,44 @@ body:not(.is-home) .foot .fin>span{font-size:10px}
 </main>
 
 <div class="toast" id="toast" role="status"></div>
+
+<!-- V7.8 FRIDAY PRIVATE · 受邀访问（仅通过 #i= 定向邀请链接激活，普通访客不可见） -->
+<button type="button" class="rm-invpill" id="rmInvPill" hidden aria-haspopup="dialog"><i aria-hidden="true"></i><span>受邀访问</span><em>隐私与意向</em></button>
+<dialog class="rm-invdlg" id="rmInvNote" aria-labelledby="rmInvNoteT">
+  <section class="rm-invcard">
+    <button type="button" class="rm-invx" id="rmInvNoteX" aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="rm-inveye"><span class="rm-mark sm" aria-hidden="true"><i></i><i></i><i></i></span> FRIDAY PRIVATE · 定向邀请</div>
+    <h2 id="rmInvNoteT">这是时铭发出的一条邀请。</h2>
+    <p class="rm-invlead">你正在通过定向邀请链接进入 FRIDAY ROOM。公开的商业介绍本来就可以直接看，这里只把访问记录的边界说清楚。</p>
+    <div class="rm-invscope">
+      <div><b>仅记录</b><span>打开时间、浏览页面、可见停留时长（约值）、是否复制联系方式、是否打开折叠资料，以及你自愿点选的合作方向。</span></div>
+      <div><b>不采集</b><span>姓名、手机号、邮箱、IP 地址、设备指纹、跨站 Cookie；不要求注册，不强制填写问卷。</span></div>
+      <div><b>存续范围</b><span>仅在当前标签页会话内有效；关闭标签页后需重新打开邀请链接。记录仅用于时铭本人判断合作关注点，不会公开展示。</span></div>
+    </div>
+    <div class="rm-invint">
+      <span class="rm-invint-l">愿意的话，点一下你更关心的方向（可跳过）</span>
+      <div class="rm-invchips" id="rmInvChips">
+        <button type="button" data-inv-topic="投资与资本合作">投资与资本合作</button>
+        <button type="button" data-inv-topic="官方代理">官方代理</button>
+        <button type="button" data-inv-topic="创意/项目共创">项目共创</button>
+        <button type="button" data-inv-topic="先聊聊">先聊聊</button>
+      </div>
+    </div>
+    <button type="button" class="rm-invgo" id="rmInvNoteGo">开始浏览</button>
+    <p class="rm-invfoot">FRIDAY PRIVATE · 仅受邀链接生效 · 可随时关闭本提示</p>
+  </section>
+</dialog>
+<dialog class="rm-invdlg" id="rmInvBlock" aria-labelledby="rmInvBlockT">
+  <section class="rm-invcard rm-invcard-sm">
+    <div class="rm-inveye"><span class="rm-mark sm" aria-hidden="true"><i></i><i></i><i></i></span> FRIDAY PRIVATE</div>
+    <h2 id="rmInvBlockT">邀请已结束</h2>
+    <p class="rm-invlead" id="rmInvBlockM">你可以继续浏览公开会客厅。</p>
+    <div class="rm-invacts">
+      <button type="button" class="rm-invgo" id="rmInvBlockRetry" hidden>重试</button>
+      <button type="button" class="rm-invgo ghost" id="rmInvBlockGo">继续浏览公开会客厅</button>
+    </div>
+  </section>
+</dialog>
 <dialog class="rm-sheet" id="rmSheet" aria-label="合作详情">
   <div class="rm-sheet-scrim" data-v77-sheet-close></div>
   <section class="rm-sheet-panel" id="rmSheetPanel">
@@ -2175,6 +2255,7 @@ body:not(.is-home) .foot .fin>span{font-size:10px}
   </div>
 </dialog>
 
+<script src="friday-private.config.js"></script>
 <script>
 /* ================= FRIDAY ROOM 4.2 data ================= */
 var ICONS = {
@@ -3532,8 +3613,8 @@ var MATCH_Q = [
   /* ================= space ================= */
   var ROLES={}; // V7.5: 公开页不再包含股东/订单/分红等示例数据
   function spaceHTML(){
-    return '<section class="vhead"><div class="eyebrow"><span class="edot"></span>PRIVATE TALK · 受邀沟通说明</div><h2>敏感资料，<br>不在公开页。</h2><p>FRIDAY ROOM 公开页只展示商业模式、阶段进展与合作边界；内部经营、财务测算、估值与股权等资料，仅在双方确认意向后单独沟通。网站当前不提供登录、专属邀请、资料查看或访问追踪功能。</p></section>'
-      +'<div class="inv-boundary" id="spaceGate"><b>公开会客厅 · 暂未开放线上专属空间</b><span>不开放线上账号或邀请链接；涉及具体条款的讨论，请先通过微信或邮件联系时铭本人确认。</span></div>'
+    return '<section class="vhead"><div class="eyebrow"><span class="edot"></span>PRIVATE TALK · 受邀沟通说明</div><h2>敏感资料，<br>不在公开页。</h2><p>FRIDAY ROOM 公开页只展示商业模式、阶段进展与合作边界；内部经营、财务测算、估值与股权等资料，仅在双方确认意向后单独沟通。邀请只由时铭本人发出，不开放公开申请。</p></section>'
+      +'<div class="inv-boundary" id="spaceGate"><b>公开会客厅 · 受邀访问已开启</b><span>时铭会通过独立的定向邀请链接（friday-room.html#i=…）发出邀请；受邀访客会看到一次隐私说明，仅记录浏览页面、停留时长与关注方向，用于合作沟通。公开页不提供注册、账号或公开申请入口，敏感资料仍不在线上展示；未收到邀请也可直接浏览全部公开内容，或通过微信 / 邮件联系。</span></div>'
       +'<div class="note-box"><b>边界</b> · 本页不含示例金额、持股比例、订单或分红数字，也不提供线上认购或收款。</div>'
       +'<div class="sect"><a class="pcalc" href="#/contact"><span class="pcalc-ic">'+icon('chat')+'</span><span class="pcalc-mid"><b>想聊具体合作？直接联系我</b><small>先沟通方向与边界，再决定下一步</small></span>'+icon('chevron')+'</a></div>'
       +footHTML();
@@ -4489,6 +4570,217 @@ function initV77Global(){
   });
 }
 
+  /* ================= V7.8 FRIDAY PRIVATE · 受邀访问 ================= */
+  var V78={cfg:null, token:'', pendingToken:'', pendingCode:'', sid:'', active:false, pingT:null, lastPath:'', dead:false, sendingIntent:false, entered:false};
+  function v78Cfg(){
+    if(V78.cfg) return V78.cfg;
+    var raw=window.FR_PRIVATE_CONFIG||{};
+    V78.cfg={api:String(raw.api||'').replace(/\/+$/,''),sc:String(raw.sharecode||'')};
+    return V78.cfg;
+  }
+  function v78Post(path,payload,opts){
+    var c=v78Cfg(); if(!c.api) return Promise.resolve({status:0,ok:false,data:{ok:false,code:'no_config'}});
+    var url=c.api+path+(c.sc?('?sharecode='+encodeURIComponent(c.sc)):'');
+    var ctrl=null,timer=null;
+    try{ ctrl=new AbortController(); }catch(e){}
+    var init={method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload||{}),credentials:'omit',cache:'no-store'};
+    if(ctrl) init.signal=ctrl.signal;
+    if(opts&&opts.keepalive) init.keepalive=true;
+    if(ctrl) timer=setTimeout(function(){ try{ ctrl.abort(); }catch(e){} },(opts&&opts.timeout)||12000);
+    return fetch(url,init).then(function(r){
+      return r.text().then(function(t){ var d; try{ d=JSON.parse(t); }catch(e){ d={ok:false,code:'bad_response'}; } return {status:r.status,ok:r.ok,data:d}; });
+    }).catch(function(){ return {status:0,ok:false,data:{ok:false,code:'network'}}; }).then(function(res){ if(timer) clearTimeout(timer); return res; });
+  }
+  function v78Sid(){
+    if(V78.sid) return V78.sid;
+    var s=''; try{ s=sessionStorage.getItem('fp_v78_sid')||''; }catch(e){}
+    if(!/^[A-Za-z0-9_-]{16,40}$/.test(s)){
+      var b=new Uint8Array(16),ok=false;
+      try{ if(window.crypto&&crypto.getRandomValues){ crypto.getRandomValues(b); ok=true; } }catch(e){}
+      for(var i=0;i<b.length;i++){ if(!ok) b[i]=Math.floor(Math.random()*256); }
+      var bin=''; for(var j=0;j<b.length;j++) bin+=String.fromCharCode(b[j]);
+      try{ s=btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }catch(e){ s='s'+Math.random().toString(36).slice(2)+Date.now().toString(36); }
+      try{ sessionStorage.setItem('fp_v78_sid',s); }catch(e){}
+    }
+    V78.sid=s; return s;
+  }
+  function v78Dev(){ try{ return (window.matchMedia('(pointer:coarse)').matches||window.innerWidth<=760)?'m':'d'; }catch(e){ return window.innerWidth<=760?'m':'d'; } }
+  function v78Path(){
+    var raw=(location.hash||'').replace(/^#\/?/,'').split('?')[0];
+    if(!raw) return 'home';
+    raw=raw.replace(/[^A-Za-z0-9_\/-]/g,'').slice(0,80);
+    return raw||'home';
+  }
+  function v78Event(kind,path,meta){
+    if(!V78.active||!V78.token) return;
+    v78Post('/api/invite/event',{token:V78.token,sid:v78Sid(),dev:v78Dev(),kind:kind,path:path||'',meta:meta||''},{keepalive:true,timeout:8000});
+  }
+  function v78Page(force){
+    if(!V78.active) return;
+    var p=v78Path();
+    if(!force&&p===V78.lastPath) return;
+    V78.lastPath=p;
+    v78Event('page',p,'');
+  }
+  function v78StopPing(){ if(V78.pingT){ clearInterval(V78.pingT); V78.pingT=null; } }
+  function v78StartPing(){
+    v78StopPing();
+    V78.pingT=setInterval(function(){
+      if(!V78.active||!V78.token||document.visibilityState!=='visible') return;
+      v78Post('/api/invite/ping',{token:V78.token,sid:v78Sid(),dev:v78Dev(),dwell:20},{timeout:9000}).then(function(r){
+        if(r.status===403&&V78.active) v78Ended((r.data&&r.data.code)||'ended');
+      });
+    },20000);
+  }
+  function openInvDlg(d){
+    if(!d||d.open) return;
+    try{ d.classList.remove('open'); if(typeof d.showModal==='function') d.showModal(); else d.setAttribute('open',''); }catch(e){ try{ d.setAttribute('open',''); }catch(e2){} }
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ d.classList.add('open'); }); });
+    setTimeout(function(){ var b=d.querySelector('.rm-invgo:not([hidden])')||d.querySelector('button'); if(b){ try{ b.focus({preventScroll:true}); }catch(e){} } },reducedSafe(60));
+  }
+  function closeInvDlg(d){
+    if(!d||!d.open) return;
+    d.classList.remove('open');
+    var fin=function(){ try{ d.close(); }catch(e){ d.removeAttribute('open'); } };
+    if(V77.reduced) fin(); else setTimeout(fin,190);
+  }
+  function v78NoteSeen(){ try{ sessionStorage.setItem('fp_v78_notice','1'); }catch(e){} }
+  function v78Ended(code){
+    if(!V78.active&&code!=='bad_format'&&code!=='network'&&code!=='server'&&code!=='invalid'&&code!=='revoked'&&code!=='expired') return;
+    var wasActive=V78.active;
+    V78.active=false; V78.lastPath=''; v78StopPing();
+    try{ sessionStorage.removeItem('fp_v78_inv'); sessionStorage.removeItem('fp_v78_entered'); }catch(e){}
+    document.body.classList.remove('has-invite');
+    var pill=$('#rmInvPill'); if(pill) pill.hidden=true;
+    var note=$('#rmInvNote'); if(note&&note.open){ note.classList.remove('open'); try{ note.close(); }catch(e){} }
+    if(code==='ended') code='revoked';
+    var titles={invalid:'邀请链接无效',revoked:'这个邀请已被撤销',expired:'这个邀请已过期',network:'暂时无法验证邀请',server:'暂时无法验证邀请',bad_format:'邀请链接无效'};
+    var msgs={
+      invalid:'请向时铭确认邀请链接是否完整；你也可以继续浏览公开会客厅。',
+      revoked:'这条邀请已由时铭撤销；你可以继续浏览公开会客厅。',
+      expired:'这条邀请的有效期已结束；你可以继续浏览公开会客厅。',
+      network:'网络或服务暂时不可用，邀请尚未生效。可稍后重试，或先以普通访客浏览。',
+      server:'服务暂时不可用，邀请尚未生效。可稍后重试，或先以普通访客浏览。',
+      bad_format:'邀请链接格式不完整；你可以继续浏览公开会客厅。'
+    };
+    var t=$('#rmInvBlockT'),m=$('#rmInvBlockM'),retry=$('#rmInvBlockRetry'),go=$('#rmInvBlockGo');
+    if(t) t.textContent=titles[code]||titles.invalid;
+    if(m) m.textContent=msgs[code]||msgs.invalid;
+    if(retry) retry.hidden=!(code==='network'||code==='server');
+    if(go) go.textContent='继续浏览公开会客厅';
+    setTimeout(function(){ openInvDlg($('#rmInvBlock')); }, V77.reduced?0:80);
+  }
+  function v78Begin(token){
+    var c=v78Cfg(); if(!c.api) return;
+    V78.token=token;
+    var payload={token:token,sid:v78Sid(),dev:v78Dev()};
+    function attempt(n){
+      v78Post('/api/invite/session',payload,{timeout:12000}).then(function(r){
+        if(r.status===200&&r.data&&r.data.ok){
+          V78.active=true;
+          try{ sessionStorage.setItem('fp_v78_inv',token); }catch(e){}
+          document.body.classList.add('has-invite');
+          var pill=$('#rmInvPill'); if(pill) pill.hidden=false;
+          /* enter 每标签页一次；page 当前路径 */
+          if(!V78.entered){
+            V78.entered=true;
+            var ent=false; try{ ent=sessionStorage.getItem('fp_v78_entered')==='1'; }catch(e){}
+            if(!ent){ try{ sessionStorage.setItem('fp_v78_entered','1'); }catch(e){} v78Event('enter','home',''); }
+          }
+          v78Page(true);
+          v78StartPing();
+          var seen=false; try{ seen=sessionStorage.getItem('fp_v78_notice')==='1'; }catch(e){}
+          if(!seen) openInvDlg($('#rmInvNote'));
+          return;
+        }
+        var code=(r.data&&r.data.code)||'network';
+        if((r.status===0||r.status>=500)&&n<1){ setTimeout(function(){ attempt(n+1); },1100); return; }
+        if(r.status===403||r.status===400){ v78Ended(code); return; }
+        if(r.status===0||r.status>=500){ v78Ended('network'); return; }
+        v78Ended('server');
+      });
+    }
+    attempt(0);
+  }
+  function v78SendIntent(topic){
+    if(!V78.active||!V78.token||V78.sendingIntent) return;
+    V78.sendingIntent=true;
+    var chips=$$('#rmInvChips button'); chips.forEach(function(b){ b.disabled=true; });
+    v78Post('/api/invite/intent',{token:V78.token,sid:v78Sid(),dev:v78Dev(),topics:[topic],resources:[]},{timeout:10000}).then(function(r){
+      V78.sendingIntent=false;
+      chips.forEach(function(b){ b.disabled=false; });
+      if(r.status===200&&r.data&&r.data.ok){
+        v78NoteSeen(); closeInvDlg($('#rmInvNote'));
+        toast('已记下你的关注方向，可直接加微信继续聊');
+      } else if(r.status===403&&V78.active){
+        v78Ended((r.data&&r.data.code)||'ended');
+      } else {
+        toast('提交失败，可直接联系时铭');
+      }
+    });
+  }
+  function initV78Global(){
+    var pill=$('#rmInvPill');
+    if(pill) pill.addEventListener('click',function(){ openInvDlg($('#rmInvNote')); });
+    var note=$('#rmInvNote');
+    if(note){
+      note.addEventListener('cancel',function(e){ e.preventDefault(); v78NoteSeen(); closeInvDlg(note); });
+      note.addEventListener('click',function(e){
+        if(e.target===note||(e.target.closest&&e.target.closest('#rmInvNoteX'))){ e.preventDefault(); v78NoteSeen(); closeInvDlg(note); }
+        else if(e.target.closest&&e.target.closest('#rmInvNoteGo')){ e.preventDefault(); v78NoteSeen(); closeInvDlg(note); }
+        else { var ch=e.target.closest?e.target.closest('[data-inv-topic]'):null; if(ch){ e.preventDefault(); v78SendIntent(ch.getAttribute('data-inv-topic')); } }
+      });
+    }
+    var block=$('#rmInvBlock');
+    if(block){
+      block.addEventListener('cancel',function(e){ e.preventDefault(); closeInvDlg(block); });
+      block.addEventListener('click',function(e){
+        if(e.target===block||(e.target.closest&&e.target.closest('#rmInvBlockGo'))){ e.preventDefault(); closeInvDlg(block); }
+        else if(e.target.closest&&e.target.closest('#rmInvBlockRetry')){ e.preventDefault(); closeInvDlg(block); if(V78.token) v78Begin(V78.token); }
+      });
+    }
+    document.addEventListener('click',function(e){
+      if(!V78.active||!e.target||!e.target.closest) return;
+      var c=e.target.closest('[data-copy]');
+      if(c){ var v=String(c.getAttribute('data-copy')||''); v78Event('copy',v78Path(),v.indexOf('@')>=0?'email':'wechat'); }
+    },true);
+    document.addEventListener('toggle',function(e){
+      if(!V78.active) return;
+      var t=e.target;
+      if(t&&t.tagName==='DETAILS'&&t.open){
+        var s=t.querySelector('summary'); var lab=(s?s.textContent:'').replace(/\s+/g,' ').trim().slice(0,40)||'折叠资料';
+        v78Event('calc',v78Path(),lab);
+      }
+    },true);
+    window.addEventListener('hashchange',function(){
+      var hm=(location.hash||'').match(/^#i=(.*)$/);
+      if(hm){
+        var tk=hm[1].trim();
+        try{ history.replaceState(null,'',location.pathname+location.search+'#/home'); }catch(e){ location.hash='#/home'; }
+        try{ route(); }catch(e){}
+        if(/^fpi_[A-Za-z0-9_-]{24,48}$/.test(tk)) v78Begin(tk); else v78Ended('bad_format');
+        return;
+      }
+      if(V78.active) v78Page();
+    });
+    /* 捕获 #i=fpi_… / 刷新时恢复标签页会话内的邀请 */
+    try{
+      var hm=(location.hash||'').match(/^#i=(.*)$/);
+      if(hm){
+        var rawTok=hm[1].trim();
+        try{ history.replaceState(null,'',location.pathname+location.search+'#/home'); }catch(e){ location.hash='#/home'; }
+        if(/^fpi_[A-Za-z0-9_-]{24,48}$/.test(rawTok)) V78.pendingToken=rawTok; else V78.pendingCode='bad_format';
+      } else {
+        var st=sessionStorage.getItem('fp_v78_inv')||'';
+        if(/^fpi_[A-Za-z0-9_-]{24,48}$/.test(st)) V78.pendingToken=st;
+      }
+    }catch(e){}
+  }
+  function initV78Invite(){
+    if(V78.pendingCode==='bad_format'){ V78.pendingCode=''; setTimeout(function(){ v78Ended('bad_format'); },320); return; }
+    if(V78.pendingToken){ var t=V78.pendingToken; V78.pendingToken=''; v78Begin(t); }
+  }
+
   /* ================= router ================= */
   function route(){
     if(!$('#view')) return;
@@ -4663,9 +4955,11 @@ function initV77Global(){
   window.addEventListener('hashchange',route);
   initIcons();
   initV77Global();
+  initV78Global();
   var m=location.search.match(/[?&]from=([^&]+)/); if(m){ ST.from=decodeURIComponent(m[1]); }
   route();
   syncLiveData();
+  initV78Invite();
   hostPost({source:'fr42',type:'ready'});
 })();
 

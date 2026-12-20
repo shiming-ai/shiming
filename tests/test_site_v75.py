@@ -46,7 +46,7 @@ def static_checks() -> None:
     auto = jload("automation-status.json")
     health = jload("site-health.json")
 
-    check("static: manifest site V7.7", manifest.get("site", {}).get("version") == "V7.7" and manifest.get("site", {}).get("release") == "私人商业会客厅")
+    check("static: manifest site V7.8", manifest.get("site", {}).get("version") == "V7.8" and manifest.get("site", {}).get("release") == "FRIDAY PRIVATE 邀请接入版")
     ap = {x["id"]: x for x in assets["products"]}
     mp = {x["id"]: x for x in manifest["products"]}
     check("static: manifest products match source", all(mp[k]["version"] == ap[k]["version"] and mp[k]["status"] == ap[k]["status"] and mp[k]["updated"] == ap[k]["updated"] for k in ap) and set(mp) == set(ap))
@@ -68,14 +68,15 @@ def static_checks() -> None:
     log_lines = [l for l in (ROOT / "automation.log").read_text(encoding="utf-8").splitlines() if l.strip()]
     check("static: automation.log valid jsonl", len(log_lines) >= 1 and all("overall" in json.loads(l) for l in log_lines))
     check("static: health healthy + no failures", health.get("status") == "healthy" and not health.get("failures") and health["details"].get("private_files_tracked") == [])
-    check("static: friday_private marked not connected", health["details"]["services"]["friday_private"]["connected"] is False)
+    check("static: friday_private connected", health["details"]["services"]["friday_private"]["connected"] is True and "已上线" in health["details"]["services"]["friday_private"]["note"])
 
     html = (ROOT / "index.html").read_text(encoding="utf-8")
     check("static: homepage HTML slimmed", (ROOT / "index.html").stat().st_size < 600_000 and "data:image/" not in html)
     check("static: homepage SEO/social meta", all(x in html for x in ['rel="canonical"', 'property="og:url"', 'property="og:image"', 'name="twitter:card"', 'name="twitter:title"', 'og-cover.png']))
     # privacy / public-facing hygiene
     pages = {p.name: p.read_text(encoding="utf-8") for p in ROOT.glob("*.html")}
-    check("static: no FRIDAY PRIVATE / internal paths on pages", all("FRIDAY PRIVATE" not in h and "/root/" not in h and "/tmp/" not in h for h in pages.values()))
+    other_pages = {k: v for k, v in pages.items() if k != "friday-room.html"}
+    check("static: no FRIDAY PRIVATE / internal paths on pages", all("FRIDAY PRIVATE" not in h and "/root/" not in h and "/tmp/" not in h for h in other_pages.values()) and "/root/" not in pages["friday-room.html"] and "/tmp/" not in pages["friday-room.html"])
     check("static: no public automation log / secret-scan panel", all("自动化与数据状态" not in h and "automation-status.json" not in h and "密钥扫描" not in h for h in pages.values()))
     check("static: no 未开放试点 / open 内测 wording", all("未开放试点" not in h and "申请内测" not in h for h in pages.values()))
     aiy_html = pages["aiy.html"]
@@ -356,7 +357,7 @@ def main() -> int:
                 check("desktop: friday 22 routes no overflow/errors", bad_overflow == 0 and len(errs) == 0 and not bad_err, str(errs[:2] + bad_err[:2]))
                 p.goto(BASE + "friday-room.html#/space", wait_until="domcontentloaded"); p.wait_for_timeout(500)
                 stxt = p.inner_text("#app")
-                check("desktop: space gate + no demo money", p.locator("#spaceGate").is_visible() and "暂未开放线上专属空间" in stxt and "不开放线上账号" in stxt and "¥" not in stxt and "示例" in stxt and "FRIDAY PRIVATE" not in stxt)
+                check("desktop: space gate + no demo money", p.locator("#spaceGate").is_visible() and "受邀访问已开启" in stxt and "定向邀请链接" in stxt and "暂未开放" not in stxt and "¥" not in stxt and "示例" in stxt and "FRIDAY PRIVATE" not in stxt)
                 p.goto(BASE + "friday-room.html#/rights", wait_until="domcontentloaded"); p.wait_for_timeout(500)
                 check("desktop: rights shows boundary block", "不在公开页" in p.inner_text("#app") and p.locator(".calcbox").count() == 0 and "多重身份权益与边界" in p.inner_text("#app"))
                 p.close()

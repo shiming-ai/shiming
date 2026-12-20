@@ -396,3 +396,14 @@
 - **权限与安全边界**：公开页不含 `FRIDAY PRIVATE`、密钥、内部商业文件或财务数据；L1/L2 与私人邀请后台仍为未接入状态（公开页显示「暂未开放线上专属空间」），不伪装可用；`friday-private/.dev.vars` 不进入 git 与交付包。
 - **测试**：`tests/test_site_v77.py` 新增 **107/107**（390 手机 + 1440 桌面 + reduced-motion + 320/375/430/768/1024/1920 视口：卡片滑动/吸附/快捷同步/抽屉/后退/滚动锁/灯箱/猎虫气泡/数据同步保状态/弱网降级）；`test_site_v7.py` 152/152、`test_site_v74.py` 369/369、`test_site_v75.py` 311/311 全部通过；`scripts/check_site.py` **HEALTHY**（failures=0 / warnings=0 / secret hits=0）。
 - **未完成 / 如实说明**：未做 iPhone Safari 与微信内置浏览器真机测试（仅 Chromium 移动仿真 + 触控/指针仿真）；FRIDAY PRIVATE 邀请后台尚未部署为线上服务。
+
+## SHIMING 7.8 · FRIDAY PRIVATE 邀请后台接入（2026-12-20 正式上线）
+
+- **范围**：在 V7.7 私人商业会客厅上接入已上线的 **FRIDAY PRIVATE 邀请后台**；个人官网首页（`index.html`）零改动，AI 营自动更新、产品数据同步与其它独立页面不变。新增公开配置 `friday-private.config.js`（只含接口地址，无密钥）；`friday-room.html` 增加受邀访问层与一次性隐私说明；`#/space` 受邀沟通说明同步更新。
+- **后端（不在公开仓库）**：WorkBuddy 常驻 Node.js 服务（零第三方依赖，`server.mjs`）+ 本机 SQLite（`node:sqlite`）；完整复用 FRIDAY PRIVATE 邀请管理逻辑：邀请令牌 `fpi_…`（SHA-256 哈希查找 + AES-GCM 密文供创始人复制）、PBKDF2 管理口令、HMAC 会话 Cookie（`HttpOnly; SameSite=Strict; Secure`，12 小时）、登录失败限流、CORS 白名单（仅 `https://shiming-ai.github.io` 与本地预览）、请求体 16KB 上限、响应 `no-store`。
+  - 访客接口：`/api/invite/session`、`/event`、`/ping`、`/intent`；管理页 `/private`（`noindex`、CSP `frame-ancestors 'none'`、`X-Frame-Options: DENY`）与管理 API `/api/admin/*`（未登录 401，跨站 Origin 拒绝）。
+  - 数据最小化：数据库无 IP、User-Agent、设备指纹、姓名、手机号字段；访客无 Cookie、仅 `sessionStorage` 随机 `sid`；会话响应不再返回旧版 L1/L2 访问码；旧 L1/L2 深度资料文案改为「深度沟通对象」标记（仅标记，不在线上自动解锁任何资料）。密钥与管理口令只在服务器本地（`/root/.friday-private`，600 权限），不进入 git、源码包与交付包。
+- **受邀访问体验**：仅当地址含 `#i=fpi_…`（或当前标签页会话内已有邀请）时激活；校验成功后立即把地址栏替换为 `#/home`、令牌只留内存与 `sessionStorage`；首次显示一次深色玻璃隐私说明（仅记录浏览页面、可见停留时长、复制联系方式、打开折叠资料与自愿点选的合作方向；不采集姓名/手机号/邮箱/IP/设备指纹/跨站 Cookie；可跳过），可点选「投资与资本合作 / 官方代理 / 项目共创 / 先聊聊」提交主动意向；底部显示低调「受邀访问 · 隐私与意向」药丸可再次打开说明；普通访客零请求、零 UI、页面体感与 V7.7 一致。
+- **统计与撤销**：页面浏览、复制联系方式、打开折叠资料、主动意向按最小字段上报；每 20 秒心跳累计可见停留时长并复查状态；邀请被撤销 / 过期后在线页面 ≤20 秒退出、清除状态并弹出说明，点击后回到公开会客厅；无效令牌、格式错误、弱网失败分别给出明确提示，弱网支持重试且不阻塞公开浏览。
+- **测试**：新增 `tests/test_site_v78.py` **48/48 通过**（本地）+ 线上正式站复测通过：普通访客零请求；手机 390 完整流程（隐私说明/意向/代理抽屉复制/折叠资料/20s 心跳/刷新恢复/撤销退出）；无效与格式错误链接；弱网重试；桌面 1440；reduced-motion；320/375/390/430/768/1024/1440/1920 无横向溢出；后端未授权 401、非白名单 Origin 403、无效令牌 403、`/private` 安全头、会话响应不含 L1/L2 码。既有 `test_site_v7` / `v74` / `v75` / `v77` 全部回归通过；`scripts/check_site.py` **HEALTHY**。
+- **未完成 / 如实说明**：未做 iPhone Safari 与微信内置浏览器真机测试；后台使用 WorkBuddy 发布服务 + 沙箱本地 SQLite（非 Cloudflare，无需绑定账号），接口地址或分享凭据变更时需同步更新 `friday-private.config.js` 并重新发布；L1/L2 深度敏感资料仍不在线上展示，需双方确认意向后单独沟通；邀请链接为「持有即访问」凭证，撤销后在线会话会退出，但已自行保存的公开页内容无法远程收回。

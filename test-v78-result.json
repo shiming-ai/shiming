@@ -1,0 +1,251 @@
+{
+  "suite": "SHIMING V7.8 FRIDAY PRIVATE invite integration",
+  "base": "http://127.0.0.1:8780/",
+  "api": "http://127.0.0.1:8790",
+  "ran_at": "2026-12-20 22:50:34 +08:00",
+  "total": 48,
+  "passed": 48,
+  "failed": 0,
+  "results": [
+    {
+      "name": "static: config has api + sharecode, no server secrets",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: no real invite token / server secrets in public html",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: invite code uses sessionStorage only (no document.cookie in page)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: no L1/L2 code exchange in frontend",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: scope wording (no fake L2 unlock)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "backend: admin API unauth -> 401",
+      "pass": true,
+      "detail": "401"
+    },
+    {
+      "name": "backend: evil origin rejected",
+      "pass": true,
+      "detail": "403 acao="
+    },
+    {
+      "name": "backend: invalid token rejected 403 invalid",
+      "pass": true,
+      "detail": "403 {\"ok\":false,\"code\":\"invalid\"}"
+    },
+    {
+      "name": "backend: /private security headers",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "backend: wrong admin pass rejected 401",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "backend: invite link points to production room url",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "backend: session response has no L1/L2 codes",
+      "pass": true,
+      "detail": "{'ok': True, 'invited': True, 'scope_l2': False}"
+    },
+    {
+      "name": "normal: no invite pill / body class / dialog",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "normal: zero backend requests + no invite storage",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "normal: FRIDAY PRIVATE copy not visible to public visitor",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "normal: page core intact",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "invite: privacy note opens on valid #i= link",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "invite: token stripped from address bar",
+      "pass": true,
+      "detail": "http://127.0.0.1:8780/friday-room.html#/home"
+    },
+    {
+      "name": "invite: privacy notice copy complete",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "invite: sessionStorage only + no admin cookie",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "invite: start button closes note + pill visible",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "invite: pill reopens privacy / intent dialog",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "invite: close button closes dialog",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "invite: session + enter + page recorded",
+      "pass": true,
+      "detail": "{'opens': 1, 'visits': 1, 'enters': 1, 'pages': ['home']}"
+    },
+    {
+      "name": "invite: topic chip submits intent",
+      "pass": true,
+      "detail": "[{'ts': 1797778180791, 'topics': ['官方代理'], 'resources': [], "
+    },
+    {
+      "name": "invite: page/agency + copy tracked",
+      "pass": true,
+      "detail": "{'pages': ['home', 'agency'], 'copies': ['wechat']}"
+    },
+    {
+      "name": "invite: opening fold tracked as calc",
+      "pass": true,
+      "detail": "['不确定从哪开始？可选做个 3 题方向匹配可选 · 规则匹配']"
+    },
+    {
+      "name": "invite: 20s heartbeat accumulates dwell time",
+      "pass": true,
+      "detail": "dwell=20"
+    },
+    {
+      "name": "invite: reload restores invite from sessionStorage, note stays dismissed",
+      "pass": true,
+      "detail": "{'opens': 2, 'enters': 1}"
+    },
+    {
+      "name": "invite: revoked link exits within heartbeat window",
+      "pass": true,
+      "detail": "这个邀请已被撤销"
+    },
+    {
+      "name": "invite: revoked state cleared (pill hidden / storage cleared / public usable)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "invite: continue browsing closes block; page usable without errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "invalid token: block dialog explains + no pill",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "invalid token: dismiss returns to public room",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "malformed #i=: block dialog invalid format",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "weak network: retry dialog with retry + continue",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "weak network: retry succeeds and shows privacy notice",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop 1440: note centered within viewport, no overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop 1440: invite pill in viewport + layout intact",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "viewport 320: note + pill fit, no horizontal overflow",
+      "pass": true,
+      "detail": "{'sw': 320, 'iw': 320, 'top': 43.462310791015625, 'bottom': 676.9090881347656, 'left': 12.034347534179688, 'right': 307.9656219482422, 'vh': 720} {'sw': 320, 'iw': 320, 'pill': True, 'pl': 83.2578125, 'pr': 236.7421875}"
+    },
+    {
+      "name": "viewport 375: note + pill fit, no horizontal overflow",
+      "pass": true,
+      "detail": "{'sw': 375, 'iw': 375, 'top': 66.18051147460938, 'bottom': 746.0728454589844, 'left': 12.027786254882812, 'right': 362.9722442626953, 'vh': 812} {'sw': 375, 'iw': 375, 'pill': True, 'pl': 110.7578125, 'pr': 264.2421875}"
+    },
+    {
+      "name": "viewport 390: note + pill fit, no horizontal overflow",
+      "pass": true,
+      "detail": "{'sw': 390, 'iw': 390, 'top': 82.18051147460938, 'bottom': 762.0728454589844, 'left': 12.028976440429688, 'right': 377.9709930419922, 'vh': 844} {'sw': 390, 'iw': 390, 'pill': True, 'pl': 118.2578125, 'pr': 271.7421875}"
+    },
+    {
+      "name": "viewport 430: note + pill fit, no horizontal overflow",
+      "pass": true,
+      "detail": "{'sw': 430, 'iw': 430, 'top': 171.55105590820312, 'bottom': 760.8048400878906, 'left': 12.047134399414062, 'right': 417.95289611816406, 'vh': 932} {'sw': 430, 'iw': 430, 'pill': True, 'pl': 138.2578125, 'pr': 291.7421875}"
+    },
+    {
+      "name": "viewport 768: note + pill fit, no horizontal overflow",
+      "pass": true,
+      "detail": "{'sw': 768, 'iw': 768, 'top': 215.20880126953125, 'bottom': 809.4901123046875, 'left': 169.0960235595703, 'right': 598.9040069580078, 'vh': 1024} {'sw': 768, 'iw': 768, 'pill': True, 'pl': 307.2578125, 'pr': 460.7421875}"
+    },
+    {
+      "name": "viewport 1024: note + pill fit, no horizontal overflow",
+      "pass": true,
+      "detail": "{'sw': 1024, 'iw': 1024, 'top': 87.07781982421875, 'bottom': 681.4301147460938, 'left': 297.07037353515625, 'right': 726.9296264648438, 'vh': 768} {'sw': 1024, 'iw': 1024, 'pill': True, 'pl': 435.2578125, 'pr': 588.7421875}"
+    },
+    {
+      "name": "viewport 1440: note + pill fit, no horizontal overflow",
+      "pass": true,
+      "detail": "{'sw': 1440, 'iw': 1440, 'top': 153.37411499023438, 'bottom': 747.5658874511719, 'left': 505.12841796875, 'right': 934.87158203125, 'vh': 900} {'sw': 1440, 'iw': 1440, 'pill': True, 'pl': 643.2578125, 'pr': 796.7421875}"
+    },
+    {
+      "name": "viewport 1920: note + pill fit, no horizontal overflow",
+      "pass": true,
+      "detail": "{'sw': 1920, 'iw': 1920, 'top': 244.16567993164062, 'bottom': 837.9286193847656, 'left': 745.2835083007812, 'right': 1174.716552734375, 'vh': 1080} {'sw': 1920, 'iw': 1920, 'pill': True, 'pl': 883.2578125, 'pr': 1036.7421875}"
+    },
+    {
+      "name": "reduced motion: note opens and closes without long animation",
+      "pass": true,
+      "detail": "tr=0s close=0.07s"
+    }
+  ]
+}

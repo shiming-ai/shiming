@@ -1,17 +1,17 @@
 {
   "schema": 1,
   "generated_by": "scripts/check_site.py",
-  "generated_at": "2026-12-20 21:57:21 +08:00",
+  "generated_at": "2026-12-20 22:56:58 +08:00",
   "status": "healthy",
-  "duration_ms": 3471,
+  "duration_ms": 856,
   "failures": [],
   "warnings": [],
   "details": {
     "pages_checked": 8,
-    "local_links_checked": 158,
+    "local_links_checked": 159,
     "broken_local": [],
     "secret_scan": {
-      "files": 100,
+      "files": 103,
       "hits": [],
       "mode": "patterns"
     },
@@ -30,12 +30,12 @@
     },
     "services": {
       "friday_private": {
-        "connected": false,
-        "note": "FRIDAY PRIVATE 服务端受邀空间尚未部署接入；公开页不包含内部经营/财务/估值/股权数据"
+        "connected": true,
+        "note": "FRIDAY PRIVATE 邀请后端已上线（WorkBuddy 常驻 Node.js 服务 + 本地 SQLite）；公开页只含接口地址配置，邀请令牌在服务端校验，不含内部经营/财务/估值/股权数据"
       },
       "cloudflare_private": {
         "connected": false,
-        "note": "未接入 Cloudflare 服务端；FRIDAY ROOM 公开页可直接访问，敏感资料仅由 FRIDAY PRIVATE 服务端鉴权后提供"
+        "note": "未使用 Cloudflare；受邀后端使用 WorkBuddy 常驻服务 + 本地 SQLite，密钥与管理员口令只保存在服务器本地"
       },
       "alert_webhook": {
         "connected": false,

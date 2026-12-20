@@ -1,13 +1,13 @@
 {
   "suite": "SHIMING V7.6 regression (320/375/390/430/1440)",
-  "base": "https://shiming-ai.github.io/shiming/",
-  "ran_at": "2026-12-20 22:06:17 +08:00",
+  "base": "http://127.0.0.1:8780/",
+  "ran_at": "2026-12-20 22:56:29 +08:00",
   "total": 311,
   "passed": 311,
   "failed": 0,
   "results": [
     {
-      "name": "static: manifest site V7.7",
+      "name": "static: manifest site V7.8",
       "pass": true,
       "detail": ""
     },
@@ -77,7 +77,7 @@
       "detail": ""
     },
     {
-      "name": "static: friday_private marked not connected",
+      "name": "static: friday_private connected",
       "pass": true,
       "detail": ""
     },
@@ -134,7 +134,7 @@
     {
       "name": "320: home only same-origin GET",
       "pass": true,
-      "detail": "[{'url': 'https://shiming-ai.github.io/shiming/index.html', 'method': 'GET'}, {'url': 'https://shiming-ai.github.io/shiming/assets/inl-3af77e00909f.jpg', 'method': 'GET'}]"
+      "detail": "[{'url': 'http://127.0.0.1:8780/index.html', 'method': 'GET'}, {'url': 'http://127.0.0.1:8780/assets/inl-3af77e00909f.jpg', 'method': 'GET'}]"
     },
     {
       "name": "320: hero positioning kept",
@@ -219,7 +219,7 @@
     {
       "name": "320: home DCL < 6000 + slim html",
       "pass": true,
-      "detail": "{'dcl': 492, 'html': 343831}"
+      "detail": "{'dcl': 33, 'html': 343831}"
     },
     {
       "name": "320: passport 0 errors/no overflow",
@@ -339,7 +339,7 @@
     {
       "name": "375: home only same-origin GET",
       "pass": true,
-      "detail": "[{'url': 'https://shiming-ai.github.io/shiming/index.html', 'method': 'GET'}, {'url': 'https://shiming-ai.github.io/shiming/assets/inl-3af77e00909f.jpg', 'method': 'GET'}]"
+      "detail": "[{'url': 'http://127.0.0.1:8780/index.html', 'method': 'GET'}, {'url': 'http://127.0.0.1:8780/assets/inl-3af77e00909f.jpg', 'method': 'GET'}]"
     },
     {
       "name": "375: hero positioning kept",
@@ -424,7 +424,7 @@
     {
       "name": "375: home DCL < 6000 + slim html",
       "pass": true,
-      "detail": "{'dcl': 406, 'html': 343831}"
+      "detail": "{'dcl': 33, 'html': 343831}"
     },
     {
       "name": "375: passport 0 errors/no overflow",
@@ -544,7 +544,7 @@
     {
       "name": "390: home only same-origin GET",
       "pass": true,
-      "detail": "[{'url': 'https://shiming-ai.github.io/shiming/index.html', 'method': 'GET'}, {'url': 'https://shiming-ai.github.io/shiming/assets/inl-3af77e00909f.jpg', 'method': 'GET'}]"
+      "detail": "[{'url': 'http://127.0.0.1:8780/index.html', 'method': 'GET'}, {'url': 'http://127.0.0.1:8780/assets/inl-3af77e00909f.jpg', 'method': 'GET'}]"
     },
     {
       "name": "390: hero positioning kept",
@@ -629,7 +629,7 @@
     {
       "name": "390: home DCL < 6000 + slim html",
       "pass": true,
-      "detail": "{'dcl': 167, 'html': 343831}"
+      "detail": "{'dcl': 71, 'html': 343831}"
     },
     {
       "name": "390: passport 0 errors/no overflow",
@@ -939,7 +939,7 @@
     {
       "name": "430: home only same-origin GET",
       "pass": true,
-      "detail": "[{'url': 'https://shiming-ai.github.io/shiming/index.html', 'method': 'GET'}, {'url': 'https://shiming-ai.github.io/shiming/assets/inl-3af77e00909f.jpg', 'method': 'GET'}]"
+      "detail": "[{'url': 'http://127.0.0.1:8780/index.html', 'method': 'GET'}, {'url': 'http://127.0.0.1:8780/assets/inl-3af77e00909f.jpg', 'method': 'GET'}]"
     },
     {
       "name": "430: hero positioning kept",
@@ -1024,7 +1024,7 @@
     {
       "name": "430: home DCL < 6000 + slim html",
       "pass": true,
-      "detail": "{'dcl': 181, 'html': 343831}"
+      "detail": "{'dcl': 34, 'html': 343831}"
     },
     {
       "name": "430: passport 0 errors/no overflow",
@@ -1144,7 +1144,7 @@
     {
       "name": "desktop: home only same-origin GET",
       "pass": true,
-      "detail": "[{'url': 'https://shiming-ai.github.io/shiming/index.html', 'method': 'GET'}, {'url': 'https://shiming-ai.github.io/shiming/assets/inl-3af77e00909f.jpg', 'method': 'GET'}]"
+      "detail": "[{'url': 'http://127.0.0.1:8780/index.html', 'method': 'GET'}, {'url': 'http://127.0.0.1:8780/assets/inl-3af77e00909f.jpg', 'method': 'GET'}]"
     },
     {
       "name": "desktop: hero positioning kept",
@@ -1224,7 +1224,7 @@
     {
       "name": "desktop: home DCL < 6000 + slim html",
       "pass": true,
-      "detail": "{'dcl': 188, 'html': 343831}"
+      "detail": "{'dcl': 33, 'html': 343831}"
     },
     {
       "name": "desktop: passport 0 errors/no overflow",
