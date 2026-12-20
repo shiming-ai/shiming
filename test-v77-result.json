@@ -1,7 +1,7 @@
 {
   "suite": "SHIMING V7.7 FRIDAY ROOM regression",
-  "base": "http://127.0.0.1:8769/",
-  "ran_at": "2026-12-20 21:50:30 +08:00",
+  "base": "http://127.0.0.1:8768/",
+  "ran_at": "2026-12-20 21:56:48 +08:00",
   "total": 107,
   "passed": 107,
   "failed": 0,
