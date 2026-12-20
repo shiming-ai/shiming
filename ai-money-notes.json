@@ -1,106 +1,104 @@
 {
   "schema": 2,
-  "issue": 21,
-  "slot": "早报",
+  "issue": 22,
+  "slot": "午报",
   "mode": "draft",
   "date": "2026-12-20",
-  "updated_at": "2026-12-20 07:02",
-  "lead": "主赛道：多模态Agent落地加速——听声诊断、全双工语音与代码生成视频齐爆发，技能库成变现新杠杆。",
+  "updated_at": "2026-12-20 12:07",
+  "lead": "AI变现主线从「模型秀肌肉」切到付费与技能溢价：会用工具的人正把能力直接兑现在收入上。",
   "hot": [
     {
       "no": "01",
-      "title": "GPT-6.3 Astra听汽车异响就能诊断故障",
-      "detail": "12月19日，海外网友把一段汽车异响录音扔给OpenAI GPT-6.3 Astra，它仅凭异响就判断故障源于外侧等速万向节磨损，还手搓了一个交互式3D模型。",
-      "chance": "AI诊断从图文走向声音：做汽修科普、故障诊断短视频或接第三方诊断API→机会：抢先做听声诊断内容与工具测评。",
+      "title": "美国AI付费家庭年内翻番，超2/3选ChatGPT",
+      "detail": "安德森·霍洛维茨（a16z）12月18日报告：今年美国为AI服务付费的家庭占比增长一倍以上，其中超过三分之二使用ChatGPT。",
+      "chance": "付费习惯已成型，做垂直场景AI订阅或代运营，比单纯教人用工具更好变现。",
       "source": "IT之家",
-      "url": "https://www.ithome.com/1/044/632.htm"
+      "url": "https://www.ithome.com/1/044/691.htm"
     },
     {
       "no": "02",
-      "title": "Gemini又上新：布林亲自下场调配算力",
-      "detail": "据《金融时报》报道，谷歌联合创始人谢尔盖·布林深度介入AI研发和算力分配，推动更多资源向Gemini倾斜，部分长期科研项目受影响，Jeff Dean、Noam Shazeer等多位资深AI研究员随之调整。",
-      "chance": "模型迭代左右选型性价比：做Gemini与主流模型实测对比、迁移教程→机会：产出选型省钱内容与咨询服务。",
-      "source": "爱范儿",
-      "url": "https://www.ifanr.com/1702691?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
+      "title": "掌握AI智能体技能，程序员现显著薪资溢价",
+      "detail": "英国《金融时报》报道：随AI智能体在编程领域普及，能证明会用Anthropic的Claude等工具的开发者需求激增，其他开发岗招聘仍低迷。",
+      "chance": "把「会用AI智能体」做成可展示的作品与接单案例，是当下最直接的涨薪筹码。",
+      "source": "IT之家",
+      "url": "https://www.ithome.com/1/044/675.htm"
     },
     {
       "no": "03",
-      "title": "MITNC-1.0：开源项目给Claude立禁令",
-      "detail": "MIT + NO CLAUDE License（MITNC-1.0）登上Hacker News热榜，拿下▲1519点、384条评论，引发开源社区对是否禁用Claude的广泛讨论。",
-      "chance": "开源许可证成新变量：做许可证选型解读、合规清单或条款咨询→机会：面向开发者卖开源合规咨询。",
-      "source": "Hacker News",
-      "url": "https://github.com/the-shop/mitnc"
+      "title": "赛迪顾问：2027年中国AI核心产业达2.1万亿",
+      "detail": "工信部旗下赛迪顾问12月18日在「2027年IT趋势」发布会研判：2027年中国人工智能核心产业规模将达2.1万亿元。",
+      "chance": "产业大盘扩张，垂直行业AI应用与服务商是个人能切入的增量赛道。",
+      "source": "IT之家",
+      "url": "https://www.ithome.com/1/044/694.htm"
     },
     {
       "no": "04",
-      "title": "陶哲轩用AI一天连发3篇论文",
-      "detail": "菲尔兹奖得主陶哲轩上车AI，一天连发3篇论文；他用35页篇幅解释AI给出的五页证明，并提出未来数学论文的价值更多体现在叙事上。",
-      "chance": "AI科研写作成新刚需：做论文解读、AI辅助证明教程与Prompt模板→机会：卖科研效率内容与方法课。",
-      "source": "量子位",
-      "url": "https://www.qbitai.com/2026/12/517995.html"
+      "title": "Google开源工具，帮coding agent省token",
+      "detail": "Google发布开源工具，用Spanner上的代码图谱降低AI编程agent的token用量，该帖在Hacker News获▲100、29条评论。",
+      "chance": "把降本工具做成「省钱配置教程」或插件服务，开发者愿意为省token买单。",
+      "source": "Hacker News",
+      "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner"
     },
     {
       "no": "05",
-      "title": "cinetic：让coding agent导演电影级发布片",
-      "detail": "GitHub Trending项目cinetic（Leonxlnx/cinetic）今日+1,319 stars，主打从代码生成电影级发布片与动态设计，由你的coding agent担任导演。",
-      "chance": "代码即片场：做产品发布片、动态海报接单，或录教程教人用agent出片→机会：用cinetic开视频代做副业。",
-      "source": "GitHub Trending",
-      "url": "https://github.com/Leonxlnx/cinetic"
+      "title": "OpenAI称攻克BSD猜想这道千禧年难题",
+      "detail": "OpenAI于12月19日发布预印本论文，声称证明有理数域上所有椭圆曲线的BSD猜想中秩的猜想，属克雷数学研究所千禧年大奖难题。",
+      "chance": "AI已能攻克专业级难题，做「AI+垂直专业」的深度解读内容，是涨粉与课程变现的富矿。",
+      "source": "IT之家",
+      "url": "https://www.ithome.com/1/044/681.htm"
     }
   ],
   "plays": [
     {
       "no": "01",
       "level": "轻量 · 当天可做",
-      "title": "装工程师技能库提效",
-      "body": "克隆mattpocock/skills，从真实工程师的.agents目录挑技能装进你的agent，跑一个重复任务自动化试试效果。",
-      "cost": "开源免费，今日+1,170 stars；主要投入是筛选时间。",
-      "source": "GitHub Trending",
-      "url": "https://github.com/mattpocock/skills"
+      "title": "改用更省的Claude调用方式",
+      "body": "打开这篇HN热帖（▲546、256评论），按文中方法替换掉高价的Claude API直连调用，把重复任务先迁到省钱方案试跑。",
+      "cost": "零成本试错，省下的API费即利润。",
+      "source": "Hacker News",
+      "url": "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html"
     },
     {
       "no": "02",
       "level": "轻量 · 当天可做",
-      "title": "用GPT-Live-1.2做语音demo",
-      "body": "基于OpenAI新发布的GPT-Live-1.2原生全双工视频能力，搭一个边听边看眼前世界的语音客服或陪伴demo。",
-      "cost": "素材未提价格，先用现有API额度试水。",
-      "source": "爱范儿",
-      "url": "https://www.ifanr.com/1702719?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
+      "title": "学苏莱曼用顺手工具做小应用",
+      "body": "微软AI负责人苏莱曼自曝用Claude而非自家Copilot开发应用；选最顺手的AI工具，当天做一个解决自己痛点的小工具并挂出。",
+      "cost": "一个AI工具即可，先做免费版验证需求。",
+      "source": "IT之家",
+      "url": "https://www.ithome.com/1/044/686.htm"
     },
     {
       "no": "03",
-      "level": "需要一点积累",
-      "title": "挑现成技能搭自动化",
-      "body": "克隆agentic-awesome-skills（3,823+可复用技能），用AAS Core本地目录发现挑技能，装进Claude Code、Cursor或Gemini CLI跑任务。",
-      "cost": "开源免费，今日+83 stars；需筛选与调试时间。",
-      "source": "GitHub Trending",
-      "url": "https://github.com/sickn33/agentic-awesome-skills"
+      "level": "有门槛",
+      "title": "切入AI+游戏内容赛道",
+      "body": "量子位报道有人带1个亿逐梦3A游戏；个人先用AI生成美术与剧情素材，做轻量小游戏或游戏解说内容试水，再谈大制作。",
+      "cost": "1个亿是大厂玩法，个人用AI素材把成本压到极低。",
+      "source": "量子位",
+      "url": "https://www.qbitai.com/2026/12/518011.html"
     },
     {
       "no": "04",
-      "level": "有门槛",
-      "title": "用GNM做参数化数字人",
-      "body": "克隆google/GNM开源生态，从GNM Head参数化人体模型入手生成定制形象，做数字人素材或教程变现。",
-      "cost": "开源免费，今日+329 stars；需3D/建模基础。",
-      "source": "GitHub Trending",
-      "url": "https://github.com/google/GNM"
+      "level": "需要一点积累",
+      "title": "做AI+生物工程科普内容",
+      "body": "MEET2027上分子之心张德强谈AI推动生物工程走向可编程；把这一专业议题翻译成通俗图文或视频，抢占前沿科普流量。",
+      "cost": "需专业背景或学习成本，靠长期内容积累变现。",
+      "source": "量子位",
+      "url": "https://www.qbitai.com/2026/12/517993.html"
     },
     {
       "no": "05",
       "level": "需要一点积累",
-      "title": "用knolo-core搭共享知识库",
-      "body": "克隆knolo-core，把知识打包成可移植、可验证的Knowledge Image按digest固定并本地挂载，给自己的agent搭共享知识库。",
-      "cost": "开源免费，今日+12 stars；早期项目需折腾。",
-      "source": "GitHub Trending",
-      "url": "https://github.com/HiveForensics-AI/knolo-core"
+      "title": "蹭AI商业决策故事做解读",
+      "body": "量子位报道A社CEO称本可血洗AI圈却忍住、少赚数十亿美元；把这类AI商业取舍写成深度解读，做差异化选题涨粉。",
+      "cost": "零金钱成本，靠选题与写作积累。",
+      "source": "量子位",
+      "url": "https://www.qbitai.com/2026/12/517999.html"
     }
   ],
   "sources": [
     "IT之家",
-    "爱范儿",
     "Hacker News",
-    "量子位",
-    "GitHub Trending"
+    "量子位"
   ],
   "seen": [
     "https://www.ithome.com/1/041/982.htm",
@@ -228,6 +226,16 @@
     "https://github.com/HiveForensics-AI/knolo-core",
     "https://www.ithome.com/1/044/632.htm",
     "https://github.com/the-shop/mitnc",
-    "https://www.qbitai.com/2026/12/517995.html"
+    "https://www.qbitai.com/2026/12/517995.html",
+    "https://www.ithome.com/1/044/691.htm",
+    "https://www.ithome.com/1/044/675.htm",
+    "https://www.ithome.com/1/044/694.htm",
+    "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
+    "https://www.ithome.com/1/044/681.htm",
+    "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html",
+    "https://www.ithome.com/1/044/686.htm",
+    "https://www.qbitai.com/2026/12/518011.html",
+    "https://www.qbitai.com/2026/12/517993.html",
+    "https://www.qbitai.com/2026/12/517999.html"
   ]
 }
