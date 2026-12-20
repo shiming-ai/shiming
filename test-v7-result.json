@@ -1,7 +1,7 @@
 {
   "suite": "SHIMING 7.6 public site regression",
   "base": "http://127.0.0.1:8769/",
-  "ran_at": "2026-12-19 20:32:23 +08:00",
+  "ran_at": "2026-12-20 21:40:33 +08:00",
   "total": 152,
   "passed": 152,
   "failed": 0,

@@ -1,13 +1,13 @@
 {
   "suite": "SHIMING V7.6 regression (320/375/390/430/1440)",
   "base": "http://127.0.0.1:8769/",
-  "ran_at": "2026-12-19 20:35:32 +08:00",
+  "ran_at": "2026-12-20 21:45:38 +08:00",
   "total": 311,
   "passed": 311,
   "failed": 0,
   "results": [
     {
-      "name": "static: manifest site V7.6",
+      "name": "static: manifest site V7.7",
       "pass": true,
       "detail": ""
     },
@@ -219,7 +219,7 @@
     {
       "name": "320: home DCL < 6000 + slim html",
       "pass": true,
-      "detail": "{'dcl': 87, 'html': 343657}"
+      "detail": "{'dcl': 91, 'html': 343654}"
     },
     {
       "name": "320: passport 0 errors/no overflow",
@@ -424,7 +424,7 @@
     {
       "name": "375: home DCL < 6000 + slim html",
       "pass": true,
-      "detail": "{'dcl': 32, 'html': 343657}"
+      "detail": "{'dcl': 76, 'html': 343654}"
     },
     {
       "name": "375: passport 0 errors/no overflow",
@@ -629,7 +629,7 @@
     {
       "name": "390: home DCL < 6000 + slim html",
       "pass": true,
-      "detail": "{'dcl': 34, 'html': 343657}"
+      "detail": "{'dcl': 75, 'html': 343654}"
     },
     {
       "name": "390: passport 0 errors/no overflow",
@@ -1024,7 +1024,7 @@
     {
       "name": "430: home DCL < 6000 + slim html",
       "pass": true,
-      "detail": "{'dcl': 74, 'html': 343657}"
+      "detail": "{'dcl': 75, 'html': 343654}"
     },
     {
       "name": "430: passport 0 errors/no overflow",
@@ -1224,7 +1224,7 @@
     {
       "name": "desktop: home DCL < 6000 + slim html",
       "pass": true,
-      "detail": "{'dcl': 31, 'html': 343657}"
+      "detail": "{'dcl': 85, 'html': 343654}"
     },
     {
       "name": "desktop: passport 0 errors/no overflow",

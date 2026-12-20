@@ -46,7 +46,7 @@ def static_checks() -> None:
     auto = jload("automation-status.json")
     health = jload("site-health.json")
 
-    check("static: manifest site V7.6", manifest.get("site", {}).get("version") == "V7.6")
+    check("static: manifest site V7.7", manifest.get("site", {}).get("version") == "V7.7" and manifest.get("site", {}).get("release") == "私人商业会客厅")
     ap = {x["id"]: x for x in assets["products"]}
     mp = {x["id"]: x for x in manifest["products"]}
     check("static: manifest products match source", all(mp[k]["version"] == ap[k]["version"] and mp[k]["status"] == ap[k]["status"] and mp[k]["updated"] == ap[k]["updated"] for k in ap) and set(mp) == set(ap))
@@ -231,8 +231,8 @@ def main() -> int:
             p.on("pageerror", lambda e: errs.append("ERR " + str(e)))
             p.goto(BASE + "friday-room.html", wait_until="domcontentloaded"); p.wait_for_timeout(1000)
             fb = p.inner_text("body")
-            check(f"{tag}: friday home 3 ways + no gate", "投资与资本合作" in fb and "代理与商业授权" in fb and "商业合作与共创" in fb and p.locator("#gate").count() == 0)
-            check(f"{tag}: friday hero title + subtitle", "发现好产品，" in fb and "做成好生意。" in fb and "这里是时铭与 Crazy Friday 的私人商业会客厅" in fb and "一个值得实现的想法" in fb and "发现好产品，做成好生意" in p.title())
+            check(f"{tag}: friday home 3 ways + no gate", "投资合作" in fb and "代理授权" in fb and "项目共创" in fb and p.locator("#gate").count() == 0 and p.locator("#rmDeck .rm-card").count() == 3 and p.locator(".rm-quick a[data-coop-link]").count() == 3)
+            check(f"{tag}: friday hero title + subtitle", "发现好产品，" in fb and "做成好生意。" in fb and "时铭的私人会客厅" in fb and "FRIDAY ROOM" in fb and "发现好产品，做成好生意" in p.title())
             check(f"{tag}: friday footer boundary", "FRIDAY PRIVATE" not in fb and "当前待部署接入" not in fb and "公开页不包含内部经营" in fb and "单独沟通" in fb)
             p.close()
 
