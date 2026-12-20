@@ -1,10 +1,10 @@
 {
   "suite": "SHIMING V7.8 FRIDAY PRIVATE invite integration",
-  "base": "http://127.0.0.1:8780/",
-  "api": "http://127.0.0.1:8790",
-  "ran_at": "2026-12-20 22:50:34 +08:00",
-  "total": 48,
-  "passed": 48,
+  "base": "https://shiming-ai.github.io/shiming/",
+  "api": "https://a20074ec3c273fc10.app.workbuddy.host",
+  "ran_at": "2026-12-20 23:05:31 +08:00",
+  "total": 47,
+  "passed": 47,
   "failed": 0,
   "results": [
     {
@@ -53,11 +53,6 @@
       "detail": ""
     },
     {
-      "name": "backend: wrong admin pass rejected 401",
-      "pass": true,
-      "detail": ""
-    },
-    {
       "name": "backend: invite link points to production room url",
       "pass": true,
       "detail": ""
@@ -95,7 +90,7 @@
     {
       "name": "invite: token stripped from address bar",
       "pass": true,
-      "detail": "http://127.0.0.1:8780/friday-room.html#/home"
+      "detail": "https://shiming-ai.github.io/shiming/friday-room.html#/home"
     },
     {
       "name": "invite: privacy notice copy complete",
@@ -130,7 +125,7 @@
     {
       "name": "invite: topic chip submits intent",
       "pass": true,
-      "detail": "[{'ts': 1797778180791, 'topics': ['官方代理'], 'resources': [], "
+      "detail": "[{'ts': 1797779069021, 'topics': ['官方代理'], 'resources': [], "
     },
     {
       "name": "invite: page/agency + copy tracked",
@@ -205,47 +200,47 @@
     {
       "name": "viewport 320: note + pill fit, no horizontal overflow",
       "pass": true,
-      "detail": "{'sw': 320, 'iw': 320, 'top': 43.462310791015625, 'bottom': 676.9090881347656, 'left': 12.034347534179688, 'right': 307.9656219482422, 'vh': 720} {'sw': 320, 'iw': 320, 'pill': True, 'pl': 83.2578125, 'pr': 236.7421875}"
+      "detail": "{'sw': 320, 'iw': 320, 'top': 43.46282958984375, 'bottom': 676.9092407226562, 'left': 12.034423828125, 'right': 307.965576171875, 'vh': 720} {'sw': 320, 'iw': 320, 'pill': True, 'pl': 83.2578125, 'pr': 236.7421875}"
     },
     {
       "name": "viewport 375: note + pill fit, no horizontal overflow",
       "pass": true,
-      "detail": "{'sw': 375, 'iw': 375, 'top': 66.18051147460938, 'bottom': 746.0728454589844, 'left': 12.027786254882812, 'right': 362.9722442626953, 'vh': 812} {'sw': 375, 'iw': 375, 'pill': True, 'pl': 110.7578125, 'pr': 264.2421875}"
+      "detail": "{'sw': 375, 'iw': 375, 'top': 66.26473999023438, 'bottom': 746.1067810058594, 'left': 12.040756225585938, 'right': 362.95921325683594, 'vh': 812} {'sw': 375, 'iw': 375, 'pill': True, 'pl': 110.7578125, 'pr': 264.2421875}"
     },
     {
       "name": "viewport 390: note + pill fit, no horizontal overflow",
       "pass": true,
-      "detail": "{'sw': 390, 'iw': 390, 'top': 82.18051147460938, 'bottom': 762.0728454589844, 'left': 12.028976440429688, 'right': 377.9709930419922, 'vh': 844} {'sw': 390, 'iw': 390, 'pill': True, 'pl': 118.2578125, 'pr': 271.7421875}"
+      "detail": "{'sw': 390, 'iw': 390, 'top': 82.26473999023438, 'bottom': 762.1067810058594, 'left': 12.042495727539062, 'right': 377.95753479003906, 'vh': 844} {'sw': 390, 'iw': 390, 'pill': True, 'pl': 118.2578125, 'pr': 271.7421875}"
     },
     {
       "name": "viewport 430: note + pill fit, no horizontal overflow",
       "pass": true,
-      "detail": "{'sw': 430, 'iw': 430, 'top': 171.55105590820312, 'bottom': 760.8048400878906, 'left': 12.047134399414062, 'right': 417.95289611816406, 'vh': 932} {'sw': 430, 'iw': 430, 'pill': True, 'pl': 138.2578125, 'pr': 291.7421875}"
+      "detail": "{'sw': 430, 'iw': 430, 'top': 171.55093383789062, 'bottom': 760.8048400878906, 'left': 12.047119140625, 'right': 417.952880859375, 'vh': 932} {'sw': 430, 'iw': 430, 'pill': True, 'pl': 138.2578125, 'pr': 291.7421875}"
     },
     {
       "name": "viewport 768: note + pill fit, no horizontal overflow",
       "pass": true,
-      "detail": "{'sw': 768, 'iw': 768, 'top': 215.20880126953125, 'bottom': 809.4901123046875, 'left': 169.0960235595703, 'right': 598.9040069580078, 'vh': 1024} {'sw': 768, 'iw': 768, 'pill': True, 'pl': 307.2578125, 'pr': 460.7421875}"
+      "detail": "{'sw': 768, 'iw': 768, 'top': 215.0771484375, 'bottom': 809.4298095703125, 'left': 169.07022094726562, 'right': 598.9298095703125, 'vh': 1024} {'sw': 768, 'iw': 768, 'pill': True, 'pl': 307.2578125, 'pr': 460.7421875}"
     },
     {
       "name": "viewport 1024: note + pill fit, no horizontal overflow",
       "pass": true,
-      "detail": "{'sw': 1024, 'iw': 1024, 'top': 87.07781982421875, 'bottom': 681.4301147460938, 'left': 297.07037353515625, 'right': 726.9296264648438, 'vh': 768} {'sw': 1024, 'iw': 1024, 'pill': True, 'pl': 435.2578125, 'pr': 588.7421875}"
+      "detail": "{'sw': 1024, 'iw': 1024, 'top': 87.07723999023438, 'bottom': 681.4299011230469, 'left': 297.07025146484375, 'right': 726.9297485351562, 'vh': 768} {'sw': 1024, 'iw': 1024, 'pill': True, 'pl': 435.2578125, 'pr': 588.7421875}"
     },
     {
       "name": "viewport 1440: note + pill fit, no horizontal overflow",
       "pass": true,
-      "detail": "{'sw': 1440, 'iw': 1440, 'top': 153.37411499023438, 'bottom': 747.5658874511719, 'left': 505.12841796875, 'right': 934.87158203125, 'vh': 900} {'sw': 1440, 'iw': 1440, 'pill': True, 'pl': 643.2578125, 'pr': 796.7421875}"
+      "detail": "{'sw': 1440, 'iw': 1440, 'top': 153.20864868164062, 'bottom': 747.4901428222656, 'left': 505.09600830078125, 'right': 934.9039916992188, 'vh': 900} {'sw': 1440, 'iw': 1440, 'pill': True, 'pl': 643.2578125, 'pr': 796.7421875}"
     },
     {
       "name": "viewport 1920: note + pill fit, no horizontal overflow",
       "pass": true,
-      "detail": "{'sw': 1920, 'iw': 1920, 'top': 244.16567993164062, 'bottom': 837.9286193847656, 'left': 745.2835083007812, 'right': 1174.716552734375, 'vh': 1080} {'sw': 1920, 'iw': 1920, 'pill': True, 'pl': 883.2578125, 'pr': 1036.7421875}"
+      "detail": "{'sw': 1920, 'iw': 1920, 'top': 244.1656494140625, 'bottom': 837.9285278320312, 'left': 745.2835083007812, 'right': 1174.716552734375, 'vh': 1080} {'sw': 1920, 'iw': 1920, 'pill': True, 'pl': 883.2578125, 'pr': 1036.7421875}"
     },
     {
       "name": "reduced motion: note opens and closes without long animation",
       "pass": true,
-      "detail": "tr=0s close=0.07s"
+      "detail": "tr=0s close=0.06s"
     }
   ]
 }
