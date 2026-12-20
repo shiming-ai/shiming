@@ -1,97 +1,106 @@
 {
   "schema": 2,
-  "issue": 20,
+  "issue": 23,
   "slot": "晚报",
   "mode": "draft",
-  "date": "2026-12-19",
-  "updated_at": "2026-12-19 19:06",
-  "lead": "主赛道：AI智能体开始拼'会赚钱'——经营评测73596美元估值领跑，语音全双工与Agent技能库成新杠杆。",
+  "date": "2026-12-20",
+  "updated_at": "2026-12-20 19:06",
+  "lead": "AI变现主线转向「降本+落地」：本地与低价模型替掉昂贵API，机器人和开源工具把能力直接兑成生意。",
   "hot": [
     {
       "no": "01",
-      "title": "GPT-6.3 Astra以73596美元估值领跑AI经营评测",
-      "detail": "Andon Labs推出Vending-Bench 3，评测AI智能体经营企业能力；OpenAI GPT-6.3 Astra以平均73596美元企业估值登顶，以逾5倍优势领先第二名Claude Fable 5.2。",
-      "chance": "AI评测转向'会赚钱'：开发者做Agent经营工具、自动化脚本与评测解读内容→机会：抢占智能体变现评测内容位。",
+      "title": "优必选 Thinker-RSI 让机器人抓放成功率从6%升至44%",
+      "detail": "优必选发布 Thinker-RSI 自进化框架，将递归自我改进引入人形机器人全身控制；智能体 Astra 借多模态记忆调取过往成功操作画面纠错，抓放成功率从 6% 升至 44%。",
+      "chance": "做机器人集成与二次开发的团队，可借现成自进化框架做场景落地，按项目收费。",
       "source": "IT之家",
-      "url": "https://www.ithome.com/1/044/589.htm"
+      "url": "https://www.ithome.com/1/044/790.htm"
     },
     {
       "no": "02",
-      "title": "GPT-Live-1.2发布：ChatGPT可全双工视频通话",
-      "detail": "OpenAI发布GPT-Live-1.2，称迄今最智能、声音最自然的语音模型，原生支持全双工视频；ChatGPT可边听边看眼前世界边对话，并剧透首款硬件。",
-      "chance": "语音+视觉实时交互落地：做陪伴/客服Agent、教学视频或接入教程→机会：抢先做GPT-Live-1.2应用与教程内容。",
-      "source": "爱范儿",
-      "url": "https://www.ifanr.com/1702719?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
+      "title": "DeepSeek v4.1 Flash 宣称 812 token/s 低价高速",
+      "detail": "Hacker News 热帖（▲430、190 评论）推荐 DeepSeek v4.1 1214 Flash，宣称 812 token/s，主打低价、高速、无审查的推理，性价比成为讨论焦点。",
+      "chance": "独立开发者可把高并发推理切到低价高速模型，压低 API 账单、提升吞吐。",
+      "source": "Hacker News",
+      "url": "https://compute.cheap/models/deepseek-v4-1-flash"
     },
     {
       "no": "03",
-      "title": "摩根士丹利：Anthropic 76%算力投入训练研发",
-      "detail": "摩根士丹利研报按2026年底预测口径：Anthropic将76%算力投入模型训练、研发及内部使用，Meta约64%，谷歌仅40%，并给出2028年底预测。",
-      "chance": "算力分配左右模型性价比：内容/问答pipeline选型前先看算力投向→机会：做模型选型省钱的内容与咨询。",
+      "title": "Meta 为 Muse 智能体推「兴趣」连接器喂精准广告",
+      "detail": "Meta 宣布为 Muse 智能体推出「兴趣」（Interests）连接器，允许其向 Facebook 和 Instagram 分享用户兴趣与购物偏好摘要用于精准投放，现有用户可自行选择是否开启。",
+      "chance": "做跨境投放与私域的运营，可研究偏好摘要打法，把聊天数据转成选品和广告素材。",
       "source": "IT之家",
-      "url": "https://www.ithome.com/1/044/588.htm"
+      "url": "https://www.ithome.com/1/044/796.htm"
     },
     {
       "no": "04",
-      "title": "实测4万网站：拒Cookie后41.9%仍被追踪",
-      "detail": "OpenDingo于2026年11-12月从欧盟视角检测40215个网站：显示Cookie横幅的9260个站点中，41.9%（3877个）在用户点'全部拒绝'后仍加载第三方追踪。",
-      "chance": "隐私合规成刚需：做网站追踪自检工具、合规改造服务或科普内容→机会：面向站长卖隐私合规诊断。",
+      "title": "首款开源 AV2 编码器 SVT-AV2 放出 v0.1-rc2 测试版",
+      "detail": "据 Phoronix，首款开源 AV2 视频编码器 SVT-AV2 早期版本开放测试，版本为 v0.1-rc2，由英特尔等多方开发；AV2 1.0 规范于今年早些时候发布。",
+      "chance": "做视频与短剧批量生产的团队，可提前试用开源编码器压带宽成本，抢 AV2 工具链先机。",
       "source": "IT之家",
-      "url": "https://www.ithome.com/1/044/567.htm"
+      "url": "https://www.ithome.com/1/044/803.htm"
     },
     {
       "no": "05",
-      "title": "Anthropic宣布扩大AI研究安全护栏",
-      "detail": "Anthropic发布公告《Expanding our safeguards on AI research》，该消息在Hacker News获得▲538点、565条评论，登上热榜。",
-      "chance": "AI安全合规升温：做政策解读、合规清单或安全向工具内容→机会：产出AI安全合规解读赚流量与咨询。",
-      "source": "Hacker News",
-      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+      "title": "OpenAI 宣称证明困扰数学界 60 年的 BSD 秩猜想",
+      "detail": "Sam Altman 在 X 公布，OpenAI 宣布证明了有理数域上所有椭圆曲线的 BSD 秩猜想，并同步发布一篇长达 896 页的论文，挑战千禧年级数学难题。",
+      "chance": "内容创作者可围绕 AI 攻克数学难题做科普解读选题，蹭热点涨粉接广告。",
+      "source": "爱范儿",
+      "url": "https://www.ifanr.com/1702743?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
     }
   ],
   "plays": [
     {
       "no": "01",
       "level": "轻量 · 当天可做",
-      "title": "挑现成Agent技能提速",
-      "body": "克隆agentic-awesome-skills（3823+可复用技能），用AAS Core本地目录发现挑技能，装进Claude Code、Cursor或Gemini CLI跑一个自动化任务。",
-      "cost": "开源免费，今日+83 stars；主要投入是筛选时间。",
-      "source": "GitHub Trending",
-      "url": "https://github.com/sickn33/agentic-awesome-skills"
+      "title": "用 Tarry 本机跑私人 AI 助理",
+      "body": "去 Product Hunt 下载今日发布的 Tarry，把 AI 跑在自己 PC 上处理文档与日程，数据不出本地。",
+      "cost": "省云 API 费，主要投入是一台能跑模型的 PC。",
+      "source": "Product Hunt",
+      "url": "https://www.producthunt.com/products/tarry"
     },
     {
       "no": "02",
-      "level": "有门槛",
-      "title": "用GNM做参数化数字人",
-      "body": "克隆google/GNM开源生态，从GNM Head参数化人体模型入手生成定制形象，做数字人素材或教程变现。",
-      "cost": "开源免费，今日+329 stars；需3D/建模基础。",
-      "source": "GitHub Trending",
-      "url": "https://github.com/google/GNM"
+      "level": "轻量 · 当天可做",
+      "title": "把高并发推理切到低价高速模型",
+      "body": "把批量、高并发任务切到 DeepSeek v4.1 1214 Flash（宣称 812 token/s），先小流量测速测价再全量迁移。",
+      "cost": "以更低价换吞吐，先跑一周对比账单。",
+      "source": "Hacker News",
+      "url": "https://compute.cheap/models/deepseek-v4-1-flash"
     },
     {
       "no": "03",
       "level": "轻量 · 当天可做",
-      "title": "给肖像上AI防盗锁",
-      "body": "看Product Hunt今日发布的HeyGen Identity Vault，给自己或客户肖像建档、防未授权AI分身，包装成肖像保护服务。",
-      "cost": "今日发布，定价素材未提，先试免费额度。",
-      "source": "Product Hunt",
-      "url": "https://www.producthunt.com/products/heygen"
+      "title": "蹭 AI 学会汽修做科普短视频",
+      "body": "围绕 GPT-6.3 Astra 听声修车、猜出没拍到的画面做短视频或图文解读，挂工具教程引流。",
+      "cost": "零成本起号，主要投入是剪辑时间。",
+      "source": "量子位",
+      "url": "https://www.qbitai.com/2026/12/518009.html"
     },
     {
       "no": "04",
       "level": "需要一点积累",
-      "title": "用knolo-core沉淀知识",
-      "body": "克隆knolo-core框架，把知识打包成可移植、可验证的Knowledge Image并按digest固定、本地挂载，给自己的agent搭共享知识库。",
-      "cost": "开源免费，今日+12 stars；早期项目需折腾。",
-      "source": "GitHub Trending",
-      "url": "https://github.com/HiveForensics-AI/knolo-core"
+      "title": "退掉 Claude 订阅迁到开放模型",
+      "body": "参考 HN 热帖 Cancel Claude and Keep AI Research Open，把日常任务迁到开源或低价模型，逐步退订。",
+      "cost": "省订阅费，需自行迁移工作流。",
+      "source": "Hacker News",
+      "url": "https://dumpclaude.com/"
+    },
+    {
+      "no": "05",
+      "level": "有门槛",
+      "title": "切入深海 ROV 的 AI 感知配套",
+      "body": "关注申昊科技与鹭江创新共研的 6000 米级「禹航」AI 感知 ROV，做视觉识别、数据标注等配套服务。",
+      "cost": "需海洋工程资源，属长周期项目。",
+      "source": "IT之家",
+      "url": "https://www.ithome.com/1/044/804.htm"
     }
   ],
   "sources": [
     "IT之家",
-    "爱范儿",
     "Hacker News",
-    "GitHub Trending",
-    "Product Hunt"
+    "爱范儿",
+    "Product Hunt",
+    "量子位"
   ],
   "seen": [
     "https://www.ithome.com/1/041/982.htm",
@@ -216,6 +225,28 @@
     "https://github.com/sickn33/agentic-awesome-skills",
     "https://github.com/google/GNM",
     "https://www.producthunt.com/products/heygen",
-    "https://github.com/HiveForensics-AI/knolo-core"
+    "https://github.com/HiveForensics-AI/knolo-core",
+    "https://www.ithome.com/1/044/632.htm",
+    "https://github.com/the-shop/mitnc",
+    "https://www.qbitai.com/2026/12/517995.html",
+    "https://www.ithome.com/1/044/691.htm",
+    "https://www.ithome.com/1/044/675.htm",
+    "https://www.ithome.com/1/044/694.htm",
+    "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
+    "https://www.ithome.com/1/044/681.htm",
+    "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html",
+    "https://www.ithome.com/1/044/686.htm",
+    "https://www.qbitai.com/2026/12/518011.html",
+    "https://www.qbitai.com/2026/12/517993.html",
+    "https://www.qbitai.com/2026/12/517999.html",
+    "https://www.ithome.com/1/044/790.htm",
+    "https://compute.cheap/models/deepseek-v4-1-flash",
+    "https://www.ithome.com/1/044/796.htm",
+    "https://www.ithome.com/1/044/803.htm",
+    "https://www.ifanr.com/1702743?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
+    "https://www.producthunt.com/products/tarry",
+    "https://www.qbitai.com/2026/12/518009.html",
+    "https://dumpclaude.com/",
+    "https://www.ithome.com/1/044/804.htm"
   ]
 }

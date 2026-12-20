@@ -1,31 +1,31 @@
 {
   "schema": 1,
   "generated_by": "scripts/build_signals.py",
-  "generated_at": "2026-12-19 17:46:02 +08:00",
+  "generated_at": "2026-12-20 17:51:11 +08:00",
   "note": "由站内已核实公开数据生成；不包含访客数据、未公开经营数据或预测。",
   "sources": {
     "product-assets.json": "2026-12-18",
-    "ai-money-notes.json": "2026-12-19 12:07",
-    "aiy-pro-daily.json": "2026-12-19 17:46",
+    "ai-money-notes.json": "2026-12-20 12:07",
+    "aiy-pro-daily.json": "2026-12-20 17:51",
     "future-lab.json": "2026-12-19"
   },
   "warnings": [],
   "items": [
     {
-      "date": "2026-12-19",
+      "date": "2026-12-20",
       "kind": "brief",
       "kicker": "商业情报",
-      "title": "AI 变现日报 · 第 19 期",
-      "summary": "主赛道：模型平权+开源工具下沉——AI内容拼信源质量，桌面助手与语音交互成一人公司新杠杆。",
+      "title": "AI 变现日报 · 第 22 期",
+      "summary": "AI变现主线从「模型秀肌肉」切到付费与技能溢价：会用工具的人正把能力直接兑现在收入上。",
       "href": "index.html#notes",
       "source": "ai-money-notes.json"
     },
     {
-      "date": "2026-12-19",
+      "date": "2026-12-20",
       "kind": "daily",
       "kicker": "AI营 每日更新",
-      "title": "今日推荐玩法：公众号排版代运营",
-      "summary": "给企业与机构公众号做排版、头图与封面模板，按篇或按月收费。",
+      "title": "今日推荐玩法：校园答辩PPT",
+      "summary": "给大学生做答辩PPT、社团策划与演讲稿排版，按页数与加急收费。",
       "href": "index.html#pro",
       "source": "aiy-pro-daily.json"
     },
