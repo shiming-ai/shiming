@@ -2176,6 +2176,306 @@ body.has-invite .foot{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
 @media(max-width:520px){.rm-invcard{width:calc(100vw - 24px);border-radius:24px;padding:22px 18px 18px}}
 @media(prefers-reduced-motion:reduce){.rm-invpill,.rm-invcard,.rm-invchips button{transition:none!important}.rm-invcard{transform:none;opacity:1}}
 </style>
+<style id="v79-research">
+/* ===== V7.9 FRIDAY PRIVATE · 投资研究室（仅受邀访客经权限路由渲染；普通访客不可见） ===== */
+.r79{position:relative;left:50%;transform:translateX(-50%);width:min(1120px,calc(100vw - 24px));padding-bottom:10px;color:var(--ink)}
+.r79 *{box-sizing:border-box}
+.r79 button{font-family:inherit}
+.r79-hero{position:relative;z-index:2;overflow:hidden;isolation:isolate;border:1px solid rgba(200,255,61,.16);border-radius:28px;padding:clamp(20px,3.4vw,38px) clamp(16px,3vw,36px) clamp(18px,2.6vw,28px);
+  background:linear-gradient(150deg,rgba(20,38,29,.92) 0%,rgba(10,20,15,.95) 46%,rgba(5,10,8,.98) 100%);
+  box-shadow:0 34px 90px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08),inset 0 0 0 1px rgba(255,255,255,.02)}
+.r79-hero::before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;
+  background:radial-gradient(560px 240px at 88% -20%,rgba(200,255,61,.17),transparent 62%),radial-gradient(420px 220px at 6% 110%,rgba(52,160,112,.2),transparent 64%)}
+.r79-hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:44px 44px;-webkit-mask-image:radial-gradient(80% 90% at 70% 0%,#000 10%,transparent 78%);mask-image:radial-gradient(80% 90% at 70% 0%,#000 10%,transparent 78%)}
+.r79-eyebrow{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:10.5px;font-weight:700;letter-spacing:.2em;color:#b9cbbf;text-transform:uppercase}
+.r79-dot{width:6px;height:6px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px rgba(200,255,61,.8);flex:0 0 6px}
+.r79-sep{width:1px;height:11px;background:rgba(255,255,255,.18);margin:0 2px}
+.r79-hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-top:14px}
+.r79-hero h1{margin:0;font-size:clamp(30px,5.6vw,52px);line-height:1.02;letter-spacing:-.045em;font-weight:820;color:#f4f7f2;display:flex;align-items:baseline;flex-wrap:wrap;gap:10px}
+.r79-hero h1 em{font-style:normal;font-size:.34em;letter-spacing:.22em;font-weight:700;color:var(--lime);text-shadow:0 0 24px rgba(200,255,61,.35);white-space:nowrap}
+.r79-tagline{margin:8px 0 0;font-size:13px;color:#a9bcb0;letter-spacing:.02em;line-height:1.6}
+.r79-hero-side{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.r79-badge{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 11px;border-radius:999px;font-size:11px;font-weight:650;letter-spacing:.02em;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.045);color:#dbe7de;white-space:nowrap}
+.r79-badge.lv{border-color:rgba(200,255,61,.36);background:rgba(200,255,61,.09);color:#e8ffb4}
+.r79-badge.lock{border-color:rgba(255,180,84,.36);background:rgba(255,180,84,.08);color:#ffd7a1}
+.r79-badge.ready{border-color:rgba(143,216,255,.3);background:rgba(143,216,255,.07);color:#c9ecff}
+.r79-statbtn{height:28px;padding:0 11px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#c8d5cc;font-size:11px;font-weight:600;cursor:pointer;transition:border-color .2s,color .2s,background .2s;white-space:nowrap}
+.r79-statbtn:hover{border-color:rgba(200,255,61,.45);color:#fff}
+.r79-statbtn.off{border-color:rgba(255,180,84,.4);color:#ffd7a1;background:rgba(255,180,84,.07)}
+.r79-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:18px}
+.r79-facts>div,.r79-fact{position:relative;padding:11px 12px 10px;border-radius:14px;border:1px solid rgba(255,255,255,.07);background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));min-width:0;overflow:hidden}
+.r79-facts small,.r79-fact small{display:block;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#8fa397;font-weight:650;margin-bottom:4px}
+.r79-facts b,.r79-fact b{display:block;font-size:13px;line-height:1.35;color:#eef4ee;font-weight:700;word-break:break-word}
+.r79-facts em,.r79-fact em{display:block;font-style:normal;font-size:10.5px;color:#8fa397;margin-top:3px;line-height:1.45;word-break:break-word}
+.r79-nav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 14px;padding:8px;border-radius:20px;border:1px solid rgba(255,255,255,.065);background:rgba(8,15,11,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);position:relative;z-index:3}
+.r79-tab{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:999px;font-size:12px;font-weight:620;color:#c3d1c7;border:1px solid transparent;text-decoration:none;white-space:nowrap;transition:background .18s,border-color .18s,color .18s}
+.r79-tab:hover{border-color:rgba(200,255,61,.28);color:#fff;background:rgba(200,255,61,.05)}
+.r79-tab.on{background:linear-gradient(180deg,#d6ff62,#b6f22c);color:#0b1402;border-color:rgba(255,255,255,.2);box-shadow:0 6px 18px rgba(200,255,61,.22),inset 0 1px 0 rgba(255,255,255,.55)}
+.r79-tab small{font-size:8.5px;letter-spacing:.08em;font-weight:750;opacity:.62}
+.r79-tab.locked{color:#93a59a}
+.r79-tab.locked::after{content:"";width:8px;height:10px;margin-left:1px;background:currentColor;opacity:.7;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 12'%3E%3Cpath d='M2 5V3.6a3 3 0 016 0V5h.4A1.6 1.6 0 0110 6.6v3.8A1.6 1.6 0 018.4 12H1.6A1.6 1.6 0 010 10.4V6.6A1.6 1.6 0 011.6 5H2zm1.6 0h2.8V3.6a1.4 1.4 0 00-2.8 0V5z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 12'%3E%3Cpath d='M2 5V3.6a3 3 0 016 0V5h.4A1.6 1.6 0 0110 6.6v3.8A1.6 1.6 0 018.4 12H1.6A1.6 1.6 0 010 10.4V6.6A1.6 1.6 0 011.6 5H2zm1.6 0h2.8V3.6a1.4 1.4 0 00-2.8 0V5z'/%3E%3C/svg%3E") center/contain no-repeat}
+.r79-body{position:relative;z-index:2;min-height:180px}
+.r79-wm{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:.55}
+.r79-wm span{position:absolute;left:-20%;width:140%;font-size:12px;letter-spacing:.22em;color:rgba(220,240,225,.055);white-space:nowrap;transform:rotate(-24deg);user-select:none;-webkit-user-select:none;font-weight:600}
+.r79-mhead{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin:4px 0 14px}
+.r79-mhead-t{min-width:0;flex:1 1 320px}
+.r79-mk{font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--lime);opacity:.92}
+.r79-mhead h2{margin:8px 0 6px;font-size:clamp(21px,3.6vw,30px);line-height:1.18;letter-spacing:-.03em;color:#f4f7f2;font-weight:780}
+.r79-mhead p{margin:0;font-size:13px;line-height:1.72;color:#aebfb4;max-width:760px}
+.r79-mtools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-top:6px}
+.r79-nodl{font-size:10.5px;color:#7f9387;letter-spacing:.03em}
+.r79-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:38px;padding:0 15px;border-radius:12px;border:1px solid rgba(200,255,61,.42);background:linear-gradient(180deg,#d6ff62,#b9f22e);color:#0b1402;font-size:12.5px;font-weight:740;cursor:pointer;font-family:inherit;transition:filter .18s,transform .14s;white-space:nowrap}
+.r79-btn:hover{filter:brightness(1.05)}
+.r79-btn:active{transform:scale(.98)}
+.r79-btn.ghost{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.15);color:#dbe6de}
+.r79-btn.ghost:hover{border-color:rgba(200,255,61,.45);color:#fff}
+.r79-btn.sm{height:32px;padding:0 12px;font-size:11.5px;border-radius:10px}
+.r79-note{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:15px;border:1px solid rgba(255,255,255,.075);background:rgba(255,255,255,.028);margin:0 0 14px;font-size:12.5px;line-height:1.68;color:#c2d0c6}
+.r79-note b{flex:0 0 auto;font-size:11px;font-weight:740;letter-spacing:.06em;color:var(--lime);padding:2px 8px;border-radius:999px;background:rgba(200,255,61,.1);border:1px solid rgba(200,255,61,.22);white-space:nowrap}
+.r79-note.warn{border-color:rgba(255,180,84,.24);background:rgba(255,180,84,.055);color:#f0dcc2}
+.r79-note.warn b{color:#ffcf92;background:rgba(255,180,84,.12);border-color:rgba(255,180,84,.26)}
+.r79-note.truth{border-color:rgba(143,216,255,.2);background:rgba(143,216,255,.05);color:#d3e7f2}
+.r79-note.truth b{color:#b7e3ff;background:rgba(143,216,255,.1);border-color:rgba(143,216,255,.24)}
+.r79-sec-t{display:flex;align-items:baseline;gap:10px;margin:22px 0 10px;font-size:13.5px;font-weight:760;letter-spacing:-.01em;color:#edf3ee}
+.r79-sec-t small{font-size:11px;font-weight:500;color:#84988c;letter-spacing:0}
+.r79-card{position:relative;border:1px solid rgba(255,255,255,.075);border-radius:20px;padding:16px 16px 15px;background:linear-gradient(160deg,rgba(17,31,24,.8),rgba(8,15,11,.88));box-shadow:inset 0 1px 0 rgba(255,255,255,.04);min-width:0}
+.r79-card-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:9px}
+.r79-card-h h3{margin:0;font-size:15px;font-weight:740;color:#f1f6f0;letter-spacing:-.01em}
+.r79-tag{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;border:1px solid rgba(200,255,61,.26);background:rgba(200,255,61,.08);color:#dcf59e;font-size:10px;font-weight:650;letter-spacing:.04em;white-space:nowrap}
+.r79-p{margin:0 0 8px;font-size:13px;line-height:1.76;color:#c6d3c9}
+.r79-foot-note{margin:8px 0 0;font-size:11.5px;line-height:1.65;color:#8fa397;padding-top:8px;border-top:1px dashed rgba(255,255,255,.08)}
+.r79-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.r79-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.r79-steps{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
+.r79-steps li{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;line-height:1.62;color:#c6d3c9}
+.r79-steps i{flex:0 0 20px;height:20px;border-radius:7px;background:rgba(200,255,61,.1);border:1px solid rgba(200,255,61,.26);color:#dcf59e;font-style:normal;font-size:10.5px;font-weight:740;display:inline-flex;align-items:center;justify-content:center;margin-top:1px}
+.r79-mini-list{display:flex;flex-direction:column;gap:7px}
+.r79-mini-list>div{padding:9px 11px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.055)}
+.r79-mini-list b{display:block;font-size:12.5px;color:#eef4ee;font-weight:680}
+.r79-mini-list span{display:block;font-size:11.5px;color:#9fb2a6;line-height:1.6;margin-top:2px}
+.r79-ladder{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.r79-col{position:relative;border-radius:18px;border:1px solid rgba(255,255,255,.075);padding:14px 13px 12px;background:linear-gradient(180deg,rgba(18,30,24,.82),rgba(8,14,11,.86));min-width:0}
+.r79-col::before{content:"";position:absolute;left:13px;right:13px;top:0;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--lime),rgba(200,255,61,0))}
+.r79-col.s1::before{background:linear-gradient(90deg,#ffbe6e,rgba(255,190,110,0))}
+.r79-col.s2::before{background:linear-gradient(90deg,#8fd8ff,rgba(143,216,255,0))}
+.r79-col-h{display:flex;align-items:center;gap:7px;margin-bottom:8px}
+.r79-col-h b{font-size:12.5px;font-weight:760;letter-spacing:.02em;color:#f0f5f0}
+.r79-col ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.r79-col li{position:relative;padding-left:12px;font-size:11.5px;line-height:1.62;color:#b3c3b8}
+.r79-col li::before{content:"";position:absolute;left:0;top:.62em;width:4px;height:4px;border-radius:50%;background:rgba(200,255,61,.65)}
+.r79-col.s2 li::before{background:rgba(143,216,255,.6)}
+.r79-tl{position:relative;display:flex;flex-direction:column;gap:0;padding-left:4px}
+.r79-tl-i{position:relative;display:grid;grid-template-columns:92px 1fr;gap:12px;padding:0 0 14px 16px;border-left:1px solid rgba(255,255,255,.1)}
+.r79-tl-i:last-child{border-left-color:transparent;padding-bottom:2px}
+.r79-tl-i::before{content:"";position:absolute;left:-4px;top:5px;width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 3px rgba(200,255,61,.14)}
+.r79-tl-d{font-size:11px;color:#90a497;letter-spacing:.02em;line-height:1.5;padding-top:1px}
+.r79-tl-b b{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:13px;font-weight:700;color:#eef4ee;margin-bottom:3px}
+.r79-tl-b span{display:block;font-size:12px;line-height:1.66;color:#a9bbb0}
+.r79-chip{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:999px;font-size:9.5px;font-weight:680;letter-spacing:.04em;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.045);color:#b8c9bd;white-space:nowrap;font-style:normal}
+.r79-chip.ok{border-color:rgba(200,255,61,.3);background:rgba(200,255,61,.09);color:#dcf59e}
+.r79-chip.mid{border-color:rgba(255,180,84,.28);background:rgba(255,180,84,.08);color:#ffd3a0}
+.r79-chip.plan{border-color:rgba(143,216,255,.24);background:rgba(143,216,255,.07);color:#bfe4fb}
+.r79-chip.warn{border-color:rgba(255,154,131,.28);background:rgba(255,154,131,.08);color:#ffc4b3}
+/* monetization map */
+.r79-mmap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.r79-mnode{position:relative;text-align:left;border-radius:18px;border:1px solid rgba(255,255,255,.08);padding:14px 13px 12px;background:linear-gradient(160deg,rgba(19,33,25,.86),rgba(8,14,11,.9));cursor:pointer;color:inherit;transition:border-color .2s,transform .2s,box-shadow .2s;min-height:118px;display:flex;flex-direction:column;gap:4px;overflow:hidden}
+.r79-mnode:hover{border-color:rgba(200,255,61,.36);transform:translateY(-2px)}
+.r79-mnode.on{border-color:rgba(200,255,61,.62);box-shadow:0 12px 34px rgba(0,0,0,.36),inset 0 0 0 1px rgba(200,255,61,.18);background:linear-gradient(160deg,rgba(38,64,30,.9),rgba(10,18,12,.94))}
+.r79-mnode .n{font-size:10px;font-weight:750;letter-spacing:.18em;color:var(--lime);opacity:.9}
+.r79-mnode b{font-size:14.5px;font-weight:750;color:#f2f6f1;letter-spacing:-.01em}
+.r79-mnode em{font-style:normal;font-size:9px;letter-spacing:.14em;color:#7f9387;font-weight:650}
+.r79-mnode small{margin-top:auto;font-size:10.5px;color:#9fb2a6;line-height:1.4}
+.r79-mnode .tier{position:absolute;right:10px;top:10px;font-size:9px;font-weight:700;letter-spacing:.06em;padding:2px 6px;border-radius:999px;border:1px solid rgba(255,255,255,.1);color:#93a79b;background:rgba(0,0,0,.2)}
+.r79-mnode.t-near .tier{color:#dcf59e;border-color:rgba(200,255,61,.32)}
+.r79-mnode.t-mid .tier{color:#ffd3a0;border-color:rgba(255,180,84,.3)}
+.r79-mnode.t-long .tier{color:#bfe4fb;border-color:rgba(143,216,255,.26)}
+.r79-mdetail{margin-top:12px}
+.r79-mdetail-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.r79-mdetail-top .k{display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:38px;border-radius:12px;background:linear-gradient(180deg,#d6ff62,#b6f22c);color:#0b1402;font-weight:800;font-size:14px;letter-spacing:.02em;padding:0 8px}
+.r79-mdetail-top h3{margin:0;font-size:17px;font-weight:770;letter-spacing:-.015em}
+.r79-mdetail-top em{font-style:normal;font-size:9.5px;letter-spacing:.16em;color:#83988b;font-weight:650}
+.r79-rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.r79-row{padding:10px 12px;border-radius:13px;background:rgba(255,255,255,.028);border:1px solid rgba(255,255,255,.055);min-width:0}
+.r79-row small{display:block;font-size:10px;letter-spacing:.1em;color:#8ba093;font-weight:650;margin-bottom:3px}
+.r79-row span{display:block;font-size:12px;line-height:1.62;color:#cbd8ce;word-break:break-word}
+.r79-row.wide{grid-column:1/-1}
+.r79-seq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.r79-seq>div{position:relative;padding:12px 13px;border-radius:15px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.025)}
+.r79-seq b{display:block;font-size:12px;color:#eaf2ec;font-weight:720;margin-bottom:4px}
+.r79-seq span{display:block;font-size:11.5px;line-height:1.62;color:#a6b8ac}
+/* simulator */
+.r79-tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin:2px 0 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.r79-tabs::-webkit-scrollbar{display:none}
+.r79-tabs button{flex:0 0 auto;height:36px;padding:0 13px;border-radius:11px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.035);color:#c2d0c6;font-size:12px;font-weight:650;cursor:pointer;white-space:nowrap;transition:all .18s}
+.r79-tabs button.on{background:linear-gradient(180deg,#d6ff62,#b9f22e);color:#0b1402;border-color:rgba(255,255,255,.2)}
+.r79-scene{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.r79-scene>span{font-size:10.5px;letter-spacing:.14em;color:#8ba093;font-weight:650;text-transform:uppercase;margin-right:2px}
+.r79-scene button{height:30px;padding:0 11px;border-radius:999px;border:1px solid rgba(255,255,255,.11);background:rgba(255,255,255,.03);color:#bfcec3;font-size:11.5px;font-weight:620;cursor:pointer;transition:all .18s}
+.r79-scene button.on{border-color:rgba(200,255,61,.5);background:rgba(200,255,61,.12);color:#e6ffb0}
+.r79-simgrid{display:grid;grid-template-columns:minmax(0,0.92fr) minmax(0,1.08fr);gap:12px;align-items:start}
+.r79-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.r79-field{display:flex;flex-direction:column;gap:5px;padding:9px 10px;border-radius:12px;border:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.025);min-width:0}
+.r79-field-l{font-size:10.5px;color:#a4b6aa;line-height:1.45;display:flex;justify-content:space-between;gap:6px;align-items:baseline}
+.r79-field-l em{font-style:normal;font-size:9.5px;color:#7b8f83;white-space:nowrap}
+.r79-field-in{display:flex;align-items:center;gap:4px;border-bottom:1px solid rgba(255,255,255,.11);padding-bottom:2px}
+.r79-field-in input{width:100%;min-width:0;background:transparent;border:0;outline:none;color:#f2f7f2;font-size:14px;font-weight:680;font-variant-numeric:tabular-nums;font-family:inherit;padding:2px 0}
+.r79-field-in input::-webkit-outer-spin-button,.r79-field-in input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.r79-field-in input[type=number]{-moz-appearance:textfield;appearance:textfield}
+.r79-field-in i{font-style:normal;font-size:10.5px;color:#8ba093}
+.r79-field-in:focus-within{border-color:rgba(200,255,61,.55)}
+.r79-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.r79-kpi{padding:11px 12px;border-radius:14px;border:1px solid rgba(255,255,255,.075);background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.014));min-width:0}
+.r79-kpi small{display:block;font-size:9.5px;letter-spacing:.1em;color:#8ba093;font-weight:650;margin-bottom:3px}
+.r79-kpi b{display:block;font-size:clamp(16px,2.4vw,20px);font-weight:780;letter-spacing:-.02em;color:#f4f8f3;font-variant-numeric:tabular-nums;line-height:1.25;word-break:break-word}
+.r79-kpi em{display:block;font-style:normal;font-size:10.5px;color:#8ba093;margin-top:3px;line-height:1.45}
+.r79-kpi.hl{border-color:rgba(200,255,61,.32);background:linear-gradient(180deg,rgba(200,255,61,.1),rgba(200,255,61,.02))}
+.r79-kpi.hl b{color:#e9ffb6}
+.r79-kpi.neg b{color:#ffb09c}
+.r79-kpi.warnk{border-color:rgba(255,180,84,.28);background:rgba(255,180,84,.05)}
+.r79-kpi.warnk b{color:#ffd3a0}
+.r79-break{margin-top:10px;display:flex;flex-direction:column;gap:0;border-radius:14px;border:1px solid rgba(255,255,255,.06);overflow:hidden}
+.r79-break>div{display:flex;justify-content:space-between;gap:10px;padding:7px 11px;font-size:11.5px;color:#b6c7bb;background:rgba(255,255,255,.018);border-bottom:1px solid rgba(255,255,255,.045)}
+.r79-break>div:last-child{border-bottom:0}
+.r79-break>div b{color:#eef4ee;font-weight:680;font-variant-numeric:tabular-nums;white-space:nowrap}
+.r79-break>div.sub{color:#8fa397;font-size:10.5px}
+.r79-break>div.total{background:rgba(200,255,61,.07);color:#e6ffb0}
+.r79-break>div.total b{color:#e6ffb0}
+.r79-break>div.negv b{color:#ffb09c}
+.r79-tw{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;border-radius:14px;border:1px solid rgba(255,255,255,.07)}
+.r79-table{width:100%;border-collapse:collapse;font-size:11.5px;min-width:460px}
+.r79-table th,.r79-table td{padding:8px 10px;text-align:left;border-bottom:1px solid rgba(255,255,255,.055);color:#bfcec4;white-space:nowrap}
+.r79-table th{font-size:10px;letter-spacing:.08em;color:#8ba093;font-weight:680;background:rgba(255,255,255,.03)}
+.r79-table td b{color:#eef4ee;font-weight:680;font-variant-numeric:tabular-nums}
+.r79-table tr:last-child td{border-bottom:0}
+.r79-table td.hit,.r79-table th.hit{background:rgba(200,255,61,.1);color:#e6ffb0}
+.r79-table td.negv{color:#ffb09c}
+.r79-table td.posv{color:#dff8a8}
+.r79-fold{margin-top:12px;border-radius:14px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.022);overflow:hidden}
+.r79-fold summary{cursor:pointer;list-style:none;padding:10px 13px;font-size:11.5px;color:#b9c9be;font-weight:650;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.r79-fold summary::-webkit-details-marker{display:none}
+.r79-fold summary::after{content:"+";font-weight:700;color:var(--lime);font-size:14px;line-height:1}
+.r79-fold[open] summary::after{content:"–"}
+.r79-fold-b{padding:0 13px 12px;font-size:11.5px;line-height:1.7;color:#a9bbb0}
+.r79-fold-b ul{margin:0;padding-left:16px}
+.r79-fold-b li{margin:3px 0}
+/* state */
+.r79-state{padding:38px 18px;text-align:center;border-radius:20px;border:1px dashed rgba(255,255,255,.1);background:rgba(255,255,255,.018)}
+.r79-state h3{margin:0 0 6px;font-size:16px;font-weight:740;color:#eef4ee}
+.r79-state p{margin:0 auto 12px;font-size:12.5px;line-height:1.7;color:#9fb2a6;max-width:420px}
+.r79-spin{width:26px;height:26px;border-radius:50%;margin:0 auto 12px;border:2px solid rgba(200,255,61,.18);border-top-color:var(--lime);animation:r79spin .8s linear infinite}
+@keyframes r79spin{to{transform:rotate(360deg)}}
+.r79-state.err{border-color:rgba(255,180,84,.25);background:rgba(255,180,84,.04)}
+/* transfer / capital */
+.r79-big{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px;border-radius:20px;border:1px solid rgba(200,255,61,.22);background:linear-gradient(150deg,rgba(30,52,30,.72),rgba(8,15,11,.9))}
+.r79-big small{display:block;font-size:10px;letter-spacing:.16em;color:#93a79b;font-weight:650;text-transform:uppercase;margin-bottom:5px}
+.r79-big b{display:block;font-size:clamp(26px,5vw,40px);font-weight:800;letter-spacing:-.04em;line-height:1.05;color:#f4f8f3;font-variant-numeric:tabular-nums}
+.r79-big b em{font-style:normal;font-size:.52em;letter-spacing:0;color:var(--lime);margin-left:2px}
+.r79-big p{margin:6px 0 0;font-size:11.5px;color:#9fb2a6;line-height:1.55;max-width:420px}
+.r79-formula{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.07);background:rgba(0,0,0,.2);font-size:12px;color:#d5e2d8;line-height:1.5;margin:10px 0;flex-wrap:wrap}
+.r79-formula::before{content:"ƒ";display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:rgba(200,255,61,.1);color:var(--lime);font-weight:700;font-size:12px;flex:0 0 20px}
+.r79-amt-row{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 10px}
+.r79-amt-row button{height:36px;padding:0 13px;border-radius:11px;border:1px solid rgba(255,255,255,.11);background:rgba(255,255,255,.035);color:#c6d4ca;font-size:12px;font-weight:680;cursor:pointer;font-variant-numeric:tabular-nums;transition:all .18s}
+.r79-amt-row button.on{border-color:rgba(200,255,61,.55);background:rgba(200,255,61,.13);color:#e9ffb6}
+.r79-range{display:flex;align-items:center;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+.r79-range input[type=range]{flex:1 1 180px;min-width:120px;accent-color:#c8ff3d;height:22px;background:transparent}
+.r79-range input[type=number]{width:132px;height:36px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#f2f7f2;font-size:13px;font-weight:680;padding:0 10px;font-family:inherit;font-variant-numeric:tabular-nums;outline:none}
+.r79-range input[type=number]:focus{border-color:rgba(200,255,61,.5)}
+.r79-range label{font-size:11px;color:#93a79b}
+.r79-duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.r79-flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 8px}
+.r79-node{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:6px 11px;border-radius:11px;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.04);font-size:11.5px;font-weight:660;color:#dbe7de}
+.r79-node.hot{border-color:rgba(200,255,61,.45);background:rgba(200,255,61,.1);color:#e9ffb6}
+.r79-node.mute{border-style:dashed;color:#8fa397}
+.r79-arrow{font-size:10.5px;color:#8fa397;letter-spacing:.02em;display:inline-flex;align-items:center;gap:3px;flex-wrap:wrap;max-width:100%}
+.r79-arrow::before{content:"";width:18px;height:1px;background:linear-gradient(90deg,rgba(200,255,61,.2),rgba(200,255,61,.75))}
+.r79-arrow.rev::before{display:none}
+.r79-arrow.rev::after{content:"";width:18px;height:1px;background:linear-gradient(90deg,rgba(200,255,61,.75),rgba(200,255,61,.2))}
+/* coop */
+.r79-cooptabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.r79-cooptabs button{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:6px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);color:#c2d0c6;font-size:11.5px;font-weight:660;cursor:pointer;text-align:left;line-height:1.35;transition:all .18s}
+.r79-cooptabs button b{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:7px;background:rgba(255,255,255,.07);font-size:11px;font-weight:760;flex:0 0 22px}
+.r79-cooptabs button.on{border-color:rgba(200,255,61,.55);background:rgba(200,255,61,.11);color:#f0ffd0}
+.r79-cooptabs button.on b{background:var(--lime);color:#0b1402}
+/* exit / dilution */
+.r79-road{display:flex;gap:9px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:thin}
+.r79-road>div{flex:1 0 158px;max-width:230px;padding:12px 12px 11px;border-radius:16px;border:1px solid rgba(255,255,255,.075);background:linear-gradient(180deg,rgba(18,31,24,.8),rgba(8,14,11,.86))}
+.r79-road .s{font-size:10px;font-weight:760;letter-spacing:.14em;color:var(--lime);opacity:.85}
+.r79-road b{display:block;font-size:12.5px;font-weight:720;color:#eef4ee;margin:4px 0 4px;line-height:1.35}
+.r79-road span{display:block;font-size:11px;line-height:1.6;color:#9fb2a6}
+.r79-road .st{margin-top:7px}
+.r79-rounds{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+.r79-rounds button{height:34px;padding:0 12px;border-radius:10px;border:1px solid rgba(255,255,255,.11);background:rgba(255,255,255,.03);color:#a9bbb0;font-size:11.5px;font-weight:640;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:all .18s}
+.r79-rounds button i{font-style:normal;width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.2)}
+.r79-rounds button.on{border-color:rgba(200,255,61,.5);background:rgba(200,255,61,.11);color:#e9ffb6}
+.r79-rounds button.on i{background:var(--lime);box-shadow:0 0 8px rgba(200,255,61,.6)}
+.r79-bar{height:12px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden;margin:4px 0 8px}
+.r79-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#8fdb2a,#d6ff62);box-shadow:0 0 14px rgba(200,255,61,.35);transition:width .35s cubic-bezier(.2,.8,.25,1)}
+.r79-legend{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:10.5px;color:#8fa397}
+/* plan */
+.r79-plan{position:relative;overflow:hidden;border-radius:22px;border:1px solid rgba(200,255,61,.26);background:linear-gradient(155deg,rgba(26,46,32,.88),rgba(8,15,11,.95));padding:18px 16px 16px}
+.r79-plan::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px 180px at 92% -10%,rgba(200,255,61,.14),transparent 66%)}
+.r79-plan>*{position:relative}
+.r79-plan-h{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.r79-plan-h h3{margin:0;font-size:17px;font-weight:780;letter-spacing:-.015em;color:#f4f8f3}
+.r79-plan-stamp{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;border:1px solid rgba(255,180,84,.4);background:rgba(255,180,84,.09);color:#ffd3a0;font-size:10.5px;font-weight:700;letter-spacing:.05em;white-space:nowrap}
+.r79-plan-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.r79-empty{padding:34px 16px;text-align:center;border-radius:20px;border:1px dashed rgba(255,255,255,.11);background:rgba(255,255,255,.018)}
+.r79-empty .zero{font-size:clamp(42px,9vw,64px);font-weight:820;letter-spacing:-.05em;line-height:1;color:rgba(200,255,61,.85);text-shadow:0 0 40px rgba(200,255,61,.25)}
+.r79-empty h3{margin:10px 0 6px;font-size:16px;font-weight:750}
+.r79-empty p{margin:0 auto;font-size:12.5px;line-height:1.7;color:#9fb2a6;max-width:460px}
+.r79-foot{position:relative;z-index:2;margin-top:18px;padding:14px 4px 90px;font-size:10.5px;line-height:1.7;color:#71857a;text-align:center}
+.r79-foot b{color:#93a79b;font-weight:650}
+.r79-space-entry{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;padding:14px 15px;border-radius:18px;border:1px solid rgba(200,255,61,.34);background:linear-gradient(150deg,rgba(30,52,30,.8),rgba(8,15,11,.9));text-decoration:none;color:inherit;box-shadow:0 14px 36px rgba(0,0,0,.32)}
+.r79-space-entry b{display:block;font-size:13px;font-weight:740;color:#f2f7f1;line-height:1.4}
+.r79-space-entry small{display:block;font-size:11px;color:#9fb2a6;margin-top:3px;line-height:1.5}
+.r79-space-entry i{font-style:normal;flex:0 0 auto;width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--lime);color:#0b1402;font-weight:800;font-size:15px}
+/* code dialog */
+.r79-codecard{width:min(400px,calc(100vw - 28px))}
+.r79-codein{width:100%;height:56px;border-radius:15px;border:1px solid rgba(200,255,61,.32);background:rgba(200,255,61,.06);color:#f4f8f3;font-size:26px;font-weight:760;letter-spacing:.42em;text-align:center;padding:0 0 0 .42em;outline:none;font-family:inherit;font-variant-numeric:tabular-nums;margin:0 0 8px}
+.r79-codein:focus{border-color:rgba(200,255,61,.7);box-shadow:0 0 0 4px rgba(200,255,61,.12)}
+.r79-codeerr{margin:0 0 10px;font-size:11.5px;color:#ffb09c;line-height:1.5}
+.rm-invstat{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);margin:0 0 14px}
+.rm-invstat b{display:block;font-size:11.5px;color:#e4ede6;font-weight:680}
+.rm-invstat small{display:block;font-size:10.5px;color:#8fa397;line-height:1.5;margin-top:2px}
+.rm-invstat button{flex:0 0 auto;height:30px;padding:0 11px;border-radius:999px;border:1px solid rgba(200,255,61,.4);background:rgba(200,255,61,.1);color:#e6ffb0;font-size:11px;font-weight:680;cursor:pointer;font-family:inherit;white-space:nowrap}
+.rm-invstat button.off{border-color:rgba(255,180,84,.4);background:rgba(255,180,84,.08);color:#ffd7a1}
+@media(max-width:900px){
+  .r79-simgrid{grid-template-columns:1fr}
+  .r79-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:720px){
+  .r79{width:calc(100vw - 20px)}
+  .r79-hero{border-radius:22px;padding:18px 14px 14px}
+  .r79-nav{padding:6px;gap:6px;border-radius:16px;margin:10px 0}
+  .r79-tab{height:32px;padding:0 10px;font-size:11.5px}
+  .r79-mmap{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .r79-mnode{min-height:104px;padding:11px 11px 10px;border-radius:15px}
+  .r79-mnode b{font-size:13.5px}
+  .r79-grid2,.r79-grid3,.r79-rows,.r79-seq,.r79-duo,.r79-ladder{grid-template-columns:1fr}
+  .r79-plan-kpis{grid-template-columns:1fr 1fr}
+  .r79-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .r79-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .r79-field{padding:8px 8px}
+  .r79-field-l{font-size:10px;flex-direction:column;gap:1px}
+  .r79-tl-i{grid-template-columns:1fr;gap:2px;padding-left:14px}
+  .r79-big{padding:14px 13px}
+  .r79-amt-row button{height:34px;padding:0 11px;font-size:11.5px}
+  .r79-card{padding:14px 13px}
+}
+@media(max-width:370px){
+  .r79-fields{grid-template-columns:1fr}
+  .r79-mmap{grid-template-columns:1fr 1fr}
+  .r79-facts{grid-template-columns:1fr 1fr}
+  .r79-kpis{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  .r79 *,.r79 *::before,.r79 *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .r79-spin{animation:none;border-top-color:var(--lime);opacity:.8}
+  .r79-bar i{transition:none}
+}
+</style>
 </head>
 <body>
 <header class="rm-top" id="rmTop">
@@ -2208,6 +2508,10 @@ body.has-invite .foot{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
       <div><b>不采集</b><span>姓名、手机号、邮箱、IP 地址、设备指纹、跨站 Cookie；不要求注册，不强制填写问卷。</span></div>
       <div><b>存续范围</b><span>仅在当前标签页会话内有效；关闭标签页后需重新打开邀请链接。记录仅用于时铭本人判断合作关注点，不会公开展示。</span></div>
     </div>
+    <div class="rm-invstat" id="rmInvStat">
+      <span><b>非必要统计（可拒绝）</b><small>关闭后不再上报页面浏览、停留时长与点击行为；仅保留邀请有效性校验与已查阅模块的必要安全审计。</small></span>
+      <button type="button" id="rmInvStatBtn" role="switch" aria-checked="true">已开启 · 点击关闭</button>
+    </div>
     <div class="rm-invint">
       <span class="rm-invint-l">愿意的话，点一下你更关心的方向（可跳过）</span>
       <div class="rm-invchips" id="rmInvChips">
@@ -2230,6 +2534,20 @@ body.has-invite .foot{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
       <button type="button" class="rm-invgo" id="rmInvBlockRetry" hidden>重试</button>
       <button type="button" class="rm-invgo ghost" id="rmInvBlockGo">继续浏览公开会客厅</button>
     </div>
+  </section>
+</dialog>
+<dialog class="rm-invdlg r79-codedlg" id="r79CodeDlg" aria-labelledby="r79CodeT">
+  <section class="rm-invcard r79-codecard">
+    <button type="button" class="rm-invx" id="r79CodeX" aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="rm-inveye"><span class="rm-mark sm" aria-hidden="true"><i></i><i></i><i></i></span> FRIDAY PRIVATE · 二次验证</div>
+    <h2 id="r79CodeT">输入 6 位验证码</h2>
+    <p class="rm-invlead">这份深度资料由时铭单独授权。请输入邀请时单独告知你的 6 位验证码。</p>
+    <form id="r79CodeForm" novalidate>
+      <input id="r79CodeIn" class="r79-codein" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" placeholder="······" aria-label="6 位验证码">
+      <p class="r79-codeerr" id="r79CodeErr" role="alert" hidden></p>
+      <button type="submit" class="rm-invgo" id="r79CodeGo" style="width:100%">验证并查看</button>
+    </form>
+    <p class="rm-invfoot">验证通过仅在当前标签页会话内有效；更换标签页需重新验证。</p>
   </section>
 </dialog>
 <dialog class="rm-sheet" id="rmSheet" aria-label="合作详情">
@@ -2255,6 +2573,10 @@ body.has-invite .foot{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
   </div>
 </dialog>
 
+<script>
+/* V7.9 本机预览：仅在 localhost 且未预设配置时指向本机开发后端（8791）；正式站点与其它主机仍读取下方公开配置 */
+if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname) && !window.FR_PRIVATE_CONFIG){ window.FR_PRIVATE_CONFIG={api:'http://127.0.0.1:8791',sharecode:''}; }
+</script>
 <script src="friday-private.config.js"></script>
 <script>
 /* ================= FRIDAY ROOM 4.2 data ================= */
@@ -3614,8 +3936,8 @@ var MATCH_Q = [
   var ROLES={}; // V7.5: 公开页不再包含股东/订单/分红等示例数据
   function spaceHTML(){
     return '<section class="vhead"><div class="eyebrow"><span class="edot"></span>PRIVATE TALK · 受邀沟通说明</div><h2>敏感资料，<br>不在公开页。</h2><p>FRIDAY ROOM 公开页只展示商业模式、阶段进展与合作边界；内部经营、财务测算、估值与股权等资料，仅在双方确认意向后单独沟通。邀请只由时铭本人发出，不开放公开申请。</p></section>'
-      +'<div class="inv-boundary" id="spaceGate"><b>公开会客厅 · 受邀访问已开启</b><span>时铭会通过独立的定向邀请链接（friday-room.html#i=…）发出邀请；受邀访客会看到一次隐私说明，仅记录浏览页面、停留时长与关注方向，用于合作沟通。公开页不提供注册、账号或公开申请入口，敏感资料仍不在线上展示；未收到邀请也可直接浏览全部公开内容，或通过微信 / 邮件联系。</span></div>'
-      +'<div class="note-box"><b>边界</b> · 本页不含示例金额、持股比例、订单或分红数字，也不提供线上认购或收款。</div>'
+      +'<div class="inv-boundary" id="spaceGate"><b>公开会客厅 · 受邀访问已开启</b><span>时铭会通过独立的定向邀请链接（friday-room.html#i=…）发出邀请；受邀访客会看到一次隐私说明，仅记录浏览页面、停留时长与关注方向，用于合作沟通。公开页不提供注册、账号或公开申请入口，敏感资料仍不在线上展示；未收到邀请也可直接浏览全部公开内容，或通过微信 / 邮件联系。已受邀的对象打开专属邀请链接后，可直接进入独立的「投资研究室」——商业资料与深度资料按邀请授权分级、按需读取。</span></div>'
+      +'<div id="r79SpaceSlot"></div>'+'<div class="note-box"><b>边界</b> · 本页不含示例金额、持股比例、订单或分红数字，也不提供线上认购或收款。</div>'
       +'<div class="sect"><a class="pcalc" href="#/contact"><span class="pcalc-ic">'+icon('chat')+'</span><span class="pcalc-mid"><b>想聊具体合作？直接联系我</b><small>先沟通方向与边界，再决定下一步</small></span>'+icon('chevron')+'</a></div>'
       +footHTML();
   }
@@ -4613,6 +4935,7 @@ function initV77Global(){
   }
   function v78Event(kind,path,meta){
     if(!V78.active||!V78.token) return;
+    if(typeof v79StatsOff==='function'&&v79StatsOff()) return;
     v78Post('/api/invite/event',{token:V78.token,sid:v78Sid(),dev:v78Dev(),kind:kind,path:path||'',meta:meta||''},{keepalive:true,timeout:8000});
   }
   function v78Page(force){
@@ -4627,7 +4950,7 @@ function initV77Global(){
     v78StopPing();
     V78.pingT=setInterval(function(){
       if(!V78.active||!V78.token||document.visibilityState!=='visible') return;
-      v78Post('/api/invite/ping',{token:V78.token,sid:v78Sid(),dev:v78Dev(),dwell:20},{timeout:9000}).then(function(r){
+      v78Post('/api/invite/ping',{token:V78.token,sid:v78Sid(),dev:v78Dev(),dwell:(typeof v79StatsOff==='function'&&v79StatsOff())?0:20},{timeout:9000}).then(function(r){
         if(r.status===403&&V78.active) v78Ended((r.data&&r.data.code)||'ended');
       });
     },20000);
@@ -4650,6 +4973,7 @@ function initV77Global(){
     var wasActive=V78.active;
     V78.active=false; V78.lastPath=''; v78StopPing();
     try{ sessionStorage.removeItem('fp_v78_inv'); sessionStorage.removeItem('fp_v78_entered'); }catch(e){}
+    if(typeof v79OnEnded==='function'){ try{ v79OnEnded(); }catch(e){} }
     document.body.classList.remove('has-invite');
     var pill=$('#rmInvPill'); if(pill) pill.hidden=true;
     var note=$('#rmInvNote'); if(note&&note.open){ note.classList.remove('open'); try{ note.close(); }catch(e){} }
@@ -4687,6 +5011,7 @@ function initV77Global(){
             var ent=false; try{ ent=sessionStorage.getItem('fp_v78_entered')==='1'; }catch(e){}
             if(!ent){ try{ sessionStorage.setItem('fp_v78_entered','1'); }catch(e){} v78Event('enter','home',''); }
           }
+          if(typeof v79OnSession==='function'){ try{ v79OnSession(r.data); }catch(e){} }
           v78Page(true);
           v78StartPing();
           var seen=false; try{ seen=sessionStorage.getItem('fp_v78_notice')==='1'; }catch(e){}
@@ -4727,7 +5052,7 @@ function initV77Global(){
       note.addEventListener('cancel',function(e){ e.preventDefault(); v78NoteSeen(); closeInvDlg(note); });
       note.addEventListener('click',function(e){
         if(e.target===note||(e.target.closest&&e.target.closest('#rmInvNoteX'))){ e.preventDefault(); v78NoteSeen(); closeInvDlg(note); }
-        else if(e.target.closest&&e.target.closest('#rmInvNoteGo')){ e.preventDefault(); v78NoteSeen(); closeInvDlg(note); }
+        else if(e.target.closest&&e.target.closest('#rmInvNoteGo')){ e.preventDefault(); v78NoteSeen(); closeInvDlg(note); if(typeof v79AfterNoteGo==='function') setTimeout(v79AfterNoteGo,0); }
         else { var ch=e.target.closest?e.target.closest('[data-inv-topic]'):null; if(ch){ e.preventDefault(); v78SendIntent(ch.getAttribute('data-inv-topic')); } }
       });
     }
@@ -4758,7 +5083,7 @@ function initV77Global(){
         var tk=hm[1].trim();
         try{ history.replaceState(null,'',location.pathname+location.search+'#/home'); }catch(e){ location.hash='#/home'; }
         try{ route(); }catch(e){}
-        if(/^fpi_[A-Za-z0-9_-]{24,48}$/.test(tk)) v78Begin(tk); else v78Ended('bad_format');
+        if(/^fpi_[A-Za-z0-9_-]{24,48}$/.test(tk)){ if(typeof V79!=='undefined') V79.fromInviteLink=true; v78Begin(tk); } else v78Ended('bad_format');
         return;
       }
       if(V78.active) v78Page();
@@ -4769,7 +5094,7 @@ function initV77Global(){
       if(hm){
         var rawTok=hm[1].trim();
         try{ history.replaceState(null,'',location.pathname+location.search+'#/home'); }catch(e){ location.hash='#/home'; }
-        if(/^fpi_[A-Za-z0-9_-]{24,48}$/.test(rawTok)) V78.pendingToken=rawTok; else V78.pendingCode='bad_format';
+        if(/^fpi_[A-Za-z0-9_-]{24,48}$/.test(rawTok)){ V78.pendingToken=rawTok; if(typeof V79!=='undefined') V79.fromInviteLink=true; } else V78.pendingCode='bad_format';
       } else {
         var st=sessionStorage.getItem('fp_v78_inv')||'';
         if(/^fpi_[A-Za-z0-9_-]{24,48}$/.test(st)) V78.pendingToken=st;
@@ -4822,6 +5147,7 @@ function initV77Global(){
     else if(path.indexOf('prod/')===0){ html=productHTML(path.slice(5)); sub=true; }
     else if(path==='space'){ html=spaceHTML(); nav='home'; sub=true; }
     else if(path.indexOf('p/')===0){ html=partnerHTML(path.slice(2)); sub=true; }
+    else if(path==='research'||path.indexOf('research/')===0){ var r79=v79Route(path); if(r79){ html=r79; nav='home'; sub=true; } else { path='home'; html=homeHTML(); nav='home'; } }
     else { path='home'; html=homeHTML(); nav='home'; }
 
     document.body.classList.toggle('is-home',path==='home');
@@ -4841,6 +5167,7 @@ function initV77Global(){
       var el=$('[data-q="'+params.q+'"]'); if(el){ el.classList.add('on'); setTimeout(function(){ el.scrollIntoView({behavior:'smooth',block:'center'}); },80); }
     }
     if(path==='space'){ $$('.roletabs button').forEach(function(b){ b.addEventListener('click',function(){ ST.role=b.getAttribute('data-role'); save(); route(); }); }); }
+    if(path==='space'||path.indexOf('research')===0){ if(typeof v79Bind==='function') v79Bind(); }
   }
 
   /* runtime sync: public-products.json (versions) + aiy-pro-feed.json (AI营 daily stats) */
@@ -4952,10 +5279,1004 @@ function initV77Global(){
       if(cp){ if(!out.value) out.value=text; copyText(out.value,'已复制合作意向简报',function(ok){ if(st) st.textContent=ok?'已复制，可直接粘贴到微信或邮件':'复制失败，请长按全选上方文字手动复制'; }); }
     }
   });
+  /* ================= V7.9 FRIDAY PRIVATE · 投资研究室（仅受邀且获授权的访客可进入） ================= */
+  var V79_LABELS={overview:'项目研究',monetization:'变现全景',sim_biz:'经营测算',moat:'壁垒证据',disclosure:'信息披露',diligence:'边界尽调',valuation:'估值研究',transfer:'权益转让',capital:'增资稀释',coop_models:'合作方式',exit:'融资退出',dividend:'分红模拟',plan:'我的方案',actuals:'实际数据'};
+  var V79_L2KEYS=['valuation','transfer','capital','coop_models','exit','dividend','plan','actuals'];
+  var V79_L1KEYS=['overview','monetization','sim_biz','moat','disclosure','diligence'];
+  var V79_SIMTABS=[['license','01 商业授权'],['subscription','02 订阅收入'],['enterprise','03 企业服务'],['combo','04 综合模型']];
+  var V79={
+    session:null, cache:{}, mod:null, cur:'', routeMod:'', pendingMod:'', fromInviteLink:false,
+    statsKey:'fp_v79_stats', sent:{},
+    state:{mono:'01',simTab:'license',simScene:{license:'base',subscription:'base',enterprise:'base',combo:'base'},simVals:null,subMode:'annual',xferAmt:null,capPre:null,capInv:null,coop:'A',dilOn:null,divVals:null}
+  };
+
+  /* ---------- 基础工具 ---------- */
+  function v79StCls(s){
+    s=String(s||'');
+    if(/已实现|已核实|已发生|公开可核验|机制已建立|已明确|已完成/.test(s)) return 'ok';
+    if(/研发中|部分完成|进行中/.test(s)) return 'mid';
+    if(/^高$|高 ·|· 高/.test(s)) return 'warn';
+    if(/待验证|待核验|待访谈|待补充|待财务核对|待确权|待核算|待整理|研究假设|未验证|待制度确认|待起草|未设立|待建账|待确认|未开始|未开始验证/.test(s)) return 'warn';
+    if(/规划|长期|技术规划|非当前重点/.test(s)) return 'plan';
+    return '';
+  }
+  function v79Chip(s){ return '<i class="r79-chip '+v79StCls(s)+'">'+esc(s||'')+'</i>'; }
+  function v79Trimz(s){ return s.indexOf('.')>=0? s.replace(/0+$/,'').replace(/\.$/,''):s; }
+  function v79Y(n){ var v=Math.round(Number(n)||0); var neg=v<0; v=Math.abs(v); return (neg?'-':'')+'¥'+v.toLocaleString('zh-CN'); }
+  function v79W(n){ var v=Number(n)||0; var neg=v<0; v=Math.abs(v); var s; if(v>=100000000) s=v79Trimz((v/100000000).toFixed(2))+' 亿'; else if(v>=10000) s=v79Trimz((v/10000).toFixed(v>=1000000?1:2))+' 万'; else s=Math.round(v).toLocaleString('zh-CN'); return (neg?'-':'')+'¥'+s; }
+  function v79P(r,d){ var n=(Number(r)||0)*100; return n.toFixed(d==null?2:d)+'%'; }
+  function v79MHead(kicker,title,lead){
+    var dl=!!(V79.session&&V79.session.perm&&V79.session.perm.download);
+    return '<div class="r79-mhead"><div class="r79-mhead-t"><div class="r79-mk">'+esc(kicker||'')+'</div><h2>'+esc(title||'')+'</h2>'+(lead?'<p>'+esc(lead)+'</p>':'')+'</div>'
+      +'<div class="r79-mtools">'+(dl?'<button type="button" class="r79-btn ghost sm" data-r79-export>导出本模块 JSON</button>':'<span class="r79-nodl">按邀请权限 · 仅在线查阅 · 未开放下载</span>')+'</div></div>';
+  }
+  function v79NoteHTML(t,b,cls){ return '<div class="r79-note '+(cls||'')+'"><b>'+t+'</b><span>'+b+'</span></div>'; }
+  function v79StateHTML(title,msg,kind,btn){
+    return '<div class="r79-state '+(kind||'')+'">'+(kind==='loading'?'<div class="r79-spin"></div>':'<h3>'+esc(title)+'</h3>')+(kind==='loading'?'<h3>'+esc(title)+'</h3>':'')+'<p>'+esc(msg)+'</p>'+(btn||'')+'</div>';
+  }
+
+  /* ---------- 统计开关（访客可拒绝非必要统计） ---------- */
+  function v79StatsOn(){ try{ return localStorage.getItem(V79.statsKey)!=='0'; }catch(e){ return true; } }
+  function v79StatsOff(){ return !v79StatsOn(); }
+  function v79SyncStatsUI(){
+    var on=v79StatsOn();
+    var b=$('#rmInvStatBtn'); if(b){ b.classList.toggle('off',!on); b.setAttribute('aria-checked',on?'true':'false'); b.textContent=on?'已开启 · 点击关闭':'已关闭 · 点击开启'; }
+    $$('[data-r79-stats]').forEach(function(x){ x.classList.toggle('off',!on); x.setAttribute('aria-checked',on?'true':'false'); x.textContent=on?'统计已开启':'统计已关闭'; });
+  }
+  function v79ToggleStats(){
+    var next=!v79StatsOn(); try{ localStorage.setItem(V79.statsKey,next?'1':'0'); }catch(e){}
+    v79SyncStatsUI(); toast(next?'已开启浏览统计':'已关闭非必要统计：不再上报浏览、停留与点击行为');
+  }
+  function v79Ping(label){
+    if(!V78.active||!V78.token) return;
+    var k=(V79.cur||'')+'|'+label; var now=Date.now();
+    if(V79.sent[k]&&now-V79.sent[k]<1500) return; V79.sent[k]=now;
+    v78Event('calc','research/hunt/'+V79.cur,label);
+  }
+
+  /* ---------- 会话钩子：进入 / 结束 / 提示关闭 ---------- */
+  function v79OnSession(rs){
+    V79.session={modules:(rs.modules||[]).slice(),perm:rs.perm||{},level:rs.level||1,scope_l2:!!rs.scope_l2,l2_required:!!rs.l2_required,l2_verified:!!rs.l2_verified,products:rs.products||[]};
+    V79.cache={}; V79.data={}; V79.mod=null; V79.pendingMod=''; V79.sent={};
+    var go=$('#rmInvNoteGo'); if(go) go.textContent=(V79.session.modules.length?'进入投资研究室':'开始浏览');
+    if(location.hash.indexOf('#/research')===0){ try{ route(); }catch(e){} return; }
+    if(V79.fromInviteLink){
+      var seen=false; try{ seen=sessionStorage.getItem('fp_v78_notice')==='1'; }catch(e){}
+      if(seen&&V79.session.modules.length){ try{ location.hash='#/research/hunt'; }catch(e){} }
+    }
+    V79.fromInviteLink=false;
+  }
+  function v79AfterNoteGo(){
+    if(!V78.active||!V79.session||!V79.session.modules.length) return;
+    if(location.hash.indexOf('#/research')===0){ try{ route(); }catch(e){} return; }
+    try{ location.hash='#/research/hunt'; }catch(e){}
+  }
+  function v79OnEnded(){
+    V79.session=null; V79.cache={}; V79.data={}; V79.mod=null; V79.cur=''; V79.routeMod=''; V79.pendingMod='';
+    var d=$('#r79CodeDlg'); if(d&&d.open){ try{ d.classList.remove('open'); d.close(); }catch(e){} }
+    var go=$('#rmInvNoteGo'); if(go) go.textContent='开始浏览';
+    if(location.hash.indexOf('#/research')===0){
+      try{ history.replaceState(null,'',location.pathname+location.search+'#/home'); }catch(e){ try{ location.hash='#/home'; }catch(e2){} }
+      try{ route(); }catch(e){}
+    }
+  }
+
+  /* ---------- 路由与骨架 ---------- */
+  function v79Route(path){
+    if(!V78.active||!V79.session||!V79.session.modules.length) return null;
+    var mods=V79.session.modules;
+    var seg=String(path||'').split('/');
+    var req=seg[2]||'';
+    if(req&&mods.indexOf(req)<0) req='';
+    if(!req) req=mods.indexOf('overview')>=0?'overview':mods[0];
+    V79.routeMod=req;
+    var want='#/research/hunt/'+req;
+    if((location.hash||'')!==want){ try{ history.replaceState(null,'',location.pathname+location.search+want); }catch(e){} }
+    return v79Shell(req);
+  }
+  function v79Shell(mod){
+    var s=V79.session, mods=s.modules||[];
+    var lockedL2=!!(s.l2_required&&!s.l2_verified);
+    function mk(k){
+      var isL2=V79_L2KEYS.indexOf(k)>=0;
+      return '<a class="r79-tab'+(k===mod?' on':'')+((isL2&&lockedL2)?' locked':'')+'" href="#/research/hunt/'+k+'"'+(k===mod?' aria-current="page"':'')+'>'+esc(V79_LABELS[k]||k)+'<small>'+(isL2?'L2':'L1')+'</small></a>';
+    }
+    var n1=V79_L1KEYS.filter(function(k){ return mods.indexOf(k)>=0; }).map(mk).join('');
+    var n2=V79_L2KEYS.filter(function(k){ return mods.indexOf(k)>=0; }).map(mk).join('');
+    var lv=(s.level>=2)?'L2 深度投资':'L1 商业资料';
+    var lvFull=(s.level>=2)?'深度投资与商务洽谈（按需二次验证）':'受邀商业资料（商业模式 / 研发 / 壁垒 / 边界）';
+    var l2b='';
+    if(s.level>=2){
+      l2b=s.l2_required?(s.l2_verified?'<span class="r79-badge ready" id="r79L2Badge">L2 已通过二次验证</span>':'<span class="r79-badge lock" id="r79L2Badge">L2 · 待输入验证码</span>'):'<span class="r79-badge ready" id="r79L2Badge">L2 · 已获授权</span>';
+    }
+    var on=v79StatsOn();
+    return '<section class="r79" id="r79Root">'
+      +'<div class="r79-wm" id="r79Wm" aria-hidden="true"></div>'
+      +'<header class="r79-hero">'
+        +'<div class="r79-eyebrow"><span class="r79-dot" aria-hidden="true"></span>FRIDAY PRIVATE · 投资研究室<span class="r79-sep" aria-hidden="true"></span>HUNT BUG · 独立项目资料</div>'
+        +'<div class="r79-hero-row"><div><h1>猎虫 <em>HUNT BUG</em></h1><p class="r79-tagline">AI 自主获客系统 · 帮客户找客户 · 研发阶段（V1.6.0）</p></div>'
+        +'<div class="r79-hero-side"><span class="r79-badge lv">'+lv+'</span>'+l2b+'<button type="button" class="r79-statbtn'+(on?'':' off')+'" data-r79-stats role="switch" aria-checked="'+(on?'true':'false')+'">'+(on?'统计已开启':'统计已关闭')+'</button></div></div>'
+        +'<div class="r79-facts">'
+          +'<div><small>访问等级</small><b>'+lv+'</b><em>'+lvFull+'</em></div>'
+          +'<div><small>已开放模块</small><b>'+mods.length+' / '+(V79_L1KEYS.length+V79_L2KEYS.length)+'</b><em>未授权的模块不返回内容</em></div>'
+          +'<div><small>资料口径</small><b>研究资料 · 非报价</b><em>未确认内容不构成要约或承诺</em></div>'
+          +'<div><small>使用边界</small><b>仅限受邀本人</b><em>请勿截图转发 · 页面带动态水印</em></div>'
+        +'</div>'
+      +'</header>'
+      +'<nav class="r79-nav" aria-label="研究室资料模块">'+(n1||'')+(n2?'<span style="flex:0 0 1px;background:rgba(255,255,255,.1);margin:6px 4px" aria-hidden="true"></span>'+n2:'')+'</nav>'
+      +'<div class="r79-body" id="r79Body">'+v79StateHTML('正在进入投资研究室…','按本次邀请的授权范围显示资料。','loading')+'</div>'
+      +'<div class="r79-foot"><b>FRIDAY PRIVATE · 投资研究室</b> · 水印：<span id="r79WmTxt"></span><br>本页资料为定向沟通研究材料，不构成估值报告、证券发行、投资要约、收益预测或任何承诺；正式合作以双方签署的书面协议及必要的法律、财务、税务审核为准。</div>'
+      +'</section>';
+  }
+  function v79SetWatermark(wm){
+    var txt=wm||'FRIDAY PRIVATE · 受邀研究 · 请勿截图转发';
+    var box=$('#r79Wm');
+    if(box){ var h=''; for(var i=0;i<11;i++){ h+='<span style="top:'+(i*10-4)+'%">'+esc(txt)+' &nbsp;·&nbsp; '+esc(txt)+'</span>'; } box.innerHTML=h; }
+    var lab=$('#r79WmTxt'); if(lab) lab.textContent=txt;
+  }
+  function v79Bind(){
+    if(!V78.active||!V79.session) return;
+    v79SyncStatsUI();
+    if((location.hash||'')==='#/space'){ v79SpaceEntry(); return; }
+    if((location.hash||'').indexOf('#/research')!==0) return;
+    var seg=(location.hash||'').replace(/^#\/?/,'').split('?')[0].split('/');
+    var mod=seg[2]||V79.routeMod||'';
+    var mods=V79.session.modules||[];
+    if(mods.indexOf(mod)<0) mod=mods.indexOf('overview')>=0?'overview':mods[0];
+    V79.cur=mod;
+    if(V79.cache[mod]){ v79Paint(mod,V79.cache[mod]); return; }
+    v79Fetch(mod);
+  }
+  function v79SpaceEntry(){
+    var slot=$('#r79SpaceSlot'); if(!slot) return;
+    if(!V78.active||!V79.session||!V79.session.modules.length){ slot.innerHTML=''; return; }
+    slot.innerHTML='<a class="r79-space-entry" href="#/research/hunt"><span><b>你已受邀 · 进入 FRIDAY PRIVATE 投资研究室</b><small>猎虫 HUNT BUG · 按本次邀请授权开放 '+V79.session.modules.length+' 个资料模块（按需读取）</small></span><i aria-hidden="true">→</i></a>';
+  }
+  function v79Fetch(mod){
+    var host=$('#r79Body'); if(!host) return;
+    if(!V78.active||!V79.session) return;
+    host.innerHTML=v79StateHTML('正在按权限读取资料…','仅返回当前邀请被授权的模块内容，不缓存到浏览器存储。','loading');
+    v78Post('/api/invite/content',{token:V78.token,sid:v78Sid(),dev:v78Dev(),module:mod},{timeout:15000}).then(function(r){
+      if(V79.cur!==mod||!V78.active) return;
+      var h=$('#r79Body'); if(!h) return;
+      var d=r.data||{};
+      if(r.status===200&&d.ok){ V79.cache[mod]=d; v79Paint(mod,d); return; }
+      var code=d.code||'network';
+      if(code==='revoked'||code==='expired'||code==='invalid'){ v78Ended(code); return; }
+      if(code==='l2_required'){ v79NeedCode(mod); return; }
+      var t='暂时无法读取这份资料', m='请稍后重试；若持续出现可联系时铭。', btn='<button type="button" class="r79-btn sm" data-r79-retry>重新读取</button>';
+      if(code==='paused'){ t='这份资料暂未开放'; m='时铭已暂时关闭这份资料的访问，稍后可能恢复；你可以先看其他已开放的模块。'; }
+      else if(code==='forbidden'){ t='这份资料不在此邀请的授权范围内'; m='当前邀请未开放该模块；如需查看，请联系时铭调整授权范围。'; }
+      else if(code==='no_plan'){ t='尚未为本次沟通准备专属方案'; m='时铭尚未把个性化方案授权给当前邀请；如已沟通，可提醒时铭在后台完成授权。'; }
+      else if(code==='download_off'){ t='当前邀请未开放下载'; m='可在线查阅本模块；如需导出请先取得时铭授权。'; }
+      else if(r.status===0||r.status>=500){ t='资料读取暂时失败'; m='网络或服务暂时不可用，你的邀请仍然有效，可稍后重试。'; }
+      h.innerHTML=v79StateHTML(t,m,'err',btn);
+      var rb=h.querySelector('[data-r79-retry]'); if(rb) rb.setAttribute('data-r79-mod',mod);
+    });
+  }
+  function v79NeedCode(mod){
+    V79.pendingMod=mod||V79.cur||'';
+    var h=$('#r79Body'); if(h){ h.innerHTML=v79StateHTML('这份深度资料需要二次验证','时铭为深度投资资料设置了 6 位验证码。输入邀请时单独告知你的验证码后即可查看。','', '<button type="button" class="r79-btn" data-r79-verify>输入验证码</button>'); }
+    v79OpenCode();
+  }
+  function v79OpenCode(){
+    var d=$('#r79CodeDlg'); if(!d) return;
+    var inp=$('#r79CodeIn'), err=$('#r79CodeErr'), go=$('#r79CodeGo');
+    if(inp){ inp.value=''; inp.disabled=false; }
+    if(err){ err.hidden=true; err.textContent=''; }
+    if(go){ go.disabled=false; go.textContent='验证并查看'; }
+    openInvDlg(d);
+    setTimeout(function(){ if(inp){ try{ inp.focus({preventScroll:true}); }catch(e){} } }, reducedSafe(240));
+  }
+  function v79CloseCode(){ var d=$('#r79CodeDlg'); if(d&&d.open) closeInvDlg(d); }
+  function v79CodeFail(msg){
+    var err=$('#r79CodeErr'), go=$('#r79CodeGo'), inp=$('#r79CodeIn');
+    if(err){ err.hidden=false; err.textContent=msg; }
+    if(go){ go.disabled=false; go.textContent='验证并查看'; }
+    if(inp){ try{ inp.focus(); inp.select(); }catch(e){} }
+  }
+  function v79SubmitCode(){
+    var inp=$('#r79CodeIn'), go=$('#r79CodeGo');
+    var code=inp?String(inp.value||'').replace(/\D/g,''):'';
+    if(code.length!==6){ v79CodeFail('请输入 6 位数字验证码'); return; }
+    if(go){ go.disabled=true; go.textContent='正在验证…'; }
+    v78Post('/api/invite/verify',{token:V78.token,sid:v78Sid(),dev:v78Dev(),code:code},{timeout:12000}).then(function(r){
+      var d=r.data||{};
+      if(r.status===200&&d.ok){
+        if(V79.session) V79.session.l2_verified=true;
+        closeInvDlg($('#r79CodeDlg'));
+        toast('已通过二次验证');
+        v79Ping('L2 二次验证通过');
+        V79.pendingMod='';
+        try{ route(); }catch(e){}
+        return;
+      }
+      if(d.code==='bad_code'){ v79CodeFail('验证码不正确，请核对后重试'); return; }
+      if(d.code==='too_many'){ v79CodeFail('尝试次数过多，请 10 分钟后再试，或联系时铭'); return; }
+      if(d.code==='revoked'||d.code==='expired'||d.code==='invalid'){ closeInvDlg($('#r79CodeDlg')); v78Ended(d.code); return; }
+      if(r.status===0||r.status>=500){ v79CodeFail('网络或服务暂时不可用，请稍后重试'); return; }
+      v79CodeFail('验证失败，请稍后重试');
+    });
+  }
+
+  /* ---------- 渲染分发 ---------- */
+  function v79Paint(mod,res){
+    var host=$('#r79Body'); if(!host) return;
+    V79.mod={key:mod,data:res.data||{},title:res.title||''};
+    var d=res.data||{}, html='';
+    try{
+      if(mod==='overview') html=v79ROverview(d);
+      else if(mod==='monetization') html=v79RMonetization(d);
+      else if(mod==='sim_biz') html=v79RSim(d);
+      else if(mod==='moat') html=v79RMoat(d);
+      else if(mod==='disclosure') html=v79RDisclosure(d);
+      else if(mod==='diligence') html=v79RDiligence(d);
+      else if(mod==='valuation') html=v79RValuation(d);
+      else if(mod==='transfer') html=v79RTransfer(d);
+      else if(mod==='capital') html=v79RCapital(d);
+      else if(mod==='coop_models') html=v79RCoop(d);
+      else if(mod==='exit') html=v79RExit(d);
+      else if(mod==='dividend') html=v79RDividend(d);
+      else if(mod==='plan') html=v79RPlan(d);
+      else if(mod==='actuals') html=v79RActuals(d);
+      else html=v79RGeneric(d);
+    }catch(e){ html=v79StateHTML('资料渲染遇到问题','资料已按权限返回，但页面组件渲染失败。可点击重试或联系时铭。','err','<button type="button" class="r79-btn sm" data-r79-retry data-r79-mod="'+esc(mod)+'">重新读取</button>'); V79.cache={}; }
+    host.innerHTML=html;
+    v79SetWatermark(res.watermark||'');
+    v79SyncStatsUI();
+    try{
+      if(mod==='monetization') v79MonoUpdate();
+      else if(mod==='sim_biz') v79SimBoot();
+      else if(mod==='transfer') v79XferUpdate();
+      else if(mod==='capital') v79CapUpdate();
+      else if(mod==='coop_models') v79CoopUpdate();
+      else if(mod==='exit') v79DilUpdate();
+      else if(mod==='dividend') v79DivUpdate();
+    }catch(e){}
+  }
+  function v79RGeneric(d){
+    return '<div class="r79-note"><b>资料</b><span>以下为该模块的结构化研究资料（按邀请权限返回）。</span></div>'
+      +'<div class="r79-card"><pre style="margin:0;white-space:pre-wrap;word-break:break-word;font:11.5px/1.7 ui-monospace,Menlo,Consolas,monospace;color:#c6d3c9">'+esc(JSON.stringify(d,null,2))+'</pre></div>';
+  }
+
+  /* ---------- 01 项目研究 ---------- */
+  function v79ROverview(d){
+    var h=v79MHead(d.kicker,d.title,d.lead);
+    if(d.status_note) h+=v79NoteHTML('阶段口径',esc(d.status_note),'warn');
+    h+='<div class="r79-facts">'+(d.facts||[]).map(function(f){ return '<div class="r79-fact"><small>'+esc(f.k)+'</small><b>'+esc(f.v)+'</b><em>'+esc(f.n||'')+'</em></div>'; }).join('')+'</div>';
+    h+='<div class="r79-grid2">'+(d.blocks||[]).map(function(b){
+      var inner='';
+      if(b.b) inner+='<p class="r79-p">'+esc(b.b)+'</p>';
+      if(b.bullets) inner+='<ol class="r79-steps">'+b.bullets.map(function(x,i){ return '<li><i>'+(i+1)+'</i><span>'+esc(x)+'</span></li>'; }).join('')+'</ol>';
+      if(b.foot) inner+='<p class="r79-foot-note">'+esc(b.foot)+'</p>';
+      if(b.list) inner+='<div class="r79-mini-list">'+b.list.map(function(x){ return '<div><b>'+esc(x.t)+'</b><span>'+esc(x.d)+'</span></div>'; }).join('')+'</div>';
+      return '<article class="r79-card"><div class="r79-card-h">'+(b.tag?'<span class="r79-tag">'+esc(b.tag)+'</span>':'')+'<h3>'+esc(b.t)+'</h3></div>'+inner+'</article>';
+    }).join('')+'</div>';
+    if(d.stage&&d.stage.length){
+      h+='<div class="r79-sec-t">能力阶段 <small>按真实进度标注：未完成能力不写成已实现</small></div><div class="r79-ladder">'
+        +d.stage.map(function(s,i){ return '<div class="r79-col s'+i+'"><div class="r79-col-h"><b>'+esc(s.label)+'</b></div><ul>'+(s.items||[]).map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul></div>'; }).join('')+'</div>';
+    }
+    if(d.milestones&&d.milestones.length){
+      h+='<div class="r79-sec-t">研发里程碑 <small>公开可核验的记录优先</small></div><div class="r79-tl">'
+        +d.milestones.map(function(m){ return '<div class="r79-tl-i"><div class="r79-tl-d">'+esc(m.date)+'</div><div class="r79-tl-b"><b>'+esc(m.t)+v79Chip(m.tag)+'</b><span>'+esc(m.d)+'</span></div></div>'; }).join('')+'</div>';
+    }
+    if(d.truth) h+=v79NoteHTML('真实状态',esc(d.truth),'truth');
+    return h;
+  }
+
+  /* ---------- 02 商业变现全景 ---------- */
+  function v79RMonetization(d){
+    var pr=d.priority||{}, near=pr.near||[], mid=pr.mid||[], lng=pr.long||[];
+    if(!V79.state.mono||!((d.items||[]).some(function(x){ return x.k===V79.state.mono; }))) V79.state.mono=((d.items||[])[0]||{}).k||'01';
+    var h=v79MHead(d.kicker,d.title,d.lead);
+    h+='<div class="r79-sec-t">9 个变现方向全景 <small>点击任一方向查看：目标客户 · 为何付钱 · 成本 · 复购 · 验证进度 · 风险</small></div>';
+    h+='<div class="r79-mmap" role="list">'+(d.items||[]).map(function(it){
+      var tier=near.indexOf(it.k)>=0?'t-near':(mid.indexOf(it.k)>=0?'t-mid':'t-long');
+      var tl=near.indexOf(it.k)>=0?'近期验证':(mid.indexOf(it.k)>=0?'增值层':'中长期');
+      return '<button type="button" role="listitem" data-r79-mono="'+esc(it.k)+'" class="r79-mnode '+tier+'"><span class="tier">'+tl+'</span><span class="n">'+esc(it.k)+'</span><b>'+esc(it.name)+'</b><em>'+esc(it.en||'')+'</em><small>'+esc(it.stage||'')+'</small></button>';
+    }).join('')+'</div>';
+    h+='<div id="r79MonoDetail" class="r79-mdetail" aria-live="polite"></div>';
+    if(d.sequence&&d.sequence.length){
+      h+='<div class="r79-sec-t">落地顺序 <small>不同时启动全部方向</small></div><div class="r79-seq">'+d.sequence.map(function(s){ return '<div><b>'+esc(s.p)+'</b><span>'+esc(s.d)+'</span></div>'; }).join('')+'</div>';
+    }
+    if(d.note) h+='<div style="margin-top:12px">'+v79NoteHTML('边界',esc(d.note),'warn')+'</div>';
+    return h;
+  }
+  function v79MonoUpdate(){
+    if(!V79.mod||V79.mod.key!=='monetization') return;
+    var items=(V79.mod.data||{}).items||[]; if(!items.length) return;
+    var it=null; items.forEach(function(x){ if(x.k===V79.state.mono) it=x; }); if(!it){ it=items[0]; V79.state.mono=it.k; }
+    var map=[['target','目标客户'],['problem','解决什么问题'],['why_pay','为什么愿意付钱'],['pricing','收费方式'],['delivery','交付成本'],['service','持续服务成本'],['repurchase','复购 / 续费逻辑'],['expansion','扩张条件'],['validation','当前验证进度'],['risk','主要风险']];
+    var det=$('#r79MonoDetail');
+    if(det){
+      det.innerHTML='<div class="r79-card"><div class="r79-mdetail-top"><span class="k">'+esc(it.k)+'</span><div style="flex:1 1 180px;min-width:0"><h3>'+esc(it.name)+'</h3><em>'+esc(it.en||'')+'</em></div>'+v79Chip(it.stage||'')+'</div>'
+        +'<div class="r79-rows">'+map.map(function(m){ var v=String(it[m[0]]==null?'':it[m[0]]); return '<div class="r79-row'+(v.length>28?' wide':'')+'"><small>'+m[1]+'</small><span>'+esc(v||'—')+'</span></div>'; }).join('')+'</div></div>';
+    }
+    $$('[data-r79-mono]').forEach(function(b){ b.classList.toggle('on',b.getAttribute('data-r79-mono')===it.k); });
+  }
+
+  /* ---------- 03 经营测算（4 类模拟器） ---------- */
+  function v79FieldsHTML(fields,vals,tab){
+    return (fields||[]).map(function(f){
+      var v=Number(vals[f.key]); if(!isFinite(v)) v=0;
+      var pct=!!f.pct; var disp=pct? Math.round(v*1000)/10 : v;
+      var mn=pct? Math.round(f.min*100):f.min, mx=pct? Math.round(f.max*100):f.max, stp=pct? Math.round(f.step*100):f.step;
+      return '<label class="r79-field"><span class="r79-field-l"><span>'+esc(f.label)+'</span><em>'+esc(f.unit||'')+'</em></span>'
+        +'<span class="r79-field-in"><input type="number" inputmode="decimal" data-r79-in="'+esc(f.key)+'" data-r79-tab="'+esc(tab)+'" data-r79-pct="'+(pct?1:0)+'" min="'+mn+'" max="'+mx+'" step="'+stp+'" value="'+disp+'"><i>'+(pct?'%':'')+'</i></span></label>';
+    }).join('');
+  }
+  function v79CalcLicense(v){
+    var P=+v.price||0,U=+v.units||0,r=+v.refundRate||0,k=+v.commissionRate||0,lc=+v.leadCost||0,mc=+v.modelCost||0,sc=+v.serverCost||0,dc=+v.deliveryCost||0,sv=+v.serviceCost||0,F=+v.rdFixed||0,t=+v.taxRate||0,pt=+v.profitTaxRate||0,c=+v.closeRate||0;
+    var gross=P*U, refund=gross*r, net=gross-refund;
+    var commission=net*k, leads=c>0?U/c:0, acq=leads*lc;
+    var unitVar=mc+sc+dc+sv, varCost=unitVar*U, tax=net*t;
+    var grossProfit=net-commission-acq-varCost-tax;
+    var opProfit=grossProfit-F, incomeTax=Math.max(0,opProfit)*pt, netProfit=opProfit-incomeTax;
+    var unitCm=P*(1-r)*(1-k-t)-(c>0?lc/c:0)-unitVar;
+    var be=unitCm>0?Math.ceil(F/unitCm):null;
+    var perCustomer=U>0?grossProfit/U:0;
+    return {gross:gross,refund:refund,net:net,commission:commission,leads:leads,acq:acq,varCost:varCost,grossProfit:grossProfit,opProfit:opProfit,incomeTax:incomeTax,netProfit:netProfit,unitCm:unitCm,be:be,perCustomer:perCustomer,cashGap:Math.max(0,-netProfit)};
+  }
+  function v79CalcSub(v,perUserYear){
+    var N=+v.users||0,ch=+v.churnMonthly||0,sc=+v.serviceCost||0,ac=+v.acqCost||0,r=+v.refundRate||0,t=+v.taxRate||0,F=+v.fixedCost||0,pt=+v.profitTaxRate||0;
+    var gross=N*perUserYear, refund=gross*r, net=gross-refund;
+    var service=N*sc, newUsers=N*ch*12, acq=newUsers*ac, tax=net*t;
+    var contribution=net-service-acq-tax, opProfit=contribution-F;
+    var incomeTax=Math.max(0,opProfit)*pt, netProfit=opProfit-incomeTax;
+    var perUser=N>0?contribution/N:0;
+    var unitCm=perUserYear*(1-r)*(1-t)-sc-ch*12*ac;
+    var be=unitCm>0?Math.ceil(F/unitCm):null;
+    return {gross:gross,refund:refund,net:net,service:service,newUsers:newUsers,acq:acq,tax:tax,contribution:contribution,opProfit:opProfit,incomeTax:incomeTax,netProfit:netProfit,perUser:perUser,unitCm:unitCm,be:be,cashGap:Math.max(0,-netProfit)};
+  }
+  function v79CalcEnt(v){
+    var P=+v.price||0,N=+v.projects||0,m=+v.deliveryMonths||0,h=+v.people||0,W=+v.laborCost||0,T=+v.travelExtra||0,mr=+v.maintenanceRate||0,acqC=+v.acqCost||0,F=+v.fixedCost||0,t=+v.taxRate||0,pt=+v.profitTaxRate||0;
+    var projectRev=P*N, maintRev=projectRev*mr, gross=projectRev+maintRev;
+    var labor=N*m*h*W, travel=N*T, acq=N*acqC, tax=gross*t;
+    var contribution=gross-labor-travel-acq-tax, opProfit=contribution-F;
+    var incomeTax=Math.max(0,opProfit)*pt, netProfit=opProfit-incomeTax;
+    var unitCm=P*(1+mr)*(1-t)-m*h*W-T-acqC;
+    var be=unitCm>0?Math.ceil(F/unitCm):null;
+    var perProject=N>0?contribution/N:0;
+    return {gross:gross,projectRev:projectRev,maintRev:maintRev,labor:labor,travel:travel,acq:acq,tax:tax,contribution:contribution,opProfit:opProfit,incomeTax:incomeTax,netProfit:netProfit,unitCm:unitCm,be:be,perProject:perProject,personMonths:N*m*h,cashGap:Math.max(0,-netProfit)};
+  }
+  function v79CalcCombo(v,fx){
+    var lu=+v.licenseUnits||0,su=+v.subUsers||0,ep=+v.entProjects||0;
+    fx=fx||{};
+    var pL=+fx.licensePrice||0,pS=+fx.annualPrice||0,pE=+fx.entPrice||0;
+    var revL=lu*pL, revS=su*pS, revE=ep*pE, rev=revL+revS+revE;
+    var cL=revL*(+v.licenseMargin||0), cS=revS*(+v.subMargin||0), cE=revE*(+v.entMargin||0);
+    var contrib=cL+cS+cE;
+    var tax=rev*(+fx.taxRate||0), fixed=+v.sharedFixed||0;
+    var opProfit=contrib-tax-fixed, incomeTax=Math.max(0,opProfit)*(+fx.profitTaxRate||0), netProfit=opProfit-incomeTax;
+    return {revL:revL,revS:revS,revE:revE,rev:rev,cL:cL,cS:cS,cE:cE,contrib:contrib,tax:tax,fixed:fixed,opProfit:opProfit,incomeTax:incomeTax,netProfit:netProfit,cashGap:Math.max(0,-netProfit)};
+  }
+  function v79SimPerUser(cfg){
+    var fx=cfg.fixed||{};
+    return V79.state.subMode==='monthly'? (+fx.monthlyPrice||0)*12 : (+fx.annualPrice||0);
+  }
+  function v79SimCalc(tab,v,cfg){
+    if(tab==='license') return v79CalcLicense(v);
+    if(tab==='subscription') return v79CalcSub(v,v79SimPerUser(cfg));
+    if(tab==='enterprise') return v79CalcEnt(v);
+    return v79CalcCombo(v,cfg.fixed||{});
+  }
+  function v79SimPreset(tab,sc,cfg){
+    var p={}; var src=(cfg.presets||{})[sc]||{}; for(var k in src) p[k]=src[k];
+    if(cfg.fixed&&tab!=='subscription'){ for(var fk in cfg.fixed){ if(!(fk in p)) p[fk]=cfg.fixed[fk]; } }
+    return v79SimCalc(tab,p,cfg);
+  }
+  function v79RSim(d){
+    var h=v79MHead(d.kicker,d.title,d.lead);
+    if(d.license_note) h+=v79NoteHTML('内部口径',esc(d.license_note),'warn');
+    h+='<div class="r79-tabs" role="tablist" aria-label="模拟器类型">'+V79_SIMTABS.map(function(t){ var cfg=d[t[0]]||{}; return '<button type="button" role="tab" aria-selected="'+(V79.state.simTab===t[0]?'true':'false')+'" data-r79-simtab="'+t[0]+'" class="'+(V79.state.simTab===t[0]?'on':'')+'">'+esc(cfg.title||t[1])+'</button>'; }).join('')+'</div>';
+    h+='<div class="r79-scene" id="r79Scene"><span>预设情景</span>'+[['conservative','保守'],['base','基准'],['growth','增长']].map(function(s){ return '<button type="button" data-r79-scene="'+s[0]+'">'+s[1]+'</button>'; }).join('')+'<button type="button" data-r79-scene="reset">↺ 重置本情景</button></div>';
+    h+='<div id="r79SimPane"></div>';
+    h+='<div style="margin-top:12px">'+v79NoteHTML('读法','左侧调整假设，右侧即时计算；「三情景对比」用同一公式比较保守 / 基准 / 增长三套预设。任何结果都是模拟测算，不是经营预测、估值结论或收益承诺。','truth')+'</div>';
+    return h;
+  }
+  function v79SimBoot(){
+    var d=V79.mod&&V79.mod.data; if(!d) return;
+    if(!V79.state.simVals){
+      V79.state.simVals={};
+      V79_SIMTABS.forEach(function(t){
+        var cfg=d[t[0]]; if(!cfg) return;
+        var sc=V79.state.simScene[t[0]]||'base'; var v={}; var p=(cfg.presets||{})[sc]||{};
+        for(var k in p) v[k]=p[k];
+        if(cfg.fixed&&t[0]!=='subscription'){ for(var fk in cfg.fixed) v[fk]=cfg.fixed[fk]; }
+        V79.state.simVals[t[0]]=v;
+      });
+    }
+    v79SimRender();
+  }
+  function v79SimRender(){
+    var host=$('#r79SimPane'); if(!host) return;
+    var d=V79.mod&&V79.mod.data; if(!d) return;
+    var tab=V79.state.simTab||'license'; var cfg=d[tab];
+    if(!cfg){ host.innerHTML=''; return; }
+    var vals=V79.state.simVals[tab]||{};
+    var h='';
+    if(tab==='subscription'){
+      var fx0=cfg.fixed||{};
+      h+='<div class="r79-scene" style="margin-bottom:8px"><span>计费口径</span>'
+        +'<button type="button" data-r79-submode="annual" class="'+(V79.state.subMode!=='monthly'?'on':'')+'">年费 '+v79Y(fx0.annualPrice)+' / 年</button>'
+        +'<button type="button" data-r79-submode="monthly" class="'+(V79.state.subMode==='monthly'?'on':'')+'">月费 '+v79Y(fx0.monthlyPrice)+' / 月 × 12</button></div>';
+    }
+    if(tab==='combo'&&cfg.fixed){
+      var fx=cfg.fixed;
+      h+='<div class="r79-note"><b>固定假设</b><span>授权 '+v79Y(fx.licensePrice)+' / 份 · 订阅 '+v79Y(fx.annualPrice)+' / 年 · 企业服务 '+v79Y(fx.entPrice)+' / 项目 · 税费率 '+v79P(fx.taxRate,0)+' · 经营所得税假设 '+v79P(fx.profitTaxRate,0)+'</span></div>';
+    }
+    h+='<div class="r79-simgrid"><div><div style="font-size:10.5px;letter-spacing:.14em;color:#8ba093;font-weight:650;text-transform:uppercase;margin:0 0 7px">可调假设</div><div class="r79-fields" id="r79SimFields">'+v79FieldsHTML(cfg.fields,vals,tab)+'</div></div>'
+      +'<div><div style="font-size:10.5px;letter-spacing:.14em;color:#8ba093;font-weight:650;text-transform:uppercase;margin:0 0 7px">模拟结果</div><div class="r79-kpis" id="r79SimKpis"></div><div class="r79-break" id="r79SimBreak"></div><div id="r79SimWarn"></div></div></div>';
+    h+='<div class="r79-sec-t" style="margin-top:16px">三情景对比 <small>同一公式 · 不同预设 · 仅为模拟</small></div><div class="r79-tw" id="r79SimCmp"></div>';
+    h+='<details class="r79-fold"><summary><span>公式与口径（点击展开）</span></summary><div class="r79-fold-b">'+v79SimFormula(tab)+'</div></details>';
+    host.innerHTML=h;
+    v79SimUpdate();
+  }
+  function v79SimFormula(tab){
+    var L={
+      license:['模拟销售收入 = 单份价格 × 年度成交份数；退款后收入 = 销售收入 ×（1 − 退款比例）。','渠道佣金 = 退款后收入 × 佣金率；税费及附加 = 退款后收入 × 税费率。','获客成本 =（成交份数 ÷ 成交率）× 单个有效商机成本；变动成本 = 份数 ×（模型 + 服务器 + 交付 + 培训售后）。','毛利润（贡献毛益）= 退款后收入 − 渠道佣金 − 获客成本 − 变动成本 − 税费及附加。','经营利润 = 毛利润 − 研发维护固定成本；经营所得税仅在经营利润为正时计提；模拟净利润 = 经营利润 − 经营所得税。','单客户贡献 = 毛利润 ÷ 成交份数；盈亏平衡份数 = 固定成本 ÷ 单份贡献毛益（向上取整）。','现金流压力 = 模拟净利润为负时的缺口（未考虑回款账期、押金与预收）。'],
+      subscription:['年度收入 = 付费用户数 × 单用户年费（月费口径按 × 12 折算）；退款后收入 = 年度收入 ×（1 − 退款比例）。','服务成本 = 用户数 × 单用户年服务成本；新增付费用户 ≈ 用户数 × 月流失率 × 12（稳态补充假设），获客成本 = 新增用户 × 单个获客成本。','贡献毛益 = 退款后收入 − 服务成本 − 获客成本 − 税费及附加；经营利润 = 贡献毛益 − 固定成本；经营所得税仅在利润为正时计提。','单用户贡献 = 贡献毛益 ÷ 用户数；盈亏平衡用户数 = 固定成本 ÷ 单用户贡献（向上取整）。'],
+      enterprise:['模拟收入 = 项目收入（单价 × 项目数）+ 年度维护费（项目收入 × 维护费率）。','交付人力成本 = 项目数 × 交付周期（月）× 投入人数 × 人均月成本；差旅及其他直接费用、获客成本按项目计；税费 = 收入 × 税费率。','贡献毛益 = 收入 − 人力 − 差旅 − 获客 − 税费；经营利润 = 贡献毛益 − 固定成本；经营所得税仅在利润为正时计提。','单项目贡献 = 贡献毛益 ÷ 项目数；盈亏平衡项目数 = 固定成本 ÷ 单项目贡献（向上取整）。未考虑回款账期与人员闲置。'],
+      combo:['授权收入 = 份数 × 单份价格；订阅收入 = 用户数 × 年费；企业服务收入 = 项目数 × 项目价；三类按不同客户群计，避免同一客户重复计入。','各线贡献毛益 = 各线收入 × 对应贡献率（已扣变动成本、佣金与获客）；合计贡献 = 三线之和。','税费 = 总收入 × 税费率；经营利润 = 合计贡献 − 税费 − 共同固定成本；经营所得税仅在利润为正时计提；模拟净利润 = 经营利润 − 经营所得税。']
+    };
+    return '<ul>'+((L[tab]||[]).map(function(x){ return '<li>'+esc(x)+'</li>'; }).join(''))+'</ul>';
+  }
+  function v79SimUpdate(){
+    if(!V79.mod||V79.mod.key!=='sim_biz') return;
+    var d=V79.mod.data, tab=V79.state.simTab||'license', cfg=d[tab]; if(!cfg) return;
+    var vals=V79.state.simVals[tab]||{};
+    var r=v79SimCalc(tab,vals,cfg);
+    var K=$('#r79SimKpis'), B=$('#r79SimBreak'), Wn=$('#r79SimWarn'), C=$('#r79SimCmp');
+    if(!K||!B) return;
+    function kpi(l,v,e,cls){ return '<div class="r79-kpi '+(cls||'')+'"><small>'+l+'</small><b>'+v+'</b>'+(e?'<em>'+e+'</em>':'')+'</div>'; }
+    function br(l,v,cls){ return '<div class="'+(cls||'')+'"><span>'+l+'</span><b>'+v+'</b></div>'; }
+    function cell(txt,num){ return '<td class="'+(num<0?'negv':(num>0?'posv':''))+'">'+txt+'</td>'; }
+    var hk='',hb='',warn='',cmp='';
+    var cC=v79SimPreset(tab,'conservative',cfg), cB=v79SimPreset(tab,'base',cfg), cG=v79SimPreset(tab,'growth',cfg);
+    function unitTxt(be,unit){ return be==null?'无法平衡':(be+' '+unit); }
+    var head='<table class="r79-table"><thead><tr><th>指标（按预设）</th><th>保守</th><th>基准</th><th>增长</th></tr></thead><tbody>';
+    if(tab==='license'){
+      hk+=kpi('退款后收入',v79Y(r.net),'模拟销售收入 '+v79Y(r.gross),'hl');
+      hk+=kpi('毛利润（贡献毛益）',v79Y(r.grossProfit),'已扣佣金、获客、变动成本与税费');
+      hk+=kpi('模拟净利润',v79Y(r.netProfit),'经营利润 '+v79Y(r.opProfit)+' · 所得税 '+v79Y(r.incomeTax),r.netProfit>0?'hl':'neg');
+      hk+=kpi('单客户贡献',v79Y(r.perCustomer),'毛利润 ÷ 成交份数');
+      hk+=kpi('盈亏平衡点',r.be==null?'无法平衡':(r.be+' 份 / 年'),r.be==null?'单份贡献毛益 ≤ 0，卖得越多亏得越多':('当前假设需成交 '+r.be+' 份覆盖固定成本'),r.be==null?'warnk':'');
+      hk+=kpi('现金流压力',r.cashGap>0?v79Y(r.cashGap):'无缺口',r.cashGap>0?'利润为负时的经营现金缺口估算':'经营利润为正，未计回款账期',r.cashGap>0?'warnk':'');
+      hb+=br('模拟销售收入（'+v79Y(vals.price)+' × '+(Math.round(vals.units)||0)+' 份）',v79Y(r.gross));
+      hb+=br('退款（'+v79P(vals.refundRate,1)+'）','−'+v79Y(r.refund),'negv');
+      hb+=br('退款后收入',v79Y(r.net),'total');
+      hb+=br('渠道佣金（'+v79P(vals.commissionRate,1)+'）','−'+v79Y(r.commission),'negv');
+      hb+=br('获客成本（需触达约 '+Math.ceil(r.leads).toLocaleString('zh-CN')+' 个商机 × '+v79Y(vals.leadCost)+'）','−'+v79Y(r.acq),'negv');
+      hb+=br('变动成本（模型 / 服务器 / 交付 / 培训售后 × '+(Math.round(vals.units)||0)+' 份）','−'+v79Y(r.varCost),'negv');
+      hb+=br('税费及附加（'+v79P(vals.taxRate,1)+'）','−'+v79Y(r.tax),'negv');
+      hb+=br('毛利润（贡献毛益）',v79Y(r.grossProfit),'total'+(r.grossProfit<0?' negv':''));
+      hb+=br('研发维护固定成本','−'+v79Y(vals.rdFixed),'negv');
+      hb+=br('经营利润',v79Y(r.opProfit),'total'+(r.opProfit<0?' negv':''));
+      hb+=br('经营所得税（'+v79P(vals.profitTaxRate,1)+'，仅利润为正时）','−'+v79Y(r.incomeTax),'negv');
+      hb+=br('模拟净利润',v79Y(r.netProfit),'total'+(r.netProfit<0?' negv':''));
+      if(r.opProfit<0) warn=v79NoteHTML('注意','按当前假设，经营利润为负：收入不足以覆盖固定与变动成本。可上调成交份数 / 价格，或下调获客、交付与固定投入后再看。','warn');
+      cmp=head
+        +'<tr><td>年度成交份数</td><td>'+cfg.presets.conservative.units+'</td><td>'+cfg.presets.base.units+'</td><td>'+cfg.presets.growth.units+'</td></tr>'
+        +'<tr><td>模拟销售收入</td><td>'+v79Y(cC.gross)+'</td><td>'+v79Y(cB.gross)+'</td><td>'+v79Y(cG.gross)+'</td></tr>'
+        +'<tr><td>退款后收入</td><td>'+v79Y(cC.net)+'</td><td>'+v79Y(cB.net)+'</td><td>'+v79Y(cG.net)+'</td></tr>'
+        +'<tr><td>毛利润</td><td>'+v79Y(cC.grossProfit)+'</td><td>'+v79Y(cB.grossProfit)+'</td><td>'+v79Y(cG.grossProfit)+'</td></tr>'
+        +'<tr><td>经营利润</td>'+cell(v79Y(cC.opProfit),cC.opProfit)+cell(v79Y(cB.opProfit),cB.opProfit)+cell(v79Y(cG.opProfit),cG.opProfit)+'</tr>'
+        +'<tr><td>模拟净利润</td>'+cell(v79Y(cC.netProfit),cC.netProfit)+cell(v79Y(cB.netProfit),cB.netProfit)+cell(v79Y(cG.netProfit),cG.netProfit)+'</tr>'
+        +'<tr><td>单客户贡献</td><td>'+v79Y(cC.perCustomer)+'</td><td>'+v79Y(cB.perCustomer)+'</td><td>'+v79Y(cG.perCustomer)+'</td></tr>'
+        +'<tr><td>盈亏平衡份数</td><td>'+unitTxt(cC.be,'份')+'</td><td>'+unitTxt(cB.be,'份')+'</td><td>'+unitTxt(cG.be,'份')+'</td></tr></tbody></table>';
+    } else if(tab==='subscription'){
+      var per=v79SimPerUser(cfg);
+      hk+=kpi('退款后年收入',v79Y(r.net),'年收入 '+v79Y(r.gross)+'（单用户 '+v79Y(per)+' / 年）','hl');
+      hk+=kpi('毛利润（贡献毛益）',v79Y(r.contribution),'服务 '+v79Y(r.service)+' · 获客 '+v79Y(r.acq)+' · 税费 '+v79Y(r.tax));
+      hk+=kpi('模拟净利润',v79Y(r.netProfit),'经营利润 '+v79Y(r.opProfit)+' · 所得税 '+v79Y(r.incomeTax),r.netProfit>0?'hl':'neg');
+      hk+=kpi('单用户年贡献',v79Y(r.perUser),'贡献毛益 ÷ 付费用户数');
+      hk+=kpi('盈亏平衡用户数',r.be==null?'无法平衡':(r.be.toLocaleString('zh-CN')+' 人'),r.be==null?'单用户贡献为负':('当前假设需约 '+r.be+' 位付费用户'),r.be==null?'warnk':'');
+      hk+=kpi('现金流压力',r.cashGap>0?v79Y(r.cashGap):'无缺口',r.cashGap>0?'利润为负时的经营现金缺口估算':'经营利润为正，未计回款账期',r.cashGap>0?'warnk':'');
+      hb+=br('年度收入（'+(Math.round(vals.users)||0)+' 人 × '+v79Y(per)+'）',v79Y(r.gross));
+      hb+=br('退款（'+v79P(vals.refundRate,1)+'）','−'+v79Y(r.refund),'negv');
+      hb+=br('退款后收入',v79Y(r.net),'total');
+      hb+=br('服务成本（'+v79Y(vals.serviceCost)+' / 人）','−'+v79Y(r.service),'negv');
+      hb+=br('获客成本（按年补充约 '+Math.round(r.newUsers).toLocaleString('zh-CN')+' 位新用户）','−'+v79Y(r.acq),'negv');
+      hb+=br('税费及附加（'+v79P(vals.taxRate,1)+'）','−'+v79Y(r.tax),'negv');
+      hb+=br('毛利润（贡献毛益）',v79Y(r.contribution),'total'+(r.contribution<0?' negv':''));
+      hb+=br('固定成本（研发 / 运营 / 工具）','−'+v79Y(vals.fixedCost),'negv');
+      hb+=br('经营利润',v79Y(r.opProfit),'total'+(r.opProfit<0?' negv':''));
+      hb+=br('经营所得税（'+v79P(vals.profitTaxRate,1)+'）','−'+v79Y(r.incomeTax),'negv');
+      hb+=br('模拟净利润',v79Y(r.netProfit),'total'+(r.netProfit<0?' negv':''));
+      if(r.opProfit<0) warn=v79NoteHTML('注意','按当前假设，经营利润为负。订阅模式的关键是留存与获客成本：可调整用户数、流失率与获客成本后再看。','warn');
+      cmp=head
+        +'<tr><td>付费用户数</td><td>'+cfg.presets.conservative.users+'</td><td>'+cfg.presets.base.users+'</td><td>'+cfg.presets.growth.users+'</td></tr>'
+        +'<tr><td>退款后收入</td><td>'+v79Y(cC.net)+'</td><td>'+v79Y(cB.net)+'</td><td>'+v79Y(cG.net)+'</td></tr>'
+        +'<tr><td>毛利润（贡献）</td>'+cell(v79Y(cC.contribution),cC.contribution)+cell(v79Y(cB.contribution),cB.contribution)+cell(v79Y(cG.contribution),cG.contribution)+'</tr>'
+        +'<tr><td>经营利润</td>'+cell(v79Y(cC.opProfit),cC.opProfit)+cell(v79Y(cB.opProfit),cB.opProfit)+cell(v79Y(cG.opProfit),cG.opProfit)+'</tr>'
+        +'<tr><td>模拟净利润</td>'+cell(v79Y(cC.netProfit),cC.netProfit)+cell(v79Y(cB.netProfit),cB.netProfit)+cell(v79Y(cG.netProfit),cG.netProfit)+'</tr>'
+        +'<tr><td>单用户年贡献</td><td>'+v79Y(cC.perUser)+'</td><td>'+v79Y(cB.perUser)+'</td><td>'+v79Y(cG.perUser)+'</td></tr>'
+        +'<tr><td>盈亏平衡用户数</td><td>'+unitTxt(cC.be,'人')+'</td><td>'+unitTxt(cB.be,'人')+'</td><td>'+unitTxt(cG.be,'人')+'</td></tr></tbody></table>';
+    } else if(tab==='enterprise'){
+      hk+=kpi('模拟收入',v79Y(r.gross),'项目 '+v79Y(r.projectRev)+' + 年度维护 '+v79Y(r.maintRev),'hl');
+      hk+=kpi('毛利润（贡献毛益）',v79Y(r.contribution),'人力 '+v79Y(r.labor)+' · 差旅 '+v79Y(r.travel)+' · 获客 '+v79Y(r.acq)+' · 税费 '+v79Y(r.tax));
+      hk+=kpi('模拟净利润',v79Y(r.netProfit),'经营利润 '+v79Y(r.opProfit)+' · 所得税 '+v79Y(r.incomeTax),r.netProfit>0?'hl':'neg');
+      hk+=kpi('单项目贡献',v79Y(r.perProject),'贡献毛益 ÷ 项目数');
+      hk+=kpi('盈亏平衡项目数',r.be==null?'无法平衡':(r.be+' 个 / 年'),r.be==null?'单项目贡献为负':('当前假设需 '+r.be+' 个项目覆盖固定成本'),r.be==null?'warnk':'');
+      hk+=kpi('现金流压力',r.cashGap>0?v79Y(r.cashGap):'无缺口',r.cashGap>0?'利润为负时的经营现金缺口估算（未计回款账期）':'经营利润为正，未计回款账期',r.cashGap>0?'warnk':'');
+      hb+=br('模拟收入（'+v79Y(vals.price)+' × '+(Math.round(vals.projects)||0)+' 个项目 + 维护费）',v79Y(r.gross));
+      hb+=br('交付人力成本（'+Math.round(vals.projects)+' 项目 × '+Math.round(vals.deliveryMonths)+' 月 × '+Math.round(vals.people)+' 人 × '+v79Y(vals.laborCost)+'）','−'+v79Y(r.labor),'negv');
+      hb+=br('差旅及其他直接费用','−'+v79Y(r.travel),'negv');
+      hb+=br('获客成本','−'+v79Y(r.acq),'negv');
+      hb+=br('税费及附加（'+v79P(vals.taxRate,1)+'）','−'+v79Y(r.tax),'negv');
+      hb+=br('毛利润（贡献毛益）',v79Y(r.contribution),'total'+(r.contribution<0?' negv':''));
+      hb+=br('固定成本（研发 / 管理）','−'+v79Y(vals.fixedCost),'negv');
+      hb+=br('经营利润',v79Y(r.opProfit),'total'+(r.opProfit<0?' negv':''));
+      hb+=br('经营所得税（'+v79P(vals.profitTaxRate,1)+'）','−'+v79Y(r.incomeTax),'negv');
+      hb+=br('模拟净利润',v79Y(r.netProfit),'total'+(r.netProfit<0?' negv':''));
+      if(r.opProfit<0) warn=v79NoteHTML('注意','按当前假设，经营利润为负。企业服务是人力驱动：交付周期、投入人数与回款账期会显著影响结果。','warn');
+      cmp=head
+        +'<tr><td>年度项目数</td><td>'+cfg.presets.conservative.projects+'</td><td>'+cfg.presets.base.projects+'</td><td>'+cfg.presets.growth.projects+'</td></tr>'
+        +'<tr><td>模拟收入</td><td>'+v79Y(cC.gross)+'</td><td>'+v79Y(cB.gross)+'</td><td>'+v79Y(cG.gross)+'</td></tr>'
+        +'<tr><td>毛利润（贡献）</td>'+cell(v79Y(cC.contribution),cC.contribution)+cell(v79Y(cB.contribution),cB.contribution)+cell(v79Y(cG.contribution),cG.contribution)+'</tr>'
+        +'<tr><td>经营利润</td>'+cell(v79Y(cC.opProfit),cC.opProfit)+cell(v79Y(cB.opProfit),cB.opProfit)+cell(v79Y(cG.opProfit),cG.opProfit)+'</tr>'
+        +'<tr><td>模拟净利润</td>'+cell(v79Y(cC.netProfit),cC.netProfit)+cell(v79Y(cB.netProfit),cB.netProfit)+cell(v79Y(cG.netProfit),cG.netProfit)+'</tr>'
+        +'<tr><td>单项目贡献</td><td>'+v79Y(cC.perProject)+'</td><td>'+v79Y(cB.perProject)+'</td><td>'+v79Y(cG.perProject)+'</td></tr>'
+        +'<tr><td>盈亏平衡项目数</td><td>'+unitTxt(cC.be,'个')+'</td><td>'+unitTxt(cB.be,'个')+'</td><td>'+unitTxt(cG.be,'个')+'</td></tr></tbody></table>';
+    } else {
+      var tot=r.rev||1;
+      hk+=kpi('综合模拟收入',v79Y(r.rev),'授权 '+v79Y(r.revL)+' · 订阅 '+v79Y(r.revS)+' · 企业 '+v79Y(r.revE),'hl');
+      hk+=kpi('合计贡献毛益',v79Y(r.contrib),'授权 '+v79Y(r.cL)+' · 订阅 '+v79Y(r.cS)+' · 企业 '+v79Y(r.cE));
+      hk+=kpi('模拟净利润',v79Y(r.netProfit),'经营利润 '+v79Y(r.opProfit)+' · 所得税 '+v79Y(r.incomeTax),r.netProfit>0?'hl':'neg');
+      hk+=kpi('贡献率（整体）',v79P(r.contrib/(tot||1),1),'合计贡献 ÷ 综合收入');
+      hk+=kpi('收入结构',v79P(r.revL/tot,0)+' / '+v79P(r.revS/tot,0)+' / '+v79P(r.revE/tot,0),'授权 / 订阅 / 企业服务占比');
+      hk+=kpi('现金流压力',r.cashGap>0?v79Y(r.cashGap):'无缺口',r.cashGap>0?'利润为负时的经营现金缺口估算':'经营利润为正，未计回款账期',r.cashGap>0?'warnk':'');
+      hb+=br('授权收入（'+(Math.round(vals.licenseUnits)||0)+' 份 × '+v79Y(cfg.fixed.licensePrice)+'）',v79Y(r.revL));
+      hb+=br('订阅收入（'+(Math.round(vals.subUsers)||0)+' 人 × '+v79Y(cfg.fixed.annualPrice)+'）',v79Y(r.revS));
+      hb+=br('企业服务收入（'+(Math.round(vals.entProjects)||0)+' 个项目 × '+v79Y(cfg.fixed.entPrice)+'）',v79Y(r.revE));
+      hb+=br('综合收入',v79Y(r.rev),'total');
+      hb+=br('减：各线变动成本、佣金与获客（按贡献率折算）','−'+v79Y(r.rev-r.contrib),'negv');
+      hb+=br('合计贡献毛益',v79Y(r.contrib),'total'+(r.contrib<0?' negv':''));
+      hb+=br('税费（综合收入 × '+v79P(cfg.fixed.taxRate,1)+'）','−'+v79Y(r.tax),'negv');
+      hb+=br('共同固定成本（研发 / 管理 / 工具）','−'+v79Y(vals.sharedFixed),'negv');
+      hb+=br('经营利润',v79Y(r.opProfit),'total'+(r.opProfit<0?' negv':''));
+      hb+=br('经营所得税（'+v79P(cfg.fixed.profitTaxRate,1)+'）','−'+v79Y(r.incomeTax),'negv');
+      hb+=br('模拟净利润',v79Y(r.netProfit),'total'+(r.netProfit<0?' negv':''));
+      if(r.opProfit<0) warn=v79NoteHTML('注意','按当前假设，经营利润为负。三类收入相对独立，可分别调整份数 / 用户数 / 项目数与贡献率。','warn');
+      cmp=head
+        +'<tr><td>综合收入</td><td>'+v79Y(cC.rev)+'</td><td>'+v79Y(cB.rev)+'</td><td>'+v79Y(cG.rev)+'</td></tr>'
+        +'<tr><td>合计贡献毛益</td><td>'+v79Y(cC.contrib)+'</td><td>'+v79Y(cB.contrib)+'</td><td>'+v79Y(cG.contrib)+'</td></tr>'
+        +'<tr><td>税费</td><td>'+v79Y(cC.tax)+'</td><td>'+v79Y(cB.tax)+'</td><td>'+v79Y(cG.tax)+'</td></tr>'
+        +'<tr><td>经营利润</td>'+cell(v79Y(cC.opProfit),cC.opProfit)+cell(v79Y(cB.opProfit),cB.opProfit)+cell(v79Y(cG.opProfit),cG.opProfit)+'</tr>'
+        +'<tr><td>模拟净利润</td>'+cell(v79Y(cC.netProfit),cC.netProfit)+cell(v79Y(cB.netProfit),cB.netProfit)+cell(v79Y(cG.netProfit),cG.netProfit)+'</tr></tbody></table>';
+    }
+    K.innerHTML=hk; B.innerHTML=hb; if(Wn) Wn.innerHTML=warn; if(C) C.innerHTML=cmp;
+    var sc=V79.state.simScene[tab]||'base';
+    $$('#r79Scene [data-r79-scene]').forEach(function(b){ var k=b.getAttribute('data-r79-scene'); b.classList.toggle('on',k===sc); });
+  }
+
+  /* ---------- 04 壁垒与研发证据 ---------- */
+  function v79RMoat(d){
+    var h=v79MHead(d.kicker,d.title,d.lead);
+    if(d.faqs&&d.faqs.length){
+      h+='<div class="r79-sec-t">投资人常问 <small>不回避「别人也能做」</small></div>'+d.faqs.map(function(f){ return foldHTML(esc(f.q),'<p style="margin:0;font-size:12.5px;line-height:1.78;color:#c3d1c7">'+esc(f.a)+'</p>','问答').replace('<details class="fold"','<details class="fold r79-fold"'); }).join('');
+    }
+    if(d.moat_items&&d.moat_items.length){
+      h+='<div class="r79-sec-t">壁垒候选清单 <small>每项都标注真实状态</small></div><div class="r79-rows">'+d.moat_items.map(function(m){ return '<div class="r79-row"><small>'+v79Chip(m.s)+'</small><span><b style="color:#eef4ee;font-size:12.5px;display:block;margin-bottom:2px">'+esc(m.t)+'</b>'+esc(m.d)+'</span></div>'; }).join('')+'</div>';
+    }
+    if(d.evidence&&d.evidence.length){
+      h+='<div class="r79-sec-t">研发证据时间轴 <small>优先公开可核验；待补充项如实标注</small></div><div class="r79-tl">'+d.evidence.map(function(e){ return '<div class="r79-tl-i"><div class="r79-tl-d">'+esc(e.date)+'</div><div class="r79-tl-b"><b>'+esc(e.t)+v79Chip(e.tag)+'</b><span>'+esc(e.d)+(e.src?'<br><em style="font-style:normal;color:#7f9387;font-size:10.5px">来源：'+esc(e.src)+'</em>':'')+'</span></div></div>'; }).join('')+'</div>';
+    }
+    if(d.honesty) h+=v79NoteHTML('表述原则',esc(d.honesty),'truth');
+    return h;
+  }
+
+  /* ---------- 05 信息披露 ---------- */
+  function v79RDisclosure(d){
+    var h=v79MHead(d.kicker,d.title,d.lead);
+    h+='<div class="r79-grid2">'+(d.pillars||[]).map(function(p){ return '<article class="r79-card"><div class="r79-card-h"><h3>'+esc(p.t)+'</h3></div><p class="r79-p" style="margin:0">'+esc(p.d)+'</p></article>'; }).join('')+'</div>';
+    if(d.schedule&&d.schedule.length){
+      h+='<div class="r79-sec-t">披露节奏 <small>轻量、定期、可执行</small></div><div class="r79-rows">'+d.schedule.map(function(s){ return '<div class="r79-row wide"><small>'+esc(s.freq)+'</small><span><b style="color:#eef4ee;font-size:13px;display:block;margin-bottom:3px">'+esc(s.name)+'</b>'+esc(s.items)+'<br><em style="font-style:normal;color:#83988b;font-size:11px">方式：'+esc(s.how)+'</em></span></div>'; }).join('')+'</div>';
+    }
+    if(d.sample){
+      var s=d.sample;
+      h+='<div class="r79-sec-t">未来经营报告长什么样 <small>以下为界面演示 · 虚构数据</small></div>';
+      h+='<div class="r79-card" style="border-color:rgba(255,180,84,.24)"><div class="r79-card-h"><span class="r79-chip warn">演示数据 · 非真实经营</span><h3>'+esc(s.title||'经营报告示例')+'</h3></div>';
+      if(s.period) h+='<p class="r79-foot-note" style="margin-top:0;border:0;padding-top:0">'+esc(s.period)+'</p>';
+      h+='<div class="r79-grid2" style="margin-top:8px"><div><div class="r79-row" style="margin-bottom:6px"><small>收入（演示）</small></div><div class="r79-break">'+(s.rows||[]).map(function(r){ return '<div><span>'+esc(r.k)+' <em style="font-style:normal;color:#7f9387">'+esc(r.n||'')+'</em></span><b>'+esc(r.v)+'</b></div>'; }).join('')+'</div></div>';
+      h+='<div><div class="r79-row" style="margin-bottom:6px"><small>成本（演示）</small></div><div class="r79-break">'+(s.costs||[]).map(function(r){ return '<div><span>'+esc(r.k)+'</span><b>'+esc(r.v)+'</b></div>'; }).join('')+'</div></div></div>';
+      if(s.summary) h+='<p class="r79-p" style="margin:10px 0 0">'+esc(s.summary)+'</p>';
+      if(s.note) h+='<p class="r79-foot-note">'+esc(s.note)+'</p>';
+      h+='</div>';
+    }
+    if(d.boundary) h+='<div style="margin-top:12px">'+v79NoteHTML('披露边界',esc(d.boundary),'warn')+'</div>';
+    return h;
+  }
+
+  /* ---------- 06 边界与尽调 ---------- */
+  function v79RDiligence(d){
+    var h=v79MHead(d.kicker,d.title,d.lead);
+    if(d.other_assets){
+      var oa=d.other_assets;
+      h+='<div class="r79-card"><div class="r79-card-h"><h3>'+esc(oa.title||'不自动包含的其他业务与权益')+'</h3></div><p class="r79-p">'+esc(oa.intro||'')+'</p><div style="display:flex;flex-wrap:wrap;gap:6px">'+(oa.list||[]).map(function(x){ return '<span class="r79-chip" style="height:26px;padding:0 10px;font-size:11px">'+esc(x)+'</span>'; }).join('')+'</div><p class="r79-foot-note">'+esc(oa.note||'')+'</p></div>';
+    }
+    if(d.dd&&d.dd.length){
+      h+='<div class="r79-sec-t">内部尽调清单 <small>'+d.dd.length+' 项 · 正式合作前逐项核验</small></div><div class="r79-rows">'+d.dd.map(function(x){ return '<div class="r79-row"><small>'+v79Chip(x.s)+'</small><span><b style="color:#eef4ee;font-size:12.5px;display:block;margin-bottom:2px">'+esc(x.t)+'</b>'+esc(x.d)+'</span></div>'; }).join('')+'</div>';
+    }
+    if(d.risks&&d.risks.length){
+      h+='<div class="r79-sec-t">主要风险 <small>可能损失全部本金</small></div><div class="r79-rows">'+d.risks.map(function(x){ return '<div class="r79-row"><small style="color:#ffb09c">'+esc(x.t)+'</small><span>'+esc(x.d)+'</span></div>'; }).join('')+'</div>';
+    }
+    if(d.pledge) h+='<div style="margin-top:12px">'+v79NoteHTML('承诺与边界',esc(d.pledge),'truth')+'</div>';
+    return h;
+  }
+
+  /* ---------- 07 估值研究 ---------- */
+  function v79RValuation(d){
+    var ref=d.reference||{};
+    var h=v79MHead(d.kicker,d.title,'');
+    h+='<div class="r79-big"><div><small>参考权益价值 · 内部研究口径</small><b>'+esc(ref.label||v79W(ref.amount))+'</b><p>'+esc(ref.status||'')+'</p></div><div style="text-align:right"><small style="text-align:right">内部讨论锚点</small><div style="font-size:11px;color:#9fb2a6;max-width:240px;line-height:1.6">用于研究合作比例与「需要什么证据支撑」，不是市场估值报告、报价或收益承诺。</div></div></div>';
+    if(d.lead) h+='<p class="r79-p" style="margin:12px 0 0">'+esc(d.lead)+'</p>';
+    if(d.corrections&&d.corrections.length){
+      h+='<div style="margin-top:12px">'+v79NoteHTML('口径纠正',d.corrections.map(function(x){ return esc(x); }).join('<br>'),'warn')+'</div>';
+    }
+    if(d.basis&&d.basis.length){
+      h+='<div class="r79-sec-t">价值支撑与折价因素 <small>每项按证据状态标注，未核实不填数字</small></div><div class="r79-rows">'+d.basis.map(function(x){ return '<div class="r79-row"><small>'+v79Chip(x.s)+'</small><span><b style="color:#eef4ee;font-size:12.5px;display:block;margin-bottom:2px">'+esc(x.t)+'</b>'+esc(x.d)+'</span></div>'; }).join('')+'</div>';
+    }
+    if(d.sensitivity){
+      var s=d.sensitivity;
+      h+='<div class="r79-sec-t">'+esc(s.title||'敏感性')+' <small>倒推所需经营指标</small></div>';
+      if(s.note) h+='<p class="r79-foot-note" style="margin:0 0 8px;border:0;padding:0">'+esc(s.note)+'</p>';
+      h+='<div class="r79-rows">'+(s.rows||[]).map(function(r){ return '<div class="r79-row wide"><small>'+esc(r.lens)+'</small><span><b style="color:#eef4ee;font-size:12.5px;display:block;margin-bottom:2px">'+esc(r.need)+'</b>'+esc(r.read)+'</span></div>'; }).join('')+'</div>';
+      var g=s.grid||{};
+      if(g.arr&&g.multiples){
+        h+='<div class="r79-sec-t" style="margin-top:14px">'+esc(g.title||'敏感性网格')+' <small>仅数学示例 · 非估值结论</small></div><div class="r79-tw"><table class="r79-table"><thead><tr><th>ARR ＼ 倍数</th>'+g.multiples.map(function(m){ return '<th>'+m+'×</th>'; }).join('')+'</tr></thead><tbody>'
+          +g.arr.map(function(a){ return '<tr><td><b>'+v79W(a)+'</b></td>'+g.multiples.map(function(m){ return '<td>'+v79W(a*m)+'</td>'; }).join('')+'</tr>'; }).join('')+'</tbody></table></div>';
+      }
+    }
+    if(d.conclusion) h+='<div style="margin-top:12px">'+v79NoteHTML('研究结论',esc(d.conclusion),'truth')+'</div>';
+    if(d.disclaimer) h+='<p class="r79-foot-note">'+esc(d.disclaimer)+'</p>';
+    return h;
+  }
+
+  /* ---------- 08 既有权益转让测算 ---------- */
+  function v79RTransfer(d){
+    var ref=+d.reference||0;
+    if(V79.state.xferAmt==null) V79.state.xferAmt=(d.amounts&&d.amounts.length>1?d.amounts[1]:(d.amounts&&d.amounts[0])||0);
+    var h=v79MHead(d.kicker,d.title,'');
+    h+='<div class="r79-big"><div><small>协商参考的整体权益价值</small><b>'+v79Y(ref)+'</b><p>内部研究口径 · 非报价 · 不构成专业机构估值</p></div></div>';
+    h+='<div class="r79-formula">'+esc(d.formula||'')+'</div>';
+    if(d.lead) h+='<p class="r79-p">'+esc(d.lead)+'</p>';
+    h+='<div class="r79-sec-t">选择或输入转让金额 <small>仅测算比例，不代表该金额开放</small></div>';
+    h+='<div class="r79-amt-row" id="r79XferBtns">'+(d.amounts||[]).map(function(a,i){ return '<button type="button" data-r79-xfer="'+a+'">'+esc((d.amount_labels||[])[i]||v79W(a))+'</button>'; }).join('')+'</div>';
+    h+='<div class="r79-range"><label for="r79XferRange">自定金额</label><input id="r79XferRange" type="range" min="10000" max="1000000" step="10000" value="'+V79.state.xferAmt+'" data-r79-xferin aria-label="转让金额滑块"><input id="r79XferNum" type="number" min="10000" max="1000000" step="10000" value="'+V79.state.xferAmt+'" data-r79-xferin aria-label="转让金额（元）"></div>';
+    h+='<div id="r79XferOut" aria-live="polite"></div>';
+    if(d.focus) h+='<div style="margin-top:12px">'+v79NoteHTML('重点研究区间',esc(d.focus.text||''),'')+'</div>';
+    if(d.planned_total) h+='<div style="margin-top:8px">'+v79NoteHTML('累计出让研究',esc(d.planned_total.text||''),'truth')+'</div>';
+    if(d.conditions&&d.conditions.length){
+      h+='<details class="r79-fold"><summary><span>前提条件与边界（'+d.conditions.length+' 条）</span></summary><div class="r79-fold-b"><ul>'+d.conditions.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul></div></details>';
+    }
+    if(d.notes) h+='<p class="r79-foot-note">'+esc(d.notes)+'</p>';
+    return h;
+  }
+  function v79XferUpdate(){
+    if(!V79.mod||V79.mod.key!=='transfer') return;
+    var d=V79.mod.data||{}, ref=+d.reference||0, amt=+V79.state.xferAmt||0;
+    var pct=ref>0?amt/ref:0;
+    var out=$('#r79XferOut');
+    if(out){
+      out.innerHTML='<div class="r79-big" style="border-color:rgba(200,255,61,.36)"><div><small>对应权益比例（数学测算 · 未取整）</small><b>'+v79P(pct,2)+'<em>　≈ '+v79P(pct,4)+'</em></b><p>'+v79Y(amt)+' ÷ '+v79Y(ref)+' = '+v79P(pct,4)+'；展示值四舍五入至两位小数，实际比例以正式协议为准。</p></div><div style="text-align:right"><small style="text-align:right">资金流向</small><div style="font-size:11px;color:#9fb2a6;max-width:230px;line-height:1.6">对价支付给创始人个人（既有权益转让），企业不因此自动获得经营资金。</div></div></div>';
+    }
+    $$('#r79XferBtns [data-r79-xfer]').forEach(function(b){ b.classList.toggle('on',(+b.getAttribute('data-r79-xfer'))===amt); });
+    var rg=$('#r79XferRange'), nm=$('#r79XferNum');
+    if(rg&&(+rg.value)!==amt) rg.value=amt;
+    if(nm&&(+nm.value)!==amt) nm.value=amt;
+  }
+
+  /* ---------- 09 企业增资与稀释 ---------- */
+  function v79RCapital(d){
+    var g=d.grid||{}, ex=d.example||{};
+    if(V79.state.capPre==null) V79.state.capPre=+ex.pre||((g.pre||[])[0]||0);
+    if(V79.state.capInv==null) V79.state.capInv=+ex.invest||((g.invest||[])[0]||0);
+    var h=v79MHead(d.kicker,d.title,'');
+    h+='<div class="r79-formula">'+esc(d.formula||'')+'</div>';
+    if(d.lead) h+='<p class="r79-p">'+esc(d.lead)+'</p>';
+    h+='<div class="r79-sec-t">增资比例计算器 <small>投前估值与新增投资额均可调整</small></div>';
+    h+='<div class="r79-amt-row" id="r79CapPreBtns"><span style="align-self:center;font-size:10.5px;color:#8ba093;letter-spacing:.1em;margin-right:2px">投前估值</span>'+(g.pre||[]).map(function(p){ return '<button type="button" data-r79-pre="'+p+'">'+v79W(p)+'</button>'; }).join('')+'</div>';
+    h+='<div class="r79-amt-row" id="r79CapInvBtns"><span style="align-self:center;font-size:10.5px;color:#8ba093;letter-spacing:.1em;margin-right:2px">新增投资</span>'+(g.invest||[]).map(function(p){ return '<button type="button" data-r79-inv="'+p+'">'+v79W(p)+'</button>'; }).join('')+'</div>';
+    h+='<div class="r79-range"><label for="r79CapPreNum">投前估值（元）</label><input id="r79CapPreNum" type="number" min="100000" max="100000000" step="100000" value="'+V79.state.capPre+'" data-r79-capin="pre"><label for="r79CapInvNum">新增投资（元）</label><input id="r79CapInvNum" type="number" min="10000" max="10000000" step="10000" value="'+V79.state.capInv+'" data-r79-capin="inv"></div>';
+    h+='<div id="r79CapOut" aria-live="polite"></div>';
+    if(g.pre&&g.invest){
+      h+='<div class="r79-sec-t" style="margin-top:14px">增资比例速查表 <small>格内为新增投资人持股比例 · 数学示例</small></div><div class="r79-tw"><table class="r79-table"><thead><tr><th>投前 ＼ 新增投资</th>'+g.invest.map(function(i){ return '<th>'+v79W(i)+'</th>'; }).join('')+'</tr></thead><tbody>'
+        +g.pre.map(function(p){ return '<tr><td><b>'+v79W(p)+'</b></td>'+g.invest.map(function(i){ var r=i/(p+i); return '<td data-r79-capcell="'+p+'-'+i+'">'+v79P(r,2)+'</td>'; }).join('')+'</tr>'; }).join('')+'</tbody></table></div>';
+    }
+    h+='<div class="r79-sec-t">两种资金流：转让 vs 增资 <small>同样一笔钱，支付对象与法律效果完全不同</small></div>';
+    h+='<div class="r79-duo">'
+      +'<div class="r79-card"><div class="r79-card-h"><span class="r79-tag">A · 既有权益转让</span></div><div class="r79-flow"><span class="r79-node">投资人</span><span class="r79-arrow">转让对价 →</span><span class="r79-node hot">创始人个人</span></div><div class="r79-flow"><span class="r79-node mute">企业账户</span><span class="r79-arrow rev">不获得资金</span></div><p class="r79-foot-note">对价归创始人；企业不获得新增经营资金；受让的是未来可能存在的既有权益（须主体设立、权属清晰、可合法转让）。</p></div>'
+      +'<div class="r79-card"><div class="r79-card-h"><span class="r79-tag" style="border-color:rgba(143,216,255,.3);background:rgba(143,216,255,.08);color:#c9ecff">B · 企业增资</span></div><div class="r79-flow"><span class="r79-node">投资人</span><span class="r79-arrow">增资款 →</span><span class="r79-node hot">企业 / 公司</span></div><div class="r79-flow"><span class="r79-node mute">创始人个人</span><span class="r79-arrow rev">不直接收款</span></div><p class="r79-foot-note">资金进入公司账户，用于约定的经营与发展；原股东权益按比例稀释；公司获得经营资金。</p></div>'
+      +'</div>';
+    if(d.contrast&&d.contrast.length){
+      h+='<div class="r79-tw" style="margin-top:10px"><table class="r79-table"><thead><tr><th>对比项</th><th>创始人既有权益转让（A）</th><th>企业增资（B）</th></tr></thead><tbody>'+d.contrast.map(function(r){ return '<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td></tr>'; }).join('')+'</tbody></table></div>';
+    }
+    if(d.notes&&d.notes.length) h+='<details class="r79-fold"><summary><span>口径与提示（'+d.notes.length+' 条）</span></summary><div class="r79-fold-b"><ul>'+d.notes.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul></div></details>';
+    return h;
+  }
+  function v79CapUpdate(){
+    if(!V79.mod||V79.mod.key!=='capital') return;
+    var pre=+V79.state.capPre||0, inv=+V79.state.capInv||0;
+    var pct=(pre+inv)>0?inv/(pre+inv):0, post=pre+inv;
+    var out=$('#r79CapOut');
+    if(out){
+      out.innerHTML='<div class="r79-kpis">'
+        +'<div class="r79-kpi hl"><small>增资后新增投资人持股比例</small><b>'+v79P(pct,2)+'</b><em>'+v79Y(inv)+' ÷（'+v79Y(pre)+' + '+v79Y(inv)+'）</em></div>'
+        +'<div class="r79-kpi"><small>增资后公司价值（投后）</small><b>'+v79Y(post)+'</b><em>投前 + 新增投资</em></div>'
+        +'<div class="r79-kpi"><small>原股东合计稀释后比例</small><b>'+v79P(1-pct,2)+'</b><em>按 100% 原股东权益测算</em></div>'
+        +'<div class="r79-kpi"><small>资金是否进入公司</small><b style="font-size:15px">是 · 进入公司账户</b><em>用于约定经营与发展</em></div>'
+        +'</div>';
+    }
+    $$('#r79CapPreBtns [data-r79-pre]').forEach(function(b){ b.classList.toggle('on',(+b.getAttribute('data-r79-pre'))===pre); });
+    $$('#r79CapInvBtns [data-r79-inv]').forEach(function(b){ b.classList.toggle('on',(+b.getAttribute('data-r79-inv'))===inv); });
+    var pn=$('#r79CapPreNum'), inn=$('#r79CapInvNum');
+    if(pn&&(+pn.value)!==pre) pn.value=pre;
+    if(inn&&(+inn.value)!==inv) inn.value=inv;
+    $$('[data-r79-capcell]').forEach(function(td){
+      var a=td.getAttribute('data-r79-capcell').split('-'); td.classList.toggle('hit',(+a[0])===pre&&(+a[1])===inv);
+    });
+  }
+
+  /* ---------- 10 合作方式对比 ---------- */
+  function v79RCoop(d){
+    var plans=d.plans||[];
+    if(!plans.some(function(p){ return p.k===V79.state.coop; })) V79.state.coop=(plans[0]||{}).k||'A';
+    var h=v79MHead(d.kicker,d.title,d.lead);
+    h+='<div class="r79-sec-t">六种合法合作框架 <small>点击切换；同样一笔资金，权益完全不同</small></div>';
+    h+='<div class="r79-cooptabs" role="tablist">'+plans.map(function(p){ return '<button type="button" role="tab" data-r79-coop="'+esc(p.k)+'" class="'+(V79.state.coop===p.k?'on':'')+'"><b>'+esc(p.k)+'</b><span>'+esc(p.name)+'</span></button>'; }).join('')+'</div>';
+    h+='<div id="r79CoopDetail" aria-live="polite"></div>';
+    if(d.focus10){
+      var f=d.focus10;
+      h+='<div class="r79-sec-t">'+esc(f.title||'重点对比：A 与 C')+' <small>长期权益 vs 有期限合同型收益</small></div><div class="r79-duo">'+(f.items||[]).map(function(it,i){
+        return '<div class="r79-card" style="border-color:'+(i===0?'rgba(200,255,61,.3)':'rgba(143,216,255,.26)')+'"><div class="r79-card-h"><span class="r79-tag" style="'+(i===0?'':'border-color:rgba(143,216,255,.3);background:rgba(143,216,255,.08);color:#c9ecff')+'">'+esc(it.k)+' · 选项</span></div><h3 style="margin:0 0 8px;font-size:15px;font-weight:750;color:#f2f6f1">'+esc(it.name)+'</h3>'
+          +'<div class="r79-rows"><div class="r79-row wide"><small>持有 / 权益</small><span>'+esc(it.holding)+'</span></div><div class="r79-row"><small>资金支付给谁</small><span>'+esc(it.pay)+'</span></div><div class="r79-row"><small>期限</small><span>'+esc(it.term)+'</span></div><div class="r79-row wide"><small>收益与风险</small><span>'+esc(it.return)+'</span></div><div class="r79-row wide"><small>主要风险</small><span>'+esc(it.risk)+'</span></div></div></div>';
+      }).join('')+'</div>';
+      if(f.note) h+='<p class="r79-foot-note">'+esc(f.note)+'</p>';
+    }
+    if(d.notes&&d.notes.length) h+='<div style="margin-top:10px">'+v79NoteHTML('边界',d.notes.map(function(x){ return esc(x); }).join('<br>'),'warn')+'</div>';
+    return h;
+  }
+  function v79CoopUpdate(){
+    if(!V79.mod||V79.mod.key!=='coop_models') return;
+    var plans=(V79.mod.data||{}).plans||[]; var p=null;
+    plans.forEach(function(x){ if(x.k===V79.state.coop) p=x; }); if(!p){ p=plans[0]; if(!p) return; V79.state.coop=p.k; }
+    var map=[['pay_to','资金支付给谁'],['use','资金用途'],['right','获得什么权益'],['equity','是否取得股权'],['term','期限'],['follow_on','后续出资'],['return','收益如何计算'],['daily','是否参与日常经营'],['disclosure','信息披露'],['loss','亏损如何处理'],['exit','如何退出'],['risks','潜在风险']];
+    var det=$('#r79CoopDetail');
+    if(det){
+      det.innerHTML='<div class="r79-card"><div class="r79-mdetail-top"><span class="k">'+esc(p.k)+'</span><div style="flex:1 1 180px;min-width:0"><h3>'+esc(p.name)+'</h3><em>'+esc(p.short||'')+'</em></div>'+v79Chip(p.stage||'')+'</div><div class="r79-rows">'+map.map(function(m){ var v=String((p.rows||{})[m[0]]==null?'':p.rows[m[0]]); return '<div class="r79-row'+(v.length>26?' wide':'')+'"><small>'+m[1]+'</small><span>'+esc(v||'—')+'</span></div>'; }).join('')+'</div></div>';
+    }
+    $$('[data-r79-coop]').forEach(function(b){ b.classList.toggle('on',b.getAttribute('data-r79-coop')===p.k); });
+  }
+
+  /* ---------- 11 后续融资与退出 ---------- */
+  function v79RExit(d){
+    var h=v79MHead(d.kicker,d.title,d.lead);
+    if(d.roadmap&&d.roadmap.length){
+      h+='<div class="r79-sec-t">融资与发展路线 <small>全部为规划或假设，未发生</small></div><div class="r79-road">'+d.roadmap.map(function(r){ return '<div><span class="s">'+esc(r.stage)+'</span><b>'+esc(r.t)+'</b><span>'+esc(r.d)+'</span><div class="st">'+v79Chip(r.s||'')+'</div></div>'; }).join('')+'</div>';
+    }
+    var dl=d.dilution;
+    if(dl){
+      if(!V79.state.dilOn) V79.state.dilOn=(dl.rounds||[]).map(function(r){ return !!r.on; });
+      h+='<div class="r79-sec-t">'+esc(dl.title||'股权稀释模拟')+' <small>可开关各轮，观察对创始人比例的影响</small></div>';
+      h+='<div class="r79-card"><div class="r79-rounds" id="r79Rounds">'+(dl.rounds||[]).map(function(r,i){ return '<button type="button" data-r79-round="'+i+'" class="'+(V79.state.dilOn[i]?'on':'')+'" aria-pressed="'+(V79.state.dilOn[i]?'true':'false')+'"><i aria-hidden="true"></i>'+esc(r.name)+' · '+v79W(r.invest)+' / 投前 '+v79W(r.preMoney)+'</button>'; }).join('')+'</div><div id="r79DilOut" aria-live="polite"></div>'+(dl.note?'<p class="r79-foot-note">'+esc(dl.note)+'</p>':'')+'</div>';
+    }
+    if(d.exit_routes&&d.exit_routes.length){
+      h+='<div class="r79-sec-t">可能的退出方式 <small>每一种都没有保证</small></div><div class="r79-rows">'+d.exit_routes.map(function(x){ return '<div class="r79-row"><small>'+esc(x.t)+'</small><span>'+esc(x.d)+'</span></div>'; }).join('')+'</div>';
+    }
+    if(d.warnings&&d.warnings.length){
+      h+='<div style="margin-top:12px">'+v79NoteHTML('风险提示',d.warnings.map(function(x){ return '· '+esc(x); }).join('<br>'),'warn')+'</div>';
+    }
+    return h;
+  }
+  function v79DilUpdate(){
+    if(!V79.mod||V79.mod.key!=='exit') return;
+    var dl=(V79.mod.data||{}).dilution; if(!dl) return;
+    var on=V79.state.dilOn||[];
+    var founder=+dl.founderStartPct||100; var rows=''; var steps=[]; var cum=0;
+    (dl.rounds||[]).forEach(function(r,i){
+      if(!on[i]) return;
+      var inv=+r.invest||0, pre=+r.preMoney||0; var np=(pre+inv)>0? inv/(pre+inv):0;
+      var before=founder; founder=founder*(1-np); cum+=np;
+      steps.push({name:r.name,invest:inv,pre:pre,post:pre+inv,np:np,before:before,after:founder});
+    });
+    steps.forEach(function(s,i){
+      rows+='<tr><td>第 '+(i+1)+' 步 · '+esc(s.name)+'</td><td>'+v79Y(s.invest)+'</td><td>'+v79Y(s.pre)+'</td><td>'+v79Y(s.post)+'</td><td>'+v79P(s.np,2)+'</td><td><b>'+v79P(s.after/100,2)+'</b></td></tr>';
+    });
+    if(!steps.length) rows='<tr><td colspan="6" style="color:#8fa397">未开启任何融资轮次：创始人持股保持 '+v79P((+dl.founderStartPct||100)/100,2)+'</td></tr>';
+    var out=$('#r79DilOut');
+    if(out){
+      out.innerHTML='<div class="r79-kpis" style="margin-bottom:10px"><div class="r79-kpi hl"><small>创始人持股（模拟）</small><b>'+v79P(founder/100,2)+'</b><em>起始 '+(+dl.founderStartPct||100)+'% · 开关轮次后</em></div><div class="r79-kpi"><small>累计稀释</small><b>'+v79P((100-founder)/100,2)+'</b><em>各轮新投资人持股之和（未计期权池与老股转让）</em></div></div>'
+        +'<div class="r79-bar"><i style="width:'+Math.max(0,Math.min(100,founder))+'%"></i></div><div class="r79-legend"><span>创始人 '+v79P(founder/100,1)+'</span><span>新投资人及其他 '+(founder<100?v79P((100-founder)/100,1):'0.0%')+'</span></div>'
+        +'<div class="r79-tw" style="margin-top:10px"><table class="r79-table"><thead><tr><th>轮次</th><th>新增投资</th><th>投前</th><th>投后</th><th>新投资人比例</th><th>创始人剩余</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+    }
+    $$('#r79Rounds [data-r79-round]').forEach(function(b){ var i=+b.getAttribute('data-r79-round'); b.classList.toggle('on',!!on[i]); b.setAttribute('aria-pressed',on[i]?'true':'false'); });
+  }
+
+  /* ---------- 12 分红模拟 ---------- */
+  function v79RDividend(d){
+    if(!V79.state.divVals){ V79.state.divVals={}; var df=d.defaults||{}; for(var k in df) V79.state.divVals[k]=df[k]; }
+    var h=v79MHead(d.kicker,d.title,d.lead);
+    h+='<div class="r79-note warn"><b>先记住</b><span>经营收入 ≠ 利润；账面利润 ≠ 可分配利润；有利润也不必然分红。需结合主体、法律、章程与正式决议。</span></div>';
+    h+='<div class="r79-simgrid"><div><div style="font-size:10.5px;letter-spacing:.14em;color:#8ba093;font-weight:650;text-transform:uppercase;margin:0 0 7px">可调假设</div><div class="r79-fields" id="r79DivFields">'+v79FieldsHTML(d.fields,V79.state.divVals,'div')+'</div></div>'
+      +'<div><div style="font-size:10.5px;letter-spacing:.14em;color:#8ba093;font-weight:650;text-transform:uppercase;margin:0 0 7px">分配推演</div><div class="r79-kpis" id="r79DivKpis"></div><div class="r79-break" id="r79DivBreak"></div><div id="r79DivWarn"></div></div></div>';
+    if(d.notes&&d.notes.length) h+='<details class="r79-fold"><summary><span>公式与边界（'+d.notes.length+' 条）</span></summary><div class="r79-fold-b"><ul>'+d.notes.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul></div></details>';
+    return h;
+  }
+  function v79DivUpdate(){
+    if(!V79.mod||V79.mod.key!=='dividend') return;
+    var v=V79.state.divVals||{};
+    var rev=+v.revenue||0, cost=+v.cost||0, tax=+v.taxes||0, loss=+v.lossCarry||0, res=+v.reserve||0, reinv=+v.reinvest||0, pr=+v.payoutRatio||0, inv=+v.investAmount||0, ref=+v.refValue||0;
+    var avail=Math.max(0,rev-cost-tax-loss-res-reinv);
+    var pool=avail*pr;
+    var ratio=ref>0?inv/ref:0;
+    var share=Math.round(pool*ratio);
+    var kept=avail-pool;
+    var K=$('#r79DivKpis'), B=$('#r79DivBreak'), Wn=$('#r79DivWarn');
+    if(K) K.innerHTML='<div class="r79-kpi hl"><small>可分配利润</small><b>'+v79Y(avail)+'</b><em>扣除成本、税费、弥补、留存与再投入后</em></div>'
+      +'<div class="r79-kpi"><small>实际分配池（模拟）</small><b>'+v79Y(pool)+'</b><em>可分配利润 × 分配比例 '+v79P(pr,0)+'</em></div>'
+      +'<div class="r79-kpi"><small>约定权益比例（未取整）</small><b>'+v79P(ratio,2)+'</b><em>'+v79Y(inv)+' ÷ '+v79Y(ref)+'</em></div>'
+      +'<div class="r79-kpi hl"><small>投资人模拟可分得</small><b>'+v79Y(share)+'</b><em>分配池 × 未取整权益比例（四舍五入展示）</em></div>';
+    if(B) B.innerHTML='<div><span>项目经营收入</span><b>'+v79Y(rev)+'</b></div>'
+      +'<div><span>− 实际经营成本</span><b>−'+v79Y(cost)+'</b></div>'
+      +'<div><span>− 税费</span><b>−'+v79Y(tax)+'</b></div>'
+      +'<div><span>− 亏损弥补</span><b>−'+v79Y(loss)+'</b></div>'
+      +'<div><span>− 依法留存（公积金等）</span><b>−'+v79Y(res)+'</b></div>'
+      +'<div><span>− 发展再投入</span><b>−'+v79Y(reinv)+'</b></div>'
+      +'<div class="total"><span>可分配利润（不低于 0）</span><b>'+v79Y(avail)+'</b></div>'
+      +'<div><span>× 实际利润分配比例 '+v79P(pr,0)+'</span><b>'+v79Y(pool)+'</b></div>'
+      +'<div><span>留存未分配</span><b>'+v79Y(kept)+'</b></div>'
+      +'<div class="total"><span>× 约定权益比例 '+v79P(ratio,4)+' → 模拟可分得</span><b>'+v79Y(share)+'</b></div>';
+    if(Wn){
+      var warn='';
+      if(avail<=0) warn=v79NoteHTML('注意','按当前假设可分配利润为 0（或为负）：无论分配比例多高，分配金额都是 0。', 'warn');
+      else if(pr<=0) warn=v79NoteHTML('注意','分配比例为 0：可分配利润全部留存，不进行分配。','warn');
+      Wn.innerHTML=warn;
+    }
+  }
+
+  /* ---------- 13 我的方案（后台授权后动态返回） ---------- */
+  function v79RPlan(d){
+    var plans=d.plans||[];
+    var h=v79MHead('PRIVATE PROPOSAL · 专属方案参考','为本次沟通准备的参考方案','');
+    if(d.note) h+=v79NoteHTML('边界',esc(d.note),'warn');
+    plans.forEach(function(p){
+      var x=p.data||{};
+      h+='<article class="r79-plan"><div class="r79-plan-h"><div><div class="r79-mk">'+esc(p.id||'')+'</div><h3>'+esc(p.title||'参考方案')+'</h3></div><span class="r79-plan-stamp">'+esc(x.status||'内部讨论草稿 · 非正式要约')+'</span></div>';
+      h+='<div class="r79-plan-kpis"><div class="r79-kpi hl"><small>参考合作金额</small><b>'+v79Y(x.amount)+'</b><em>讨论参考 · 非付款通知</em></div><div class="r79-kpi"><small>参考权益价值</small><b>'+v79Y(x.ref_value)+'</b><em>内部研究口径 · 非报价</em></div><div class="r79-kpi"><small>对应比例</small><b style="font-size:14px;line-height:1.45">'+esc(x.ratio_note||'—')+'</b><em>数学测算，以正式协议为准</em></div></div>';
+      var rows=[['project','项目'],['identity','合作身份'],['scope','权益范围'],['use_of_funds','资金去向'],['operation','参与经营'],['extra_resources','额外资源'],['dividend','分红安排'],['exit','退出安排'],['disclosure','信息披露']];
+      h+='<div class="r79-rows">'+rows.map(function(r){ var val=x[r[0]]; if(val==null||val==='') return ''; return '<div class="r79-row'+(String(val).length>24?' wide':'')+'"><small>'+r[1]+'</small><span>'+esc(val)+'</span></div>'; }).join('')+'</div>';
+      if(x.notes&&x.notes.length) h+='<div style="margin-top:10px">'+v79NoteHTML('说明',x.notes.map(function(n){ return esc(n); }).join('<br>'),'')+'</div>';
+      h+='</article>';
+    });
+    h+='<p class="r79-foot-note" style="margin-top:12px">以上方案为时铭针对本次沟通准备的内部讨论草稿，仅对当前邀请开放；不构成要约、承诺或证券发行。未经双方签署正式协议，不产生任何权利义务，也不存在线上认购、收款或自动授予权益。</p>';
+    return h;
+  }
+
+  /* ---------- 14 实际经营数据 ---------- */
+  function v79RActuals(d){
+    var h=v79MHead(d.kicker||'实际经营数据',d.title||'经核实的实际经营数据','');
+    if(!d.status||d.status==='empty'){
+      h+='<div class="r79-empty"><div class="zero">0</div><h3>暂无经核实的经营数据</h3><p>'+esc(d.note||'')+'</p><p style="margin-top:8px;font-size:11px;color:#7f9387">数据截至 '+esc(d.as_of||'')+' · 经核对后才会写入</p></div>';
+      if(d.will_show&&d.will_show.length){
+        h+='<div class="r79-sec-t">未来将按此口径展示 <small>仅真实、可核对的数据</small></div><div class="r79-rows">'+d.will_show.map(function(x){ return '<div class="r79-row"><small>'+esc(x.k)+'</small><span>'+esc(x.d)+'</span></div>'; }).join('')+'</div>';
+      }
+      if(d.verify) h+='<div style="margin-top:10px">'+v79NoteHTML('核验原则',esc(d.verify),'truth')+'</div>';
+      return h;
+    }
+    return h+v79RGeneric(d);
+  }
+
+  /* ---------- 导出 ---------- */
+  function v79Export(){
+    if(!V78.active||!V79.session) return;
+    var mod=V79.cur||''; if(!mod) return;
+    v78Post('/api/invite/export',{token:V78.token,sid:v78Sid(),dev:v78Dev(),module:mod},{timeout:15000}).then(function(r){
+      var d=r.data||{};
+      if(r.status===200&&d.ok){
+        var payload={watermark:d.watermark||'',module:d.module||mod,title:d.title||'',exported_at:new Date().toISOString(),notice:'FRIDAY PRIVATE 受邀研究资料 · 仅限受邀本人 · 请勿转发',data:d.data};
+        try{
+          var blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'});
+          var url=URL.createObjectURL(blob);
+          var a=document.createElement('a'); a.href=url; a.download='friday-private-'+(d.module||mod)+'.json'; document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(function(){ try{ URL.revokeObjectURL(url); }catch(e){} },1600);
+          toast('已导出带水印的 JSON 资料');
+        }catch(e){ toast('导出失败，请稍后重试'); }
+        return;
+      }
+      if(d.code==='l2_required'){ v79NeedCode(mod); return; }
+      if(d.code==='download_off'){ toast('当前邀请未开放下载'); return; }
+      if(d.code==='revoked'||d.code==='expired'||d.code==='invalid'){ v78Ended(d.code); return; }
+      toast('导出失败，请稍后重试');
+    });
+  }
+
+  /* ---------- 事件委托（点击 / 输入） ---------- */
+  function v79OnClick(e){
+    var t=e.target; if(!t||!t.closest) return;
+    var el;
+    if((el=t.closest('[data-r79-stats]'))||(el=t.closest('#rmInvStatBtn'))){ e.preventDefault(); v79ToggleStats(); return; }
+    if(t.closest('#r79CodeX')){ e.preventDefault(); v79CloseCode(); return; }
+    if((el=t.closest('[data-r79-verify]'))){ e.preventDefault(); v79OpenCode(); return; }
+    if((el=t.closest('[data-r79-retry]'))){ e.preventDefault(); var m=el.getAttribute('data-r79-mod')||V79.cur||''; if(m){ v79Fetch(m); } return; }
+    if((el=t.closest('[data-r79-export]'))){ e.preventDefault(); v79Export(); return; }
+    if(!V79.mod) return;
+    if((el=t.closest('[data-r79-mono]'))){ e.preventDefault(); V79.state.mono=el.getAttribute('data-r79-mono'); v79MonoUpdate(); var mn=el.querySelector('b'); v79Ping('变现方向 · '+(mn?mn.textContent:V79.state.mono)); return; }
+    if((el=t.closest('[data-r79-simtab]'))){ e.preventDefault(); var tb=el.getAttribute('data-r79-simtab'); if(tb&&tb!==V79.state.simTab){ V79.state.simTab=tb; $$('[data-r79-simtab]').forEach(function(b){ b.classList.toggle('on',b.getAttribute('data-r79-simtab')===tb); b.setAttribute('aria-selected',b.getAttribute('data-r79-simtab')===tb?'true':'false'); }); v79SimRender(); v79Ping('经营测算 · '+(el.textContent||tb)); } return; }
+    if((el=t.closest('[data-r79-scene]'))){ e.preventDefault(); if(V79.mod.key!=='sim_biz') return; var tab=V79.state.simTab||'license'; var sc=el.getAttribute('data-r79-scene'); if(sc==='reset') sc=V79.state.simScene[tab]||'base'; else V79.state.simScene[tab]=sc; var cfg=V79.mod.data[tab]; if(!cfg) return; var v={}; var p=(cfg.presets||{})[sc]||{}; for(var k in p) v[k]=p[k]; if(cfg.fixed&&tab!=='subscription'){ for(var fk in cfg.fixed) v[fk]=cfg.fixed[fk]; } V79.state.simVals[tab]=v; v79SimRender(); v79Ping('测算情景 · '+(cfg.title||tab)+' · '+sc); return; }
+    if((el=t.closest('[data-r79-submode]'))){ e.preventDefault(); if(V79.mod.key!=='sim_biz') return; V79.state.subMode=el.getAttribute('data-r79-submode')==='monthly'?'monthly':'annual'; v79SimRender(); v79Ping('订阅计费口径 · '+V79.state.subMode); return; }
+    if((el=t.closest('[data-r79-xfer]'))){ e.preventDefault(); if(V79.mod.key!=='transfer') return; V79.state.xferAmt=+el.getAttribute('data-r79-xfer')||0; v79XferUpdate(); v79Ping('权益转让测算 · '+v79W(V79.state.xferAmt)); return; }
+    if((el=t.closest('[data-r79-pre]'))){ e.preventDefault(); if(V79.mod.key!=='capital') return; V79.state.capPre=+el.getAttribute('data-r79-pre')||0; v79CapUpdate(); v79Ping('增资稀释 · 投前 '+v79W(V79.state.capPre)); return; }
+    if((el=t.closest('[data-r79-inv]'))){ e.preventDefault(); if(V79.mod.key!=='capital') return; V79.state.capInv=+el.getAttribute('data-r79-inv')||0; v79CapUpdate(); v79Ping('增资稀释 · 新增 '+v79W(V79.state.capInv)); return; }
+    if((el=t.closest('[data-r79-coop]'))){ e.preventDefault(); if(V79.mod.key!=='coop_models') return; V79.state.coop=el.getAttribute('data-r79-coop'); v79CoopUpdate(); v79Ping('合作方式对比 · '+V79.state.coop); return; }
+    if((el=t.closest('[data-r79-round]'))){ e.preventDefault(); if(V79.mod.key!=='exit') return; var i=+el.getAttribute('data-r79-round'); if(!V79.state.dilOn) V79.state.dilOn=[]; V79.state.dilOn[i]=!V79.state.dilOn[i]; v79DilUpdate(); v79Ping('融资稀释模拟 · 第'+(i+1)+'轮'); return; }
+  }
+  function v79OnInput(e){
+    var t=e.target; if(!t||!t.getAttribute||!V79.mod) return;
+    var key=t.getAttribute('data-r79-in');
+    if(key&&V79.mod.key==='sim_biz'){
+      var tab=t.getAttribute('data-r79-tab')||V79.state.simTab; var cfg=V79.mod.data[tab]; if(!cfg) return;
+      var f=null; (cfg.fields||[]).forEach(function(x){ if(x.key===key) f=x; }); if(!f) return;
+      var raw=parseFloat(t.value); if(!isFinite(raw)) return;
+      var val=t.getAttribute('data-r79-pct')==='1'? raw/100 : raw;
+      if(val<f.min) val=f.min; if(val>f.max) val=f.max;
+      if(!V79.state.simVals[tab]) V79.state.simVals[tab]={};
+      V79.state.simVals[tab][key]=val;
+      v79SimUpdate();
+      v79Ping('测算假设 · '+(cfg.title||tab)+' · '+f.label);
+      return;
+    }
+    if(key&&V79.mod.key==='dividend'){
+      var cfgD=V79.mod.data; if(!cfgD) return;
+      var fd=null; (cfgD.fields||[]).forEach(function(x){ if(x.key===key) fd=x; }); if(!fd) return;
+      var rawD=parseFloat(t.value); if(!isFinite(rawD)) return;
+      var valD=t.getAttribute('data-r79-pct')==='1'? rawD/100 : rawD;
+      if(valD<fd.min) valD=fd.min; if(valD>fd.max) valD=fd.max;
+      if(!V79.state.divVals) V79.state.divVals={};
+      V79.state.divVals[key]=valD;
+      v79DivUpdate();
+      v79Ping('分红模拟 · '+fd.label);
+      return;
+    }
+    if(t.getAttribute('data-r79-xferin')!==null&&V79.mod.key==='transfer'){
+      var xa=parseInt(t.value,10); if(!isFinite(xa)) return;
+      if(t.type==='number'&&e.type==='input'&&(xa<10000||xa>1000000)) return;
+      if(xa<10000) xa=10000; if(xa>1000000) xa=1000000;
+      V79.state.xferAmt=xa; v79XferUpdate();
+      v79Ping('权益转让测算 · 自定金额');
+      return;
+    }
+    var ck=t.getAttribute('data-r79-capin');
+    if(ck&&V79.mod.key==='capital'){
+      var cv=parseFloat(t.value); if(!isFinite(cv)) return;
+      if(t.type==='number'&&e.type==='input'&&(cv<10000||cv>100000000)) return;
+      if(ck==='pre'){ if(cv<100000) cv=100000; if(cv>100000000) cv=100000000; V79.state.capPre=cv; }
+      else { if(cv<10000) cv=10000; if(cv>10000000) cv=10000000; V79.state.capInv=cv; }
+      v79CapUpdate();
+      v79Ping('增资稀释 · 自定'+(ck==='pre'?'投前':'新增'));
+      return;
+    }
+  }
+  function v79Init(){
+    document.addEventListener('click',v79OnClick,false);
+    document.addEventListener('input',v79OnInput,false);
+    var d=$('#r79CodeDlg');
+    if(d){
+      d.addEventListener('cancel',function(e){ e.preventDefault(); v79CloseCode(); });
+      d.addEventListener('click',function(e){ if(e.target===d) v79CloseCode(); });
+    }
+    var fm=$('#r79CodeForm');
+    if(fm) fm.addEventListener('submit',function(e){ e.preventDefault(); v79SubmitCode(); });
+    var ci=$('#r79CodeIn');
+    if(ci) ci.addEventListener('input',function(){ try{ ci.value=String(ci.value||'').replace(/\D/g,'').slice(0,6); }catch(e){} });
+    v79SyncStatsUI();
+  }
+
   window.addEventListener('hashchange',route);
   initIcons();
   initV77Global();
   initV78Global();
+  if(typeof v79Init==='function') v79Init();
   var m=location.search.match(/[?&]from=([^&]+)/); if(m){ ST.from=decodeURIComponent(m[1]); }
   route();
   syncLiveData();
