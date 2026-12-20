@@ -1,9 +1,9 @@
 {
   "suite": "SHIMING V7.6 preview regression (320/375/390/430/1440)",
   "base": "http://127.0.0.1:8769/",
-  "ran_at": "2026-12-19 20:31:21 +08:00",
-  "total": 364,
-  "passed": 364,
+  "ran_at": "2026-12-20 21:42:22 +08:00",
+  "total": 369,
+  "passed": 369,
   "failed": 0,
   "results": [
     {
@@ -139,7 +139,7 @@
     {
       "name": "320: home load reasonable",
       "pass": true,
-      "detail": "{'dcl': 76, 'res': 27, 'bytes': 1160422}"
+      "detail": "{'dcl': 93, 'res': 27, 'bytes': 1160422}"
     },
     {
       "name": "320: product birth 8 steps (roadmap)",
@@ -367,6 +367,11 @@
       "detail": ""
     },
     {
+      "name": "320: friday home v77 deck",
+      "pass": true,
+      "detail": ""
+    },
+    {
       "name": "320: friday home no overflow",
       "pass": true,
       "detail": ""
@@ -504,7 +509,7 @@
     {
       "name": "375: home load reasonable",
       "pass": true,
-      "detail": "{'dcl': 94, 'res': 27, 'bytes': 1160422}"
+      "detail": "{'dcl': 85, 'res': 27, 'bytes': 1160422}"
     },
     {
       "name": "375: product birth 8 steps (roadmap)",
@@ -732,6 +737,11 @@
       "detail": ""
     },
     {
+      "name": "375: friday home v77 deck",
+      "pass": true,
+      "detail": ""
+    },
+    {
       "name": "375: friday home no overflow",
       "pass": true,
       "detail": ""
@@ -869,7 +879,7 @@
     {
       "name": "390: home load reasonable",
       "pass": true,
-      "detail": "{'dcl': 80, 'res': 27, 'bytes': 1160422}"
+      "detail": "{'dcl': 78, 'res': 27, 'bytes': 1160422}"
     },
     {
       "name": "390: product birth 8 steps (roadmap)",
@@ -1097,6 +1107,11 @@
       "detail": ""
     },
     {
+      "name": "390: friday home v77 deck",
+      "pass": true,
+      "detail": ""
+    },
+    {
       "name": "390: friday home no overflow",
       "pass": true,
       "detail": ""
@@ -1234,7 +1249,7 @@
     {
       "name": "430: home load reasonable",
       "pass": true,
-      "detail": "{'dcl': 84, 'res': 27, 'bytes': 1160422}"
+      "detail": "{'dcl': 112, 'res': 27, 'bytes': 1160422}"
     },
     {
       "name": "430: product birth 8 steps (roadmap)",
@@ -1462,6 +1477,11 @@
       "detail": ""
     },
     {
+      "name": "430: friday home v77 deck",
+      "pass": true,
+      "detail": ""
+    },
+    {
       "name": "430: friday home no overflow",
       "pass": true,
       "detail": ""
@@ -1594,7 +1614,7 @@
     {
       "name": "desktop: home load reasonable",
       "pass": true,
-      "detail": "{'dcl': 68, 'res': 27, 'bytes': 1160422}"
+      "detail": "{'dcl': 119, 'res': 27, 'bytes': 1160422}"
     },
     {
       "name": "desktop: product birth 8 steps (roadmap)",
@@ -1818,6 +1838,11 @@
     },
     {
       "name": "desktop: friday home three ways",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: friday home v77 deck",
       "pass": true,
       "detail": ""
     },

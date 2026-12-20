@@ -1,0 +1,545 @@
+{
+  "suite": "SHIMING V7.7 FRIDAY ROOM regression",
+  "base": "http://127.0.0.1:8769/",
+  "ran_at": "2026-12-20 21:50:30 +08:00",
+  "total": 107,
+  "passed": 107,
+  "failed": 0,
+  "results": [
+    {
+      "name": "mobile390: 0 console errors on load",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "mobile390: single contact button",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile390: brand present",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile390: old nav removed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile390: hero copy",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile390: old blocks removed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile390: 3 cards + 3 quick + bug",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile390: deck revealed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile390: no overflow on load",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile390: swipe -> active 1",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile390: quick synced to agency",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile390: live region announces",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile390: short swipe snaps back",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile390: swipe -> active 2 (biz)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile390: swipe back -> active 1",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile390: no overflow after swipes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile390: active card opens agency sheet",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile390: hash is #/agency",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile390: sheet scroll lock",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile390: agency sheet content",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile390: sheet cta prefilled",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile390: sheet no overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile390: sheet closes -> home",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile390: scroll unlock + active kept",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile390: quick invest opens sheet",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile390: invest sheet content + risk band",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile390: invest sheet no demo valuation",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile390: Esc closes sheet",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile390: biz sheet content",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile390: scrim closes sheet",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile390: direct #/invest opens over home",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile390: direct close returns home",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile390: 3 product cards",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile390: product shots loaded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile390: lightbox opens",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile390: lightbox title",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile390: lightbox closes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile390: bug pop opens",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile390: bug pop copy",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile390: bug pop closes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile390: no overflow end",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile390: end 0 console errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "mobile390: sync keeps reel + deck state",
+      "pass": true,
+      "detail": "{'slide': '03 / 03', 'card': '1'} -> {'slide': '03 / 03', 'card': '1', 'active': '1'}"
+    },
+    {
+      "name": "mobile390: sync applied version/date",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile390: product card shows synced data",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile390: sync 0 console errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "mobile390: weak network fallback renders",
+      "pass": true,
+      "detail": "js_errs=[] net=2"
+    },
+    {
+      "name": "desktop1440: 0 console errors on load",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "desktop1440: single contact button",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop1440: brand present",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop1440: old nav removed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop1440: hero copy",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop1440: old blocks removed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop1440: 3 cards + 3 quick + bug",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop1440: deck revealed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop1440: no overflow on load",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop1440: swipe -> active 1",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop1440: quick synced to agency",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop1440: live region announces",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop1440: short swipe snaps back",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop1440: swipe -> active 2 (biz)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop1440: swipe back -> active 1",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop1440: no overflow after swipes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop1440: active card opens agency sheet",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop1440: hash is #/agency",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop1440: sheet scroll lock",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop1440: agency sheet content",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop1440: sheet cta prefilled",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop1440: sheet no overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop1440: sheet closes -> home",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop1440: scroll unlock + active kept",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop1440: quick invest opens sheet",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop1440: invest sheet content + risk band",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop1440: invest sheet no demo valuation",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop1440: Esc closes sheet",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop1440: biz sheet content",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop1440: scrim closes sheet",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop1440: direct #/invest opens over home",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop1440: direct close returns home",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop1440: 3 product cards",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop1440: product shots loaded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop1440: lightbox opens",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop1440: lightbox title",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop1440: lightbox closes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop1440: bug pop opens",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop1440: bug pop copy",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop1440: bug pop closes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop1440: no overflow end",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop1440: hover tilt transform",
+      "pass": true,
+      "detail": "translate(-50%, -50%) translate3d(0px, 0px, 30px) rotateZ(-1.2deg) rotateX(0.96deg) rotate"
+    },
+    {
+      "name": "desktop1440: keyboard switches card",
+      "pass": true,
+      "detail": "2->1"
+    },
+    {
+      "name": "desktop1440: end 0 console errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "desktop1440: sync keeps reel + deck state",
+      "pass": true,
+      "detail": "{'slide': '03 / 03', 'card': '1'} -> {'slide': '03 / 03', 'card': '1', 'active': '1'}"
+    },
+    {
+      "name": "desktop1440: sync applied version/date",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop1440: product card shows synced data",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop1440: sync 0 console errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "desktop1440: weak network fallback renders",
+      "pass": true,
+      "detail": "js_errs=[] net=2"
+    },
+    {
+      "name": "reduced: cards visible immediately",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "reduced: bug pop still works",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "reduced: sheet opens",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "reduced: sheet closes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "reduced: 0 console errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "v320: no overflow + sections ok",
+      "pass": true,
+      "detail": "clipped=[] errs=[]"
+    },
+    {
+      "name": "v375: no overflow + sections ok",
+      "pass": true,
+      "detail": "clipped=[] errs=[]"
+    },
+    {
+      "name": "v430: no overflow + sections ok",
+      "pass": true,
+      "detail": "clipped=[] errs=[]"
+    },
+    {
+      "name": "v768: no overflow + sections ok",
+      "pass": true,
+      "detail": "clipped=[] errs=[]"
+    },
+    {
+      "name": "v1024: no overflow + sections ok",
+      "pass": true,
+      "detail": "clipped=[] errs=[]"
+    },
+    {
+      "name": "v1920: no overflow + sections ok",
+      "pass": true,
+      "detail": "clipped=[] errs=[]"
+    }
+  ]
+}

@@ -229,7 +229,8 @@ def main() -> int:
             p.goto(BASE + "friday-room.html", wait_until="domcontentloaded")
             p.wait_for_timeout(1000)
             fb = p.inner_text("body")
-            check(f"{tag}: friday home three ways", "投资与资本合作" in fb and "代理与商业授权" in fb and "商业合作与共创" in fb and p.locator("#gate").count() == 0)
+            check(f"{tag}: friday home three ways", "投资合作" in fb and "代理授权" in fb and "项目共创" in fb and p.locator("#gate").count() == 0)
+            check(f"{tag}: friday home v77 deck", p.locator("#rmDeck .rm-card[data-coop]").count() == 3 and p.locator(".rm-quick a[data-coop-link]").count() == 3 and p.locator("#rmBug").count() == 1)
             check(f"{tag}: friday home no overflow", not p.evaluate("document.documentElement.scrollWidth>window.innerWidth+1"))
             p.close()
 
