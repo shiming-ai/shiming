@@ -1,6 +1,6 @@
 {
   "suite": "SHIMING V7.9a FRIDAY ROOM atmosphere layer",
-  "generated_at": "2026-12-21 17:19:29 +0800",
+  "generated_at": "2026-12-21 21:51:17 +0800",
   "base": "http://127.0.0.1:8781/",
   "total": 34,
   "passed": 34,
@@ -59,7 +59,7 @@
     {
       "name": "desktop: constellation drawn and animating",
       "pass": true,
-      "detail": "330726 -> 328326"
+      "detail": "330730 -> 329954"
     },
     {
       "name": "desktop: content sits above canvas",
@@ -84,12 +84,12 @@
     {
       "name": "lamp: click turns room dim + persists",
       "pass": true,
-      "detail": "{'room': 'dim', 'st': 'off', 'glow': 1, 'note': 0.967272}"
+      "detail": "{'room': 'dim', 'st': 'off', 'glow': 1, 'note': 0.967296}"
     },
     {
       "name": "lamp: warm glow + caption visible",
       "pass": true,
-      "detail": "{'room': 'dim', 'st': 'off', 'glow': 1, 'note': 0.967272}"
+      "detail": "{'room': 'dim', 'st': 'off', 'glow': 1, 'note': 0.967296}"
     },
     {
       "name": "lamp: toast confirms",

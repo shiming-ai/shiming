@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "generated_by": "scripts/sync_manifest.py",
-  "generated_at": "2026-12-21 16:37:31 +08:00",
+  "generated_at": "2026-12-21 21:46:45 +08:00",
   "site": {
     "name": "SHIMING",
     "owner": "时铭",
-    "version": "V7.9",
-    "release": "FRIDAY PRIVATE 投资研究室",
+    "version": "V7.10",
+    "release": "AI 漫剧专题与商业接单入口",
     "stage": "preview",
     "public_site": "https://shiming-ai.github.io/shiming/"
   },
@@ -19,7 +19,7 @@
   ],
   "sources": {
     "product-assets.json": "2026-12-18",
-    "dev-status.json": "2026-12-17 17:30",
+    "dev-status.json": "2026-12-21 21:50",
     "aiy-pro-daily.json": "2026-12-21 12:09",
     "future-lab.json": "2026-12-19",
     "aiy-pro-feed.json": "2026-12-21 12:09"
@@ -74,13 +74,14 @@
     "bugs": "bugs.html",
     "signals": "signals.html",
     "dev": "dev.html",
-    "friday_room": "friday-room.html"
+    "friday_room": "friday-room.html",
+    "manju": "manju.html"
   },
   "friday_private": {
     "server_side_auth": true,
-    "connected": false,
-    "status": "待部署接入",
-    "note": "涉及内部经营、财务、估值与股权的资料不放在公开静态页面；受邀空间使用 FRIDAY PRIVATE（Cloudflare Worker + D1）服务端鉴权，尚未接入线上，公开页不提供敏感数据。"
+    "connected": true,
+    "status": "已上线（受邀访问）",
+    "note": "涉及内部经营、财务、估值与股权的资料不放在公开静态页面；受邀空间由 FRIDAY PRIVATE 服务端校验邀请等级、模块与有效期（WorkBuddy 常驻 Node.js 服务 + 本地 SQLite），公开页不含敏感数据，普通访客零请求。"
   },
   "reconciled": [],
   "page_version_sync": [],

@@ -1,0 +1,300 @@
+{
+  "suite": "SHIMING V7.10 AI 漫剧专题与商业接单入口",
+  "generated_at": "2026-12-21 21:51:00 +0800",
+  "base": "http://127.0.0.1:8781/",
+  "total": 58,
+  "passed": 58,
+  "failed": 0,
+  "results": [
+    {
+      "name": "static: page exists + head meta",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: canonical + description + og",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: 548.2 万 headline stat",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: statistic scope + date disclosed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: 6 service directions",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: 5-step process",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: 6 FAQ entries",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: boundaries (do / don't)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: intake form controls",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: 6 intake type chips",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: contact WeChat + FRIDAY ROOM link",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: local-only brief (no submit/upload)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: only shared stylesheet, no external resources",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: reduced motion + responsive rules",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: homepage kept intact",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: homepage cap-content mentions 548.2 万 + link",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: FRIDAY ROOM footer links to manju",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: all local links resolve",
+      "pass": true,
+      "detail": "['assets/seven.css', 'index.html', 'index.html', 'friday-room.html', 'friday-room.html#/contact?t=AI%E6%BC%AB%E5%89%A7%E5%95%86%E4%B8%9A%E5%90%88%E4%BD%9C', 'friday-room.html#/contact?t=AI%E6%BC%AB%E5%89%A7%E5%95%86%E4%B8%9A%E5%90%88%E4%BD%9C', 'friday-room.html#/contact?t=AI%E6%BC%AB%E5%89%A7%E5%95"
+    },
+    {
+      "name": "static: all in-page anchors exist",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "desktop: no console/page errors on load",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "desktop: only 2 requests (html + css), no external",
+      "pass": true,
+      "detail": "['http://127.0.0.1:8781/manju.html', 'http://127.0.0.1:8781/assets/seven.css']"
+    },
+    {
+      "name": "desktop: fast first paint (DCL < 800ms) and light transfer",
+      "pass": true,
+      "detail": "{'dcl': 57, 'load': 57, 'res': [['seven.css', 5077]]} res_total=5077"
+    },
+    {
+      "name": "desktop: no horizontal overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: 548.2 万 ticket visible in hero",
+      "pass": true,
+      "detail": "{'l': 808.953125, 'r': 1300, 't': 190.703125, 'b': 570.71875, 'vw': 1440, 'vh': 900, 'h1': '用 AI 做漫剧，\\n把故事做成有人看完的生意。'}"
+    },
+    {
+      "name": "desktop: big number renders large + text 548.2万",
+      "pass": true,
+      "detail": "{'fs': 126, 'w': 437, 'h': 113, 'txt': '548.2万'}"
+    },
+    {
+      "name": "desktop: proof anchor scrolls from hero",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "chips: single select, click again to clear",
+      "pass": true,
+      "detail": "['true', 'false', 'false', 'false', 'false', 'false'] / ['false', 'false', 'true', 'false', 'false', 'false'] / ['false', 'false', 'false', 'false', 'false', 'false']"
+    },
+    {
+      "name": "brief: builds structured text with all fields",
+      "pass": true,
+      "detail": "你好，来自 SHIMING 官网「AI 漫剧」专题。\n\n合作类型：小说 / IP 改编样片\n题材 / 行业：都市逆袭 × 本地餐饮品牌\n期望形式：单集（1 集）\n目标平台：抖音\n期望上线：1 月中旬\n补充说明：有原创剧本，想做 60 秒竖屏样片，预算待沟通\n联系方式：wx-demo-001\n\n—— 以上由官网需求简报器在本机生成，可复制后发微信。"
+    },
+    {
+      "name": "brief: copied to clipboard + status ok",
+      "pass": true,
+      "detail": "已复制到剪贴板，可以直接粘贴发微信。"
+    },
+    {
+      "name": "brief: height bounded (pre scrollable, no overflow)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "reset: clears inputs, chips, output",
+      "pass": true,
+      "detail": "{'t': '', 'c': '', 'b': '点「生成并复制简报」后，这里会出现一段可以直接发给时铭的文字。', 's': '', 'any': False}"
+    },
+    {
+      "name": "wechat: copy button copies ID + toast",
+      "pass": true,
+      "detail": "已复制 R26184352Y / R26184352Y"
+    },
+    {
+      "name": "faq: opens and closes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: no errors after interactions",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "home: AI 内容商业 modal shows 548.2 万 + 专题 link",
+      "pass": true,
+      "detail": "{'open': True, 'txt': '将 AI 内容生产、新媒体运营、电商商家服务、品牌传播与商业转化结合。AI 漫剧为已验证的内容实践：单条作品累计播放 548.2 万，现已开放商业接单合作；小红书 AI 运营工作台为相关作品展示。', 'link': True, 'linkTxt': '查看 AI 漫剧专题与商业接单 ↗', 'vis': True}"
+    },
+    {
+      "name": "home → manju: navigates to topic page",
+      "pass": true,
+      "detail": "http://127.0.0.1:8781/manju.html"
+    },
+    {
+      "name": "home: still classic hero + footer-room entry",
+      "pass": true,
+      "detail": "时铭. 一个人，一群 AI，\n正在造一家科技公司。"
+    },
+    {
+      "name": "home → manju: no errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "friday-room: footer 公开空间 has manju link (visible)",
+      "pass": true,
+      "detail": "count=1 vis=True"
+    },
+    {
+      "name": "friday-room → manju: navigates",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "friday-room → manju: no errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "mobile 320: no overflow, single-column grids, usable CTA",
+      "pass": true,
+      "detail": "{'sw': 320, 'vw': 320, 'over': [], 'tL': 16, 'tR': 304, 'nR': 277, 'gs': 1, 'ss': 1, 'ctaH': 47}"
+    },
+    {
+      "name": "mobile 320: no errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "mobile 360: no overflow, single-column grids, usable CTA",
+      "pass": true,
+      "detail": "{'sw': 360, 'vw': 360, 'over': [], 'tL': 18, 'tR': 342, 'nR': 315, 'gs': 1, 'ss': 1, 'ctaH': 47}"
+    },
+    {
+      "name": "mobile 360: no errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "mobile 375: no overflow, single-column grids, usable CTA",
+      "pass": true,
+      "detail": "{'sw': 375, 'vw': 375, 'over': [], 'tL': 19, 'tR': 356, 'nR': 329, 'gs': 1, 'ss': 1, 'ctaH': 47}"
+    },
+    {
+      "name": "mobile 375: no errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "mobile 390: no overflow, single-column grids, usable CTA",
+      "pass": true,
+      "detail": "{'sw': 390, 'vw': 390, 'over': [], 'tL': 20, 'tR': 371, 'nR': 344, 'gs': 1, 'ss': 1, 'ctaH': 47}"
+    },
+    {
+      "name": "mobile 390: no errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "mobile 390: tap chip + build brief works",
+      "pass": true,
+      "detail": "已复制到剪贴板，可以直接粘贴发微信。"
+    },
+    {
+      "name": "mobile 390: no errors after intake",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "mobile 430: no overflow, single-column grids, usable CTA",
+      "pass": true,
+      "detail": "{'sw': 430, 'vw': 430, 'over': [], 'tL': 22, 'tR': 409, 'nR': 382, 'gs': 1, 'ss': 1, 'ctaH': 47}"
+    },
+    {
+      "name": "mobile 430: no errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "viewport 768: no overflow + expected grid (2 cols / 3 steps)",
+      "pass": true,
+      "detail": "{'sw': 768, 'vw': 768, 'g': 2, 's': 3}"
+    },
+    {
+      "name": "viewport 768: no errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "viewport 1024: no overflow + expected grid (3 cols / 5 steps)",
+      "pass": true,
+      "detail": "{'sw': 1024, 'vw': 1024, 'g': 3, 's': 5}"
+    },
+    {
+      "name": "viewport 1024: no errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "reduced-motion: loads clean, no overflow",
+      "pass": true,
+      "detail": "{'sw': True, 'hover': 'none', 'td': '0s'} []"
+    }
+  ]
+}
