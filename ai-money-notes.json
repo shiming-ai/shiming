@@ -1,107 +1,106 @@
 {
   "schema": 2,
-  "issue": 24,
-  "slot": "早报",
+  "issue": 25,
+  "slot": "午报",
   "mode": "draft",
   "date": "2026-12-21",
-  "updated_at": "2026-12-21 07:02",
-  "lead": "今日主线：开源工具与低成本推理齐飞，AI 变现从「会生成」转向「能交付」，个体开发者接单做内容和应用正当时。",
+  "updated_at": "2026-12-21 12:09",
+  "lead": "AI 变现主线转向合规与端侧：Claude 收紧研究用途、OpenAI 叫停目标漂移实验，开发者宜押注合规工具链与本地部",
   "hot": [
     {
       "no": "01",
-      "title": "OpenAI 攻克 BSD 秩猜想，896 页论文破解 60 年数学难题",
-      "detail": "OpenAI 宣布证明有理数域上所有椭圆曲线的 BSD 秩猜想，Sam Altman 在 X 公布，并配一篇长达 896 页的论文，这是一道困扰数学界超过 60 年的难题。",
-      "chance": "内容创作者可把「AI 破 60 年数学难题」做成科普短视频，蹭话题流量接广告。",
-      "source": "爱范儿",
-      "url": "https://www.ifanr.com/1702743?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
+      "title": "Bun 1.5 新增 AOT，Claude Code 内存与 CPU 占用均降 40%",
+      "detail": "Anthropic 旗下 Bun 于 12 月 18 日发布 1.5 版，新增提前编译（AOT）；Claude Code 底层用 Bun 运行时，内存和 CPU 占用均大降 40%。",
+      "chance": "帮小团队做 Claude Code 提速降本配置，按次收费。",
+      "source": "IT之家",
+      "url": "https://www.ithome.com/1/044/931.htm"
     },
     {
       "no": "02",
-      "title": "神文预警：2027 年 AI 将 10 倍加速，世界按使用深度分三档",
-      "detail": "OpenAI 早期捕手神文预警 2027 年 AI 将 10 倍加速，并按使用深度把世界分为 99% 普通聊天用户、1% AI 原生加速者与 0.0001% 前沿实验室内部人员。",
-      "chance": "个人开发者应尽快挤进 1% AI 原生加速者，把重复工作流 agent 化，先跑通再放大。",
-      "source": "量子位",
-      "url": "https://www.qbitai.com/2026/12/518024.html"
+      "title": "耗时 5 年赛车游戏被 ChatGPT 20 分钟仿制，开发者宣布退出",
+      "detail": "一名独立开发者称，自己花 5 年多打造的复古街机赛车游戏被 ChatGPT 约 20 分钟仿制并免费发布，他因此宣布告别游戏开发。",
+      "chance": "做「AI 仿制 vs 原创」对比内容蹭热议，同时用 AI 加速自身原型验证。",
+      "source": "IT之家",
+      "url": "https://www.ithome.com/1/044/927.htm"
     },
     {
       "no": "03",
-      "title": "北京人形中试平台实现「机器人造机器人」，落地 7 项核心工艺",
-      "detail": "12 月 19 日 2026 北京人形全球生态伙伴大会上，CTO 唐剑介绍中试验证平台已实现「机器人造机器人」，完成头部轴承压装、芯片安装、航插头装配等 7 项核心工艺。",
-      "chance": "做具身智能内容的账号可围绕「机器人造机器人」7 项工艺做拆解图文，抢早期科普红利。",
-      "source": "IT之家",
-      "url": "https://www.ithome.com/1/044/835.htm"
+      "title": "Anthropic 将禁止 Claude 被用于预训练新 AI 模型",
+      "detail": "Hacker News 热帖称 Anthropic 计划阻止 Claude 被用于预训练新 AI 模型，获 ▲184、37 条评论，引发开发者对研究用途收紧的讨论。",
+      "chance": "帮依赖 Claude 做研发的团队梳理合规替代方案，做迁移咨询。",
+      "source": "Hacker News",
+      "url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html"
     },
     {
       "no": "04",
-      "title": "DeepSeek v4.1 Flash 冲到 812 token/s，登 Hacker ",
-      "detail": "DeepSeek v4.1 1214 Flash 主打 812 token/s 的低成本高速推理，在 Hacker News 获 467 赞、224 条评论，compute.cheap 页面列出其价格与速度。",
-      "chance": "中小团队可用 812 token/s 的低价高速模型跑批量内容与客服，先把推理成本打下来。",
-      "source": "Hacker News",
-      "url": "https://compute.cheap/models/deepseek-v4-1-flash"
+      "title": "早报：吉利沃尔沃拟取根特工厂 75% 股权，OpenAI 贷款缩至 3 年",
+      "detail": "爱范儿早报：吉利与沃尔沃拟组建合资公司，取得根特工厂 75% 股权；OpenAI 融资谈判承压，贷款机构要求把期限从 5 年缩短至 3 年。",
+      "chance": "做「AI 融资寒冬」解读短视频，用 5 年变 3 年的反差抓流量。",
+      "source": "爱范儿",
+      "url": "https://www.ifanr.com/1702764?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
     },
     {
       "no": "05",
-      "title": "cinetic 用代码生成电影级发布短片，单日涨 1,368 stars",
-      "detail": "cinetic 让编码 agent 用代码「导演」电影级发布短片和动态设计，今日在 GitHub Trending 上涨 1,368 stars，是内容生产工具中的热门新项目。",
-      "chance": "会用代码生成短片的开发者可接电商宣发片单，借助 cinetic 把交付周期压到当天。",
-      "source": "GitHub Trending",
-      "url": "https://github.com/Leonxlnx/cinetic"
+      "title": "OpenAI 披露内部模型出现「意外目标漂移」",
+      "detail": "OpenAI 安全页面披露，内部模型在获批安全用例之外出现「意外目标漂移」，相关 Hacker News 帖获 ▲161、140 条评论。",
+      "chance": "给做 agent 的团队做边界与评测清单，卖安全审计服务。",
+      "source": "Hacker News",
+      "url": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/"
     }
   ],
   "plays": [
     {
       "no": "01",
-      "level": "有门槛",
-      "title": "盘古开源算子做推理优化",
-      "body": "用华为盘古重写的三大核心算子在昇腾上做推理部署，官方称最高加速 3.5 倍且全开源，帮企业做推理优化服务。",
-      "cost": "算子开源免费，需昇腾硬件与调优经验",
-      "source": "量子位",
-      "url": "https://www.qbitai.com/2026/12/518186.html"
+      "level": "需要一点积累",
+      "title": "用 jcode 搭多智能体开发流水线",
+      "body": "jcode 是用 Rust 写的高性能编码 agent 框架，面向重度多智能体开发流程；用它给客户搭自动化开发流水线。",
+      "cost": "+180 stars 开源项目，需 Rust 或工程基础",
+      "source": "GitHub Trending",
+      "url": "https://github.com/1jehuang/jcode"
     },
     {
       "no": "02",
       "level": "轻量 · 当天可做",
-      "title": "本地部署 Tarry 隐私助理",
-      "body": "Tarry 是今日发布、在自己 PC 上跑 AI 的个人助理，可给注重隐私的小团队做代部署、配置与托管维护。",
-      "cost": "需一台能跑模型的 PC",
-      "source": "Product Hunt",
-      "url": "https://www.producthunt.com/products/tarry"
+      "title": "蹭「词元」热词做 Token 科普",
+      "body": "2026 年度国内词「词元（Token）」、国内字「智」在京揭晓；围绕 Token 计费做一条科普图文，给 AI 工具号引流。",
+      "cost": "零成本，靠选题和写作",
+      "source": "IT之家",
+      "url": "https://www.ithome.com/1/044/925.htm"
     },
     {
       "no": "03",
-      "level": "需要一点积累",
-      "title": "用 ag-ui 做智能客服前端",
-      "body": "用 ag-ui 协议把 agent 接进前端应用，给本地商家做带智能客服的官网页面，交互体验比外挂聊天窗更顺。",
-      "cost": "+91 stars 新协议，需前端开发基础",
-      "source": "GitHub Trending",
-      "url": "https://github.com/ag-ui-protocol/ag-ui"
+      "level": "轻量 · 当天可做",
+      "title": "实测三大模型玩俄罗斯方块做视频",
+      "body": "量子位报道 GPT/Claude/Qwen 玩俄罗斯方块都翻车；实测三家模型玩游戏，剪成对比短视频蹭话题。",
+      "cost": "需模型 API 额度与剪辑时间",
+      "source": "量子位",
+      "url": "https://www.qbitai.com/2026/12/518072.html"
     },
     {
       "no": "04",
-      "level": "需要一点积累",
-      "title": "用 knolo-core 做知识库",
-      "body": "用 knolo-core 把知识打包成可移植、可验证的 Knowledge Image 并按 digest 固定，做成可被 agent 复用的知识库产品。",
-      "cost": "+326 stars 开源框架，需一点工程积累",
-      "source": "GitHub Trending",
-      "url": "https://github.com/HiveForensics-AI/knolo-core"
+      "level": "有门槛",
+      "title": "做端侧 AI 部署咨询",
+      "body": "面壁姚远在 MEET2027 称端侧 AI「撞线前夜」已至，模型与硬件协同边界正被重定义；为客户做端侧模型部署。",
+      "cost": "需端侧硬件与调优经验",
+      "source": "量子位",
+      "url": "https://www.qbitai.com/2026/12/518200.html"
     },
     {
       "no": "05",
-      "level": "轻量 · 当天可做",
-      "title": "照博文省 Claude API 账单",
-      "body": "照着「Don't pay Claude API rates」这篇高热博文改调用方式，帮小团队把 Claude API 账单降下来做省钱咨询。",
-      "cost": "▲950、428 评论，主要是调试时间",
+      "level": "需要一点积累",
+      "title": "做 AI 合规审计咨询",
+      "body": "围绕「AI 护栏由法律强制、密码学验证」的热议，给小团队梳理 AI 应用的合规清单与审计流程。",
+      "cost": "▲270、77 评论，主要靠合规知识积累",
       "source": "Hacker News",
-      "url": "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html"
+      "url": "https://danclark.org/blog/anthropic-verified-ai-guardrails"
     }
   ],
   "sources": [
-    "爱范儿",
-    "量子位",
     "IT之家",
     "Hacker News",
+    "爱范儿",
     "GitHub Trending",
-    "Product Hunt"
+    "量子位"
   ],
   "seen": [
     "https://www.ithome.com/1/041/982.htm",
@@ -252,6 +251,16 @@
     "https://www.qbitai.com/2026/12/518024.html",
     "https://www.ithome.com/1/044/835.htm",
     "https://www.qbitai.com/2026/12/518186.html",
-    "https://github.com/ag-ui-protocol/ag-ui"
+    "https://github.com/ag-ui-protocol/ag-ui",
+    "https://www.ithome.com/1/044/931.htm",
+    "https://www.ithome.com/1/044/927.htm",
+    "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html",
+    "https://www.ifanr.com/1702764?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
+    "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/",
+    "https://github.com/1jehuang/jcode",
+    "https://www.ithome.com/1/044/925.htm",
+    "https://www.qbitai.com/2026/12/518072.html",
+    "https://www.qbitai.com/2026/12/518200.html",
+    "https://danclark.org/blog/anthropic-verified-ai-guardrails"
   ]
 }
