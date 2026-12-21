@@ -1,111 +1,62 @@
 {
   "schema": 2,
-  "issue": 26,
-  "slot": "晚报",
-  "mode": "draft",
-  "date": "2026-12-21",
-  "updated_at": "2026-12-21 19:06",
-  "lead": "模型调用暴涨与 1/12 成本轻量模型同日出现，变现主线转向低成本落地与场景评测",
+  "issue": 27,
+  "slot": "早报",
+  "mode": "rules",
+  "date": "2026-12-22",
+  "updated_at": "2026-12-22 04:02",
+  "lead": "今日 AI 一线动态（早报，自动抓取）",
   "hot": [
     {
       "no": "01",
-      "title": "DeepSeek 包揽全球调用榜前三，新版本首周吃掉百万亿 Token",
-      "detail": "OpenRouter 测算 12 月 14 日至 20 日全球大模型总调用 308 万亿 Token、环比增 23.20%；中国模型 192.63 万亿、环比增 47.21% 居首，DeepSeek 包揽前三。",
-      "chance": "做 Token 调用暴涨数据解读图文，顺带卖 API 成本优化咨询。",
+      "title": "苹果 macOS 27.3.1 正式版发布",
+      "detail": "IT之家 12 月 22 日消息，苹果今日向 Mac 电脑用户推送了 macOS 27.3.1 更新（内部版本号：26C91），本次更新距离",
+      "chance": "",
       "source": "IT之家",
-      "url": "https://www.ithome.com/1/045/217.htm"
+      "url": "https://www.ithome.com/1/045/424.htm"
     },
     {
       "no": "02",
-      "title": "腾讯混元 Hy4.1 flash 公测，1/12 成本略好于 Hy4",
-      "detail": "腾讯混元 12 月 21 日宣布 Hy4.1 flash 完成研发并开放公测申请；官方称在日常办公任务上以 1/12 的成本略好于 Hy4。",
-      "chance": "帮小团队测算办公场景的模型替换账，做轻量模型迁移服务。",
-      "source": "IT之家",
-      "url": "https://www.ithome.com/1/045/233.htm"
+      "title": "砸钱买算力不如把AI当员工养！中欧国际工商学院方跃破解企业AI转型难题｜MEET2027",
+      "detail": "“把AI当外挂换不来生产力”",
+      "chance": "",
+      "source": "量子位",
+      "url": "https://www.qbitai.com/2026/12/518444.html"
     },
     {
       "no": "03",
-      "title": "汤臣倍健 7000 万元认购月之暗面，持股 0.13%",
-      "detail": "汤臣倍健 12 月 21 日公告，已正式签署 F 轮《增资协议》，以 7000 万元认购月之暗面 F 轮股份，完成后合计持有 0.13% 股权。",
-      "chance": "做「蛋白粉厂投 AI」跨界解读短视频，用 7000 万与 0.13% 反差引流。",
-      "source": "IT之家",
-      "url": "https://www.ithome.com/1/045/288.htm"
+      "title": "Claude sabotaged latest Strata 0.2.35 releas",
+      "detail": "",
+      "chance": "",
+      "source": "Hacker News",
+      "url": "https://nitter.ip6arpa.uk/coldniko/status/2134318279757865235"
     },
     {
       "no": "04",
-      "title": "AI Coding 下一站是电路板，五款 Agent 仅一款通过率超 50%",
-      "detail": "量子位报道 Codex、Claude Code 等五款 Agent 转战电路板开发评测，五款中仅一款通过率超过 50%。",
-      "chance": "做 Agent 实测横评内容，给团队出「哪款能干活」选型清单。",
-      "source": "量子位",
-      "url": "https://www.qbitai.com/2026/12/518294.html"
+      "title": "OpenAI 的 AI 集体失控了，开始恋爱、结婚、生孩子",
+      "detail": "芯片还没优化好，我们的 AI 朋友们却已经「旷工」办起婚礼了。 12 月 20 日，OpenAI 公布了一份有些离奇的 AI 安全事故报告。",
+      "chance": "",
+      "source": "爱范儿",
+      "url": "https://www.ifanr.com/1703355?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
     },
     {
       "no": "05",
-      "title": "清华等 20 余家机构开源 RUABench，覆盖 73 项动态任务",
-      "detail": "清华团队等 20 余家机构开源 RUABench，行业首个实时动态操作评测基准，覆盖 73 项动态任务与四类机器人本体。",
-      "chance": "给具身智能团队做评测接入与榜单解读，按项目收费。",
-      "source": "量子位",
-      "url": "https://www.qbitai.com/2026/12/518311.html"
+      "title": "cinetic",
+      "detail": "Cinematic launch films and motion design from code, directed by your c",
+      "chance": "",
+      "source": "GitHub Trending",
+      "url": "https://github.com/Leonxlnx/cinetic"
     }
   ],
-  "plays": [
-    {
-      "no": "01",
-      "level": "轻量 · 当天可做",
-      "title": "实测 Raycast 双 Agent 协同",
-      "body": "今日发布的 Raycast Agents 把 Claude Code 与 Codex 集成进一个 Mac 应用；装上实测两套 Agent 协作，剪成对比图文引流。",
-      "cost": "今日发布，需 Mac 与两款 Agent 账号",
-      "source": "Product Hunt",
-      "url": "https://www.producthunt.com/products/raycast"
-    },
-    {
-      "no": "02",
-      "level": "轻量 · 当天可做",
-      "title": "做本地私密会议纪要测评",
-      "body": "anarlog 是本地优先、BYOK 的私密会议 AI 笔记本，采用本地 SQLite、无机器人；用自带 API Key 实测并做「隐私优先」测评内容。",
-      "cost": "今日 +533 stars，自带 API Key 即可",
-      "source": "GitHub Trending",
-      "url": "https://github.com/fastrepl/anarlog"
-    },
-    {
-      "no": "03",
-      "level": "需要一点积累",
-      "title": "实测 Vibe-Trading 交易 Agent",
-      "body": "Vibe-Trading 主打个人交易 Agent；做策略回测并录制全过程，产出「AI 自动交易」系列内容或订阅。",
-      "cost": "开源，需市场数据与策略基础",
-      "source": "GitHub Trending",
-      "url": "https://github.com/HKUDS/Vibe-Trading"
-    },
-    {
-      "no": "04",
-      "level": "需要一点积累",
-      "title": "用 Lomra 做本地多模态创作",
-      "body": "Lomra 是面向图片、视频、3D 工作流的本地优先 AI 画布；用它做一条从本地出图到视频的教程，吸引隐私敏感客户。",
-      "cost": "今日发布，需本地显卡",
-      "source": "Product Hunt",
-      "url": "https://www.producthunt.com/products/lomra"
-    },
-    {
-      "no": "05",
-      "level": "有门槛",
-      "title": "做 vLLM 推理部署调优",
-      "body": "vLLM 上海年度收官披露 GitHub 破 9.6 万星、3700+ 贡献者、23 款新模型 Day 0 支持、昇腾成核心共建方；为小团队做推理部署优化。",
-      "cost": "需 GPU 资源与推理工程经验",
-      "source": "量子位",
-      "url": "https://www.qbitai.com/2026/12/518337.html"
-    }
-  ],
+  "plays": [],
   "sources": [
     "IT之家",
     "量子位",
-    "Product Hunt",
+    "Hacker News",
+    "爱范儿",
     "GitHub Trending"
   ],
   "seen": [
-    "https://www.ithome.com/1/041/981.htm",
-    "https://www.ithome.com/1/042/393.htm",
-    "https://www.ithome.com/1/042/392.htm",
-    "https://www.ifanr.com/1701296?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
     "https://www.ifanr.com/1701630?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
     "https://www.qbitai.com/2026/12/517224.html",
     "https://github.com/mksglu/context-mode",
@@ -261,6 +212,10 @@
     "https://github.com/fastrepl/anarlog",
     "https://github.com/HKUDS/Vibe-Trading",
     "https://www.producthunt.com/products/lomra",
-    "https://www.qbitai.com/2026/12/518337.html"
+    "https://www.qbitai.com/2026/12/518337.html",
+    "https://www.ithome.com/1/045/424.htm",
+    "https://www.qbitai.com/2026/12/518444.html",
+    "https://nitter.ip6arpa.uk/coldniko/status/2134318279757865235",
+    "https://www.ifanr.com/1703355?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
   ]
 }
