@@ -1,0 +1,300 @@
+{
+  "suite": "SHIMING V7.10 AI 漫剧专题页（去装版：一页纸、平白话）",
+  "generated_at": "2026-12-22 04:32:14 +0800",
+  "base": "http://127.0.0.1:8781/",
+  "total": 58,
+  "passed": 58,
+  "failed": 0,
+  "results": [
+    {
+      "name": "static: page exists + head meta",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: canonical + description + og",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: headline + plain-spoken h1",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: 548.2 万 stat in hero, one line of context",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: 6 service rows as plain list",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: 4 FAQ entries",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: contact = 2 WeChat copy buttons + FRIDAY ROOM link",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: no form / no network from page",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: no staged gadgetry (no numbered blocks / EN kicker / ticket / step columns)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: old over-written / staged copy removed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: only shared stylesheet, no external resources",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: reduced motion + responsive rules",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: homepage kept intact",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: homepage cap-content mentions 548.2 万 + link",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: FRIDAY ROOM footer links to manju",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: page size stays light (< 16 KB)",
+      "pass": true,
+      "detail": "11657 bytes"
+    },
+    {
+      "name": "static: all local links resolve",
+      "pass": true,
+      "detail": "['assets/seven.css', 'index.html', 'index.html', 'friday-room.html', 'friday-room.html#/contact?t=AI%E6%BC%AB%E5%89%A7%E5%95%86%E4%B8%9A%E5%90%88%E4%BD%9C', 'index.html', 'friday-room.html', 'aiy.html', 'passport.html', 'lab.html', 'signals.html'] missing=[]"
+    },
+    {
+      "name": "static: all in-page anchors exist",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "desktop: no console/page errors on load",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "desktop: only 2 requests (html + css), no external",
+      "pass": true,
+      "detail": "['http://127.0.0.1:8781/manju.html', 'http://127.0.0.1:8781/assets/seven.css']"
+    },
+    {
+      "name": "desktop: fast first paint (DCL < 800ms) and light transfer",
+      "pass": true,
+      "detail": "{'dcl': 35, 'load': 35, 'res': [['seven.css', 5077]]} res_total=5077"
+    },
+    {
+      "name": "desktop: no horizontal overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: one-pager height (< 2600px)",
+      "pass": true,
+      "detail": "2184"
+    },
+    {
+      "name": "desktop: 548.2 万 stat visible in hero",
+      "pass": true,
+      "detail": "{'l': 140, 'r': 1300, 'top': 340, 'b': 418, 'vw': 1440, 'vh': 900, 'fs': 80, 'txt': '548.2万 单条作品累计播放 · 截至 2026-12-21 · 数据来自平台创作者后台'}"
+    },
+    {
+      "name": "desktop: number bold but not billboard-sized (56–96px)",
+      "pass": true,
+      "detail": "80"
+    },
+    {
+      "name": "desktop: hero stays sparse (no hero button inside copy)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: 6 rows visible with name + one-liner",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: rows are one line each (no wrap in description)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: 联系方式 anchor scrolls to contact",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "wechat: copy button copies ID + toast",
+      "pass": true,
+      "detail": "已复制 R26184352Y / R26184352Y"
+    },
+    {
+      "name": "wechat: second ID copies too",
+      "pass": true,
+      "detail": "Yshim16506"
+    },
+    {
+      "name": "wechat: copy button flashes 已复制",
+      "pass": true,
+      "detail": "已复制"
+    },
+    {
+      "name": "faq: opens and closes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: no errors after interactions",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "home: AI 内容商业 modal shows 548.2 万 + 专题 link",
+      "pass": true,
+      "detail": "{'open': True, 'txt': '将 AI 内容生产、新媒体运营、电商商家服务、品牌传播与商业转化结合。AI 漫剧为已验证的内容实践：单条作品累计播放 548.2 万，现已开放商业接单合作；小红书 AI 运营工作台为相关作品展示。', 'link': True, 'linkTxt': '查看 AI 漫剧专题与商业接单 ↗', 'vis': True}"
+    },
+    {
+      "name": "home → manju: navigates to topic page",
+      "pass": true,
+      "detail": "http://127.0.0.1:8781/manju.html"
+    },
+    {
+      "name": "home: still classic hero + footer-room entry",
+      "pass": true,
+      "detail": "时铭. 一个人，一群 AI，\n正在造一家科技公司。"
+    },
+    {
+      "name": "home → manju: no errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "friday-room: footer 公开空间 has manju link (visible)",
+      "pass": true,
+      "detail": "count=1 vis=True"
+    },
+    {
+      "name": "friday-room → manju: navigates",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "friday-room → manju: no errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "mobile 320: no overflow, single-column rows, comfortable copy button",
+      "pass": true,
+      "detail": "{'sw': 320, 'vw': 320, 'over': [], 'sR': 304, 'sL': 16, 'cols': 1, 'cp': 8, 'cpH': 38}"
+    },
+    {
+      "name": "mobile 320: no errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "mobile 360: no overflow, single-column rows, comfortable copy button",
+      "pass": true,
+      "detail": "{'sw': 360, 'vw': 360, 'over': [], 'sR': 342, 'sL': 18, 'cols': 1, 'cp': 8, 'cpH': 38}"
+    },
+    {
+      "name": "mobile 360: no errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "mobile 375: no overflow, single-column rows, comfortable copy button",
+      "pass": true,
+      "detail": "{'sw': 375, 'vw': 375, 'over': [], 'sR': 356, 'sL': 19, 'cols': 1, 'cp': 8, 'cpH': 38}"
+    },
+    {
+      "name": "mobile 375: no errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "mobile 390: no overflow, single-column rows, comfortable copy button",
+      "pass": true,
+      "detail": "{'sw': 390, 'vw': 390, 'over': [], 'sR': 371, 'sL': 20, 'cols': 1, 'cp': 8, 'cpH': 38}"
+    },
+    {
+      "name": "mobile 390: no errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "mobile 390: tap copy works + toast shows",
+      "pass": true,
+      "detail": "已复制 R26184352Y"
+    },
+    {
+      "name": "mobile 390: no errors after tap",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "mobile 430: no overflow, single-column rows, comfortable copy button",
+      "pass": true,
+      "detail": "{'sw': 430, 'vw': 430, 'over': [], 'sR': 409, 'sL': 22, 'cols': 1, 'cp': 8, 'cpH': 38}"
+    },
+    {
+      "name": "mobile 430: no errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "viewport 768: no overflow, page compact (< 2700px)",
+      "pass": true,
+      "detail": "{'sw': 768, 'vw': 768, 'h': 2126}"
+    },
+    {
+      "name": "viewport 768: no errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "viewport 1024: no overflow, page compact (< 2700px)",
+      "pass": true,
+      "detail": "{'sw': 1024, 'vw': 1024, 'h': 2148}"
+    },
+    {
+      "name": "viewport 1024: no errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "reduced-motion: loads clean, no overflow",
+      "pass": true,
+      "detail": "{'sw': True, 'td': '0s'} []"
+    }
+  ]
+}

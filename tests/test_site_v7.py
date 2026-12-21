@@ -223,7 +223,7 @@ def main() -> int:
             check(f"{tag}: friday room direct (no gate)", p.locator("#gate").count() == 0 and p.locator("iframe").count() == 0)
             check(f"{tag}: friday room content", "发现好产品" in body and "做成好生意" in body and p.locator(".prod, article, section").count() > 3)
             check(f"{tag}: friday room no code form", p.locator("#gateCode, #l2Code").count() == 0 and "授权码" not in body)
-            check(f"{tag}: friday room footer public spaces", p.locator(".fmore-sp a").count() == 5)
+            check(f"{tag}: friday room footer public spaces", p.locator(".fmore-sp a").count() == 6 and p.locator('.fmore-sp a[href="manju.html"]').count() == 1)
             check(f"{tag}: friday room 0 console errors", len(errs) == 0, str(errs[:2]))
             p.goto(BASE + "friday-room.html#/invest", wait_until="domcontentloaded")
             p.wait_for_timeout(1200)
