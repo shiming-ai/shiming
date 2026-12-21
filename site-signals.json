@@ -1,31 +1,31 @@
 {
   "schema": 1,
   "generated_by": "scripts/build_signals.py",
-  "generated_at": "2026-12-21 00:49:34 +08:00",
+  "generated_at": "2026-12-21 09:42:11 +08:00",
   "note": "由站内已核实公开数据生成；不包含访客数据、未公开经营数据或预测。",
   "sources": {
     "product-assets.json": "2026-12-18",
-    "ai-money-notes.json": "2026-12-20 19:06",
-    "aiy-pro-daily.json": "2026-12-20 23:56",
+    "ai-money-notes.json": "2026-12-21 07:02",
+    "aiy-pro-daily.json": "2026-12-21 09:42",
     "future-lab.json": "2026-12-19"
   },
   "warnings": [],
   "items": [
     {
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "kind": "brief",
       "kicker": "商业情报",
-      "title": "AI 变现日报 · 第 23 期",
-      "summary": "AI变现主线转向「降本+落地」：本地与低价模型替掉昂贵API，机器人和开源工具把能力直接兑成生意。",
+      "title": "AI 变现日报 · 第 24 期",
+      "summary": "今日主线：开源工具与低成本推理齐飞，AI 变现从「会生成」转向「能交付」，个体开发者接单做内容和应用正当时。",
       "href": "index.html#notes",
       "source": "ai-money-notes.json"
     },
     {
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "kind": "daily",
       "kicker": "AI营 每日更新",
-      "title": "今日推荐玩法：校园答辩PPT",
-      "summary": "给大学生做答辩PPT、社团策划与演讲稿排版，按页数与加急收费。",
+      "title": "今日推荐玩法：银发文娱课件包",
+      "summary": "做广场舞、太极、合唱的分解教学图文与视频包，卖给社区团长和老年大学。",
       "href": "index.html#pro",
       "source": "aiy-pro-daily.json"
     },
