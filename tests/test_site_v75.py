@@ -46,7 +46,7 @@ def static_checks() -> None:
     auto = jload("automation-status.json")
     health = jload("site-health.json")
 
-    check("static: manifest site V7.8", manifest.get("site", {}).get("version") == "V7.8" and manifest.get("site", {}).get("release") == "FRIDAY PRIVATE 邀请接入版")
+    check("static: manifest site V7.9", manifest.get("site", {}).get("version") == "V7.9" and manifest.get("site", {}).get("release") == "FRIDAY PRIVATE 投资研究室")
     ap = {x["id"]: x for x in assets["products"]}
     mp = {x["id"]: x for x in manifest["products"]}
     check("static: manifest products match source", all(mp[k]["version"] == ap[k]["version"] and mp[k]["status"] == ap[k]["status"] and mp[k]["updated"] == ap[k]["updated"] for k in ap) and set(mp) == set(ap))

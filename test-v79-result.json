@@ -1,0 +1,336 @@
+{
+  "suite": "SHIMING V7.9 FRIDAY PRIVATE 投资研究室",
+  "base": "http://127.0.0.1:8781/",
+  "api": "http://127.0.0.1:8791",
+  "ran_at": "2026-12-21 16:38:35 +08:00",
+  "total": 65,
+  "passed": 65,
+  "failed": 0,
+  "results": [
+    {
+      "name": "static: no real invite token / server secrets in public html",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: V7.9 research room styles + script present",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: no hardcoded verification code or eval/remote script",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: privacy note discloses optional stats switch",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "backend: healthz v7.9",
+      "pass": true,
+      "detail": "{'ok': True, 'service': 'friday-private', 'version': 'v7.9'}"
+    },
+    {
+      "name": "backend: /preview served with strict headers & no token",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "backend: admin invites list ok",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "backend: editable draft plan available for authorization",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "backend: L1 session level/modules/flags",
+      "pass": true,
+      "detail": "['overview', 'monetization', 'sim_biz', 'moat']"
+    },
+    {
+      "name": "backend: L1 sim_biz content with calc flag",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "backend: L1 cannot read any L2 module",
+      "pass": true,
+      "detail": "{'valuation': 'forbidden', 'transfer': 'forbidden', 'plan': 'forbidden', 'actuals': 'forbidden'}"
+    },
+    {
+      "name": "backend: L1 export off -> download_off",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "backend: paused module -> paused only for that module",
+      "pass": true,
+      "detail": "paused"
+    },
+    {
+      "name": "backend: unpause restores module",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "backend: L2 invite generates 6-digit code",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "backend: L2 session locked before verification",
+      "pass": true,
+      "detail": "['overview', 'monetization', 'sim_biz', 'moat', 'disclosure', 'diligence', 'valuation', 'transfer', 'capital', 'coop_models', 'exit', 'dividend', 'actuals']"
+    },
+    {
+      "name": "backend: L2 locked: L1 module readable, L2 module l2_required",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "backend: wrong verification code rejected",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "backend: correct verification code unlocks L2",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "backend: valuation content after verify",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "backend: actuals empty state honest",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "backend: plan hidden before authorize",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "backend: authorize draft plan to one invite",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "backend: authorized plan readable & scoped",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "backend: other invite cannot read plan",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "backend: L2 export with download flag returns watermarked payload",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "backend: cross-product invite gets no hunt modules",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "backend: expired invite rejected 403 expired",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "backend: revoked invite rejected 403 revoked",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "normal: zero invite/admin requests, no research UI",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "L1 mobile: privacy note shows stats switch + research entry",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "L1 mobile: lands directly in research room overview",
+      "pass": true,
+      "detail": "#/research/hunt/overview"
+    },
+    {
+      "name": "L1 mobile 390: no horizontal overflow",
+      "pass": true,
+      "detail": "[390, 390]"
+    },
+    {
+      "name": "L1: monetization panorama nodes + detail panel",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "L1 mobile: monetization panorama no overflow",
+      "pass": true,
+      "detail": "[390, 390]"
+    },
+    {
+      "name": "L1: simulator default license KPIs match independent recomputation",
+      "pass": true,
+      "detail": "ui=['¥364,800', '¥160,692', '-¥39,308', '¥5,356', '38 份 / 年'] exp=['¥364,800', '¥160,692', '-¥39,308', '¥5,356', '38 份 / 年']"
+    },
+    {
+      "name": "L1: simulator fields count matches backend config",
+      "pass": true,
+      "detail": "13 vs 13"
+    },
+    {
+      "name": "L1: editing units recalculates KPIs live",
+      "pass": true,
+      "detail": "¥121,600 vs ¥121,600"
+    },
+    {
+      "name": "L1: 3-scenario comparison table rendered",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "L1: all simulator tabs render with fields + KPIs",
+      "pass": true,
+      "detail": "subscription:8 enterprise:11 combo:7"
+    },
+    {
+      "name": "L1: subscription monthly/annual billing toggle works",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "L1 mobile: no console errors so far",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "stats: turning off persists in localStorage + UI state",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "stats: off -> no behavioural events recorded after navigation/click",
+      "pass": true,
+      "detail": "11 -> 11"
+    },
+    {
+      "name": "stats: off persists across reload; research still usable",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "weak network: content failure shows retry (invite stays valid)",
+      "pass": true,
+      "detail": "资料读取暂时失败\n\n网络或服务暂时不可用，你的邀请仍然有效，可稍后重试。\n\n重新读取"
+    },
+    {
+      "name": "weak network: retry recovers content",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "L2 desktop: enters room with L2 badge pending code",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "L2: locked module opens verification dialog",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "L2: wrong code shows inline error, dialog stays",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "L2: valuation renders after verification",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "L2: export downloads JSON with watermark",
+      "pass": true,
+      "detail": "friday-private-valuation.json"
+    },
+    {
+      "name": "L2: transfer ratio = amount / reference value (2dp display)",
+      "pass": true,
+      "detail": "100000.0/3000000 -> 对应权益比例（数学测算 · 未取整）\n1.67%　≈ 1.6667%\n\n¥50,000 ÷ ¥3,000,000 = 1"
+    },
+    {
+      "name": "L2: capital increase ratio = inv / (pre + inv)",
+      "pass": true,
+      "detail": "增资后新增投资人持股比例\n3.23%\n¥100,000 ÷（¥3,000,000 / 增资后新增投资人持股比例\n1.96%\n¥100,000 ÷（¥5,000,000"
+    },
+    {
+      "name": "L2: dilution simulator compounds rounds; toggling a round recalculates",
+      "pass": true,
+      "detail": "79.98% -> 创始人持股（模拟）\n82.64%\n起始 100% · 开关轮"
+    },
+    {
+      "name": "L2: dividend simulator (distributable pool × payout × unrounded ratio)",
+      "pass": true,
+      "detail": "['¥1,000,000', '¥500,000', '3.33%', '¥16,667']"
+    },
+    {
+      "name": "L2: changing payout ratio updates pool & investor share",
+      "pass": true,
+      "detail": "['¥1,000,000', '¥1,000,000', '3.33%', '¥33,333']"
+    },
+    {
+      "name": "L2: cooperation models A–F tabs + detail switch",
+      "pass": true,
+      "detail": "btns=6"
+    },
+    {
+      "name": "L2: personalized plan draft renders with disclaimer",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "L2: actuals empty state discloses no verified operating data",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "L2 desktop: no unexpected console errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "viewport 320: research modules fit without horizontal overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "viewport 390: research modules fit without horizontal overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "viewport 768: research modules fit without horizontal overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "viewport 1440: research modules fit without horizontal overflow",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

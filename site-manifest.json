@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "generated_by": "scripts/sync_manifest.py",
-  "generated_at": "2026-12-21 09:42:11 +08:00",
+  "generated_at": "2026-12-21 16:37:31 +08:00",
   "site": {
     "name": "SHIMING",
     "owner": "时铭",
-    "version": "V7.8",
-    "release": "FRIDAY PRIVATE 邀请接入版",
+    "version": "V7.9",
+    "release": "FRIDAY PRIVATE 投资研究室",
     "stage": "preview",
     "public_site": "https://shiming-ai.github.io/shiming/"
   },
@@ -20,9 +20,9 @@
   "sources": {
     "product-assets.json": "2026-12-18",
     "dev-status.json": "2026-12-17 17:30",
-    "aiy-pro-daily.json": "2026-12-21 09:42",
+    "aiy-pro-daily.json": "2026-12-21 12:09",
     "future-lab.json": "2026-12-19",
-    "aiy-pro-feed.json": "2026-12-21 09:42"
+    "aiy-pro-feed.json": "2026-12-21 12:09"
   },
   "products": [
     {
