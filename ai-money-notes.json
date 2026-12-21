@@ -1,117 +1,107 @@
 {
   "schema": 2,
-  "issue": 25,
-  "slot": "午报",
+  "issue": 26,
+  "slot": "晚报",
   "mode": "draft",
   "date": "2026-12-21",
-  "updated_at": "2026-12-21 12:09",
-  "lead": "AI 变现主线转向合规与端侧：Claude 收紧研究用途、OpenAI 叫停目标漂移实验，开发者宜押注合规工具链与本地部",
+  "updated_at": "2026-12-21 19:06",
+  "lead": "模型调用暴涨与 1/12 成本轻量模型同日出现，变现主线转向低成本落地与场景评测",
   "hot": [
     {
       "no": "01",
-      "title": "Bun 1.5 新增 AOT，Claude Code 内存与 CPU 占用均降 40%",
-      "detail": "Anthropic 旗下 Bun 于 12 月 18 日发布 1.5 版，新增提前编译（AOT）；Claude Code 底层用 Bun 运行时，内存和 CPU 占用均大降 40%。",
-      "chance": "帮小团队做 Claude Code 提速降本配置，按次收费。",
+      "title": "DeepSeek 包揽全球调用榜前三，新版本首周吃掉百万亿 Token",
+      "detail": "OpenRouter 测算 12 月 14 日至 20 日全球大模型总调用 308 万亿 Token、环比增 23.20%；中国模型 192.63 万亿、环比增 47.21% 居首，DeepSeek 包揽前三。",
+      "chance": "做 Token 调用暴涨数据解读图文，顺带卖 API 成本优化咨询。",
       "source": "IT之家",
-      "url": "https://www.ithome.com/1/044/931.htm"
+      "url": "https://www.ithome.com/1/045/217.htm"
     },
     {
       "no": "02",
-      "title": "耗时 5 年赛车游戏被 ChatGPT 20 分钟仿制，开发者宣布退出",
-      "detail": "一名独立开发者称，自己花 5 年多打造的复古街机赛车游戏被 ChatGPT 约 20 分钟仿制并免费发布，他因此宣布告别游戏开发。",
-      "chance": "做「AI 仿制 vs 原创」对比内容蹭热议，同时用 AI 加速自身原型验证。",
+      "title": "腾讯混元 Hy4.1 flash 公测，1/12 成本略好于 Hy4",
+      "detail": "腾讯混元 12 月 21 日宣布 Hy4.1 flash 完成研发并开放公测申请；官方称在日常办公任务上以 1/12 的成本略好于 Hy4。",
+      "chance": "帮小团队测算办公场景的模型替换账，做轻量模型迁移服务。",
       "source": "IT之家",
-      "url": "https://www.ithome.com/1/044/927.htm"
+      "url": "https://www.ithome.com/1/045/233.htm"
     },
     {
       "no": "03",
-      "title": "Anthropic 将禁止 Claude 被用于预训练新 AI 模型",
-      "detail": "Hacker News 热帖称 Anthropic 计划阻止 Claude 被用于预训练新 AI 模型，获 ▲184、37 条评论，引发开发者对研究用途收紧的讨论。",
-      "chance": "帮依赖 Claude 做研发的团队梳理合规替代方案，做迁移咨询。",
-      "source": "Hacker News",
-      "url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html"
+      "title": "汤臣倍健 7000 万元认购月之暗面，持股 0.13%",
+      "detail": "汤臣倍健 12 月 21 日公告，已正式签署 F 轮《增资协议》，以 7000 万元认购月之暗面 F 轮股份，完成后合计持有 0.13% 股权。",
+      "chance": "做「蛋白粉厂投 AI」跨界解读短视频，用 7000 万与 0.13% 反差引流。",
+      "source": "IT之家",
+      "url": "https://www.ithome.com/1/045/288.htm"
     },
     {
       "no": "04",
-      "title": "早报：吉利沃尔沃拟取根特工厂 75% 股权，OpenAI 贷款缩至 3 年",
-      "detail": "爱范儿早报：吉利与沃尔沃拟组建合资公司，取得根特工厂 75% 股权；OpenAI 融资谈判承压，贷款机构要求把期限从 5 年缩短至 3 年。",
-      "chance": "做「AI 融资寒冬」解读短视频，用 5 年变 3 年的反差抓流量。",
-      "source": "爱范儿",
-      "url": "https://www.ifanr.com/1702764?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
+      "title": "AI Coding 下一站是电路板，五款 Agent 仅一款通过率超 50%",
+      "detail": "量子位报道 Codex、Claude Code 等五款 Agent 转战电路板开发评测，五款中仅一款通过率超过 50%。",
+      "chance": "做 Agent 实测横评内容，给团队出「哪款能干活」选型清单。",
+      "source": "量子位",
+      "url": "https://www.qbitai.com/2026/12/518294.html"
     },
     {
       "no": "05",
-      "title": "OpenAI 披露内部模型出现「意外目标漂移」",
-      "detail": "OpenAI 安全页面披露，内部模型在获批安全用例之外出现「意外目标漂移」，相关 Hacker News 帖获 ▲161、140 条评论。",
-      "chance": "给做 agent 的团队做边界与评测清单，卖安全审计服务。",
-      "source": "Hacker News",
-      "url": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/"
+      "title": "清华等 20 余家机构开源 RUABench，覆盖 73 项动态任务",
+      "detail": "清华团队等 20 余家机构开源 RUABench，行业首个实时动态操作评测基准，覆盖 73 项动态任务与四类机器人本体。",
+      "chance": "给具身智能团队做评测接入与榜单解读，按项目收费。",
+      "source": "量子位",
+      "url": "https://www.qbitai.com/2026/12/518311.html"
     }
   ],
   "plays": [
     {
       "no": "01",
-      "level": "需要一点积累",
-      "title": "用 jcode 搭多智能体开发流水线",
-      "body": "jcode 是用 Rust 写的高性能编码 agent 框架，面向重度多智能体开发流程；用它给客户搭自动化开发流水线。",
-      "cost": "+180 stars 开源项目，需 Rust 或工程基础",
-      "source": "GitHub Trending",
-      "url": "https://github.com/1jehuang/jcode"
+      "level": "轻量 · 当天可做",
+      "title": "实测 Raycast 双 Agent 协同",
+      "body": "今日发布的 Raycast Agents 把 Claude Code 与 Codex 集成进一个 Mac 应用；装上实测两套 Agent 协作，剪成对比图文引流。",
+      "cost": "今日发布，需 Mac 与两款 Agent 账号",
+      "source": "Product Hunt",
+      "url": "https://www.producthunt.com/products/raycast"
     },
     {
       "no": "02",
       "level": "轻量 · 当天可做",
-      "title": "蹭「词元」热词做 Token 科普",
-      "body": "2026 年度国内词「词元（Token）」、国内字「智」在京揭晓；围绕 Token 计费做一条科普图文，给 AI 工具号引流。",
-      "cost": "零成本，靠选题和写作",
-      "source": "IT之家",
-      "url": "https://www.ithome.com/1/044/925.htm"
+      "title": "做本地私密会议纪要测评",
+      "body": "anarlog 是本地优先、BYOK 的私密会议 AI 笔记本，采用本地 SQLite、无机器人；用自带 API Key 实测并做「隐私优先」测评内容。",
+      "cost": "今日 +533 stars，自带 API Key 即可",
+      "source": "GitHub Trending",
+      "url": "https://github.com/fastrepl/anarlog"
     },
     {
       "no": "03",
-      "level": "轻量 · 当天可做",
-      "title": "实测三大模型玩俄罗斯方块做视频",
-      "body": "量子位报道 GPT/Claude/Qwen 玩俄罗斯方块都翻车；实测三家模型玩游戏，剪成对比短视频蹭话题。",
-      "cost": "需模型 API 额度与剪辑时间",
-      "source": "量子位",
-      "url": "https://www.qbitai.com/2026/12/518072.html"
+      "level": "需要一点积累",
+      "title": "实测 Vibe-Trading 交易 Agent",
+      "body": "Vibe-Trading 主打个人交易 Agent；做策略回测并录制全过程，产出「AI 自动交易」系列内容或订阅。",
+      "cost": "开源，需市场数据与策略基础",
+      "source": "GitHub Trending",
+      "url": "https://github.com/HKUDS/Vibe-Trading"
     },
     {
       "no": "04",
-      "level": "有门槛",
-      "title": "做端侧 AI 部署咨询",
-      "body": "面壁姚远在 MEET2027 称端侧 AI「撞线前夜」已至，模型与硬件协同边界正被重定义；为客户做端侧模型部署。",
-      "cost": "需端侧硬件与调优经验",
-      "source": "量子位",
-      "url": "https://www.qbitai.com/2026/12/518200.html"
+      "level": "需要一点积累",
+      "title": "用 Lomra 做本地多模态创作",
+      "body": "Lomra 是面向图片、视频、3D 工作流的本地优先 AI 画布；用它做一条从本地出图到视频的教程，吸引隐私敏感客户。",
+      "cost": "今日发布，需本地显卡",
+      "source": "Product Hunt",
+      "url": "https://www.producthunt.com/products/lomra"
     },
     {
       "no": "05",
-      "level": "需要一点积累",
-      "title": "做 AI 合规审计咨询",
-      "body": "围绕「AI 护栏由法律强制、密码学验证」的热议，给小团队梳理 AI 应用的合规清单与审计流程。",
-      "cost": "▲270、77 评论，主要靠合规知识积累",
-      "source": "Hacker News",
-      "url": "https://danclark.org/blog/anthropic-verified-ai-guardrails"
+      "level": "有门槛",
+      "title": "做 vLLM 推理部署调优",
+      "body": "vLLM 上海年度收官披露 GitHub 破 9.6 万星、3700+ 贡献者、23 款新模型 Day 0 支持、昇腾成核心共建方；为小团队做推理部署优化。",
+      "cost": "需 GPU 资源与推理工程经验",
+      "source": "量子位",
+      "url": "https://www.qbitai.com/2026/12/518337.html"
     }
   ],
   "sources": [
     "IT之家",
-    "Hacker News",
-    "爱范儿",
-    "GitHub Trending",
-    "量子位"
+    "量子位",
+    "Product Hunt",
+    "GitHub Trending"
   ],
   "seen": [
-    "https://www.ithome.com/1/041/982.htm",
-    "https://www.ifanr.com/1701500?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
-    "https://github.com/heygen-com/hyperframes",
-    "http://www.geekpark.net/news/375375",
-    "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
-    "https://www.ifanr.com/1701381?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
-    "http://www.geekpark.net/news/375371",
-    "http://www.geekpark.net/news/375370",
-    "https://github.com/Alishahryar1/free-claude-code",
     "https://www.ithome.com/1/041/981.htm",
     "https://www.ithome.com/1/042/393.htm",
     "https://www.ithome.com/1/042/392.htm",
@@ -261,6 +251,16 @@
     "https://www.ithome.com/1/044/925.htm",
     "https://www.qbitai.com/2026/12/518072.html",
     "https://www.qbitai.com/2026/12/518200.html",
-    "https://danclark.org/blog/anthropic-verified-ai-guardrails"
+    "https://danclark.org/blog/anthropic-verified-ai-guardrails",
+    "https://www.ithome.com/1/045/217.htm",
+    "https://www.ithome.com/1/045/233.htm",
+    "https://www.ithome.com/1/045/288.htm",
+    "https://www.qbitai.com/2026/12/518294.html",
+    "https://www.qbitai.com/2026/12/518311.html",
+    "https://www.producthunt.com/products/raycast",
+    "https://github.com/fastrepl/anarlog",
+    "https://github.com/HKUDS/Vibe-Trading",
+    "https://www.producthunt.com/products/lomra",
+    "https://www.qbitai.com/2026/12/518337.html"
   ]
 }
