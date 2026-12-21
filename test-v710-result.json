@@ -1,9 +1,9 @@
 {
-  "suite": "SHIMING V7.10 AI 漫剧专题与商业接单入口",
-  "generated_at": "2026-12-21 21:51:00 +0800",
+  "suite": "SHIMING V7.10 AI 漫剧专题与商业接单入口（克制改版）",
+  "generated_at": "2026-12-21 22:09:45 +0800",
   "base": "http://127.0.0.1:8781/",
-  "total": 58,
-  "passed": 58,
+  "total": 64,
+  "passed": 64,
   "failed": 0,
   "results": [
     {
@@ -22,12 +22,12 @@
       "detail": ""
     },
     {
-      "name": "static: statistic scope + date disclosed",
+      "name": "static: statistic scope + date + source disclosed",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "static: 6 service directions",
+      "name": "static: 6 service directions, plain list",
       "pass": true,
       "detail": ""
     },
@@ -37,32 +37,22 @@
       "detail": ""
     },
     {
-      "name": "static: 6 FAQ entries",
+      "name": "static: 5 FAQ entries",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "static: boundaries (do / don't)",
+      "name": "static: contact = 2 WeChat copy buttons + FRIDAY ROOM link",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "static: intake form controls",
+      "name": "static: no form / no network from page",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "static: 6 intake type chips",
-      "pass": true,
-      "detail": ""
-    },
-    {
-      "name": "static: contact WeChat + FRIDAY ROOM link",
-      "pass": true,
-      "detail": ""
-    },
-    {
-      "name": "static: local-only brief (no submit/upload)",
+      "name": "static: old over-written copy removed",
       "pass": true,
       "detail": ""
     },
@@ -92,9 +82,14 @@
       "detail": ""
     },
     {
+      "name": "static: page size stays light (< 30 KB)",
+      "pass": true,
+      "detail": "19398 bytes"
+    },
+    {
       "name": "static: all local links resolve",
       "pass": true,
-      "detail": "['assets/seven.css', 'index.html', 'index.html', 'friday-room.html', 'friday-room.html#/contact?t=AI%E6%BC%AB%E5%89%A7%E5%95%86%E4%B8%9A%E5%90%88%E4%BD%9C', 'friday-room.html#/contact?t=AI%E6%BC%AB%E5%89%A7%E5%95%86%E4%B8%9A%E5%90%88%E4%BD%9C', 'friday-room.html#/contact?t=AI%E6%BC%AB%E5%89%A7%E5%95"
+      "detail": "['assets/seven.css', 'index.html', 'index.html', 'friday-room.html', 'friday-room.html#/contact?t=AI%E6%BC%AB%E5%89%A7%E5%95%86%E4%B8%9A%E5%90%88%E4%BD%9C', 'index.html', 'friday-room.html', 'aiy.html', 'passport.html', 'lab.html', 'signals.html'] missing=[]"
     },
     {
       "name": "static: all in-page anchors exist",
@@ -114,7 +109,7 @@
     {
       "name": "desktop: fast first paint (DCL < 800ms) and light transfer",
       "pass": true,
-      "detail": "{'dcl': 57, 'load': 57, 'res': [['seven.css', 5077]]} res_total=5077"
+      "detail": "{'dcl': 36, 'load': 36, 'res': [['seven.css', 5077]]} res_total=5077"
     },
     {
       "name": "desktop: no horizontal overflow",
@@ -122,49 +117,59 @@
       "detail": ""
     },
     {
-      "name": "desktop: 548.2 万 ticket visible in hero",
+      "name": "desktop: page height tightened (< 3400px)",
       "pass": true,
-      "detail": "{'l': 808.953125, 'r': 1300, 't': 190.703125, 'b': 570.71875, 'vw': 1440, 'vh': 900, 'h1': '用 AI 做漫剧，\\n把故事做成有人看完的生意。'}"
+      "detail": "2851"
     },
     {
-      "name": "desktop: big number renders large + text 548.2万",
-      "pass": true,
-      "detail": "{'fs': 126, 'w': 437, 'h': 113, 'txt': '548.2万'}"
-    },
-    {
-      "name": "desktop: proof anchor scrolls from hero",
+      "name": "desktop: no card walls / ticket ornament left",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "chips: single select, click again to clear",
+      "name": "desktop: 548.2 万 stat visible in hero",
       "pass": true,
-      "detail": "['true', 'false', 'false', 'false', 'false', 'false'] / ['false', 'false', 'true', 'false', 'false', 'false'] / ['false', 'false', 'false', 'false', 'false', 'false']"
+      "detail": "{'l': 847, 'r': 1300, 't': 190, 'b': 429, 'vw': 1440, 'vh': 900, 'h1': '用 AI 做漫剧，\\n从一个设定开始。'}"
     },
     {
-      "name": "brief: builds structured text with all fields",
+      "name": "desktop: big number renders large + reads 548.2万",
       "pass": true,
-      "detail": "你好，来自 SHIMING 官网「AI 漫剧」专题。\n\n合作类型：小说 / IP 改编样片\n题材 / 行业：都市逆袭 × 本地餐饮品牌\n期望形式：单集（1 集）\n目标平台：抖音\n期望上线：1 月中旬\n补充说明：有原创剧本，想做 60 秒竖屏样片，预算待沟通\n联系方式：wx-demo-001\n\n—— 以上由官网需求简报器在本机生成，可复制后发微信。"
+      "detail": "{'fs': 149.76, 'w': 418, 'h': 129, 'txt': '548.2万', 'gap': 16}"
     },
     {
-      "name": "brief: copied to clipboard + status ok",
+      "name": "desktop: 万 sits clear of the digits (gap >= 4px)",
       "pass": true,
-      "detail": "已复制到剪贴板，可以直接粘贴发微信。"
+      "detail": "{'fs': 149.76, 'w': 418, 'h': 129, 'txt': '548.2万', 'gap': 16}"
     },
     {
-      "name": "brief: height bounded (pre scrollable, no overflow)",
+      "name": "desktop: section titles align with list titles",
+      "pass": true,
+      "detail": "[180, 180]"
+    },
+    {
+      "name": "desktop: work anchor scrolls from hero",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "reset: clears inputs, chips, output",
+      "name": "desktop: work row hover gives lime title",
       "pass": true,
-      "detail": "{'t': '', 'c': '', 'b': '点「生成并复制简报」后，这里会出现一段可以直接发给时铭的文字。', 's': '', 'any': False}"
+      "detail": "rgb(240, 242, 239) -> rgb(197, 249, 74)"
     },
     {
       "name": "wechat: copy button copies ID + toast",
       "pass": true,
       "detail": "已复制 R26184352Y / R26184352Y"
+    },
+    {
+      "name": "wechat: second ID copies too",
+      "pass": true,
+      "detail": "Yshim16506"
+    },
+    {
+      "name": "wechat: copy button flashes 已复制",
+      "pass": true,
+      "detail": "已复制"
     },
     {
       "name": "faq: opens and closes",
@@ -212,9 +217,14 @@
       "detail": "[]"
     },
     {
-      "name": "mobile 320: no overflow, single-column grids, usable CTA",
+      "name": "mobile 320: no overflow, single-column lists, usable CTA",
       "pass": true,
-      "detail": "{'sw': 320, 'vw': 320, 'over': [], 'tL': 16, 'tR': 304, 'nR': 277, 'gs': 1, 'ss': 1, 'ctaH': 47}"
+      "detail": "{'sw': 320, 'vw': 320, 'over': [], 'tR': 304, 'tL': 16, 'nR': 304, 'ws': 1, 'ss': 1, 'ctaH': 42, 'cp': 8}"
+    },
+    {
+      "name": "mobile 320: copy button touch area comfortable (pad >= 8px)",
+      "pass": true,
+      "detail": "8"
     },
     {
       "name": "mobile 320: no errors",
@@ -222,9 +232,14 @@
       "detail": "[]"
     },
     {
-      "name": "mobile 360: no overflow, single-column grids, usable CTA",
+      "name": "mobile 360: no overflow, single-column lists, usable CTA",
       "pass": true,
-      "detail": "{'sw': 360, 'vw': 360, 'over': [], 'tL': 18, 'tR': 342, 'nR': 315, 'gs': 1, 'ss': 1, 'ctaH': 47}"
+      "detail": "{'sw': 360, 'vw': 360, 'over': [], 'tR': 342, 'tL': 18, 'nR': 342, 'ws': 1, 'ss': 1, 'ctaH': 42, 'cp': 8}"
+    },
+    {
+      "name": "mobile 360: copy button touch area comfortable (pad >= 8px)",
+      "pass": true,
+      "detail": "8"
     },
     {
       "name": "mobile 360: no errors",
@@ -232,9 +247,14 @@
       "detail": "[]"
     },
     {
-      "name": "mobile 375: no overflow, single-column grids, usable CTA",
+      "name": "mobile 375: no overflow, single-column lists, usable CTA",
       "pass": true,
-      "detail": "{'sw': 375, 'vw': 375, 'over': [], 'tL': 19, 'tR': 356, 'nR': 329, 'gs': 1, 'ss': 1, 'ctaH': 47}"
+      "detail": "{'sw': 375, 'vw': 375, 'over': [], 'tR': 356, 'tL': 19, 'nR': 356, 'ws': 1, 'ss': 1, 'ctaH': 42, 'cp': 8}"
+    },
+    {
+      "name": "mobile 375: copy button touch area comfortable (pad >= 8px)",
+      "pass": true,
+      "detail": "8"
     },
     {
       "name": "mobile 375: no errors",
@@ -242,9 +262,14 @@
       "detail": "[]"
     },
     {
-      "name": "mobile 390: no overflow, single-column grids, usable CTA",
+      "name": "mobile 390: no overflow, single-column lists, usable CTA",
       "pass": true,
-      "detail": "{'sw': 390, 'vw': 390, 'over': [], 'tL': 20, 'tR': 371, 'nR': 344, 'gs': 1, 'ss': 1, 'ctaH': 47}"
+      "detail": "{'sw': 390, 'vw': 390, 'over': [], 'tR': 371, 'tL': 20, 'nR': 371, 'ws': 1, 'ss': 1, 'ctaH': 42, 'cp': 8}"
+    },
+    {
+      "name": "mobile 390: copy button touch area comfortable (pad >= 8px)",
+      "pass": true,
+      "detail": "8"
     },
     {
       "name": "mobile 390: no errors",
@@ -252,19 +277,24 @@
       "detail": "[]"
     },
     {
-      "name": "mobile 390: tap chip + build brief works",
+      "name": "mobile 390: tap copy works + toast shows",
       "pass": true,
-      "detail": "已复制到剪贴板，可以直接粘贴发微信。"
+      "detail": "已复制 R26184352Y"
     },
     {
-      "name": "mobile 390: no errors after intake",
+      "name": "mobile 390: no errors after tap",
       "pass": true,
       "detail": "[]"
     },
     {
-      "name": "mobile 430: no overflow, single-column grids, usable CTA",
+      "name": "mobile 430: no overflow, single-column lists, usable CTA",
       "pass": true,
-      "detail": "{'sw': 430, 'vw': 430, 'over': [], 'tL': 22, 'tR': 409, 'nR': 382, 'gs': 1, 'ss': 1, 'ctaH': 47}"
+      "detail": "{'sw': 430, 'vw': 430, 'over': [], 'tR': 409, 'tL': 22, 'nR': 409, 'ws': 1, 'ss': 1, 'ctaH': 42, 'cp': 8}"
+    },
+    {
+      "name": "mobile 430: copy button touch area comfortable (pad >= 8px)",
+      "pass": true,
+      "detail": "8"
     },
     {
       "name": "mobile 430: no errors",
@@ -272,7 +302,7 @@
       "detail": "[]"
     },
     {
-      "name": "viewport 768: no overflow + expected grid (2 cols / 3 steps)",
+      "name": "viewport 768: no overflow + expected grid (2 work cols / 3 steps)",
       "pass": true,
       "detail": "{'sw': 768, 'vw': 768, 'g': 2, 's': 3}"
     },
@@ -282,9 +312,9 @@
       "detail": "[]"
     },
     {
-      "name": "viewport 1024: no overflow + expected grid (3 cols / 5 steps)",
+      "name": "viewport 1024: no overflow + expected grid (2 work cols / 5 steps)",
       "pass": true,
-      "detail": "{'sw': 1024, 'vw': 1024, 'g': 3, 's': 5}"
+      "detail": "{'sw': 1024, 'vw': 1024, 'g': 2, 's': 5}"
     },
     {
       "name": "viewport 1024: no errors",
@@ -294,7 +324,7 @@
     {
       "name": "reduced-motion: loads clean, no overflow",
       "pass": true,
-      "detail": "{'sw': True, 'hover': 'none', 'td': '0s'} []"
+      "detail": "{'sw': True, 'td': '0s'} []"
     }
   ]
 }
