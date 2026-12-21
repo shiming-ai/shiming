@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "generated_by": "scripts/build_signals.py",
-  "generated_at": "2026-12-21 09:42:11 +08:00",
+  "generated_at": "2026-12-21 19:24:28 +08:00",
   "note": "由站内已核实公开数据生成；不包含访客数据、未公开经营数据或预测。",
   "sources": {
     "product-assets.json": "2026-12-18",
-    "ai-money-notes.json": "2026-12-21 07:02",
-    "aiy-pro-daily.json": "2026-12-21 09:42",
+    "ai-money-notes.json": "2026-12-21 19:06",
+    "aiy-pro-daily.json": "2026-12-21 19:24",
     "future-lab.json": "2026-12-19"
   },
   "warnings": [],
@@ -15,8 +15,8 @@
       "date": "2026-12-21",
       "kind": "brief",
       "kicker": "商业情报",
-      "title": "AI 变现日报 · 第 24 期",
-      "summary": "今日主线：开源工具与低成本推理齐飞，AI 变现从「会生成」转向「能交付」，个体开发者接单做内容和应用正当时。",
+      "title": "AI 变现日报 · 第 26 期",
+      "summary": "模型调用暴涨与 1/12 成本轻量模型同日出现，变现主线转向低成本落地与场景评测",
       "href": "index.html#notes",
       "source": "ai-money-notes.json"
     },
