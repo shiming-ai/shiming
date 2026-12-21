@@ -1,9 +1,9 @@
 {
-  "suite": "SHIMING V7.10 AI 漫剧专题与商业接单入口（克制改版）",
-  "generated_at": "2026-12-21 22:09:45 +0800",
+  "suite": "SHIMING V7.10 AI 漫剧专题页（去装版：一页纸、平白话）",
+  "generated_at": "2026-12-21 23:06:30 +0800",
   "base": "http://127.0.0.1:8781/",
-  "total": 64,
-  "passed": 64,
+  "total": 58,
+  "passed": 58,
   "failed": 0,
   "results": [
     {
@@ -17,27 +17,22 @@
       "detail": ""
     },
     {
-      "name": "static: 548.2 万 headline stat",
+      "name": "static: headline + plain-spoken h1",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "static: statistic scope + date + source disclosed",
+      "name": "static: 548.2 万 stat in hero, one line of context",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "static: 6 service directions, plain list",
+      "name": "static: 6 service rows as plain list",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "static: 5-step process",
-      "pass": true,
-      "detail": ""
-    },
-    {
-      "name": "static: 5 FAQ entries",
+      "name": "static: 4 FAQ entries",
       "pass": true,
       "detail": ""
     },
@@ -52,7 +47,12 @@
       "detail": ""
     },
     {
-      "name": "static: old over-written copy removed",
+      "name": "static: no staged gadgetry (no numbered blocks / EN kicker / ticket / step columns)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: old over-written / staged copy removed",
       "pass": true,
       "detail": ""
     },
@@ -82,9 +82,9 @@
       "detail": ""
     },
     {
-      "name": "static: page size stays light (< 30 KB)",
+      "name": "static: page size stays light (< 16 KB)",
       "pass": true,
-      "detail": "19398 bytes"
+      "detail": "11657 bytes"
     },
     {
       "name": "static: all local links resolve",
@@ -109,7 +109,7 @@
     {
       "name": "desktop: fast first paint (DCL < 800ms) and light transfer",
       "pass": true,
-      "detail": "{'dcl': 36, 'load': 36, 'res': [['seven.css', 5077]]} res_total=5077"
+      "detail": "{'dcl': 33, 'load': 33, 'res': [['seven.css', 5077]]} res_total=5077"
     },
     {
       "name": "desktop: no horizontal overflow",
@@ -117,44 +117,39 @@
       "detail": ""
     },
     {
-      "name": "desktop: page height tightened (< 3400px)",
+      "name": "desktop: one-pager height (< 2600px)",
       "pass": true,
-      "detail": "2851"
-    },
-    {
-      "name": "desktop: no card walls / ticket ornament left",
-      "pass": true,
-      "detail": ""
+      "detail": "2184"
     },
     {
       "name": "desktop: 548.2 万 stat visible in hero",
       "pass": true,
-      "detail": "{'l': 847, 'r': 1300, 't': 190, 'b': 429, 'vw': 1440, 'vh': 900, 'h1': '用 AI 做漫剧，\\n从一个设定开始。'}"
+      "detail": "{'l': 140, 'r': 1300, 'top': 340, 'b': 418, 'vw': 1440, 'vh': 900, 'fs': 80, 'txt': '548.2万 单条作品累计播放 · 截至 2026-12-21 · 数据来自平台创作者后台'}"
     },
     {
-      "name": "desktop: big number renders large + reads 548.2万",
+      "name": "desktop: number bold but not billboard-sized (56–96px)",
       "pass": true,
-      "detail": "{'fs': 149.76, 'w': 418, 'h': 129, 'txt': '548.2万', 'gap': 16}"
+      "detail": "80"
     },
     {
-      "name": "desktop: 万 sits clear of the digits (gap >= 4px)",
-      "pass": true,
-      "detail": "{'fs': 149.76, 'w': 418, 'h': 129, 'txt': '548.2万', 'gap': 16}"
-    },
-    {
-      "name": "desktop: section titles align with list titles",
-      "pass": true,
-      "detail": "[180, 180]"
-    },
-    {
-      "name": "desktop: work anchor scrolls from hero",
+      "name": "desktop: hero stays sparse (no hero button inside copy)",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "desktop: work row hover gives lime title",
+      "name": "desktop: 6 rows visible with name + one-liner",
       "pass": true,
-      "detail": "rgb(240, 242, 239) -> rgb(197, 249, 74)"
+      "detail": ""
+    },
+    {
+      "name": "desktop: rows are one line each (no wrap in description)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: 联系方式 anchor scrolls to contact",
+      "pass": true,
+      "detail": ""
     },
     {
       "name": "wechat: copy button copies ID + toast",
@@ -217,14 +212,9 @@
       "detail": "[]"
     },
     {
-      "name": "mobile 320: no overflow, single-column lists, usable CTA",
+      "name": "mobile 320: no overflow, single-column rows, comfortable copy button",
       "pass": true,
-      "detail": "{'sw': 320, 'vw': 320, 'over': [], 'tR': 304, 'tL': 16, 'nR': 304, 'ws': 1, 'ss': 1, 'ctaH': 42, 'cp': 8}"
-    },
-    {
-      "name": "mobile 320: copy button touch area comfortable (pad >= 8px)",
-      "pass": true,
-      "detail": "8"
+      "detail": "{'sw': 320, 'vw': 320, 'over': [], 'sR': 304, 'sL': 16, 'cols': 1, 'cp': 8, 'cpH': 38}"
     },
     {
       "name": "mobile 320: no errors",
@@ -232,14 +222,9 @@
       "detail": "[]"
     },
     {
-      "name": "mobile 360: no overflow, single-column lists, usable CTA",
+      "name": "mobile 360: no overflow, single-column rows, comfortable copy button",
       "pass": true,
-      "detail": "{'sw': 360, 'vw': 360, 'over': [], 'tR': 342, 'tL': 18, 'nR': 342, 'ws': 1, 'ss': 1, 'ctaH': 42, 'cp': 8}"
-    },
-    {
-      "name": "mobile 360: copy button touch area comfortable (pad >= 8px)",
-      "pass": true,
-      "detail": "8"
+      "detail": "{'sw': 360, 'vw': 360, 'over': [], 'sR': 342, 'sL': 18, 'cols': 1, 'cp': 8, 'cpH': 38}"
     },
     {
       "name": "mobile 360: no errors",
@@ -247,14 +232,9 @@
       "detail": "[]"
     },
     {
-      "name": "mobile 375: no overflow, single-column lists, usable CTA",
+      "name": "mobile 375: no overflow, single-column rows, comfortable copy button",
       "pass": true,
-      "detail": "{'sw': 375, 'vw': 375, 'over': [], 'tR': 356, 'tL': 19, 'nR': 356, 'ws': 1, 'ss': 1, 'ctaH': 42, 'cp': 8}"
-    },
-    {
-      "name": "mobile 375: copy button touch area comfortable (pad >= 8px)",
-      "pass": true,
-      "detail": "8"
+      "detail": "{'sw': 375, 'vw': 375, 'over': [], 'sR': 356, 'sL': 19, 'cols': 1, 'cp': 8, 'cpH': 38}"
     },
     {
       "name": "mobile 375: no errors",
@@ -262,14 +242,9 @@
       "detail": "[]"
     },
     {
-      "name": "mobile 390: no overflow, single-column lists, usable CTA",
+      "name": "mobile 390: no overflow, single-column rows, comfortable copy button",
       "pass": true,
-      "detail": "{'sw': 390, 'vw': 390, 'over': [], 'tR': 371, 'tL': 20, 'nR': 371, 'ws': 1, 'ss': 1, 'ctaH': 42, 'cp': 8}"
-    },
-    {
-      "name": "mobile 390: copy button touch area comfortable (pad >= 8px)",
-      "pass": true,
-      "detail": "8"
+      "detail": "{'sw': 390, 'vw': 390, 'over': [], 'sR': 371, 'sL': 20, 'cols': 1, 'cp': 8, 'cpH': 38}"
     },
     {
       "name": "mobile 390: no errors",
@@ -287,14 +262,9 @@
       "detail": "[]"
     },
     {
-      "name": "mobile 430: no overflow, single-column lists, usable CTA",
+      "name": "mobile 430: no overflow, single-column rows, comfortable copy button",
       "pass": true,
-      "detail": "{'sw': 430, 'vw': 430, 'over': [], 'tR': 409, 'tL': 22, 'nR': 409, 'ws': 1, 'ss': 1, 'ctaH': 42, 'cp': 8}"
-    },
-    {
-      "name": "mobile 430: copy button touch area comfortable (pad >= 8px)",
-      "pass": true,
-      "detail": "8"
+      "detail": "{'sw': 430, 'vw': 430, 'over': [], 'sR': 409, 'sL': 22, 'cols': 1, 'cp': 8, 'cpH': 38}"
     },
     {
       "name": "mobile 430: no errors",
@@ -302,9 +272,9 @@
       "detail": "[]"
     },
     {
-      "name": "viewport 768: no overflow + expected grid (2 work cols / 3 steps)",
+      "name": "viewport 768: no overflow, page compact (< 2700px)",
       "pass": true,
-      "detail": "{'sw': 768, 'vw': 768, 'g': 2, 's': 3}"
+      "detail": "{'sw': 768, 'vw': 768, 'h': 2126}"
     },
     {
       "name": "viewport 768: no errors",
@@ -312,9 +282,9 @@
       "detail": "[]"
     },
     {
-      "name": "viewport 1024: no overflow + expected grid (2 work cols / 5 steps)",
+      "name": "viewport 1024: no overflow, page compact (< 2700px)",
       "pass": true,
-      "detail": "{'sw': 1024, 'vw': 1024, 'g': 2, 's': 5}"
+      "detail": "{'sw': 1024, 'vw': 1024, 'h': 2148}"
     },
     {
       "name": "viewport 1024: no errors",

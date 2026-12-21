@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "generated_by": "scripts/check_site.py",
-  "generated_at": "2026-12-21 22:16:01 +08:00",
+  "generated_at": "2026-12-21 23:12:44 +08:00",
   "status": "healthy",
-  "duration_ms": 222,
+  "duration_ms": 315,
   "failures": [],
   "warnings": [],
   "details": {
     "pages_checked": 9,
-    "local_links_checked": 174,
+    "local_links_checked": 172,
     "broken_local": [],
     "secret_scan": {
       "files": 112,

@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""SHIMING V7.10 · AI 漫剧独立专题与商业接单入口 回归（克制改版）。
+"""SHIMING V7.10 · AI 漫剧专题页 回归（去「装」版：一页纸、平白话）。
 
 覆盖：
-  - 静态：manju.html 结构（548.2 万口径 / 6 类可接商业单 / 5 步流程 / 5 问 FAQ / 直接联系入口）
-  - 静态：无表单、无外部资源、无密钥；旧版刻意文案与需求简报器已移除
+  - 静态：manju.html 结构（548.2 万 / 6 类能接的单 / 怎么合作 / 联系方式 / 4 问 FAQ）
+  - 静态：无表单、无外部资源；无编号区块 / 英文小标 / 巨大字号卡 / 仪式化步骤
   - 静态：首页与 FRIDAY ROOM 的直达入口、首页布局未改
-  - 桌面 1440：零报错、零外部请求、548.2 万首屏可见、锚点跳转、微信复制、FAQ 展开
-  - 手机 320 / 360 / 375 / 390 / 430：无横向溢出、单列、可点按、复制可用
+  - 桌面 1440：零报错、零外部请求、548.2 万首屏可见、数字字号不过火、复制、FAQ
+  - 手机 320 / 360 / 375 / 390 / 430：无横向溢出、单列、复制按钮可点按
   - 平板 768 / 1024 与减少动态偏好：可用、无报错
-  - 性能与长度：2 个请求、DOMContentLoaded、页面高度收敛
+  - 性能与长度：2 个请求、DOMContentLoaded、页高
 
 运行：BASE=http://127.0.0.1:8781/ python3 tests/test_site_v710.py
 """
@@ -60,20 +60,20 @@ def main() -> int:
     # ---------------- static ----------------
     check("static: page exists + head meta", "<!DOCTYPE html>" in html and 'lang="zh-CN"' in html and 'name="viewport"' in html and "<title>" in html)
     check("static: canonical + description + og", 'rel="canonical" href="https://shiming-ai.github.io/shiming/manju.html"' in html and 'name="description"' in html and 'property="og:title"' in html)
-    check("static: 548.2 万 headline stat", 'class="mj-stat-n"' in html and "<b>548.2</b><i>万</i>" in html and "单条作品" in html)
-    check("static: statistic scope + date + source disclosed", "2026-12-21" in html and "累计播放" in html and "创作者后台" in html and "不代表其他作品" in html)
-    check("static: 6 service directions, plain list", html.count('class="mj-work-no"') == 6 and all(x in html for x in ["品牌定制漫剧", "IP 改编样片", "短剧承制", "账号内容持续更新", "广告与电商内容化", "先说手头有什么"]))
-    check("static: 5-step process", html.count("<li><b>0") == 5)
-    check("static: 5 FAQ entries", html.count("<details>") == 5)
+    check("static: headline + plain-spoken h1", "<h1>AI 漫剧，接单中。</h1>" in html)
+    check("static: 548.2 万 stat in hero, one line of context", '<b>548.2<i>万</i></b>' in html and "单条作品累计播放" in html and "截至 2026-12-21" in html and "平台创作者后台" in html)
+    check("static: 6 service rows as plain list", html.count("<li><b>") == 6 and all(x in html for x in ["品牌定制漫剧", "小说 / IP 改编样片", "漫剧 / 短剧承制", "账号内容更新", "广告 / 电商内容", "<b>其他</b>"]))
+    check("static: 4 FAQ entries", html.count("<details>") == 4)
     check("static: contact = 2 WeChat copy buttons + FRIDAY ROOM link", html.count('class="mj-copy"') == 2 and 'data-copy="R26184352Y"' in html and 'data-copy="Yshim16506"' in html and CONTACT_LINK in html)
     check("static: no form / no network from page", "<form" not in html and "<input" not in html and "<textarea" not in html and "<select" not in html and "fetch(" not in html and "XMLHttpRequest" not in html)
-    check("static: old over-written copy removed", all(x not in html for x in ["VERIFIED DATA", "只写可核实", "先把这 548.2 万说清楚", "需求简报器", "生成并复制简报", "不构成报价、承诺或合同", "我会做到的"]))
+    check("static: no staged gadgetry (no numbered blocks / EN kicker / ticket / step columns)", all(x not in html for x in ["AI COMIC DRAMA", "PROOF &amp; SCOPE", 'class="mj-no"', 'class="mj-head"', 'class="mj-ticket"', 'class="mj-steps"', 'class="mj-work-no"']))
+    check("static: old over-written / staged copy removed", all(x not in html for x in ["VERIFIED DATA", "只写可核实", "需求简报器", "我会做到的", "对齐需求", "交付清单", "书面确认", "发三句话", "不用填表", "方便优先看到", "每一步留一个确认点", "从一个设定开始", "AI 漫剧 · AI Comic Drama"]))
     check("static: only shared stylesheet, no external resources", 'src="http' not in html and "src='http" not in html and 'href="http' not in html.replace('href="https://shiming-ai.github.io/shiming/manju.html"', "") and '<link rel="stylesheet" href="assets/seven.css">' in html)
     check("static: reduced motion + responsive rules", "@media (prefers-reduced-motion:reduce)" in html and "@media (max-width:640px)" in html and "@media (max-width:360px)" in html)
     check("static: homepage kept intact", 'class="footer-room"' in idx and 'class="hero"' in idx and '<h1>时铭' in idx and 'data-id="cap-content"' in idx)
     check("static: homepage cap-content mentions 548.2 万 + link", "548.2 万" in idx and "查看 AI 漫剧专题与商业接单" in idx and "a.href='manju.html'" in idx)
     check("static: FRIDAY ROOM footer links to manju", '<a href="manju.html">AI 漫剧专题</a>' in room)
-    check("static: page size stays light (< 30 KB)", len(html.encode("utf-8")) < 30_000, f"{len(html.encode('utf-8'))} bytes")
+    check("static: page size stays light (< 16 KB)", len(html.encode("utf-8")) < 16_000, f"{len(html.encode('utf-8'))} bytes")
 
     hrefs = re.findall(r'href="([^"]+)"', html)
     local_hrefs = [h for h in hrefs if not h.startswith(("#", "http", "mailto:", "tel:"))]
@@ -86,7 +86,7 @@ def main() -> int:
     ids = set(re.findall(r'id="([^"]+)"', html))
     missing_anchors = [a for a in anchors if a not in ids]
     check("static: all local links resolve", len(local_hrefs) >= 10 and not missing, f"{local_hrefs} missing={missing}")
-    check("static: all in-page anchors exist", not missing_anchors and "#contact" in hrefs and "#work" in hrefs and {"work", "process", "contact", "faq"} <= ids, str(missing_anchors))
+    check("static: all in-page anchors exist", not missing_anchors and "#contact" in hrefs and {"work", "process", "contact", "faq"} <= ids, str(missing_anchors))
 
     with sync_playwright() as pw:
         b = pw.chromium.launch(headless=True)
@@ -103,30 +103,22 @@ def main() -> int:
         check("desktop: only 2 requests (html + css), no external", len(reqs) == 2 and all(BASE.rstrip("/") in r for r in reqs), str(reqs[:4]))
         perf = p.evaluate("(()=>{var n=performance.getEntriesByType('navigation')[0];var rs=performance.getEntriesByType('resource');return {dcl:Math.round(n.domContentLoadedEventEnd),load:Math.round(n.loadEventEnd),res:rs.map(function(r){return [r.name.split('/').pop(),Math.round(r.transferSize||r.decodedBodySize||0)]})}})()")
         res_total = sum(x[1] for x in perf["res"])
-        check("desktop: fast first paint (DCL < 800ms) and light transfer", perf["dcl"] < 800 and res_total < 60_000, f"{perf} res_total={res_total}")
+        check("desktop: fast first paint (DCL < 800ms) and light transfer", perf["dcl"] < 800 and res_total < 40_000, f"{perf} res_total={res_total}")
         check("desktop: no horizontal overflow", p.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"))
-        check("desktop: page height tightened (< 3400px)", p.evaluate("document.documentElement.scrollHeight") < 3400, str(p.evaluate("document.documentElement.scrollHeight")))
-        check("desktop: no card walls / ticket ornament left", p.locator(".mj-card, .mj-ticket, .mj-bound").count() == 0)
-        tick = p.evaluate("(()=>{var t=document.querySelector('.mj-stat').getBoundingClientRect();var h=document.querySelector('.mj-hero h1');return {l:Math.round(t.left),r:Math.round(t.right),t:Math.round(t.top),b:Math.round(t.bottom),vw:innerWidth,vh:innerHeight,h1:h.innerText}})()")
-        check("desktop: 548.2 万 stat visible in hero", tick["r"] <= tick["vw"] and tick["l"] >= 0 and tick["t"] < tick["vh"] and "漫剧" in tick["h1"], str(tick)[:220])
-        num = p.evaluate("(()=>{var e=document.querySelector('.mj-stat-n');var r=e.getBoundingClientRect();var s=getComputedStyle(e);return {fs:parseFloat(s.fontSize),w:Math.round(r.width),h:Math.round(r.height),txt:e.innerText.replace(/\\s+/g,''),gap:Math.round(e.querySelector('i').getBoundingClientRect().left - e.querySelector('b').getBoundingClientRect().right)}})()")
-        check("desktop: big number renders large + reads 548.2万", num["fs"] >= 110 and num["txt"].startswith("548.2万"), str(num))
-        check("desktop: 万 sits clear of the digits (gap >= 4px)", num["gap"] >= 4, str(num))
-        aligns = p.evaluate("[Math.round(document.querySelector('#work .mj-head h2').getBoundingClientRect().left), Math.round(document.querySelector('.mj-work h3').getBoundingClientRect().left)]")
-        check("desktop: section titles align with list titles", abs(aligns[0] - aligns[1]) <= 1, str(aligns))
+        hgt = p.evaluate("document.documentElement.scrollHeight")
+        check("desktop: one-pager height (< 2600px)", hgt < 2600, str(hgt))
+        st = p.evaluate("(()=>{var t=document.querySelector('.mj-stat').getBoundingClientRect();var b=document.querySelector('.mj-stat b');return {l:Math.round(t.left),r:Math.round(t.right),top:Math.round(t.top),b:Math.round(t.bottom),vw:innerWidth,vh:innerHeight,fs:parseFloat(getComputedStyle(b).fontSize),txt:document.querySelector('.mj-stat').innerText.replace(/\\s+/g,' ').trim()}})()")
+        check("desktop: 548.2 万 stat visible in hero", st["r"] <= st["vw"] and st["l"] >= 0 and st["b"] < st["vh"] and st["txt"].startswith("548.2万"), str(st)[:240])
+        check("desktop: number bold but not billboard-sized (56–96px)", 56 <= st["fs"] <= 96, str(st["fs"]))
+        check("desktop: hero stays sparse (no hero button inside copy)", p.locator(".mj-hero .btn").count() == 0)
+        check("desktop: 6 rows visible with name + one-liner", p.locator(".mj-what li").count() == 6 and p.locator(".mj-what li b").first.inner_text() == "品牌定制漫剧" and "卖点" in p.locator(".mj-what li span").first.inner_text())
+        check("desktop: rows are one line each (no wrap in description)", p.evaluate("(()=>{var a=document.querySelectorAll('.mj-what li span');return Array.from(a).every(function(e){return e.getBoundingClientRect().height < 34})})()"))
 
-        p.click('a[href="#work"]')
-        p.wait_for_timeout(750)
-        in_view = p.evaluate("(()=>{var r=document.querySelector('#work').getBoundingClientRect();return r.top>=-5 && r.top<innerHeight*0.6})()")
-        check("desktop: work anchor scrolls from hero", bool(in_view))
-
-        # hover feedback on list row
-        h3 = p.locator(".mj-work h3").first
-        before = h3.evaluate("e=>getComputedStyle(e).color")
-        p.locator(".mj-work li").first.hover()
-        p.wait_for_timeout(280)
-        after = h3.evaluate("e=>getComputedStyle(e).color")
-        check("desktop: work row hover gives lime title", before != after and after == "rgb(197, 249, 74)", f"{before} -> {after}")
+        # top nav contact anchor
+        p.click('.top .cta[href="#contact"]')
+        p.wait_for_timeout(800)
+        inview = p.evaluate("(()=>{var r=document.querySelector('#contact').getBoundingClientRect();return r.top>=-5 && r.top<innerHeight*0.6})()")
+        check("desktop: 联系方式 anchor scrolls to contact", bool(inview))
 
         # copy wechat 1
         p.click('.mj-copy[data-copy="R26184352Y"]')
@@ -173,7 +165,7 @@ def main() -> int:
         p.click('#public-detail-links a[href="manju.html"]')
         p.wait_for_load_state("domcontentloaded")
         p.wait_for_timeout(300)
-        check("home → manju: navigates to topic page", p.url.endswith("/manju.html") and "548.2" in p.inner_text(".mj-stat-n"), p.url)
+        check("home → manju: navigates to topic page", p.url.endswith("/manju.html") and "548.2" in p.inner_text(".mj-stat"), p.url)
         check("home: still classic hero + footer-room entry", "时铭" in hero_txt and "一个人，一群 AI" in hero_txt and fr_count == 1, hero_txt[:80])
         check("home → manju: no errors", len(errs) == 0, errs[:3])
         ctx.close()
@@ -196,7 +188,7 @@ def main() -> int:
             link.first.click()
             p.wait_for_load_state("domcontentloaded")
             p.wait_for_timeout(300)
-            check("friday-room → manju: navigates", p.url.endswith("/manju.html") and p.locator(".mj-stat-n").inner_text().replace(" ", "").startswith("548.2"))
+            check("friday-room → manju: navigates", p.url.endswith("/manju.html") and p.locator(".mj-stat").inner_text().replace(" ", "").startswith("548.2"))
         check("friday-room → manju: no errors", len(errs) == 0, errs[:3])
         ctx.close()
 
@@ -209,19 +201,16 @@ def main() -> int:
             p.wait_for_timeout(300)
             m = p.evaluate("""(()=>{
               var vw=innerWidth, de=document.documentElement;
-              var t=document.querySelector('.mj-stat').getBoundingClientRect();
-              var n=document.querySelector('.mj-stat-n').getBoundingClientRect();
+              var st=document.querySelector('.mj-stat').getBoundingClientRect();
               var over=[];
               document.querySelectorAll('body *').forEach(function(el){var r=el.getBoundingClientRect(); if(r.width>0 && (r.right>vw+1.5 || r.left<-1.5) && getComputedStyle(el).position!=='fixed'){ over.push(el.tagName+'.'+(el.className||'').toString().slice(0,24)+':'+Math.round(r.left)+'-'+Math.round(r.right)); }});
-              var ws=getComputedStyle(document.querySelector('.mj-work')).gridTemplateColumns.split(' ').length;
-              var ss=getComputedStyle(document.querySelector('.mj-steps')).gridTemplateColumns.split(' ').length;
-              var btn=document.querySelector('.mj-hero .btn.primary').getBoundingClientRect();
+              var cols=getComputedStyle(document.querySelector('.mj-what li')).gridTemplateColumns.split(' ').length;
               var cps=getComputedStyle(document.querySelector('.mj-copy')).paddingTop;
-              return {sw:de.scrollWidth,vw:vw,over:over.slice(0,5),tR:Math.round(t.right),tL:Math.round(t.left),nR:Math.round(n.right),ws:ws,ss:ss,ctaH:Math.round(btn.height),cp:parseFloat(cps)}
+              var cpb=document.querySelector('.mj-copy').getBoundingClientRect();
+              return {sw:de.scrollWidth,vw:vw,over:over.slice(0,5),sR:Math.round(st.right),sL:Math.round(st.left),cols:cols,cp:parseFloat(cps),cpH:Math.round(cpb.height)}
             })()""")
-            ok = m["sw"] <= m["vw"] + 1 and m["tR"] <= m["vw"] + 1 and m["tL"] >= -1 and m["nR"] <= m["vw"] + 1 and not m["over"] and m["ws"] == 1 and m["ss"] == 1 and m["ctaH"] >= 40
-            check(f"mobile {w}: no overflow, single-column lists, usable CTA", ok, str(m))
-            check(f"mobile {w}: copy button touch area comfortable (pad >= 8px)", m["cp"] >= 8, str(m["cp"]))
+            ok = m["sw"] <= m["vw"] + 1 and m["sR"] <= m["vw"] + 1 and m["sL"] >= -1 and not m["over"] and m["cols"] == 1 and m["cp"] >= 8 and m["cpH"] >= 32
+            check(f"mobile {w}: no overflow, single-column rows, comfortable copy button", ok, str(m))
             check(f"mobile {w}: no errors", len(errs) == 0, errs[:2])
             if w == 390:
                 p.evaluate("document.querySelector('#contact').scrollIntoView()")
@@ -233,18 +222,14 @@ def main() -> int:
             ctx.close()
 
         # ---------------- tablet / desktop widths ----------------
-        for w, h, ws, steps in [(768, 1024, 2, 3), (1024, 768, 2, 5)]:
+        for w, h in [(768, 1024), (1024, 768)]:
             ctx = b.new_context(viewport={"width": w, "height": h})
             p = ctx.new_page()
             errs = attach_errs(p)
             p.goto(BASE + "manju.html", wait_until="load")
             p.wait_for_timeout(250)
-            t = p.evaluate("""()=>{
-              var g=getComputedStyle(document.querySelector('.mj-work')).gridTemplateColumns.split(' ').length;
-              var s=getComputedStyle(document.querySelector('.mj-steps')).gridTemplateColumns.split(' ').length;
-              return {sw:document.documentElement.scrollWidth,vw:innerWidth,g:g,s:s}
-            }""")
-            check(f"viewport {w}: no overflow + expected grid ({ws} work cols / {steps} steps)", t["sw"] <= t["vw"] + 1 and t["g"] == ws and t["s"] == steps, str(t))
+            t = p.evaluate("({sw:document.documentElement.scrollWidth,vw:innerWidth,h:document.documentElement.scrollHeight})")
+            check(f"viewport {w}: no overflow, page compact (< 2700px)", t["sw"] <= t["vw"] + 1 and t["h"] < 2700, str(t))
             check(f"viewport {w}: no errors", len(errs) == 0, errs[:2])
             ctx.close()
 
@@ -262,7 +247,7 @@ def main() -> int:
 
     passed = sum(1 for r in results if r["pass"])
     out = {
-        "suite": "SHIMING V7.10 AI 漫剧专题与商业接单入口（克制改版）",
+        "suite": "SHIMING V7.10 AI 漫剧专题页（去装版：一页纸、平白话）",
         "generated_at": datetime.now(CST).strftime("%Y-%m-%d %H:%M:%S %z"),
         "base": BASE,
         "total": len(results),

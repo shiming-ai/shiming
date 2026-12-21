@@ -1,7 +1,7 @@
 {
   "suite": "SHIMING V7.6 preview regression (320/375/390/430/1440)",
   "base": "http://127.0.0.1:8781/",
-  "ran_at": "2026-12-21 22:16:01 +08:00",
+  "ran_at": "2026-12-21 23:12:23 +08:00",
   "total": 369,
   "passed": 369,
   "failed": 0,
@@ -139,7 +139,7 @@
     {
       "name": "320: home load reasonable",
       "pass": true,
-      "detail": "{'dcl': 73, 'res': 27, 'bytes': 1165964}"
+      "detail": "{'dcl': 88, 'res': 27, 'bytes': 1166028}"
     },
     {
       "name": "320: product birth 8 steps (roadmap)",
@@ -509,7 +509,7 @@
     {
       "name": "375: home load reasonable",
       "pass": true,
-      "detail": "{'dcl': 64, 'res': 27, 'bytes': 1165964}"
+      "detail": "{'dcl': 73, 'res': 27, 'bytes': 1166028}"
     },
     {
       "name": "375: product birth 8 steps (roadmap)",
@@ -879,7 +879,7 @@
     {
       "name": "390: home load reasonable",
       "pass": true,
-      "detail": "{'dcl': 59, 'res': 27, 'bytes': 1165964}"
+      "detail": "{'dcl': 81, 'res': 27, 'bytes': 1166028}"
     },
     {
       "name": "390: product birth 8 steps (roadmap)",
@@ -1249,7 +1249,7 @@
     {
       "name": "430: home load reasonable",
       "pass": true,
-      "detail": "{'dcl': 83, 'res': 27, 'bytes': 1165964}"
+      "detail": "{'dcl': 82, 'res': 27, 'bytes': 1166028}"
     },
     {
       "name": "430: product birth 8 steps (roadmap)",
@@ -1614,7 +1614,7 @@
     {
       "name": "desktop: home load reasonable",
       "pass": true,
-      "detail": "{'dcl': 71, 'res': 27, 'bytes': 1165964}"
+      "detail": "{'dcl': 66, 'res': 27, 'bytes': 1166028}"
     },
     {
       "name": "desktop: product birth 8 steps (roadmap)",

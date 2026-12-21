@@ -203,7 +203,8 @@ def main() -> int:
             p.goto(BASE + "friday-room.html", wait_until="domcontentloaded")
             p.wait_for_timeout(450)
             p.locator('#rmReel .rm-dot[data-dot="2"], .rm-dot[data-dot="2"]').first.click()
-            p.locator("#rmCoop").scroll_into_view_if_needed()
+            # 轮播在跑马灯切换时会重建节点，这里用 evaluate 直接滚动，不依赖元素稳定性等待
+            p.evaluate("document.querySelector('#rmCoop').scrollIntoView()")
             p.wait_for_timeout(250)
             p.locator("#rmDeck .rm-card.is-active").focus()
             p.keyboard.press("ArrowRight")
