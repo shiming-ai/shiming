@@ -1,9 +1,9 @@
 {
   "suite": "SHIMING V7.9b sheet viewport fit + floating CTA dock",
-  "generated_at": "2026-12-21 17:49:30 +0800",
+  "generated_at": "2026-12-21 17:54:29 +0800",
   "base": "http://127.0.0.1:8781/",
-  "total": 28,
-  "passed": 28,
+  "total": 30,
+  "passed": 30,
   "failed": 0,
   "results": [
     {
@@ -145,6 +145,16 @@
       "name": "w1440: desktop sheet capped & inset from bottom",
       "pass": true,
       "detail": "{'vh': 900, 'dh': 900, 'dhTop': 0, 'ptop': 45, 'pbot': 855, 'dockTop': 786, 'dockBot': 846, 'dockL': 319, 'dockR': 1121, 'dockRadius': '20px', 'btnR': 1112, 'btnClipped': False, 'txWrap': True, 'sw': 1440, 'iw': 1440}"
+    },
+    {
+      "name": "hash-nav: fit self-heals after entering sheet from home",
+      "pass": true,
+      "detail": "{'height': 844, 'errs': []}"
+    },
+    {
+      "name": "hash-nav: second sheet still glued to bottom",
+      "pass": true,
+      "detail": "{'vh': 844, 'dh': 844, 'dhTop': 0, 'ptop': 51, 'pbot': 844, 'dockTop': 776, 'dockBot': 834, 'dockL': 11, 'dockR': 379, 'dockRadius': '20px', 'btnR': 370, 'btnClipped': False, 'txWrap': True, 'sw': 390, 'iw': 390}"
     }
   ]
 }

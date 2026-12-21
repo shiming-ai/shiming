@@ -164,6 +164,29 @@ def main() -> int:
                       and (g3["dockR"] - g3["dockL"]) <= 802, g3)
             ctx.close()
 
+        # ---------- home -> hash navigation -> sheet: fit listeners must survive cleanup ----------
+        ctx = b.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
+        p = ctx.new_page()
+        e3: list[str] = []
+        p.on("pageerror", lambda e: e3.append(str(e)[:140]))
+        p.goto(BASE + "friday-room.html", wait_until="domcontentloaded")
+        p.wait_for_timeout(1400)
+        p.evaluate("location.hash='#/invest'")
+        p.wait_for_timeout(1400)
+        p.evaluate("document.querySelector('#rmSheet').style.height='380px'")
+        p.wait_for_timeout(80)
+        p.evaluate("window.dispatchEvent(new Event('resize'))")
+        p.wait_for_timeout(220)
+        hh = p.evaluate("Math.round(document.querySelector('#rmSheet').getBoundingClientRect().height)")
+        check("hash-nav: fit self-heals after entering sheet from home", hh == 844, {"height": hh, "errs": e3[:2]})
+        p.evaluate("location.hash='#/home'")
+        p.wait_for_timeout(900)
+        p.evaluate("location.hash='#/biz'")
+        p.wait_for_timeout(1300)
+        g4 = p.evaluate(GEO_JS)
+        check("hash-nav: second sheet still glued to bottom", g4["dh"] == 844 and abs(g4["pbot"] - 844) <= 1 and g4["sw"] == 390 and len(e3) == 0, g4)
+        ctx.close()
+
         b.close()
 
     passed = sum(1 for r in results if r["pass"])

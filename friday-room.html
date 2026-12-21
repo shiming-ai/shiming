@@ -4832,11 +4832,7 @@ function initHome(){
     if(tiltRaf) cancelAnimationFrame(tiltRaf);
     window.removeEventListener('resize',onResize);
     document.removeEventListener('pointerdown',onDocDown,true);
-    if(V77.fitOpen){
-      window.removeEventListener('resize',V77.fitOpen);
-      window.removeEventListener('orientationchange',V77.fitOpen);
-      if(window.visualViewport){ window.visualViewport.removeEventListener('resize',V77.fitOpen); window.visualViewport.removeEventListener('scroll',V77.fitOpen); }
-    }
+    /* note: viewport-fit listeners are global (initV77Global) and must survive home -> sheet navigation */
   };
   if(typeof v79aStart==='function'){ try{ v79aStart(home); }catch(e){} }
 }
