@@ -1,0 +1,150 @@
+{
+  "suite": "SHIMING V7.9b sheet viewport fit + floating CTA dock",
+  "generated_at": "2026-12-21 17:49:30 +0800",
+  "base": "http://127.0.0.1:8781/",
+  "total": 28,
+  "passed": 28,
+  "failed": 0,
+  "results": [
+    {
+      "name": "static: sheet dialog no longer sized by dvh",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: sheet panel sizes in % of dialog",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: lightbox dialog no longer sized by dvh",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: viewport fitter present and hooked",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: cta restyled as floating glass dock",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: bottom fade under dock",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "m390: dialog fills visible viewport",
+      "pass": true,
+      "detail": "{'vh': 844, 'dh': 844, 'dhTop': 0, 'ptop': 51, 'pbot': 844, 'dockTop': 776, 'dockBot': 834, 'dockL': 11, 'dockR': 379, 'dockRadius': '20px', 'btnR': 370, 'btnClipped': False, 'txWrap': True, 'sw': 390, 'iw': 390}"
+    },
+    {
+      "name": "m390: panel is glued to the bottom (no blurred gap)",
+      "pass": true,
+      "detail": "{'vh': 844, 'dh': 844, 'dhTop': 0, 'ptop': 51, 'pbot': 844, 'dockTop': 776, 'dockBot': 834, 'dockL': 11, 'dockR': 379, 'dockRadius': '20px', 'btnR': 370, 'btnClipped': False, 'txWrap': True, 'sw': 390, 'iw': 390}"
+    },
+    {
+      "name": "m390: dock sits inside viewport with bottom margin",
+      "pass": true,
+      "detail": "{'vh': 844, 'dh': 844, 'dhTop': 0, 'ptop': 51, 'pbot': 844, 'dockTop': 776, 'dockBot': 834, 'dockL': 11, 'dockR': 379, 'dockRadius': '20px', 'btnR': 370, 'btnClipped': False, 'txWrap': True, 'sw': 390, 'iw': 390}"
+    },
+    {
+      "name": "m390: dock is floating & rounded",
+      "pass": true,
+      "detail": "{'vh': 844, 'dh': 844, 'dhTop': 0, 'ptop': 51, 'pbot': 844, 'dockTop': 776, 'dockBot': 834, 'dockL': 11, 'dockR': 379, 'dockRadius': '20px', 'btnR': 370, 'btnClipped': False, 'txWrap': True, 'sw': 390, 'iw': 390}"
+    },
+    {
+      "name": "m390: button not clipped, text wraps inside",
+      "pass": true,
+      "detail": "{'vh': 844, 'dh': 844, 'dhTop': 0, 'ptop': 51, 'pbot': 844, 'dockTop': 776, 'dockBot': 834, 'dockL': 11, 'dockR': 379, 'dockRadius': '20px', 'btnR': 370, 'btnClipped': False, 'txWrap': True, 'sw': 390, 'iw': 390}"
+    },
+    {
+      "name": "m390: no horizontal overflow",
+      "pass": true,
+      "detail": "{'vh': 844, 'dh': 844, 'dhTop': 0, 'ptop': 51, 'pbot': 844, 'dockTop': 776, 'dockBot': 834, 'dockL': 11, 'dockR': 379, 'dockRadius': '20px', 'btnR': 370, 'btnClipped': False, 'txWrap': True, 'sw': 390, 'iw': 390}"
+    },
+    {
+      "name": "m390: cta copy kept",
+      "pass": true,
+      "detail": "不强制填资料\n直接说你的资源与想法，双向选择\n与时铭聊聊投资合作\n↗"
+    },
+    {
+      "name": "m390: stuck dialog height self-heals on resize",
+      "pass": true,
+      "detail": "{'stuck': 380, 'healed': {'vh': 844, 'dh': 844, 'dhTop': 0, 'ptop': 51, 'pbot': 844, 'dockTop': 776, 'dockBot': 834, 'dockL': 11, 'dockR': 379, 'dockRadius': '20px', 'btnR': 370, 'btnClipped': False, 'txWrap': True, 'sw': 390, 'iw': 390}}"
+    },
+    {
+      "name": "m390: sheet follows shrunk viewport (keyboard)",
+      "pass": true,
+      "detail": "{'vh': 520, 'dh': 520, 'dhTop': 0, 'ptop': 31, 'pbot': 520, 'dockTop': 452, 'dockBot': 510, 'dockL': 11, 'dockR': 379, 'dockRadius': '20px', 'btnR': 370, 'btnClipped': False, 'txWrap': True, 'sw': 390, 'iw': 390}"
+    },
+    {
+      "name": "m390: sheet restores after keyboard closes",
+      "pass": true,
+      "detail": "{'vh': 844, 'dh': 844, 'dhTop': 0, 'ptop': 51, 'pbot': 844, 'dockTop': 776, 'dockBot': 834, 'dockL': 11, 'dockR': 379, 'dockRadius': '20px', 'btnR': 370, 'btnClipped': False, 'txWrap': True, 'sw': 390, 'iw': 390}"
+    },
+    {
+      "name": "m390: dock stays pinned while body scrolls",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "m390: closing clears fit styles & body",
+      "pass": true,
+      "detail": "{'open': False, 'style': '', 'body': 0}"
+    },
+    {
+      "name": "m390: lightbox fits visible viewport",
+      "pass": true,
+      "detail": "{'open': True, 'h': 844, 'vh': 844}"
+    },
+    {
+      "name": "m390: lightbox close resets fit styles",
+      "pass": true,
+      "detail": "{'open': False, 'style': ''}"
+    },
+    {
+      "name": "m390: agency sheet also glued to bottom",
+      "pass": true,
+      "detail": "{'vh': 844, 'dh': 844, 'dhTop': 0, 'ptop': 51, 'pbot': 844, 'dockTop': 776, 'dockBot': 834, 'dockL': 11, 'dockR': 379, 'dockRadius': '20px', 'btnR': 370, 'btnClipped': False, 'txWrap': True, 'sw': 390, 'iw': 390}"
+    },
+    {
+      "name": "m390: no unintended backend calls from home/sheet browsing",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "m390: no page errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "w320: dock fits, no clipping/overflow",
+      "pass": true,
+      "detail": "{'vh': 568, 'dh': 568, 'dhTop': 0, 'ptop': 34, 'pbot': 568, 'dockTop': 495, 'dockBot': 558, 'dockL': 11, 'dockR': 309, 'dockRadius': '20px', 'btnR': 300, 'btnClipped': False, 'txWrap': True, 'sw': 320, 'iw': 320}"
+    },
+    {
+      "name": "w768: dock fits, no clipping/overflow",
+      "pass": true,
+      "detail": "{'vh': 1024, 'dh': 1024, 'dhTop': 0, 'ptop': 124, 'pbot': 1024, 'dockTop': 955, 'dockBot': 1013, 'dockL': 31, 'dockR': 737, 'dockRadius': '20px', 'btnR': 728, 'btnClipped': False, 'txWrap': True, 'sw': 768, 'iw': 768}"
+    },
+    {
+      "name": "w768: desktop sheet capped & inset from bottom",
+      "pass": true,
+      "detail": "{'vh': 1024, 'dh': 1024, 'dhTop': 0, 'ptop': 124, 'pbot': 1024, 'dockTop': 955, 'dockBot': 1013, 'dockL': 31, 'dockR': 737, 'dockRadius': '20px', 'btnR': 728, 'btnClipped': False, 'txWrap': True, 'sw': 768, 'iw': 768}"
+    },
+    {
+      "name": "w1440: dock fits, no clipping/overflow",
+      "pass": true,
+      "detail": "{'vh': 900, 'dh': 900, 'dhTop': 0, 'ptop': 45, 'pbot': 855, 'dockTop': 786, 'dockBot': 846, 'dockL': 319, 'dockR': 1121, 'dockRadius': '20px', 'btnR': 1112, 'btnClipped': False, 'txWrap': True, 'sw': 1440, 'iw': 1440}"
+    },
+    {
+      "name": "w1440: desktop sheet capped & inset from bottom",
+      "pass": true,
+      "detail": "{'vh': 900, 'dh': 900, 'dhTop': 0, 'ptop': 45, 'pbot': 855, 'dockTop': 786, 'dockBot': 846, 'dockL': 319, 'dockR': 1121, 'dockRadius': '20px', 'btnR': 1112, 'btnClipped': False, 'txWrap': True, 'sw': 1440, 'iw': 1440}"
+    }
+  ]
+}
