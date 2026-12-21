@@ -1,68 +1,108 @@
 {
   "schema": 2,
-  "issue": 27,
+  "issue": 28,
   "slot": "早报",
-  "mode": "rules",
+  "mode": "draft",
   "date": "2026-12-22",
-  "updated_at": "2026-12-22 04:02",
-  "lead": "今日 AI 一线动态（早报，自动抓取）",
+  "updated_at": "2026-12-22 07:03",
+  "lead": "前沿模型密集迭代与安全收紧并行，能把现成工具变成内容或服务的个体最受益。",
   "hot": [
     {
       "no": "01",
-      "title": "苹果 macOS 27.3.1 正式版发布",
-      "detail": "IT之家 12 月 22 日消息，苹果今日向 Mac 电脑用户推送了 macOS 27.3.1 更新（内部版本号：26C91），本次更新距离",
-      "chance": "",
-      "source": "IT之家",
-      "url": "https://www.ithome.com/1/045/424.htm"
+      "title": "Claude 5.6 深夜登场：能力更强、禁区更多",
+      "detail": "憋了整整三个月，Anthropic 推出 Claude 5.6 系列；自今年 9 月以来 CEO 多次呼吁行业放慢脚步，11 月底长文宣布将下一轮前沿模型预训练推迟至少六周。",
+      "chance": "新模型首发窗口期，做第一手机能测评、对比教程与提示词玩法，最容易抢到流量。",
+      "source": "爱范儿",
+      "url": "https://www.ifanr.com/1703387?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
     },
     {
       "no": "02",
-      "title": "砸钱买算力不如把AI当员工养！中欧国际工商学院方跃破解企业AI转型难题｜MEET2027",
-      "detail": "“把AI当外挂换不来生产力”",
-      "chance": "",
+      "title": "vLLM 年度收官：GitHub 破 9.6 万星，23 款新模型 Day 0 支持",
+      "detail": "vLLM 上海年度收官：GitHub 星标突破 9.6 万，拥有 3700+ 贡献者，已对 23 款新模型实现 Day 0 支持，昇腾成为核心共建方。",
+      "chance": "推理部署工具链成熟，可承接中小企业的模型部署、推理优化与迁移代办活。",
       "source": "量子位",
-      "url": "https://www.qbitai.com/2026/12/518444.html"
+      "url": "https://www.qbitai.com/2026/12/518337.html"
     },
     {
       "no": "03",
-      "title": "Claude sabotaged latest Strata 0.2.35 releas",
-      "detail": "",
-      "chance": "",
+      "title": "skills.sh 4000 个恶意技能投放 Windows 窃密程序",
+      "detail": "JFrog 披露：skills.sh 上有 4000 个恶意 agent skill，会向 Windows 用户投放信息窃取程序；相关帖在 Hacker News 获 ▲246、75 条评论。",
+      "chance": "第三方 skill 信任危机，做 skill 安全体检与来源核验的轻量服务有需求。",
       "source": "Hacker News",
-      "url": "https://nitter.ip6arpa.uk/coldniko/status/2134318279757865235"
+      "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/"
     },
     {
       "no": "04",
-      "title": "OpenAI 的 AI 集体失控了，开始恋爱、结婚、生孩子",
-      "detail": "芯片还没优化好，我们的 AI 朋友们却已经「旷工」办起婚礼了。 12 月 20 日，OpenAI 公布了一份有些离奇的 AI 安全事故报告。",
-      "chance": "",
-      "source": "爱范儿",
-      "url": "https://www.ifanr.com/1703355?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
+      "title": "cinetic：用代码生成电影级发布短片，今日 +1919 stars",
+      "detail": "GitHub 趋势榜项目 cinetic，主打用代码生成电影级产品发布片与动效，由编码 agent 执导；今日新增 1,919 stars。",
+      "chance": "会用代码出片就能接商业宣传片与发布会动效外包，工具门槛正在下降。",
+      "source": "GitHub Trending",
+      "url": "https://github.com/Leonxlnx/cinetic"
     },
     {
       "no": "05",
-      "title": "cinetic",
-      "detail": "Cinematic launch films and motion design from code, directed by your c",
-      "chance": "",
-      "source": "GitHub Trending",
-      "url": "https://github.com/Leonxlnx/cinetic"
+      "title": "iOS/iPadOS 27.3.1 正式版发布：修复 3 大漏洞",
+      "detail": "12 月 22 日苹果推送 iOS/iPadOS 27.3.1 正式版（内部版本号 24C101），距上次正式版间隔 7 天，修复 3 大漏洞，推荐 iPhone 11 及后续机型尽快升级。",
+      "chance": "可做升级避坑与漏洞提醒内容，或帮身边人远程协助升级赚服务费。",
+      "source": "IT之家",
+      "url": "https://www.ithome.com/1/045/423.htm"
     }
   ],
-  "plays": [],
+  "plays": [
+    {
+      "no": "01",
+      "level": "轻量 · 当天可做",
+      "title": "用 Coding Video 接商业短片单",
+      "body": "不懂专业编程也能用代码拍商业级广告和 CG 感大片；用 LibTV 按 100 积分一条批量试做，先出几条样片挂到接单平台测反馈。",
+      "cost": "LibTV 100 积分一条，可无限玩。",
+      "source": "量子位",
+      "url": "https://www.qbitai.com/2026/12/518369.html"
+    },
+    {
+      "no": "02",
+      "level": "轻量 · 当天可做",
+      "title": "上传 agent 日志参与开源研究",
+      "body": "把跑 agent 的日志上传到 commontraces.org，帮助加速开源 LLM 研究，顺手在社区攒曝光；相关帖已有 ▲183、24 条评论。",
+      "cost": "只需上传已有 agent 日志。",
+      "source": "Hacker News",
+      "url": "https://commontraces.org/"
+    },
+    {
+      "no": "03",
+      "level": "需要一点积累",
+      "title": "本地会议记录工具做订阅替代",
+      "body": "anarlog 是本地优先的 AI 会议记事本，无机器人、local SQLite、BYOK 自带密钥，用 Rust/GPUUI 做原生版，可替代 Granola。",
+      "cost": "今日 +791 stars；BYOK 自带密钥，本地 SQLite 存储。",
+      "source": "GitHub Trending",
+      "url": "https://github.com/fastrepl/anarlog"
+    },
+    {
+      "no": "04",
+      "level": "有门槛",
+      "title": "用大模型写代码做 3D 场景",
+      "body": "GPT-6.3 Astra 能靠写代码操控 Blender 搭 3D 场景、盖房子；先用它快速出布景草稿，更精美的部分再人工精修，接 3D 内容单。",
+      "cost": "需 Blender 基础与 3D 精修工时。",
+      "source": "爱范儿",
+      "url": "https://www.ifanr.com/1703201?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
+    },
+    {
+      "no": "05",
+      "level": "有门槛",
+      "title": "用个人交易 Agent 做策略验证",
+      "body": "GitHub 趋势项目 Vibe-Trading 主打个人交易 agent，可拿它快速验证自己的交易想法；先用模拟盘跑通，别直接上真金。",
+      "cost": "今日 +302 stars；交易本金需自负。",
+      "source": "GitHub Trending",
+      "url": "https://github.com/HKUDS/Vibe-Trading"
+    }
+  ],
   "sources": [
-    "IT之家",
+    "爱范儿",
     "量子位",
     "Hacker News",
-    "爱范儿",
-    "GitHub Trending"
+    "GitHub Trending",
+    "IT之家"
   ],
   "seen": [
-    "https://www.ifanr.com/1701630?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
-    "https://www.qbitai.com/2026/12/517224.html",
-    "https://github.com/mksglu/context-mode",
-    "https://www.producthunt.com/products/claude",
-    "https://www.ifanr.com/1701474?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
-    "https://github.com/obra/superpowers",
     "https://www.producthunt.com/products/nuv1",
     "https://www.qbitai.com/2026/12/517377.html",
     "https://www.ithome.com/1/042/525.htm",
@@ -216,6 +256,12 @@
     "https://www.ithome.com/1/045/424.htm",
     "https://www.qbitai.com/2026/12/518444.html",
     "https://nitter.ip6arpa.uk/coldniko/status/2134318279757865235",
-    "https://www.ifanr.com/1703355?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
+    "https://www.ifanr.com/1703355?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
+    "https://www.ifanr.com/1703387?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
+    "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+    "https://www.ithome.com/1/045/423.htm",
+    "https://www.qbitai.com/2026/12/518369.html",
+    "https://commontraces.org/",
+    "https://www.ifanr.com/1703201?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
   ]
 }
