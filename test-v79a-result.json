@@ -1,0 +1,180 @@
+{
+  "suite": "SHIMING V7.9a FRIDAY ROOM atmosphere layer",
+  "generated_at": "2026-12-21 17:19:29 +0800",
+  "base": "http://127.0.0.1:8781/",
+  "total": 34,
+  "passed": 34,
+  "failed": 0,
+  "results": [
+    {
+      "name": "static: atmosphere layer present",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: canvas is decorative",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: lamp is button not link",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: warm mode tokens scoped to data-room",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: reduced motion handled",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: no errors on load",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "desktop: ordinary visitor makes zero backend requests",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "desktop: header links still 2 (lamp is button)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: canvas sized to hero + non-interactive",
+      "pass": true,
+      "detail": "{'w': 1440, 'h': 774, 'pe': 'none', 'z': '0', 'op': 1, 'cw': 1440, 'ch': 774}"
+    },
+    {
+      "name": "desktop: canvas fades in",
+      "pass": true,
+      "detail": "{'w': 1440, 'h': 774, 'pe': 'none', 'z': '0', 'op': 1, 'cw': 1440, 'ch': 774}"
+    },
+    {
+      "name": "desktop: constellation drawn and animating",
+      "pass": true,
+      "detail": "330726 -> 328326"
+    },
+    {
+      "name": "desktop: content sits above canvas",
+      "pass": true,
+      "detail": "2"
+    },
+    {
+      "name": "desktop: hero pointer parallax responds",
+      "pass": true,
+      "detail": "translate3d(-2.01px, 0.43px, 0px) -> translate3d(-0.02px, 0px, 0px)"
+    },
+    {
+      "name": "desktop: no errors after pointer moves",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "desktop: lamp default on-state",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "lamp: click turns room dim + persists",
+      "pass": true,
+      "detail": "{'room': 'dim', 'st': 'off', 'glow': 1, 'note': 0.967272}"
+    },
+    {
+      "name": "lamp: warm glow + caption visible",
+      "pass": true,
+      "detail": "{'room': 'dim', 'st': 'off', 'glow': 1, 'note': 0.967272}"
+    },
+    {
+      "name": "lamp: toast confirms",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "lamp: headline turns amber",
+      "pass": true,
+      "detail": "linear-gradient(rgb(255, 230, 184) 0%, rgb(255, 189, 98) 100%)"
+    },
+    {
+      "name": "lamp: glow follows pointer",
+      "pass": true,
+      "detail": "700px"
+    },
+    {
+      "name": "lamp: preference survives reload",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "lamp: keyboard L toggles back",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: no errors after lamp toggles",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "mobile: lamp fits header without overflow",
+      "pass": true,
+      "detail": "{'sw': 354, 'cw': 354, 'lw': 36, 'lh': 36, 'inside': True, 'page': True}"
+    },
+    {
+      "name": "mobile: tap toggles dim",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: caption hidden on small screens",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: no errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "reduced-motion: static frame drawn, no looping animation",
+      "pass": true,
+      "detail": "304362 vs 304362"
+    },
+    {
+      "name": "reduced-motion: no parallax transform",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "reduced-motion: lamp switch safe + redraws palette",
+      "pass": true,
+      "detail": "304362 -> 296966"
+    },
+    {
+      "name": "reduced-motion: no errors",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "subpage: lamp hidden on non-home pages",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "route: back home re-mounts canvas + lamp",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "route: repeated home visits stable",
+      "pass": true,
+      "detail": "[]"
+    }
+  ]
+}
