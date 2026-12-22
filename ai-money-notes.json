@@ -1,110 +1,62 @@
 {
   "schema": 2,
-  "issue": 30,
-  "slot": "晚报",
-  "mode": "draft",
-  "date": "2026-12-22",
-  "updated_at": "2026-12-22 19:06",
-  "lead": "生成式 3D 与 AI 编程代理集中爆发，抢首发工具做模板、测评和自动化接单最划算。",
+  "issue": 31,
+  "slot": "早报",
+  "mode": "rules",
+  "date": "2026-12-23",
+  "updated_at": "2026-12-23 01:50",
+  "lead": "今日 AI 一线动态（早报，自动抓取）",
   "hot": [
     {
       "no": "01",
-      "title": "腾讯混元发布 Hy World 3：一张图生成可漫游可编辑3D世界",
-      "detail": "腾讯混元 12 月 22 日推出 Hy World 3，支持文字、单张或多张参考图、全景图输入，可生成可漫游、可编辑的三维世界，并能用 Agent 辅助拆分场景组件。",
-      "chance": "3D 内容生产门槛下降，做场景模板售卖、全景图转可漫游空间、代做 3D 素材是现成变现口。",
-      "source": "IT之家",
-      "url": "https://www.ithome.com/1/045/892.htm"
+      "title": "Mistral Discovery: Frontier AI in the hands ",
+      "detail": "",
+      "chance": "",
+      "source": "Hacker News",
+      "url": "https://mistral.ai/news/mistral-discovery/"
     },
     {
       "no": "02",
-      "title": "Claude Code 作者称软件奇点已到：Anthropic 代码几乎全 AI 生成",
-      "detail": "Anthropic 旗下 Claude Code 创作者 Boris Cherny 称软件奇点已到来：AI 把想法转成可运行软件的速度，已快于人类决定下一步开发什么的速度。",
-      "chance": "AI 编程趋于自动化，一人公司用 AI 快速出产品、接外包交付，比拼想法与选型而非手写代码。",
+      "title": "谷歌集中清退部分 AI Pro 违规订阅用户，黑五 99 美元优惠购买后也遭退款",
+      "detail": "IT之家 12 月 22 日消息，今日有大量用户反馈称，谷歌开始集中取消部分用户的 Google AI Pro 订阅，并通过原支付渠道自动退",
+      "chance": "",
       "source": "IT之家",
-      "url": "https://www.ithome.com/1/045/889.htm"
+      "url": "https://www.ithome.com/1/045/997.htm"
     },
     {
       "no": "03",
-      "title": "腾讯首个金融 Personal Agent「Rena 览财」12 月底推出",
-      "detail": "据蓝鲸新闻 12 月 22 日报道，腾讯金融科技 Agent 策略产品负责人杨春雪透露，首个金融 Personal Agent 名为 Rena 览财，将于 12 月底推出、面向个人投资者，曾在 10 月以金融 AI Agent 开放公测。",
-      "chance": "金融机构做面向个人的 AI Agent，做理财问答、投教内容和 Agent 使用测评可抢先卡位。",
-      "source": "IT之家",
-      "url": "https://www.ithome.com/1/045/884.htm"
+      "title": "教授用Astra突袭博士生课题！伯克利数学系大瓜，“丘成桐都组织800人用AI了”",
+      "detail": "允悲！",
+      "chance": "",
+      "source": "量子位",
+      "url": "https://www.qbitai.com/2026/12/518871.html"
     },
     {
       "no": "04",
-      "title": "爱范儿实测 Kimi 首款 Flash 模型，GPT-Ada 仍邀请制预览",
-      "detail": "爱范儿 12 月 22 日实测 Kimi 首款 Flash 模型；同日 OpenAI 发布 GPT-Ada、Anthropic 更新 Claude Opus 5.6 与 Sonnet 5.6，其中 GPT-Ada 目前仍处邀请制预览，普通用户暂用不上。",
-      "chance": "新模型密集发布，做第一手实测、横评和提示词教程，抢首发搜索与转发流量。",
-      "source": "爱范儿",
-      "url": "https://www.ifanr.com/1703628?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
-    },
-    {
-      "no": "05",
-      "title": "NVIDIA 开源电脑操作 Agent NOCA，今日 +3,282 stars",
-      "detail": "GitHub Trending 项目 NOCA（NVIDIA Open Computer Agent）是面向桌面、浏览器和终端的 computer-use agent 与 CLI，运行在隔离目标机器上，今日新增 3,282 stars。",
-      "chance": "开源电脑操作 Agent 走红，做本地自动化脚本教程、帮企业搭桌面自动化流程可接单。",
+      "title": "NOCA",
+      "detail": "NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for de",
+      "chance": "",
       "source": "GitHub Trending",
       "url": "https://github.com/NVIDIA/NOCA"
-    }
-  ],
-  "plays": [
-    {
-      "no": "01",
-      "level": "轻量 · 当天可做",
-      "title": "做民宿 AI 接待方案",
-      "body": "Prohostings 是面向 Airbnb 和短租房源的虚拟 AI 主持人，用它搭一套自动回复模板，做民宿接待话术包或代配置服务。",
-      "cost": "Product Hunt 今日发布，需短租房源与账号。",
-      "source": "Product Hunt",
-      "url": "https://www.producthunt.com/products/prohostings"
-    },
-    {
-      "no": "02",
-      "level": "需要一点积累",
-      "title": "用反向 API 工具接单",
-      "body": "reverse-api-engineer 可把网站反向工程成 typed API client，兼容 Claude Code、Codex、Cursor、OpenCode；帮客户把网页转成可调用接口。",
-      "cost": "GitHub 今日 +341 stars，需编程与接口基础。",
-      "source": "GitHub Trending",
-      "url": "https://github.com/kalil0321/reverse-api-engineer"
-    },
-    {
-      "no": "03",
-      "level": "轻量 · 当天可做",
-      "title": "做 3D 打印定制模型",
-      "body": "Claude 3D Builds 描述物体即可生成可打印的 3D 模型，用它做手办、摆件定制，挂电商或接私人定制单。",
-      "cost": "Product Hunt 今日发布，成本为打印材料与工时。",
-      "source": "Product Hunt",
-      "url": "https://www.producthunt.com/products/claude"
-    },
-    {
-      "no": "04",
-      "level": "有门槛",
-      "title": "让 AI Agent 互相交易",
-      "body": "String 是让 AI agents 彼此交易的 marketplace，今日发布；可把自有 agent 上架，提供自动写作、数据整理等服务换取收益。",
-      "cost": "Product Hunt 今日发布，需先自建可用 agent。",
-      "source": "Product Hunt",
-      "url": "https://www.producthunt.com/products/string-3"
     },
     {
       "no": "05",
-      "level": "轻量 · 当天可做",
-      "title": "用 Flash 模型批量出内容",
-      "body": "Kimi K3.2 Flash 是 Kimi 首款面向日常工作的 Flash 模型，今日发布；用它批量跑文案、摘要、翻译等日常内容，做代运营交付。",
-      "cost": "Product Hunt 今日发布，成本看 API 用量。",
-      "source": "Product Hunt",
-      "url": "https://www.producthunt.com/products/kimi-ai-assistant"
+      "title": "实测 Kimi 首款 Flash 模型，养一只鹈鹕的钱，现在可以开一家动物园了",
+      "detail": "一觉醒来，OpenAI 和 Anthropic 又在同一天发布了新模型。OpenAI 拿出了全新的 GPT-Ada，Anthropic 则一",
+      "chance": "",
+      "source": "爱范儿",
+      "url": "https://www.ifanr.com/1703628?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
     }
   ],
+  "plays": [],
   "sources": [
+    "Hacker News",
     "IT之家",
-    "爱范儿",
+    "量子位",
     "GitHub Trending",
-    "Product Hunt"
+    "爱范儿"
   ],
   "seen": [
-    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
-    "https://www.thepricer.org/ai-was-cheap-until-we-couldnt-work-without-it/",
-    "https://www.producthunt.com/products/crustdata-2",
     "https://www.producthunt.com/products/nvidia",
     "https://www.ithome.com/1/043/069.htm",
     "https://www.ifanr.com/1701064?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
@@ -261,6 +213,9 @@
     "https://github.com/kalil0321/reverse-api-engineer",
     "https://www.producthunt.com/products/claude",
     "https://www.producthunt.com/products/string-3",
-    "https://www.producthunt.com/products/kimi-ai-assistant"
+    "https://www.producthunt.com/products/kimi-ai-assistant",
+    "https://mistral.ai/news/mistral-discovery/",
+    "https://www.ithome.com/1/045/997.htm",
+    "https://www.qbitai.com/2026/12/518871.html"
   ]
 }

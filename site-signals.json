@@ -1,31 +1,31 @@
 {
   "schema": 1,
   "generated_by": "scripts/build_signals.py",
-  "generated_at": "2026-12-22 18:56:10 +08:00",
+  "generated_at": "2026-12-23 01:51:12 +08:00",
   "note": "由站内已核实公开数据生成；不包含访客数据、未公开经营数据或预测。",
   "sources": {
     "product-assets.json": "2026-12-18",
-    "ai-money-notes.json": "2026-12-22 12:09",
-    "aiy-pro-daily.json": "2026-12-22 18:56",
+    "ai-money-notes.json": "2026-12-23 01:50",
+    "aiy-pro-daily.json": "2026-12-23 01:51",
     "future-lab.json": "2026-12-19"
   },
   "warnings": [],
   "items": [
     {
-      "date": "2026-12-22",
+      "date": "2026-12-23",
       "kind": "brief",
       "kicker": "商业情报",
-      "title": "AI 变现日报 · 第 29 期",
-      "summary": "本地AI服务与免费额度成新入口，个体抓住首发工具红利做内容和服务最划算。",
+      "title": "AI 变现日报 · 第 31 期",
+      "summary": "今日 AI 一线动态（早报，自动抓取）",
       "href": "index.html#notes",
       "source": "ai-money-notes.json"
     },
     {
-      "date": "2026-12-22",
+      "date": "2026-12-23",
       "kind": "daily",
       "kicker": "AI营 每日更新",
-      "title": "今日推荐玩法：家装改造方案",
-      "summary": "给业主做户型优化、软装搭配与采购清单，按套收方案费。",
+      "title": "今日推荐玩法：文书模板库",
+      "summary": "把劳动仲裁、租房、借贷等常见文书做成填空式模板包，按包售卖。",
       "href": "index.html#pro",
       "source": "aiy-pro-daily.json"
     },

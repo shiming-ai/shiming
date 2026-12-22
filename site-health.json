@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "generated_by": "scripts/check_site.py",
-  "generated_at": "2026-12-22 18:56:17 +08:00",
+  "generated_at": "2026-12-23 01:51:15 +08:00",
   "status": "healthy",
-  "duration_ms": 6315,
+  "duration_ms": 2367,
   "failures": [],
   "warnings": [],
   "details": {
@@ -17,15 +17,24 @@
     },
     "private_files_tracked": [],
     "freshness": {
-      "aiy_daily_date": "2026-12-22",
+      "aiy_daily_date": "2026-12-23",
       "aiy_daily_age_days": 0,
-      "signals_generated_at": "2026-12-22 18:56:10 +08:00",
+      "signals_generated_at": "2026-12-23 01:51:12 +08:00",
       "signals_count": 8
     },
     "external": {
       "checked": 9,
-      "ok": 9,
-      "issues": [],
+      "ok": 7,
+      "issues": [
+        {
+          "url": "https://af3da2f9900991ade.app.workbuddy.link/?demo=1&from=lp",
+          "status": "blocked:403"
+        },
+        {
+          "url": "https://af3da2f9900991ade.app.workbuddy.link/buy.html",
+          "status": "blocked:403"
+        }
+      ],
       "skipped": false
     },
     "services": {
