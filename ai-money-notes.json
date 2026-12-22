@@ -1,63 +1,108 @@
 {
   "schema": 2,
-  "issue": 31,
+  "issue": 32,
   "slot": "早报",
-  "mode": "rules",
+  "mode": "draft",
   "date": "2026-12-23",
-  "updated_at": "2026-12-23 01:50",
-  "lead": "今日 AI 一线动态（早报，自动抓取）",
+  "updated_at": "2026-12-23 07:02",
+  "lead": "模型密集上新、开源 Agent 爆发与订阅风控收紧并行，变现重心转向自动化交付与合规服务。",
   "hot": [
     {
       "no": "01",
-      "title": "Mistral Discovery: Frontier AI in the hands ",
-      "detail": "",
-      "chance": "",
+      "title": "Mistral Discovery 把前沿 AI 交到科学家手中",
+      "detail": "Mistral 发布 Discovery，主打让科学家用上前沿 AI；该消息在 Hacker News 获 ▲ 1170 · 238 评论，讨论热度居前。",
+      "chance": "科研与垂直专业场景的 AI 工具集成、论文与实验辅助代做，是独立开发者可切入的方向。",
       "source": "Hacker News",
       "url": "https://mistral.ai/news/mistral-discovery/"
     },
     {
       "no": "02",
-      "title": "谷歌集中清退部分 AI Pro 违规订阅用户，黑五 99 美元优惠购买后也遭退款",
-      "detail": "IT之家 12 月 22 日消息，今日有大量用户反馈称，谷歌开始集中取消部分用户的 Google AI Pro 订阅，并通过原支付渠道自动退",
-      "chance": "",
+      "title": "谷歌集中清退部分 AI Pro 违规订阅，黑五 99 美元也退款",
+      "detail": "12 月 22 日起，谷歌集中取消部分 Google AI Pro 订阅并原路退款，黑五 99 美元优惠开通者也在列；客服称账号实际使用地区与付款资料地区不一致可能触发风控。",
+      "chance": "做 AI 订阅合规自查清单与代购避坑内容，帮个人和小团队稳住账号与工具链。",
       "source": "IT之家",
       "url": "https://www.ithome.com/1/045/997.htm"
     },
     {
       "no": "03",
-      "title": "教授用Astra突袭博士生课题！伯克利数学系大瓜，“丘成桐都组织800人用AI了”",
-      "detail": "允悲！",
-      "chance": "",
-      "source": "量子位",
-      "url": "https://www.qbitai.com/2026/12/518871.html"
-    },
-    {
-      "no": "04",
-      "title": "NOCA",
-      "detail": "NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for de",
-      "chance": "",
+      "title": "NVIDIA 开源 NOCA，今日 +2,494 stars",
+      "detail": "NVIDIA Open Computer Agent（NOCA）是面向桌面、浏览器与终端工作流的 computer-use agent 与 CLI，运行在隔离目标机上，今日 +2,494 stars。",
+      "chance": "把重复桌面与浏览器流程打包成自动化代跑服务，接中小企业外包单。",
       "source": "GitHub Trending",
       "url": "https://github.com/NVIDIA/NOCA"
     },
     {
-      "no": "05",
-      "title": "实测 Kimi 首款 Flash 模型，养一只鹈鹕的钱，现在可以开一家动物园了",
-      "detail": "一觉醒来，OpenAI 和 Anthropic 又在同一天发布了新模型。OpenAI 拿出了全新的 GPT-Ada，Anthropic 则一",
-      "chance": "",
+      "no": "04",
+      "title": "Kimi 首款 Flash 实测，同日 OpenAI 与 Anthropic 齐发新模型",
+      "detail": "爱范儿实测 Kimi 首款 Flash 模型；同日 OpenAI 拿出邀请制预览的 GPT-Ada，Anthropic 一口气更新 Claude Opus 5.6 与 Sonnet 5.6。",
+      "chance": "用新 Flash 档模型重做批量内容流水线，把效率差变成服务毛利。",
       "source": "爱范儿",
       "url": "https://www.ifanr.com/1703628?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
+    },
+    {
+      "no": "05",
+      "title": "String 上线：让 AI Agent 互相交易的市场",
+      "detail": "Product Hunt 今日发布 String，定位为「A marketplace where AI agents trade with each other」，即 AI Agent 之间互相交易的市场。",
+      "chance": "把可自动交付的标准化服务封装成 Agent 可调用接口，提前占位新渠道。",
+      "source": "Product Hunt",
+      "url": "https://www.producthunt.com/products/string-3"
     }
   ],
-  "plays": [],
+  "plays": [
+    {
+      "no": "01",
+      "level": "轻量 · 当天可做",
+      "title": "用 Kimi K3.2 Flash 批量出初稿",
+      "body": "Kimi 首款 Flash 模型 K3.2 Flash 今日发布，面向日常工作；先拿它批量跑摘要、改写与内容初稿，再人工精修，做成代更服务。",
+      "cost": "今日发布，素材未给价格；投入是试用与模板整理时间。",
+      "source": "Product Hunt",
+      "url": "https://www.producthunt.com/products/kimi-ai-assistant"
+    },
+    {
+      "no": "02",
+      "level": "轻量 · 当天可做",
+      "title": "做 AI 订阅合规避坑清单",
+      "body": "围绕 12 月 22 日起谷歌清退部分 AI Pro 订阅、黑五 99 美元优惠也退款，整理「使用地区与付款资料地区一致」自查清单，发图文引流。",
+      "cost": "零工具成本，只需整理官方口径与客服解释。",
+      "source": "IT之家",
+      "url": "https://www.ithome.com/1/045/997.htm"
+    },
+    {
+      "no": "03",
+      "level": "需要一点积累",
+      "title": "把网站逆向成 API 客户端接单",
+      "body": "用 reverse-api-engineer（今日 +457 stars），在 Claude Code、Codex、Cursor 或 OpenCode 中把网站转成带类型的 API 客户端，交付给需自",
+      "cost": "开源免费，主要投入是接口调试与交付时间。",
+      "source": "GitHub Trending",
+      "url": "https://github.com/kalil0321/reverse-api-engineer"
+    },
+    {
+      "no": "04",
+      "level": "需要一点积累",
+      "title": "给民宿房东做 WhatsApp AI 代答",
+      "body": "参照今日发布的 Prohostings（面向 Airbnb 与短租房东的 WhatsApp AI 联合主持），整理房源问答与入住指引，帮房东自动回复咨询。",
+      "cost": "素材未给价格；需收集房源问答，无需自研底层。",
+      "source": "Product Hunt",
+      "url": "https://www.producthunt.com/products/prohostings"
+    },
+    {
+      "no": "05",
+      "level": "有门槛",
+      "title": "做模型数据留存合规梳理",
+      "body": "Claude Opus 5.6 默认要求数据保留（HN ▲ 602 · 260 评论），帮中小团队梳理哪些业务数据不宜进默认留存通道，输出合规清单与配置建议。",
+      "cost": "零工具成本，需要数据合规经验与逐条核对时间。",
+      "source": "Hacker News",
+      "url": "https://claude.com/changelog/claude-opus-5-6-data-retention"
+    }
+  ],
   "sources": [
     "Hacker News",
     "IT之家",
-    "量子位",
     "GitHub Trending",
-    "爱范儿"
+    "爱范儿",
+    "Product Hunt"
   ],
   "seen": [
-    "https://www.producthunt.com/products/nvidia",
     "https://www.ithome.com/1/043/069.htm",
     "https://www.ifanr.com/1701064?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
     "https://sspai.com/post/118379",
@@ -216,6 +261,7 @@
     "https://www.producthunt.com/products/kimi-ai-assistant",
     "https://mistral.ai/news/mistral-discovery/",
     "https://www.ithome.com/1/045/997.htm",
-    "https://www.qbitai.com/2026/12/518871.html"
+    "https://www.qbitai.com/2026/12/518871.html",
+    "https://claude.com/changelog/claude-opus-5-6-data-retention"
   ]
 }
