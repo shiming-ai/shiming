@@ -1,9 +1,9 @@
 {
   "suite": "SHIMING V7.10 AI 漫剧专题页（去装版：一页纸、平白话）",
-  "generated_at": "2026-12-22 04:32:14 +0800",
+  "generated_at": "2026-12-22 14:11:08 +0800",
   "base": "http://127.0.0.1:8781/",
-  "total": 58,
-  "passed": 58,
+  "total": 61,
+  "passed": 61,
   "failed": 0,
   "results": [
     {
@@ -13,6 +13,21 @@
     },
     {
       "name": "static: canonical + description + og",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: topic-specific share card (not site-wide og-cover)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "static: share card file 1200x630 JPEG under 120 KB",
+      "pass": true,
+      "detail": "(1200, 630) JPEG 40171 bytes"
+    },
+    {
+      "name": "static: no stale date stamp (year-month wording)",
       "pass": true,
       "detail": ""
     },
@@ -84,7 +99,7 @@
     {
       "name": "static: page size stays light (< 16 KB)",
       "pass": true,
-      "detail": "11657 bytes"
+      "detail": "11891 bytes"
     },
     {
       "name": "static: all local links resolve",
@@ -109,7 +124,7 @@
     {
       "name": "desktop: fast first paint (DCL < 800ms) and light transfer",
       "pass": true,
-      "detail": "{'dcl': 35, 'load': 35, 'res': [['seven.css', 5077]]} res_total=5077"
+      "detail": "{'dcl': 49, 'load': 49, 'res': [['seven.css', 5077]]} res_total=5077"
     },
     {
       "name": "desktop: no horizontal overflow",
@@ -124,7 +139,7 @@
     {
       "name": "desktop: 548.2 万 stat visible in hero",
       "pass": true,
-      "detail": "{'l': 140, 'r': 1300, 'top': 340, 'b': 418, 'vw': 1440, 'vh': 900, 'fs': 80, 'txt': '548.2万 单条作品累计播放 · 截至 2026-12-21 · 数据来自平台创作者后台'}"
+      "detail": "{'l': 140, 'r': 1300, 'top': 340, 'b': 418, 'vw': 1440, 'vh': 900, 'fs': 80, 'txt': '548.2万 单条作品累计播放 · 截至 2026 年 12 月 · 数据来自平台创作者后台'}"
     },
     {
       "name": "desktop: number bold but not billboard-sized (56–96px)",

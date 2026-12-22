@@ -60,8 +60,19 @@ def main() -> int:
     # ---------------- static ----------------
     check("static: page exists + head meta", "<!DOCTYPE html>" in html and 'lang="zh-CN"' in html and 'name="viewport"' in html and "<title>" in html)
     check("static: canonical + description + og", 'rel="canonical" href="https://shiming-ai.github.io/shiming/manju.html"' in html and 'name="description"' in html and 'property="og:title"' in html)
+    check("static: topic-specific share card (not site-wide og-cover)", 'property="og:image" content="https://shiming-ai.github.io/shiming/assets/manju-cover.jpg"' in html and 'name="twitter:image" content="https://shiming-ai.github.io/shiming/assets/manju-cover.jpg"' in html and 'property="og:image:width" content="1200"' in html and 'property="og:image:height" content="630"' in html and "og-cover.png" not in html)
+    _cv = ROOT / "assets" / "manju-cover.jpg"
+    _cv_ok = False
+    _cv_detail = "missing"
+    if _cv.exists():
+        from PIL import Image as _Img
+        with _Img.open(_cv) as _im:
+            _cv_ok = _im.size == (1200, 630) and _im.format == "JPEG"
+            _cv_detail = f"{_im.size} {_im.format} {_cv.stat().st_size} bytes"
+    check("static: share card file 1200x630 JPEG under 120 KB", _cv_ok and _cv.stat().st_size < 120_000, _cv_detail)
+    check("static: no stale date stamp (year-month wording)", "2026-12-21" not in html and "截至 2026 年 12 月" in html)
     check("static: headline + plain-spoken h1", "<h1>AI 漫剧，接单中。</h1>" in html)
-    check("static: 548.2 万 stat in hero, one line of context", '<b>548.2<i>万</i></b>' in html and "单条作品累计播放" in html and "截至 2026-12-21" in html and "平台创作者后台" in html)
+    check("static: 548.2 万 stat in hero, one line of context", '<b>548.2<i>万</i></b>' in html and "单条作品累计播放" in html and "截至 2026 年 12 月" in html and "平台创作者后台" in html)
     check("static: 6 service rows as plain list", html.count("<li><b>") == 6 and all(x in html for x in ["品牌定制漫剧", "小说 / IP 改编样片", "漫剧 / 短剧承制", "账号内容更新", "广告 / 电商内容", "<b>其他</b>"]))
     check("static: 4 FAQ entries", html.count("<details>") == 4)
     check("static: contact = 2 WeChat copy buttons + FRIDAY ROOM link", html.count('class="mj-copy"') == 2 and 'data-copy="R26184352Y"' in html and 'data-copy="Yshim16506"' in html and CONTACT_LINK in html)
