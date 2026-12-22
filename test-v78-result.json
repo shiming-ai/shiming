@@ -2,7 +2,7 @@
   "suite": "SHIMING V7.8 FRIDAY PRIVATE invite integration",
   "base": "http://127.0.0.1:8781/",
   "api": "http://127.0.0.1:8791",
-  "ran_at": "2026-12-22 04:38:00 +08:00",
+  "ran_at": "2026-12-22 15:29:10 +08:00",
   "total": 48,
   "passed": 48,
   "failed": 0,
@@ -130,7 +130,7 @@
     {
       "name": "invite: topic chip submits intent",
       "pass": true,
-      "detail": "[{'ts': 1797885427990, 'topics': ['官方代理'], 'resources': [], "
+      "detail": "[{'ts': 1797924497092, 'topics': ['官方代理'], 'resources': [], "
     },
     {
       "name": "invite: page/agency + copy tracked",
@@ -205,22 +205,22 @@
     {
       "name": "viewport 320: note + pill fit, no horizontal overflow",
       "pass": true,
-      "detail": "{'sw': 320, 'iw': 320, 'top': 43.46282958984375, 'bottom': 676.9092407226562, 'left': 12.034423828125, 'right': 307.965576171875, 'vh': 720} {'sw': 320, 'iw': 320, 'pill': True, 'pl': 83.2578125, 'pr': 236.7421875}"
+      "detail": "{'sw': 320, 'iw': 320, 'top': 43.380157470703125, 'bottom': 676.8734436035156, 'left': 12.023468017578125, 'right': 307.9765319824219, 'vh': 720} {'sw': 320, 'iw': 320, 'pill': True, 'pl': 83.2578125, 'pr': 236.7421875}"
     },
     {
       "name": "viewport 375: note + pill fit, no horizontal overflow",
       "pass": true,
-      "detail": "{'sw': 375, 'iw': 375, 'top': 66.18093872070312, 'bottom': 746.0730285644531, 'left': 12.027862548828125, 'right': 362.9721374511719, 'vh': 812} {'sw': 375, 'iw': 375, 'pill': True, 'pl': 110.7578125, 'pr': 264.2421875}"
+      "detail": "{'sw': 375, 'iw': 375, 'top': 66.18069458007812, 'bottom': 746.0729064941406, 'left': 12.027816772460938, 'right': 362.97215270996094, 'vh': 812} {'sw': 375, 'iw': 375, 'pill': True, 'pl': 110.7578125, 'pr': 264.2421875}"
     },
     {
       "name": "viewport 390: note + pill fit, no horizontal overflow",
       "pass": true,
-      "detail": "{'sw': 390, 'iw': 390, 'top': 82.26486206054688, 'bottom': 762.1067810058594, 'left': 12.042510986328125, 'right': 377.9574890136719, 'vh': 844} {'sw': 390, 'iw': 390, 'pill': True, 'pl': 118.2578125, 'pr': 271.7421875}"
+      "detail": "{'sw': 390, 'iw': 390, 'top': 82.26467895507812, 'bottom': 762.1068420410156, 'left': 12.04248046875, 'right': 377.95751953125, 'vh': 844} {'sw': 390, 'iw': 390, 'pill': True, 'pl': 118.2578125, 'pr': 271.7421875}"
     },
     {
       "name": "viewport 430: note + pill fit, no horizontal overflow",
       "pass": true,
-      "detail": "{'sw': 430, 'iw': 430, 'top': 126.1807861328125, 'bottom': 806.0729370117188, 'left': 12.032196044921875, 'right': 417.9678039550781, 'vh': 932} {'sw': 430, 'iw': 430, 'pill': True, 'pl': 138.2578125, 'pr': 291.7421875}"
+      "detail": "{'sw': 430, 'iw': 430, 'top': 126.26498413085938, 'bottom': 806.1069030761719, 'left': 12.047195434570312, 'right': 417.9528350830078, 'vh': 932} {'sw': 430, 'iw': 430, 'pill': True, 'pl': 138.2578125, 'pr': 291.7421875}"
     },
     {
       "name": "viewport 768: note + pill fit, no horizontal overflow",
@@ -230,22 +230,22 @@
     {
       "name": "viewport 1024: note + pill fit, no horizontal overflow",
       "pass": true,
-      "detail": "{'sw': 1024, 'iw': 1024, 'top': 46.4498291015625, 'bottom': 722.0571899414062, 'left': 297.0702209472656, 'right': 726.9298095703125, 'vh': 768} {'sw': 1024, 'iw': 1024, 'pill': True, 'pl': 435.2578125, 'pr': 588.7421875}"
+      "detail": "{'sw': 1024, 'iw': 1024, 'top': 46.758392333984375, 'bottom': 722.1824645996094, 'left': 297.1285400390625, 'right': 726.8714599609375, 'vh': 768} {'sw': 1024, 'iw': 1024, 'pill': True, 'pl': 435.2578125, 'pr': 588.7421875}"
     },
     {
       "name": "viewport 1440: note + pill fit, no horizontal overflow",
       "pass": true,
-      "detail": "{'sw': 1440, 'iw': 1440, 'top': 110.50927734375, 'bottom': 790.2055053710938, 'left': 505.0960693359375, 'right': 934.9039306640625, 'vh': 900} {'sw': 1440, 'iw': 1440, 'pill': True, 'pl': 643.2578125, 'pr': 796.7421875}"
+      "detail": "{'sw': 1440, 'iw': 1440, 'top': 110.510009765625, 'bottom': 790.205810546875, 'left': 505.09619140625, 'right': 934.90380859375, 'vh': 900} {'sw': 1440, 'iw': 1440, 'pill': True, 'pl': 643.2578125, 'pr': 796.7421875}"
     },
     {
       "name": "viewport 1920: note + pill fit, no horizontal overflow",
       "pass": true,
-      "detail": "{'sw': 1920, 'iw': 1920, 'top': 201.50439453125, 'bottom': 880.6070556640625, 'left': 745.28369140625, 'right': 1174.71630859375, 'vh': 1080} {'sw': 1920, 'iw': 1920, 'pill': True, 'pl': 883.2578125, 'pr': 1036.7421875}"
+      "detail": "{'sw': 1920, 'iw': 1920, 'top': 200.50970458984375, 'bottom': 880.2056884765625, 'left': 745.0961303710938, 'right': 1174.90380859375, 'vh': 1080} {'sw': 1920, 'iw': 1920, 'pill': True, 'pl': 883.2578125, 'pr': 1036.7421875}"
     },
     {
       "name": "reduced motion: note opens and closes without long animation",
       "pass": true,
-      "detail": "tr=0s close=0.05s"
+      "detail": "tr=0s close=0.06s"
     }
   ]
 }

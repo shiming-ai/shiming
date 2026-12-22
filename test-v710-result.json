@@ -1,6 +1,6 @@
 {
   "suite": "SHIMING V7.10 AI 漫剧专题页（去装版：一页纸、平白话）",
-  "generated_at": "2026-12-22 14:11:08 +0800",
+  "generated_at": "2026-12-22 15:25:10 +0800",
   "base": "http://127.0.0.1:8781/",
   "total": 61,
   "passed": 61,
@@ -124,7 +124,7 @@
     {
       "name": "desktop: fast first paint (DCL < 800ms) and light transfer",
       "pass": true,
-      "detail": "{'dcl': 49, 'load': 49, 'res': [['seven.css', 5077]]} res_total=5077"
+      "detail": "{'dcl': 29, 'load': 29, 'res': [['seven.css', 5077]]} res_total=5077"
     },
     {
       "name": "desktop: no horizontal overflow",
