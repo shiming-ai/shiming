@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "generated_by": "scripts/check_site.py",
-  "generated_at": "2026-12-23 10:59:41 +08:00",
+  "generated_at": "2026-12-23 19:05:11 +08:00",
   "status": "healthy",
-  "duration_ms": 3144,
+  "duration_ms": 3548,
   "failures": [],
   "warnings": [],
   "details": {
@@ -19,7 +19,7 @@
     "freshness": {
       "aiy_daily_date": "2026-12-23",
       "aiy_daily_age_days": 0,
-      "signals_generated_at": "2026-12-23 10:59:38 +08:00",
+      "signals_generated_at": "2026-12-23 19:05:08 +08:00",
       "signals_count": 8
     },
     "external": {

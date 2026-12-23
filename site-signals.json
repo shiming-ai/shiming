@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "generated_by": "scripts/build_signals.py",
-  "generated_at": "2026-12-23 10:59:38 +08:00",
+  "generated_at": "2026-12-23 19:05:08 +08:00",
   "note": "由站内已核实公开数据生成；不包含访客数据、未公开经营数据或预测。",
   "sources": {
     "product-assets.json": "2026-12-18",
-    "ai-money-notes.json": "2026-12-23 07:02",
-    "aiy-pro-daily.json": "2026-12-23 10:59",
+    "ai-money-notes.json": "2026-12-23 12:08",
+    "aiy-pro-daily.json": "2026-12-23 19:05",
     "future-lab.json": "2026-12-19"
   },
   "warnings": [],
@@ -15,8 +15,8 @@
       "date": "2026-12-23",
       "kind": "brief",
       "kicker": "商业情报",
-      "title": "AI 变现日报 · 第 32 期",
-      "summary": "模型密集上新、开源 Agent 爆发与订阅风控收紧并行，变现重心转向自动化交付与合规服务。",
+      "title": "AI 变现日报 · 第 33 期",
+      "summary": "政策补贴词元、AI 接手初级岗位并行，个体变现转向用 AI 编排交付的超级个体模式。",
       "href": "index.html#notes",
       "source": "ai-money-notes.json"
     },
