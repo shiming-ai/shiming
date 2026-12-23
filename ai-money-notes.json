@@ -1,109 +1,62 @@
 {
   "schema": 2,
-  "issue": 34,
-  "slot": "晚报",
-  "mode": "draft",
-  "date": "2026-12-23",
-  "updated_at": "2026-12-23 19:06",
-  "lead": "企业开始算 AI 成本账、顶级模型收紧，个体变现转向降本优化与轻工具交付。",
+  "issue": 35,
+  "slot": "早报",
+  "mode": "rules",
+  "date": "2026-12-24",
+  "updated_at": "2026-12-24 01:43",
+  "lead": "今日 AI 一线动态（早报，自动抓取）",
   "hot": [
     {
       "no": "01",
-      "title": "Token 支出暴涨约 6 倍，麦肯锡约谈前 1% 高用量员工",
-      "detail": "据金融时报报道，麦肯锡 Token 支出暴涨约 6 倍，首席财务官尤瓦尔·阿茨蒙与全球技术负责人凯特·斯马杰已联系 AI 使用量最高的前 1% 员工，探讨削减空间。",
-      "chance": "企业开始管控 AI 账单，帮中小团队做 Token 用量审计与工作流降本，按节省额报价。",
+      "title": "腾讯版“龙虾”退场，QClaw 微信远程办公 AI 助手今日停运",
+      "detail": "IT之家 12 月 24 日消息，腾讯 QClaw 微信远程办公 AI 助手 QClaw 今日 00:00 正式停止运营。根据安排， 除数据",
+      "chance": "",
       "source": "IT之家",
-      "url": "https://www.ithome.com/1/046/457.htm"
+      "url": "https://www.ithome.com/1/046/607.htm"
     },
     {
       "no": "02",
-      "title": "重点行业 AI 渗透率破 80%，1245 款生成式服务备案",
-      "detail": "中国互联网络信息中心 12 月 23 日发布第 58 次《中国互联网络发展状况统计报告》：重点行业 AI 整体渗透率突破 80%；截至 2026 年 10 月累计 1245 款生成式人工智能服务完成备案，955 款应用或功能。",
-      "chance": "备案成硬门槛，垂直行业应用可依托已备案服务做二次交付，避开无证上线风险。",
-      "source": "IT之家",
-      "url": "https://www.ithome.com/1/046/453.htm"
+      "title": "面向物理AI规模化落地打造基础设施 百度百舸让具身模型更快跑起来",
+      "detail": "从数据基座到统一训练，让具身模型更快跑起来",
+      "chance": "",
+      "source": "量子位",
+      "url": "https://www.qbitai.com/2026/12/519073.html"
     },
     {
       "no": "03",
-      "title": "GPT-Ada 仅向受邀机构开放，200 美元用顶级 AI 时代结束",
-      "detail": "OpenAI 通过 Voyager 计划推出 GPT-Ada，只向获邀企业和研究机构开放，AMD 已用它试复杂芯片设计、Epic Games 也已用上；花 200 美元买到顶级 AI 的时代结束，开 ChatGPT Pro 也用不上。",
-      "chance": "模型能力差扩大，用可及模型把能落地的活做成标准化交付，别押注单一顶级模型。",
-      "source": "爱范儿",
-      "url": "https://www.ifanr.com/1704005?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
+      "title": "NOCA",
+      "detail": "NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for de",
+      "chance": "",
+      "source": "GitHub Trending",
+      "url": "https://github.com/NVIDIA/NOCA"
     },
     {
       "no": "04",
-      "title": "SpaceX 拟 2027 年采购约 2500 亿美元英伟达芯片",
-      "detail": "据《纽约时报》报道，SpaceX 计划 2027 年采购价值约 2,500 亿美元（约合 1.68 万亿元人民币）的英伟达 AI 芯片，约相当于英伟达预计 7,000 亿美元年度销售额的三分之一。",
-      "chance": "算力长周期扩张确定，做算力成本测算、GPU 资源对接与技术解读的个体有稳定需求。",
-      "source": "IT之家",
-      "url": "https://www.ithome.com/1/046/455.htm"
+      "title": "Show HN: Inferrax – Rust and Metal 4.1 LLM e",
+      "detail": "",
+      "chance": "",
+      "source": "Hacker News",
+      "url": "https://github.com/erfanzar/inferrex"
     },
     {
       "no": "05",
-      "title": "宇树 G1-D 双臂机器人进汽配产线做上下料",
-      "detail": "宇树科技宣布将 G1-D 双臂人形机器人部署到汽配工厂，承担汽车零部件生产中多任务多个工件的上料与下料作业，依托自研具身模型能力在上下料技能跨工位复用上取得进展。",
-      "chance": "具身落地从演示走向工位，围绕上下料场景做产线改造方案、培训或实拍解读内容。",
-      "source": "IT之家",
-      "url": "https://www.ithome.com/1/046/462.htm"
-    }
-  ],
-  "plays": [
-    {
-      "no": "01",
-      "level": "轻量 · 当天可做",
-      "title": "做 AI 年终信代写模板包",
-      "body": "把 2026 年度报告的提示词整理成模板，发给 GPT 或其他 AI 生成年终信，为用户提供定制版代写并打包成付费服务。",
-      "cost": "用现有 GPT 账号即可，无新增费用",
+      "title": "让 ChatGPT 给你写一封年终信，可能是今年最流行的赛博算命",
+      "detail": "又到了 12 月，每年这个时候，我都会陆陆续续收到许多份关于自己的年度报告。 这一年听了多少首歌，走过多少座城市，点了多少次外卖，又在哪些事",
+      "chance": "",
       "source": "爱范儿",
       "url": "https://www.ifanr.com/1704107?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
-    },
-    {
-      "no": "02",
-      "level": "需要一点积累",
-      "title": "给团队做 Token 降本审计",
-      "body": "梳理团队 AI 高用量环节，参照麦肯锡约谈前 1% 高用量员工的思路，优化提示词与调用流程，输出可执行的降本方案。",
-      "cost": "无工具成本，主要投入人工梳理时间",
-      "source": "IT之家",
-      "url": "https://www.ithome.com/1/046/457.htm"
-    },
-    {
-      "no": "03",
-      "level": "需要一点积累",
-      "title": "用 Lelu 配 Agent 护栏交付",
-      "body": "Product Hunt 今日发布的 Lelu 主打 Claude Code、Codex 与 AI Agents 的护栏，可先给客户配置权限与操作边界，再交付自动化流程。",
-      "cost": "价格未在素材披露，先用自有项目试跑",
-      "source": "Product Hunt",
-      "url": "https://www.producthunt.com/products/lelu-ai"
-    },
-    {
-      "no": "04",
-      "level": "轻量 · 当天可做",
-      "title": "用手机端 Devin 接编程单",
-      "body": "Devin 今日上线 iPhone/iPad 版，可在手机上启动、引导并合并编程 Agent 的工作，用它远程盯单并完成交付。",
-      "cost": "价格未在素材披露，先试单再报价",
-      "source": "Product Hunt",
-      "url": "https://www.producthunt.com/products/devin-bots"
-    },
-    {
-      "no": "05",
-      "level": "有门槛",
-      "title": "用 AI Agent 驱动 3D 内容",
-      "body": "Bob 是今日发布的开源 3D 引擎，主打让 AI agent 驱动，可用来做互动 3D 场景、产品演示等定制内容交付。",
-      "cost": "开源可自建，需 3D 与工程部署能力",
-      "source": "Product Hunt",
-      "url": "https://www.producthunt.com/products/bob-6"
     }
   ],
+  "plays": [],
   "sources": [
     "IT之家",
-    "爱范儿",
-    "Product Hunt"
+    "量子位",
+    "GitHub Trending",
+    "Hacker News",
+    "爱范儿"
   ],
   "seen": [
-    "https://www.ithome.com/1/043/311.htm",
-    "https://www.techspot.com/news/114988-799-month-water-heater-uses-two-rtx-4090s.html",
-    "https://www.qbitai.com/2026/12/517531.html",
     "https://www.qbitai.com/2026/12/517527.html",
     "https://wisdomtable.ai/",
     "https://www.ithome.com/1/043/642.htm",
@@ -260,6 +213,9 @@
     "https://www.ifanr.com/1704107?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
     "https://www.producthunt.com/products/lelu-ai",
     "https://www.producthunt.com/products/devin-bots",
-    "https://www.producthunt.com/products/bob-6"
+    "https://www.producthunt.com/products/bob-6",
+    "https://www.ithome.com/1/046/607.htm",
+    "https://www.qbitai.com/2026/12/519073.html",
+    "https://github.com/erfanzar/inferrex"
   ]
 }
