@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "generated_by": "scripts/build_signals.py",
-  "generated_at": "2026-12-24 01:43:46 +08:00",
+  "generated_at": "2026-12-24 02:39:40 +08:00",
   "note": "由站内已核实公开数据生成；不包含访客数据、未公开经营数据或预测。",
   "sources": {
     "product-assets.json": "2026-12-18",
