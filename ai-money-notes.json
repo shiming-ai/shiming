@@ -1,116 +1,106 @@
 {
   "schema": 2,
-  "issue": 33,
-  "slot": "午报",
+  "issue": 34,
+  "slot": "晚报",
   "mode": "draft",
   "date": "2026-12-23",
-  "updated_at": "2026-12-23 12:08",
-  "lead": "政策补贴词元、AI 接手初级岗位并行，个体变现转向用 AI 编排交付的超级个体模式。",
+  "updated_at": "2026-12-23 19:06",
+  "lead": "企业开始算 AI 成本账、顶级模型收紧，个体变现转向降本优化与轻工具交付。",
   "hot": [
     {
       "no": "01",
-      "title": "上海发放词元补贴，一揽子政策支持 OPC 创新创业",
-      "detail": "上海市政府办公厅 12 月 23 日发布《关于加快人工智能驱动创新创业生态建设的实施意见》，市经信委同步印发「沪十条」配套措施，并明确将发放词元补贴，支持极小团队凭行业理解与 AI 工具编排完成研发到运营全流程。",
-      "chance": "一人公司可把词元成本纳入补贴测算，以 OPC 身份承接 AI 编排类外包。",
+      "title": "Token 支出暴涨约 6 倍，麦肯锡约谈前 1% 高用量员工",
+      "detail": "据金融时报报道，麦肯锡 Token 支出暴涨约 6 倍，首席财务官尤瓦尔·阿茨蒙与全球技术负责人凯特·斯马杰已联系 AI 使用量最高的前 1% 员工，探讨削减空间。",
+      "chance": "企业开始管控 AI 账单，帮中小团队做 Token 用量审计与工作流降本，按节省额报价。",
       "source": "IT之家",
-      "url": "https://www.ithome.com/1/046/096.htm"
+      "url": "https://www.ithome.com/1/046/457.htm"
     },
     {
       "no": "02",
-      "title": "AI 威胁华尔街新人饭碗，银行拟削减分析师招聘",
-      "detail": "《商业内幕》12 月 22 日报道，AI 平台 Rogo 的调查数据显示，越来越多银行高管预计未来几年招收的分析师会越来越少，原本交给华尔街新人的工作开始由 AI 接手。",
-      "chance": "初级分析岗收缩，把行业规则封装成 AI 交付模板，改卖结果而非工时。",
+      "title": "重点行业 AI 渗透率破 80%，1245 款生成式服务备案",
+      "detail": "中国互联网络信息中心 12 月 23 日发布第 58 次《中国互联网络发展状况统计报告》：重点行业 AI 整体渗透率突破 80%；截至 2026 年 10 月累计 1245 款生成式人工智能服务完成备案，955 款应用或功能。",
+      "chance": "备案成硬门槛，垂直行业应用可依托已备案服务做二次交付，避开无证上线风险。",
       "source": "IT之家",
-      "url": "https://www.ithome.com/1/046/141.htm"
+      "url": "https://www.ithome.com/1/046/453.htm"
     },
     {
       "no": "03",
-      "title": "Mistral 上线 Max-Tier，含 1.8k 美元 Vibe 额度",
-      "detail": "Mistral 推出新 Max-Tier 档位，提供 $1.8k in Vibe usage；该消息在 Hacker News 获 ▲ 199 · 45 评论。",
-      "chance": "高用量 Vibe 编程可接批量代工单，用固定档位摊薄单项目算力成本。",
-      "source": "Hacker News",
-      "url": "https://mistral.ai/pricing/"
+      "title": "GPT-Ada 仅向受邀机构开放，200 美元用顶级 AI 时代结束",
+      "detail": "OpenAI 通过 Voyager 计划推出 GPT-Ada，只向获邀企业和研究机构开放，AMD 已用它试复杂芯片设计、Epic Games 也已用上；花 200 美元买到顶级 AI 的时代结束，开 ChatGPT Pro 也用不上。",
+      "chance": "模型能力差扩大，用可及模型把能落地的活做成标准化交付，别押注单一顶级模型。",
+      "source": "爱范儿",
+      "url": "https://www.ifanr.com/1704005?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
     },
     {
       "no": "04",
-      "title": "Rattle 语言溯源：70% 来自开源，净新增代码不足 6%",
-      "detail": "Hacker News 热帖（▲ 233 · 93 评论）核查 Anthropic 新语言 Rattle，称其 70% from open source，under 6% net-new code。",
-      "chance": "AI 生成代码的来源与合规审查成刚需，可做开源成分核查服务。",
-      "source": "Hacker News",
-      "url": "https://www.garygitton.com/notes/rattle-lineage-audit"
+      "title": "SpaceX 拟 2027 年采购约 2500 亿美元英伟达芯片",
+      "detail": "据《纽约时报》报道，SpaceX 计划 2027 年采购价值约 2,500 亿美元（约合 1.68 万亿元人民币）的英伟达 AI 芯片，约相当于英伟达预计 7,000 亿美元年度销售额的三分之一。",
+      "chance": "算力长周期扩张确定，做算力成本测算、GPU 资源对接与技术解读的个体有稳定需求。",
+      "source": "IT之家",
+      "url": "https://www.ithome.com/1/046/455.htm"
     },
     {
       "no": "05",
-      "title": "哈佛学者反驳 Claude 猜想第 163 号生物学假说",
-      "detail": "科技媒体 Wccftech 12 月 22 日报道，哈佛大学研究员 Haoxuan Tang 联合发布技术审计报告，反驳 Anthropic「Claude Conjectures」目录中的第 163 号假说。",
-      "chance": "专业领域 AI 输出易出硬伤，可做科学、法律类事实核查与审校付费服务。",
+      "title": "宇树 G1-D 双臂机器人进汽配产线做上下料",
+      "detail": "宇树科技宣布将 G1-D 双臂人形机器人部署到汽配工厂，承担汽车零部件生产中多任务多个工件的上料与下料作业，依托自研具身模型能力在上下料技能跨工位复用上取得进展。",
+      "chance": "具身落地从演示走向工位，围绕上下料场景做产线改造方案、培训或实拍解读内容。",
       "source": "IT之家",
-      "url": "https://www.ithome.com/1/046/146.htm"
+      "url": "https://www.ithome.com/1/046/462.htm"
     }
   ],
   "plays": [
     {
       "no": "01",
-      "level": "需要一点积累",
-      "title": "按沪十条申报词元补贴开 OPC",
-      "body": "对照上海市政府 12 月 23 日实施意见与市经信委「沪十条」配套措施，注册 OPC 初创微型企业，把模型词元开销与「超级个体」全流程交付打包成服务报价。",
-      "cost": "素材未给补贴额度，需查官方细则；投入是资质与申报时间。",
-      "source": "IT之家",
-      "url": "https://www.ithome.com/1/046/096.htm"
+      "level": "轻量 · 当天可做",
+      "title": "做 AI 年终信代写模板包",
+      "body": "把 2026 年度报告的提示词整理成模板，发给 GPT 或其他 AI 生成年终信，为用户提供定制版代写并打包成付费服务。",
+      "cost": "用现有 GPT 账号即可，无新增费用",
+      "source": "爱范儿",
+      "url": "https://www.ifanr.com/1704107?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
     },
     {
       "no": "02",
-      "level": "轻量 · 当天可做",
-      "title": "用 google/skills 配 Agent ",
-      "body": "google/skills 是面向 Google 产品与技术的 Agent Skills 开源生态（今日 +117 stars）；挑一个高频产品流程写成技能包，给中小企业做代配置与培训。",
-      "cost": "开源免费，主要投入是调试与文档时间。",
-      "source": "GitHub Trending",
-      "url": "https://github.com/google/skills"
+      "level": "需要一点积累",
+      "title": "给团队做 Token 降本审计",
+      "body": "梳理团队 AI 高用量环节，参照麦肯锡约谈前 1% 高用量员工的思路，优化提示词与调用流程，输出可执行的降本方案。",
+      "cost": "无工具成本，主要投入人工梳理时间",
+      "source": "IT之家",
+      "url": "https://www.ithome.com/1/046/457.htm"
     },
     {
       "no": "03",
-      "level": "轻量 · 当天可做",
-      "title": "用 Mistral Max-Tier 跑批量编程",
-      "body": "Mistral 新 Max-Tier 提供 $1.8k in Vibe usage；用它承接标准化页面、脚本与自动化小工具代工，把固定额度拆成多个项目计费。",
-      "cost": "成本为 Max-Tier 的 $1.8k Vibe 额度，需按单量核算摊薄。",
-      "source": "Hacker News",
-      "url": "https://mistral.ai/pricing/"
+      "level": "需要一点积累",
+      "title": "用 Lelu 配 Agent 护栏交付",
+      "body": "Product Hunt 今日发布的 Lelu 主打 Claude Code、Codex 与 AI Agents 的护栏，可先给客户配置权限与操作边界，再交付自动化流程。",
+      "cost": "价格未在素材披露，先用自有项目试跑",
+      "source": "Product Hunt",
+      "url": "https://www.producthunt.com/products/lelu-ai"
     },
     {
       "no": "04",
-      "level": "有门槛",
-      "title": "基于 GNM Head 做数字人形象定制",
-      "body": "GNM 是参数化人体模型与感知栈开源生态，从 GNM Head 起步（今日 +2,312 stars）；面向内容创作者做可控虚拟形象与口播素材定制。",
-      "cost": "开源免费，需要 3D 与感知技术积累。",
-      "source": "GitHub Trending",
-      "url": "https://github.com/google/GNM"
+      "level": "轻量 · 当天可做",
+      "title": "用手机端 Devin 接编程单",
+      "body": "Devin 今日上线 iPhone/iPad 版，可在手机上启动、引导并合并编程 Agent 的工作，用它远程盯单并完成交付。",
+      "cost": "价格未在素材披露，先试单再报价",
+      "source": "Product Hunt",
+      "url": "https://www.producthunt.com/products/devin-bots"
     },
     {
       "no": "05",
-      "level": "轻量 · 当天可做",
-      "title": "做 12888 元瓦力机器人实测内容",
-      "body": "围绕 12 月 22 日开启「瓦力领养计划」、定价 12888 元的正版授权 IP 陪伴机器人，产出开箱与陪伴场景实测图文或视频，接消费电子与潮玩推广。",
-      "cost": "素材未给推广报价，需自购或借测样机。",
-      "source": "爱范儿",
-      "url": "https://www.ifanr.com/1703809?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
+      "level": "有门槛",
+      "title": "用 AI Agent 驱动 3D 内容",
+      "body": "Bob 是今日发布的开源 3D 引擎，主打让 AI agent 驱动，可用来做互动 3D 场景、产品演示等定制内容交付。",
+      "cost": "开源可自建，需 3D 与工程部署能力",
+      "source": "Product Hunt",
+      "url": "https://www.producthunt.com/products/bob-6"
     }
   ],
   "sources": [
     "IT之家",
-    "Hacker News",
-    "GitHub Trending",
-    "爱范儿"
+    "爱范儿",
+    "Product Hunt"
   ],
   "seen": [
-    "https://www.qbitai.com/2026/12/517567.html",
-    "https://www.ithome.com/1/043/187.htm",
-    "https://www.qbitai.com/2026/12/517585.html",
-    "https://github.com/mattpocock/skills",
-    "https://github.com/shanraisshan/claude-code-best-practice",
-    "https://www.ithome.com/1/043/181.htm",
-    "https://www.ithome.com/1/043/324.htm",
-    "https://www.ifanr.com/1702040?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
-    "https://www.ithome.com/1/043/322.htm",
     "https://www.ithome.com/1/043/311.htm",
     "https://www.techspot.com/news/114988-799-month-water-heater-uses-two-rtx-4090s.html",
     "https://www.qbitai.com/2026/12/517531.html",
@@ -261,6 +251,15 @@
     "https://www.garygitton.com/notes/rattle-lineage-audit",
     "https://www.ithome.com/1/046/146.htm",
     "https://github.com/google/skills",
-    "https://www.ifanr.com/1703809?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
+    "https://www.ifanr.com/1703809?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
+    "https://www.ithome.com/1/046/457.htm",
+    "https://www.ithome.com/1/046/453.htm",
+    "https://www.ifanr.com/1704005?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
+    "https://www.ithome.com/1/046/455.htm",
+    "https://www.ithome.com/1/046/462.htm",
+    "https://www.ifanr.com/1704107?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
+    "https://www.producthunt.com/products/lelu-ai",
+    "https://www.producthunt.com/products/devin-bots",
+    "https://www.producthunt.com/products/bob-6"
   ]
 }
