@@ -1,65 +1,109 @@
 {
   "schema": 2,
-  "issue": 35,
+  "issue": 36,
   "slot": "早报",
-  "mode": "rules",
+  "mode": "draft",
   "date": "2026-12-24",
-  "updated_at": "2026-12-24 01:43",
-  "lead": "今日 AI 一线动态（早报，自动抓取）",
+  "updated_at": "2026-12-24 07:01",
+  "lead": "顶级模型闭门收紧、开源与端侧 Agent 提速，个人变现转向可控工作流",
   "hot": [
     {
       "no": "01",
-      "title": "腾讯版“龙虾”退场，QClaw 微信远程办公 AI 助手今日停运",
-      "detail": "IT之家 12 月 24 日消息，腾讯 QClaw 微信远程办公 AI 助手 QClaw 今日 00:00 正式停止运营。根据安排， 除数据",
-      "chance": "",
+      "title": "GPT-Ada 仅向受邀企业开放，200 美元顶级 AI 时代结束",
+      "detail": "OpenAI 通过 Voyager 计划推出 GPT-Ada，只向获邀企业和研究机构开放；AMD 已拿它试过复杂芯片设计，Epic Games 也用上了，开 ChatGPT Pro 也用不上。",
+      "chance": "做「顶级模型平替」实测对比内容，帮中小团队选公开可落地的模型。",
+      "source": "爱范儿",
+      "url": "https://www.ifanr.com/1704005?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
+    },
+    {
+      "no": "02",
+      "title": "Claude 5.6 取消保证 JSON 输出，失败也计费",
+      "detail": "Hacker News 热帖（▲ 564 · 184 评论）指出，Claude 5.6 取消保证 JSON 输出，且在输出失败时仍向用户计费。",
+      "chance": "帮 API 集成团队做结构化输出校验与失败重试兜底，按项目收改造费。",
+      "source": "Hacker News",
+      "url": "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html"
+    },
+    {
+      "no": "03",
+      "title": "腾讯 QClaw 微信远程办公 AI 助手今日 00:00 停运",
+      "detail": "IT之家 12 月 24 日消息，QClaw 今日 00:00 正式停止运营，除数据备份与迁移功能外其他功能停用；它由腾讯电脑管家团队基于 OpenClaw 打造，今年 3 月开启内测。",
+      "chance": "承接 OpenClaw 类工具迁移与替代部署，把微信远程工作流搬到本地。",
       "source": "IT之家",
       "url": "https://www.ithome.com/1/046/607.htm"
     },
     {
-      "no": "02",
-      "title": "面向物理AI规模化落地打造基础设施 百度百舸让具身模型更快跑起来",
-      "detail": "从数据基座到统一训练，让具身模型更快跑起来",
-      "chance": "",
-      "source": "量子位",
-      "url": "https://www.qbitai.com/2026/12/519073.html"
-    },
-    {
-      "no": "03",
-      "title": "NOCA",
-      "detail": "NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for de",
-      "chance": "",
-      "source": "GitHub Trending",
-      "url": "https://github.com/NVIDIA/NOCA"
-    },
-    {
       "no": "04",
-      "title": "Show HN: Inferrax – Rust and Metal 4.1 LLM e",
-      "detail": "",
-      "chance": "",
-      "source": "Hacker News",
-      "url": "https://github.com/erfanzar/inferrex"
+      "title": "物原科技发布 TensorAxiom，12 领域 30 项仿真达工业级精度",
+      "detail": "量子位报道，TensorAxiom 推动工业仿真迈入通用物理基础模型时代，在 12 个领域的 30 项仿真任务中达到工业级精度。",
+      "chance": "制造业独立顾问可做物理 AI 仿真选型与试点方案，切入细分工艺场景。",
+      "source": "量子位",
+      "url": "https://www.qbitai.com/2026/12/519067.html"
     },
     {
       "no": "05",
-      "title": "让 ChatGPT 给你写一封年终信，可能是今年最流行的赛博算命",
-      "detail": "又到了 12 月，每年这个时候，我都会陆陆续续收到许多份关于自己的年度报告。 这一年听了多少首歌，走过多少座城市，点了多少次外卖，又在哪些事",
-      "chance": "",
-      "source": "爱范儿",
-      "url": "https://www.ifanr.com/1704107?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
+      "title": "NVIDIA 开源 NOCA 登顶趋势，单日 +2,976 stars",
+      "detail": "GitHub Trending 显示，NVIDIA Open Computer Agent（NOCA）是面向桌面、浏览器与终端工作流的 computer-use agent 和 CLI，运行在隔离目标机上，今日 +2,976 stars。",
+      "chance": "用开源 Agent CLI 做桌面自动化代跑服务，替小团队省重复操作人力。",
+      "source": "GitHub Trending",
+      "url": "https://github.com/NVIDIA/NOCA"
     }
   ],
-  "plays": [],
+  "plays": [
+    {
+      "no": "01",
+      "level": "轻量 · 当天可做",
+      "title": "定制 AI 年终信",
+      "body": "按爱范儿文中思路让 ChatGPT 写个性化年度回顾与年终信，做成朋友圈、小红书定制版，按份交付。",
+      "cost": "只需 ChatGPT 账号，零额外成本",
+      "source": "爱范儿",
+      "url": "https://www.ifanr.com/1704107?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
+    },
+    {
+      "no": "02",
+      "level": "轻量 · 当天可做",
+      "title": "反向 API 接单",
+      "body": "用今日 +851 stars 的 reverse-api-engineer 把网站反向成 typed API client，配合 Claude Code、Cursor 交付数据自动化脚本。",
+      "cost": "开源免费，成本是环境配置时间",
+      "source": "GitHub Trending",
+      "url": "https://github.com/kalil0321/reverse-api-engineer"
+    },
+    {
+      "no": "03",
+      "level": "需要一点积累",
+      "title": "给 Coding Agent 上护栏",
+      "body": "用 Product Hunt 今日发布的 Lelu 为 Claude Code、Codex 等 AI Agent 加护栏，打包成小团队上线前的配置与检查服务。",
+      "cost": "需先熟悉 Agent 工作流与权限配置",
+      "source": "Product Hunt",
+      "url": "https://www.producthunt.com/products/lelu-ai"
+    },
+    {
+      "no": "04",
+      "level": "轻量 · 当天可做",
+      "title": "Things MCP 效率陪跑",
+      "body": "用今日发布的 Things MCP 让 AI 助手整理 Things 待办，为个人用户提供安装、规则设计和任务分类陪跑。",
+      "cost": "需 Things 与 MCP 环境，投入配置时间",
+      "source": "Product Hunt",
+      "url": "https://www.producthunt.com/products/things"
+    },
+    {
+      "no": "05",
+      "level": "有门槛",
+      "title": "端侧大模型私有化",
+      "body": "基于 Inferrax（Rust + Metal 4.1 引擎，23 GiB 跑 95B MoE）为有数据合规需求的客户做 Mac 本地推理部署。",
+      "cost": "需 Apple Silicon 大内存设备与 Rust 调优能力",
+      "source": "Hacker News",
+      "url": "https://github.com/erfanzar/inferrex"
+    }
+  ],
   "sources": [
+    "爱范儿",
+    "Hacker News",
     "IT之家",
     "量子位",
     "GitHub Trending",
-    "Hacker News",
-    "爱范儿"
+    "Product Hunt"
   ],
   "seen": [
-    "https://www.qbitai.com/2026/12/517527.html",
-    "https://wisdomtable.ai/",
-    "https://www.ithome.com/1/043/642.htm",
     "https://www.ithome.com/1/043/676.htm",
     "https://www.ithome.com/1/043/628.htm",
     "https://www.ifanr.com/1702267?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
@@ -216,6 +260,9 @@
     "https://www.producthunt.com/products/bob-6",
     "https://www.ithome.com/1/046/607.htm",
     "https://www.qbitai.com/2026/12/519073.html",
-    "https://github.com/erfanzar/inferrex"
+    "https://github.com/erfanzar/inferrex",
+    "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html",
+    "https://www.qbitai.com/2026/12/519067.html",
+    "https://www.producthunt.com/products/things"
   ]
 }
