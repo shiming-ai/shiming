@@ -1,9 +1,9 @@
 {
   "suite": "SHIMING V7.10 AI 漫剧专题页（去装版：一页纸、平白话）",
-  "generated_at": "2026-12-22 15:25:10 +0800",
+  "generated_at": "2026-12-24 00:40:17 +0800",
   "base": "http://127.0.0.1:8781/",
-  "total": 61,
-  "passed": 61,
+  "total": 62,
+  "passed": 62,
   "failed": 0,
   "results": [
     {
@@ -102,6 +102,11 @@
       "detail": "11891 bytes"
     },
     {
+      "name": "static: xhs demo/buy links carry sharecode (no 403 legacy urls)",
+      "pass": true,
+      "detail": "total=14 demo_old=[] buy_old=[]"
+    },
+    {
       "name": "static: all local links resolve",
       "pass": true,
       "detail": "['assets/seven.css', 'index.html', 'index.html', 'friday-room.html', 'friday-room.html#/contact?t=AI%E6%BC%AB%E5%89%A7%E5%95%86%E4%B8%9A%E5%90%88%E4%BD%9C', 'index.html', 'friday-room.html', 'aiy.html', 'passport.html', 'lab.html', 'signals.html'] missing=[]"
@@ -124,7 +129,7 @@
     {
       "name": "desktop: fast first paint (DCL < 800ms) and light transfer",
       "pass": true,
-      "detail": "{'dcl': 29, 'load': 29, 'res': [['seven.css', 5077]]} res_total=5077"
+      "detail": "{'dcl': 25, 'load': 27, 'res': [['seven.css', 5077]]} res_total=5077"
     },
     {
       "name": "desktop: no horizontal overflow",

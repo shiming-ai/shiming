@@ -86,6 +86,17 @@ def main() -> int:
     check("static: FRIDAY ROOM footer links to manju", '<a href="manju.html">AI 漫剧专题</a>' in room)
     check("static: page size stays light (< 16 KB)", len(html.encode("utf-8")) < 16_000, f"{len(html.encode('utf-8'))} bytes")
 
+    # 小红书 AI 运营工作台：体验 / 购买链接改为带 sharecode 的新地址（旧地址 403「链接不完整」）
+    xhs_files = ["index.html", "intro.html", "friday-room.html", "product-assets.json", "public-products.json"]
+    xhs_urls: list[str] = []
+    for fn in xhs_files:
+        txt = (ROOT / fn).read_text(encoding="utf-8")
+        xhs_urls += re.findall(r'https://af3da2f9900991ade\.app\.workbuddy\.link[^"\'<>\s]*', txt)
+    xhs_urls = [u.rstrip("\\") for u in xhs_urls]
+    demo_old = [u for u in xhs_urls if "demo=1" in u and "sharecode=57IATHJP6N" not in u]
+    buy_old = [u for u in xhs_urls if u.endswith("/buy.html")]
+    check("static: xhs demo/buy links carry sharecode (no 403 legacy urls)", len(xhs_urls) >= 10 and not demo_old and not buy_old, f"total={len(xhs_urls)} demo_old={demo_old[:2]} buy_old={buy_old[:2]}")
+
     hrefs = re.findall(r'href="([^"]+)"', html)
     local_hrefs = [h for h in hrefs if not h.startswith(("#", "http", "mailto:", "tel:"))]
     missing = []

@@ -442,3 +442,9 @@
 - **作品上墙（原计划最高优先项）未执行**：作品视频 / 成片画面不在本机，已查上传目录、工作区与旧版页面（V5.9–V6.9.2）均无漫剧素材；不伪造作品画面。拿到一段可公开的 15–30 秒成片后，在首屏数据行下方加点击播放区块（不自动播）。
 - **测试**：`tests/test_site_v710.py` **61/61**（新增三项：分享卡文件 1200×630 JPEG 且 < 120 KB、页面不再引用通用 `og-cover.png`、页面不再出现旧日期 `2026-12-21`）；`check_site.py --no-external` HEALTHY。
 - **上线验收（2026-12-22）**：提交 `8f63094` 推送后 Pages 发布；线上 `tests/test_site_v710.py` **61/61**（首次 60/61 为 DCL 978ms 的网络抖动，三次实测 474 / 204 / 210ms，重跑 61/61）；`check_site.py` 完整检查 HEALTHY（172 站内链接 + 9 外链）；`assets/manju-cover.jpg` 线上 200、1200×630、39.2 KB；首屏已显示「截至 2026 年 12 月」。回滚：`git revert 8f63094`。
+
+### V7.10.2 小红书工作台链接修复（2026-12-24）
+
+- **问题**：原体验链接（`?demo=1&from=lp`）与购买链接（`buy.html`）均返回 403「链接不完整」，工作台开放了 sharecode 校验。
+- **处理**：全站 5 个文件、10 处外链统一补上 `sharecode=57IATHJP6N`：`index.html`（精选作品 / 合作区 / FAQ 共 6 处）、`intro.html`（2 处）、`friday-room.html`（证据 2 处）、`product-assets.json`、`public-products.json`。新演示链接浏览器实测直接进入「免费体验版」演示模式、0 console 报错；购买页带 sharecode 正常打开，页面内「免费体验」会自动带上同一 sharecode。
+- **测试**：`tests/test_site_v710.py` 新增 1 条静态断言（所有外链带 sharecode、无旧地址），**62/62**；`test_site_v75` 311/311；`test_site_v7` 152/152；`test_site_v77` 107/107；`check_site.py` 全量 HEALTHY（172 站内 + 9 外链）。
