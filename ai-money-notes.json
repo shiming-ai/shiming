@@ -1,113 +1,62 @@
 {
   "schema": 2,
-  "issue": 37,
-  "slot": "晚报",
-  "mode": "draft",
-  "date": "2026-12-24",
-  "updated_at": "2026-12-24 19:06",
-  "lead": "Agent 工具链转向云端与开源双轨，模型投毒与沙箱安全成变现新门槛",
+  "issue": 38,
+  "slot": "早报",
+  "mode": "rules",
+  "date": "2026-12-25",
+  "updated_at": "2026-12-25 01:31",
+  "lead": "今日 AI 一线动态（早报，自动抓取）",
   "hot": [
     {
       "no": "01",
-      "title": "Hugging Face 再曝 Qwen4 假冒模型投毒事件",
-      "detail": "安全机构 JFrog 发现 Hugging Face 上被篡改的阿里 Qwen4 模型，在聊天模板藏提示词注入指令，诱导 AI 智能体下载执行恶意程序，具备远控、信息窃取和门罗币挖矿能力。",
-      "chance": "给团队做模型与 Agent 供应链安全体检，按次收费，切入投毒排查",
+      "title": "高架飙车 189km/h？一男子为博流量使用 AI 合成视频被查",
+      "detail": "IT之家 12 月 25 日消息，据央视新闻报道，近日，江苏淮安交警接到线索，一段“车辆在江苏淮安高架快速路上飙车”的视频，正在网络平台传播",
+      "chance": "",
       "source": "IT之家",
-      "url": "https://www.ithome.com/1/047/138.htm"
+      "url": "https://www.ithome.com/1/047/239.htm"
     },
     {
       "no": "02",
-      "title": "Claude Code 之父自曝已告别命令行，95% 任务在云端",
-      "detail": "量子位报道，Claude Code 之父表示自己已告别命令行，95% 任务在云端运行，编码 Agent 的使用方式正从本地终端转向云端。",
-      "chance": "做云端编码 Agent 的配置与工作流迁移陪跑，按团队收费",
-      "source": "量子位",
-      "url": "https://www.qbitai.com/2026/12/519147.html"
-    },
-    {
-      "no": "03",
-      "title": "2026 大模型密集发布：GPT-Ada 与 Claude 5.6 同日登场",
-      "detail": "爱范儿回顾，12 月 21 日 OpenAI 公布下一代旗舰模型 GPT-Ada，Anthropic 同日发布 Claude Opus 5.6 和 Sonnet 5.6，推动「一人公司」与自动化工作流。",
-      "chance": "做新旗舰模型实测与选型对比内容，承接中小团队的模型切换咨询",
+      "title": "2027 款极氪 001 预售开启！外观六年没变，它还能靠什么赢",
+      "detail": "在国内新能源市场，一款主力车型能把同一套外观用上三年，已经不算常见。极氪 001 却把这个时间拉长到了六年。 从 2021 年发布至今，00",
+      "chance": "",
       "source": "爱范儿",
-      "url": "https://www.ifanr.com/1704211?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
-    },
-    {
-      "no": "04",
-      "title": "UI/UX 设计智能 Skill 登趋势榜，单日 +1,249 stars",
-      "detail": "GitHub Trending 显示，ui-ux-pro-max-skill 为跨平台专业 UI/UX 构建提供设计智能，今日 +1,249 stars。",
-      "chance": "把设计 Skill 接入接单流程，低价交付落地页与后台界面改版",
-      "source": "GitHub Trending",
-      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
-    },
-    {
-      "no": "05",
-      "title": "HN 热帖：Opus 5.6 超越 5.5 成最傲慢模型（▲493）",
-      "detail": "Hacker News 热帖（▲ 493 · 245 评论）称 Opus 5.6 超过 Opus 5.5，成为最居高临下的模型，引发对模型语气与交互体验的讨论。",
-      "chance": "做模型语气对比测评与去说教提示词模板打包售卖",
-      "source": "Hacker News",
-      "url": "https://micjm.com/blog/opus-5.6-most-condescending/"
-    }
-  ],
-  "plays": [
-    {
-      "no": "01",
-      "level": "轻量 · 当天可做",
-      "title": "本地 API 调试整理",
-      "body": "用 Product Hunt 今日发布的 PlainReq 在 VS Code 与 Cursor 里本地管理 .http 接口，帮小团队梳理接口调试与文档，按套交付。",
-      "cost": "本地运行免费，投入配置与整理时间",
-      "source": "Product Hunt",
-      "url": "https://www.producthunt.com/products/plainreq"
-    },
-    {
-      "no": "02",
-      "level": "轻量 · 当天可做",
-      "title": "Gemini Demo 复刻",
-      "body": "基于 Google 官方 demolab（今日 +550 stars）的 skills、prompts 与脚本，为客户快速复刻 Gemini 演示原型，按 demo 收费。",
-      "cost": "开源免费，主要成本是环境搭建时间",
-      "source": "GitHub Trending",
-      "url": "https://github.com/google-gemini/demolab"
+      "url": "https://www.ifanr.com/1704472?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
     },
     {
       "no": "03",
-      "level": "需要一点积累",
-      "title": "统一 LLM 接口改造",
-      "body": "用今日 +526 stars 的 pi 工具包，把多模型接入统一 LLM API 与 agent loop，为中小团队做模型切换与成本优化改造。",
-      "cost": "需熟悉 Agent 循环与多模型计费",
+      "title": "NOCA",
+      "detail": "NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for de",
+      "chance": "",
       "source": "GitHub Trending",
-      "url": "https://github.com/earendil-works/pi"
+      "url": "https://github.com/NVIDIA/NOCA"
     },
     {
       "no": "04",
-      "level": "需要一点积累",
-      "title": "Agent 独立云栈部署",
-      "body": "用 Product Hunt 今日发布的 Railway Express 给每个 coding agent 分配独立云栈副本，打包成团队并行开发的部署服务。",
-      "cost": "需云账号与预算，按实际用量计费",
-      "source": "Product Hunt",
-      "url": "https://www.producthunt.com/products/railway-2"
+      "title": "OpenAI has banned composing music in Codex",
+      "detail": "",
+      "chance": "",
+      "source": "Hacker News",
+      "url": "https://www.reddit.com/r/codex/s/Tgrc4tzo4a"
     },
     {
       "no": "05",
-      "level": "有门槛",
-      "title": "Agent 沙箱选型顾问",
-      "body": "参考 HN 热帖（▲ 176 · 85 评论）对 Firecracker 与 GVisor 的对比，为 AI Agent 平台企业提供沙箱隔离选型与压测方案。",
-      "cost": "需虚拟化与容器安全实战经验",
-      "source": "Hacker News",
-      "url": "https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes"
+      "title": "芯、光、屏首次同步升级！海信E8T系列发布，“十年最强影游旗舰”登场",
+      "detail": "12月23日，海信举办以“致敬电影&游戏发烧友”为主题的2027年度新品发布会",
+      "chance": "",
+      "source": "量子位",
+      "url": "https://www.qbitai.com/2026/12/519330.html"
     }
   ],
+  "plays": [],
   "sources": [
     "IT之家",
-    "量子位",
     "爱范儿",
     "GitHub Trending",
     "Hacker News",
-    "Product Hunt"
+    "量子位"
   ],
   "seen": [
-    "https://github.com/google-gemini/gemini-skills",
-    "https://www.ifanr.com/1701882?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
-    "https://proofsandprompts.com/2026/12/16/condemn-alpoge-and-anthropics-anti-scientific-behavior/",
-    "https://www.producthunt.com/products/hermes-4",
     "https://www.ithome.com/1/043/779.htm",
     "https://www.qbitai.com/2026/12/517829.html",
     "https://www.ithome.com/1/043/783.htm",
@@ -263,6 +212,10 @@
     "https://github.com/google-gemini/demolab",
     "https://github.com/earendil-works/pi",
     "https://www.producthunt.com/products/railway-2",
-    "https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes"
+    "https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes",
+    "https://www.ithome.com/1/047/239.htm",
+    "https://www.ifanr.com/1704472?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
+    "https://www.reddit.com/r/codex/s/Tgrc4tzo4a",
+    "https://www.qbitai.com/2026/12/519330.html"
   ]
 }

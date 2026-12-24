@@ -1,31 +1,31 @@
 {
   "schema": 1,
   "generated_by": "scripts/build_signals.py",
-  "generated_at": "2026-12-24 19:05:49 +08:00",
+  "generated_at": "2026-12-25 01:31:59 +08:00",
   "note": "由站内已核实公开数据生成；不包含访客数据、未公开经营数据或预测。",
   "sources": {
     "product-assets.json": "2026-12-18",
-    "ai-money-notes.json": "2026-12-24 07:01",
-    "aiy-pro-daily.json": "2026-12-24 19:05",
+    "ai-money-notes.json": "2026-12-25 01:31",
+    "aiy-pro-daily.json": "2026-12-25 01:31",
     "future-lab.json": "2026-12-19"
   },
   "warnings": [],
   "items": [
     {
-      "date": "2026-12-24",
+      "date": "2026-12-25",
       "kind": "brief",
       "kicker": "商业情报",
-      "title": "AI 变现日报 · 第 36 期",
-      "summary": "顶级模型闭门收紧、开源与端侧 Agent 提速，个人变现转向可控工作流",
+      "title": "AI 变现日报 · 第 38 期",
+      "summary": "今日 AI 一线动态（早报，自动抓取）",
       "href": "index.html#notes",
       "source": "ai-money-notes.json"
     },
     {
-      "date": "2026-12-24",
+      "date": "2026-12-25",
       "kind": "daily",
       "kicker": "AI营 每日更新",
-      "title": "今日推荐玩法：婚庆文案定制",
-      "summary": "给新人写主持词、誓词、请柬与答谢词，按套或按件收费。",
+      "title": "今日推荐玩法：出海打印品",
+      "summary": "做可下载的计划表、壁纸与儿童学习卡，在Etsy卖给海外买家赚美元。",
       "href": "index.html#pro",
       "source": "aiy-pro-daily.json"
     },
