@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "generated_by": "scripts/build_signals.py",
-  "generated_at": "2026-12-24 02:39:40 +08:00",
+  "generated_at": "2026-12-24 10:58:30 +08:00",
   "note": "由站内已核实公开数据生成；不包含访客数据、未公开经营数据或预测。",
   "sources": {
     "product-assets.json": "2026-12-18",
-    "ai-money-notes.json": "2026-12-24 01:43",
-    "aiy-pro-daily.json": "2026-12-24 01:43",
+    "ai-money-notes.json": "2026-12-24 07:01",
+    "aiy-pro-daily.json": "2026-12-24 10:58",
     "future-lab.json": "2026-12-19"
   },
   "warnings": [],
@@ -15,8 +15,8 @@
       "date": "2026-12-24",
       "kind": "brief",
       "kicker": "商业情报",
-      "title": "AI 变现日报 · 第 35 期",
-      "summary": "今日 AI 一线动态（早报，自动抓取）",
+      "title": "AI 变现日报 · 第 36 期",
+      "summary": "顶级模型闭门收紧、开源与端侧 Agent 提速，个人变现转向可控工作流",
       "href": "index.html#notes",
       "source": "ai-money-notes.json"
     },
