@@ -1,66 +1,110 @@
 {
   "schema": 2,
-  "issue": 38,
+  "issue": 39,
   "slot": "早报",
-  "mode": "rules",
+  "mode": "draft",
   "date": "2026-12-25",
-  "updated_at": "2026-12-25 01:31",
-  "lead": "今日 AI 一线动态（早报，自动抓取）",
+  "updated_at": "2026-12-25 07:02",
+  "lead": "Agent 工具链向开源工作台与云端执行收敛，个体变现靠交付与迁移服务",
   "hot": [
     {
       "no": "01",
-      "title": "高架飙车 189km/h？一男子为博流量使用 AI 合成视频被查",
-      "detail": "IT之家 12 月 25 日消息，据央视新闻报道，近日，江苏淮安交警接到线索，一段“车辆在江苏淮安高架快速路上飙车”的视频，正在网络平台传播",
-      "chance": "",
-      "source": "IT之家",
-      "url": "https://www.ithome.com/1/047/239.htm"
-    },
-    {
-      "no": "02",
-      "title": "2027 款极氪 001 预售开启！外观六年没变，它还能靠什么赢",
-      "detail": "在国内新能源市场，一款主力车型能把同一套外观用上三年，已经不算常见。极氪 001 却把这个时间拉长到了六年。 从 2021 年发布至今，00",
-      "chance": "",
-      "source": "爱范儿",
-      "url": "https://www.ifanr.com/1704472?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
-    },
-    {
-      "no": "03",
-      "title": "NOCA",
-      "detail": "NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for de",
-      "chance": "",
+      "title": "英伟达开源电脑操作代理 NOCA，今日 +1,654 stars",
+      "detail": "NVIDIA Open Computer Agent（NOCA）是面向桌面、浏览器与终端工作流的 computer-use 代理和 CLI，运行在隔离目标机上，GitHub Trending 今日 +1,654 stars。",
+      "chance": "→ 做企业自动化交付的个体，可先拿 NOCA 在隔离环境搭演示，卖流程代跑与部署服务。",
       "source": "GitHub Trending",
       "url": "https://github.com/NVIDIA/NOCA"
     },
     {
-      "no": "04",
-      "title": "OpenAI has banned composing music in Codex",
-      "detail": "",
-      "chance": "",
+      "no": "02",
+      "title": "黄仁勋称英伟达将成为前沿 AI 模型公司",
+      "detail": "Hacker News 帖子《Jensen Huang says Nvidia will now be a frontier AI model company》获 ▲1027 分、629 条评论，围绕英伟达转向前沿 AI 模型公司展开讨论。",
+      "chance": "→ 模型与算力供应格局可能变化，做 API 中转与推理部署的团队可提前评估新增模型供给。",
       "source": "Hacker News",
-      "url": "https://www.reddit.com/r/codex/s/Tgrc4tzo4a"
+      "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda"
+    },
+    {
+      "no": "03",
+      "title": "Claude Code 之父告别命令行，95% 任务在云端运行",
+      "detail": "量子位报道，Claude Code 之父自曝已告别命令行，95% 任务在云端运行，编码代理的执行重心正从本地终端转向云端。",
+      "chance": "→ 独立开发者可把重复编码任务迁到云端并行跑，把经验打包成云端代理搭建陪跑服务。",
+      "source": "量子位",
+      "url": "https://www.qbitai.com/2026/12/519147.html"
+    },
+    {
+      "no": "04",
+      "title": "腾讯 QClaw 正式停运，未过第一个生日",
+      "detail": "腾讯旗下 AI 智能体产品 QClaw 今日凌晨正式停止运营；今年 3 月开启公测、9 月宣布停运，到今天与用户告别，没能过上第一个生日。",
+      "chance": "→ 别把收入押在单一平台 Agent 上，把客户沉淀到自有渠道，并承接用户的数据迁出需求。",
+      "source": "爱范儿",
+      "url": "https://www.ifanr.com/1704413?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
     },
     {
       "no": "05",
-      "title": "芯、光、屏首次同步升级！海信E8T系列发布，“十年最强影游旗舰”登场",
-      "detail": "12月23日，海信举办以“致敬电影&游戏发烧友”为主题的2027年度新品发布会",
-      "chance": "",
-      "source": "量子位",
-      "url": "https://www.qbitai.com/2026/12/519330.html"
+      "title": "男子用 AI 合成 189km/h 飙车视频博流量被查",
+      "detail": "央视新闻报道，江苏淮安交警核查网传高架飙车视频，确认是发布者鲁某用 AI 软件合成伪造，虚构车速一度达每小时 189 公里，只为博取网络流量。",
+      "chance": "→ 做 AI 短视频代运营的须加生成标识并留存授权，内容合规审核本身也能接单。",
+      "source": "IT之家",
+      "url": "https://www.ithome.com/1/047/239.htm"
     }
   ],
-  "plays": [],
+  "plays": [
+    {
+      "no": "01",
+      "level": "轻量 · 当天可做",
+      "title": "装设计 Skill 接页面单",
+      "body": "克隆 ui-ux-pro-max-skill 装进编码代理，用它的跨平台 UI/UX 设计能力给落地页出方案，接中小商家的页面改版单。",
+      "cost": "开源免费，成本是安装与调试时间",
+      "source": "GitHub Trending",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
+    },
+    {
+      "no": "02",
+      "level": "轻量 · 当天可做",
+      "title": "复刻 Gemini 演示接定制单",
+      "body": "用 google-gemini/demolab 里的 skills、prompts 和脚本复现 Gemini 模型演示，按客户行业改成专属 Demo 交付。",
+      "cost": "开源免费，需 Gemini 调用与改造时间",
+      "source": "GitHub Trending",
+      "url": "https://github.com/google-gemini/demolab"
+    },
+    {
+      "no": "03",
+      "level": "需要一点积累",
+      "title": "搭开源代理工作台接单",
+      "body": "用 n8n Werk 把编码代理和机器人收进同一个开源工作区，帮客户搭建客服、报表等自动化流程并长期维护。",
+      "cost": "开源免费，投入是部署与运维时间",
+      "source": "Product Hunt",
+      "url": "https://www.producthunt.com/products/n8n-io"
+    },
+    {
+      "no": "04",
+      "level": "有门槛",
+      "title": "给代理配独立云栈做交付",
+      "body": "用 Railway Express 给每个编码代理分配一份云栈副本，先隔离测试再交付，避免多客户环境互相污染。",
+      "cost": "需要 Railway 云栈资源与部署时间",
+      "source": "Product Hunt",
+      "url": "https://www.producthunt.com/products/railway-2"
+    },
+    {
+      "no": "05",
+      "level": "轻量 · 当天可做",
+      "title": "帮团队做模型退役迁移",
+      "body": "围绕派早报提到的两款 GPT-5.6 即将退役，帮小团队清点代码里的模型依赖并切换到仍在服务的模型。",
+      "cost": "只需人工盘点与回归测试时间",
+      "source": "少数派",
+      "url": "https://sspai.com/post/121384"
+    }
+  ],
   "sources": [
-    "IT之家",
-    "爱范儿",
     "GitHub Trending",
     "Hacker News",
-    "量子位"
+    "量子位",
+    "爱范儿",
+    "IT之家",
+    "Product Hunt",
+    "少数派"
   ],
   "seen": [
-    "https://www.ithome.com/1/043/779.htm",
-    "https://www.qbitai.com/2026/12/517829.html",
-    "https://www.ithome.com/1/043/783.htm",
-    "https://www.ifanr.com/1702057?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
     "https://www.ithome.com/1/043/934.htm",
     "https://www.ifanr.com/1702325?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
     "https://www.ithome.com/1/043/936.htm",
@@ -216,6 +260,10 @@
     "https://www.ithome.com/1/047/239.htm",
     "https://www.ifanr.com/1704472?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
     "https://www.reddit.com/r/codex/s/Tgrc4tzo4a",
-    "https://www.qbitai.com/2026/12/519330.html"
+    "https://www.qbitai.com/2026/12/519330.html",
+    "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda",
+    "https://www.ifanr.com/1704413?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
+    "https://www.producthunt.com/products/n8n-io",
+    "https://sspai.com/post/121384"
   ]
 }
