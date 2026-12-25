@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "generated_by": "scripts/check_site.py",
-  "generated_at": "2026-12-25 19:15:48 +08:00",
+  "generated_at": "2026-12-26 00:29:25 +08:00",
   "status": "healthy",
-  "duration_ms": 5946,
+  "duration_ms": 2043,
   "failures": [],
   "warnings": [],
   "details": {
@@ -11,14 +11,14 @@
     "local_links_checked": 172,
     "broken_local": [],
     "secret_scan": {
-      "files": 111,
+      "files": 113,
       "hits": [],
       "mode": "patterns"
     },
     "private_files_tracked": [],
     "freshness": {
       "aiy_daily_date": "2026-12-25",
-      "aiy_daily_age_days": 0,
+      "aiy_daily_age_days": 1,
       "signals_generated_at": "2026-12-25 19:15:42 +08:00",
       "signals_count": 8
     },

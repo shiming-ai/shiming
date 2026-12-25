@@ -97,6 +97,18 @@ def main() -> int:
     buy_old = [u for u in xhs_urls if u.endswith("/buy.html")]
     check("static: xhs demo/buy links carry sharecode (no 403 legacy urls)", len(xhs_urls) >= 10 and not demo_old and not buy_old, f"total={len(xhs_urls)} demo_old={demo_old[:2]} buy_old={buy_old[:2]}")
 
+    # AI 营日报：午报 12:05 已暂停，实际每天 2 更（早 07:00 / 晚 19:05），页面口径不能再说每天 3 次
+    stale_cadence = ["12:00 / 19:00", "12:05", "每日 3 次", "每天 3 次", "3× / DAY", "3 次 / 天", "三次同步", "每天三次"]
+    cadence_pages = {fn: (ROOT / fn).read_text(encoding="utf-8") for fn in ["aiy.html", "index.html", "friday-room.html", "intro.html"]}
+    stale_hits = {fn: [x for x in stale_cadence if x in t] for fn, t in cadence_pages.items()}
+    check("static: AI营 cadence says 2/day 07:00 / 19:05 (no stale 3/day claims)",
+          all(not v for v in stale_hits.values())
+          and "每天 07:00 / 19:05 自动更新" in cadence_pages["aiy.html"]
+          and "每天 07:00 / 19:05 自动更新" in cadence_pages["index.html"]
+          and "2 次 / 天" in cadence_pages["friday-room.html"]
+          and "每天 07:00 / 19:05" in cadence_pages["intro.html"],
+          str(stale_hits))
+
     hrefs = re.findall(r'href="([^"]+)"', html)
     local_hrefs = [h for h in hrefs if not h.startswith(("#", "http", "mailto:", "tel:"))]
     missing = []

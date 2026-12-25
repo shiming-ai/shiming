@@ -207,7 +207,7 @@ footer a{color:#8e9b91;text-decoration:none;border-bottom:1px solid #2f3b33}
             <li><span data-pstat="cases" data-fmt="sep">10,000</span> 条可检索案例（含 251 条精选 + 9,749 条结构化范式）</li>
           </ul>
           <p class="note" id="pro-updated">数据截至 2026-12-15 · 内容追加后自动同步</p>
-          <p class="note" id="intro-today">今日更新：12月15日 · 今日新增 10 条 · 推荐玩法「AI头像定制」 · 今日情报 5 条（每天 3 次自动同步）</p>
+          <p class="note" id="intro-today">今日更新：12月15日 · 今日新增 10 条 · 推荐玩法「AI头像定制」 · 今日情报 5 条（每天 2 次自动同步）</p>
           <p class="note">方法教学与工具导航；玩法标注的月收入区间为常见反馈，不构成收益承诺。</p>
         </div>
       </div>
@@ -238,9 +238,9 @@ footer a{color:#8e9b91;text-decoration:none;border-bottom:1px solid #2f3b33}
     <p class="sec-sub">三件打开就能验证的事。</p>
     <div class="cards">
       <div class="card">
-        <div class="c-k">DAILY · 3× / DAY</div>
+        <div class="c-k">DAILY · 2× / DAY</div>
         <h3>AI 变现日报</h3>
-        <p>每天 07:05 / 12:05 / 19:05 自动运行：抓取量子位、IT之家、极客公园、爱范儿、少数派、Hacker News、GitHub Trending、Product Hunt 的近 30 小时内容，筛成「5 条热点 → 机会」和「4–5 个玩法 → 成本账」。每条带原始链接，可点开核对。</p>
+        <p>每天 07:00 / 19:05 自动运行：抓取量子位、IT之家、极客公园、爱范儿、少数派、Hacker News、GitHub Trending、Product Hunt 的近 30 小时内容，筛成「5 条热点 → 机会」和「4–5 个玩法 → 成本账」。每条带原始链接，可点开核对。</p>
       </div>
       <div class="card">
         <div class="c-k">HUNT BUG · 9 LIFE FORMS</div>
@@ -370,7 +370,7 @@ footer a{color:#8e9b91;text-decoration:none;border-bottom:1px solid #2f3b33}
   try{fetch('./aiy-pro-stats.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){if(d)apply(d);}).catch(function(){});}catch(e){}
   try{fetch('./aiy-pro-daily.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){
     if(!d||!d.play)return;var e=document.getElementById('intro-today');
-    if(e)e.textContent='今日更新：'+(d.label||d.date)+' · 今日新增 '+((d.live&&d.live.today_added)||0)+' 条'+((d.live&&d.live.total)?'（累计 '+d.live.total+' 条）':'')+' · 推荐玩法「'+(d.play.name||'')+'」'+(d.intel_meta&&d.intel_meta.hot_count?' · 今日情报 '+d.intel_meta.hot_count+' 条':'')+'（每天 3 次自动同步）';
+    if(e)e.textContent='今日更新：'+(d.label||d.date)+' · 今日新增 '+((d.live&&d.live.today_added)||0)+' 条'+((d.live&&d.live.total)?'（累计 '+d.live.total+' 条）':'')+' · 推荐玩法「'+(d.play.name||'')+'」'+(d.intel_meta&&d.intel_meta.hot_count?' · 今日情报 '+d.intel_meta.hot_count+' 条':'')+'（每天 2 次自动同步）';
   }).catch(function(){});}catch(e){}
 })();</script>
 <script id="life-memory-bridge">(function(){var KEY="shiming_life_v2";var egg=document.querySelector(".egg");if(!egg)return;egg.addEventListener("toggle",function(){if(!egg.open)return;try{var m=JSON.parse(localStorage.getItem(KEY)||"null")||{};m.eggs=Array.isArray(m.eggs)?m.eggs:[];if(m.eggs.indexOf("intro-egg")<0){m.eggs.push("intro-egg");localStorage.setItem(KEY,JSON.stringify(m));}}catch(e){}});})();</script>

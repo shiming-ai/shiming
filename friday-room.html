@@ -2863,20 +2863,20 @@ var PRODUCTS = {
     tag:'运营中 · 公开定价', statusCls:'live', img:'aiy', visual:'img',
     sub:'AI 商业情报、信息差与商业机会发现',
     lead:'把「今天看到什么机会、怎么做成第一单」装进一个年度订阅入口：40 个模块、232 章课程、100 个玩法、300 个工具与 10,000 条可检索案例。',
-    kpis:[['¥299 / 年','官网公开年度订阅'],['v7.0','当前版本'],['3 次 / 天','内容自动更新']],
+    kpis:[['¥299 / 年','官网公开年度订阅'],['v7.0','当前版本'],['2 次 / 天','内容自动更新']],
     blocks:[
       ['问题','信息太多，看到机会不知道今天能做什么；一个人缺一套能照着干的系统。'],
       ['价值','课程、玩法、工具、提示词与案例库放在同一个入口，从「看到机会」推进到「做出第一单」。'],
       ['商业模式','年度订阅，一人一码，365 天有效期；订阅期内新增内容持续解锁。'],
       ['收入来源','年度订阅 ¥299/年（官网公开，微信咨询开通）；续费与独立部署 / 合作政策待确认。'],
-      ['现在阶段','v7.0 公开运营；内容每天 07:00 / 12:00 / 19:00 自动更新（8 个公开来源）。'],
+      ['现在阶段','v7.0 公开运营；内容每天 07:00 / 19:05 自动更新（8 个公开来源）。'],
       ['增长空间','内容资产逐日累积带动续费；独立部署、企业合作与渠道在研究中，未定价。']
     ],
     flow:['公开情报筛选','玩法 / 工具 / 案例','年度订阅','持续更新 / 续费'],
     flowNote:'内容资产每天追加，订阅期内持续解锁。公开更新数据可查；付费会员数与收入不公开。',
     timeline:[
       ['v7.0','40 模块 · 232 章 · 100 玩法 · 300 工具 · 10,000 案例（251 精选 + 9,749 结构化范式）；数据核对 2026-12-15'],
-      ['每日更新','07:00 / 12:00 / 19:00 自动追加；8 个公开来源'],
+      ['每日更新','07:00 / 19:05 自动追加；8 个公开来源'],
       ['2026-12-17','公开 JSON 10:55 更新：今日 +32，累计 126，连续 3 天']
     ],
     evidence:[
@@ -3175,7 +3175,7 @@ var MATCH_Q = [
   function valueMapHTML(){
     var xhs=PRODUCTS.xhs, aiy=PRODUCTS.aiy, hunt=PRODUCTS.hunt;
     var nodes=[
-      ['发现机会 · 用户入口','AI营 Pro','¥299/年 · '+(AIY_STATS.version||'v7.0')+' · 每日 3 次更新','每天筛出 AI 商业机会，连接想把 AI 做成生意的人','#/prod/aiy'],
+      ['发现机会 · 用户入口','AI营 Pro','¥299/年 · '+(AIY_STATS.version||'v7.0')+' · 每日 2 次更新','每天筛出 AI 商业机会，连接想把 AI 做成生意的人','#/prod/aiy'],
       ['运营工具 · 订阅现金流','小红书工作台','¥499/年 · '+verOf(xhs)+' · 已上线','把内容与运营做成流程，承接持续年订阅','#/prod/xhs'],
       ['企业获客 · 独立旗舰','猎虫 HUNT BUG',verOf(hunt)+' · 研发中 · 仅试点意向交流','从商家工具走向企业主动获客，独立产品与独立合作','#/prod/hunt']
     ];
@@ -3328,7 +3328,7 @@ var MATCH_Q = [
   function whyHTML(){
     var pillars='<div class="why-pillars">'
       +'<div class="pillar"><div class="pi">'+icon('building')+'</div><div><h3><span class="pbig">2 款产品 · 公开定价</span><span class="badge g">已核实</span></h3><p>小红书工作台 ¥499/年（公开购买页）；AI营 Pro ¥299/年（官网年度订阅）。不是只有计划书。</p></div></div>'
-      +'<div class="pillar"><div class="pi">'+icon('route')+'</div><div><h3><span class="pbig">3 条产品线 · 持续迭代</span><span class="badge g">已核实</span></h3><p>工作台 V7.9.6、AI营 Pro v7.0、猎虫 V1.6.0；AI营 每天 3 次自动更新，公开 JSON 可查（12-17 10:55：今日 +32 / 累计 126）。</p></div></div>'
+      +'<div class="pillar"><div class="pi">'+icon('route')+'</div><div><h3><span class="pbig">3 条产品线 · 持续迭代</span><span class="badge g">已核实</span></h3><p>工作台 V7.9.6、AI营 Pro v7.0、猎虫 V1.6.0；AI营 每天 2 次自动更新，公开 JSON 可查（12-17 10:55：今日 +32 / 累计 126）。</p></div></div>'
       +'<div class="pillar"><div class="pi">'+icon('users')+'</div><div><h3><span class="pbig">8 年商业实操 + 一人 + AI</span></h3><p>从需求、产品、内容、分发到收费，一个人用 AI 跑完；组织边际成本低，新想法可以更快验证。</p></div></div>'
       +'<div class="pillar"><div class="pi">'+icon('chart')+'</div><div><h3><span class="pbig">独立产品，独立盈利逻辑</span><span class="badge a">部分待验证</span></h3><p>工作台与 AI营 Pro 都是年订阅；猎虫面向企业主动获客，研发中、未定价、不预售。</p></div></div>'
       +'</div>';
@@ -3564,7 +3564,7 @@ var MATCH_Q = [
     var s01='<div class="inv-cards">'
       +'<a class="inv-card inv-hunt feat" href="#/prod/hunt"><div class="invh-media"><img src="assets/hunt-screen.jpg" alt="猎虫 HUNT BUG V1.6.0 研发截图" loading="lazy"><span class="shotag">研发截图 · V1.6.0</span></div><span class="ic-k">01 / 研发中 · V1.6.0</span><h4>HUNT BUG 猎虫</h4><p>旗舰独立产品方向：面向商家与企业的 AI 自主获客。已公开研发截图与四步协作演示；仅试点意向交流、未定价、不收费。</p><span class="ic-foot">看产品档案 '+icon('chevron')+'</span></a>'
       +'<a class="inv-card" href="#/prod/xhs"><span class="ic-k">02 / 已上线 · V7.9.6</span><h4>小红书 AI 运营工作台</h4><p>把选题、创作、发布与复盘做成流程。可先免费体验，公开价 ¥499/年（老客户续费 ¥299/年）。</p><span class="ic-foot">看产品档案 '+icon('chevron')+'</span></a>'
-      +'<a class="inv-card" href="#/prod/aiy"><span class="ic-k">03 / 已上线 · v7.0</span><h4>AI营 Pro</h4><p>AI 变现工作台与每日商业情报。公开价 ¥299/年；内容每天 07:00 / 12:00 / 19:00 自动更新。</p><span class="ic-foot">看产品档案 '+icon('chevron')+'</span></a>'
+      +'<a class="inv-card" href="#/prod/aiy"><span class="ic-k">03 / 已上线 · v7.0</span><h4>AI营 Pro</h4><p>AI 变现工作台与每日商业情报。公开价 ¥299/年；内容每天 07:00 / 19:05 自动更新。</p><span class="ic-foot">看产品档案 '+icon('chevron')+'</span></a>'
       +'</div>'
       +'<div class="note-box"><b>实际经营进展</b> · 两款产品已公开定价，可体验或购买；猎虫处于研发阶段。具体付费用户、订单量与营收，公开页不写未经核实的数字；进入正式沟通后，以真实经营台账为准。</div>';
 
@@ -3614,7 +3614,7 @@ var MATCH_Q = [
       +'</div>';
 
     var qa=[
-      ['为什么值得投资时铭？','不要求你现在下结论。可以先核实：两款产品公开定价，可体验或购买；AI营 Pro 每天三次自动更新；猎虫完成 V1.6.0 研发版本；网站与产品都在持续迭代。更长远的是把需求做成产品、再做成生意的能力，这仍需要时间验证。'],
+      ['为什么值得投资时铭？','不要求你现在下结论。可以先核实：两款产品公开定价，可体验或购买；AI营 Pro 每天两次自动更新；猎虫完成 V1.6.0 研发版本；网站与产品都在持续迭代。更长远的是把需求做成产品、再做成生意的能力，这仍需要时间验证。'],
       ['为什么这些产品具有商业潜力？','工作台和 AI营 Pro 卖的是“持续要做的事”（内容运营、找机会），按年订阅，有续费和复购的可能；猎虫面向企业主动获客，如果试点能验证识别准确率与有效沟通率，可以走订阅、席位或企业服务。潜力是判断，不是承诺。'],
       ['资金准备如何使用？','如果未来启动企业增资，资金主要用于产品研发（猎虫试点与迭代、工作台、AI营 Pro）、增长与渠道、合规/财务/法务与现金储备；具体预算在启动前给出并写入协议。创始人权益转让的对价归创始人个人，不进入公司账户。'],
       ['投资人能够获得什么权益？','如果未来以增资方式参与：公司股权、按持股比例的分红权、季度经营报告与知情权、后续融资的优先认购权，以及协议约定的退出安排。不参与日常经营，除非另有约定。具体以正式协议为准。'],
@@ -3658,7 +3658,7 @@ var MATCH_Q = [
     if(p.visual==='chart'){
       var s=AIY_STATS, max=1; s.history.forEach(function(h){ if(h[1]>max) max=h[1]; });
       var bars=s.history.map(function(h){ var hp=Math.max(10,Math.round(h[1]/max*62)); return '<div class="ah-col"><b>'+h[1]+'</b><i style="height:'+hp+'px"></i><span>'+h[0]+'</span></div>'; }).join('');
-      return '<div class="anychart"><div class="ah-top"><div><b>+'+s.today+'</b><span>今日新增 · 累计 '+s.total+' 条</span></div><span class="badge g">自动同步 · '+s.updated+'</span></div><div class="ah-bars">'+bars+'</div><div class="ah-foot"><span>连续更新 '+s.days+' 天</span><span>公开来源 '+s.sources+' 个</span><span>每天 07:00 / 12:00 / 19:00</span></div></div>';
+      return '<div class="anychart"><div class="ah-top"><div><b>+'+s.today+'</b><span>今日新增 · 累计 '+s.total+' 条</span></div><span class="badge g">自动同步 · '+s.updated+'</span></div><div class="ah-bars">'+bars+'</div><div class="ah-foot"><span>连续更新 '+s.days+' 天</span><span>公开来源 '+s.sources+' 个</span><span>每天 07:00 / 19:05</span></div></div>';
     }
     var tag=p.id==='hunt'?'研发截图 · V1.6.0':(p.id==='aiy'?'产品界面截图 · v7.0 接入版':'产品界面截图 · 演示数据');
     return '<div class="prodshot"><img src="'+IMG[p.img]+'" alt="'+p.title+'"><span class="shotag">'+tag+'</span></div>';
@@ -4128,7 +4128,7 @@ var MATCH_Q = [
   <div class="pb-step"><span class="pb-n">03</span><b>需求验证</b><p>先看商家现在怎么做、每天花多少时间、有没有预算；用能体验的页面和研发演示去换真实反馈，而不是先问“你觉得好不好”。</p></div>
   <div class="pb-step"><span class="pb-n">04</span><b>产品设计</b><p>猎虫把“找客户”拆成发现、判断、核验、跟进，八只虫各管一段；工作台把选题、创作、发布、复盘串成一条流程。</p></div>
   <div class="pb-step"><span class="pb-n">05</span><b>技术开发</b><p>一个人 + 多个 AI 工具完成设计、前端、后端与内容。这个网站从 V1 迭代到 V7.6，本身也是开发速度与审美的样本。</p></div>
-  <div class="pb-step"><span class="pb-n">06</span><b>版本迭代</b><p>小红书工作台到 V7.9.6，AI营 Pro 到 v7.0（每天 07:00 / 12:00 / 19:00 更新），猎虫到 V1.6.0 研发版本。不是一次性交付。</p></div>
+  <div class="pb-step"><span class="pb-n">06</span><b>版本迭代</b><p>小红书工作台到 V7.9.6，AI营 Pro 到 v7.0（每天 07:00 / 19:05 更新），猎虫到 V1.6.0 研发版本。不是一次性交付。</p></div>
   <div class="pb-step"><span class="pb-n">07</span><b>市场反馈</b><p>工作台与 AI营 Pro 已公开定价，可体验或购买；猎虫仅做试点意向交流，先做场景访谈与样本验证，未经确认不开放正式体验。付费规模以台账为准，不写未核实数字。</p></div>
   <div class="pb-step"><span class="pb-n">08</span><b>下一步计划</b><p>猎虫 90 天：访谈 → 用公开需求样本验证识别与核验 → 达标并经双方确认后做 5–10 家小范围试点（不收费）。工作台继续打磨场景与续费。</p></div>
  </div>

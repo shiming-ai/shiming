@@ -33,7 +33,9 @@
 - JSON 写错（字段缺失、长度超限、非 https 链接）会导致整份快照被忽略，页面退回内置版本；改完可在页面顶部看"最近更新"日期是否变化来确认。
 - 不要直接删掉 `schema: 1`。
 
-## AI 变现日报（每日 3 次自动更新）
+## AI 变现日报（每日 2 次自动更新：早 07:00 / 晚 19:05）
+
+> 2026-12-24 起 WorkBuddy 午报 12:05 定时任务处于暂停状态，实际每天更新 2 次（早 07:00 / 晚 19:05）；2026-12-26 已把全站页面与数据口径由「每天 3 次 / 07:00·12:00·19:00」统一改为「每天 2 次 / 07:00·19:05」。
 
 页面「精选作品」和「我的事业品牌」之间的折叠条 `AI 变现日报` 读取根目录的 `ai-money-notes.json`。
 目标是由 GitHub Actions 每天 07:00 / 12:00 / 19:00（北京时间）自动生成并提交。
@@ -448,3 +450,11 @@
 - **问题**：原体验链接（`?demo=1&from=lp`）与购买链接（`buy.html`）均返回 403「链接不完整」，工作台开放了 sharecode 校验。
 - **处理**：全站 5 个文件、10 处外链统一补上 `sharecode=57IATHJP6N`：`index.html`（精选作品 / 合作区 / FAQ 共 6 处）、`intro.html`（2 处）、`friday-room.html`（证据 2 处）、`product-assets.json`、`public-products.json`。新演示链接浏览器实测直接进入「免费体验版」演示模式、0 console 报错；购买页带 sharecode 正常打开，页面内「免费体验」会自动带上同一 sharecode。
 - **测试**：`tests/test_site_v710.py` 新增 1 条静态断言（所有外链带 sharecode、无旧地址），**62/62**；`test_site_v75` 311/311；`test_site_v7` 152/152；`test_site_v77` 107/107；`check_site.py` 全量 HEALTHY（172 站内 + 9 外链）。
+
+
+### V7.10.3 AI 营更新频率口径对齐（2026-12-26）
+
+- **起因**：2026-12-24 起 WorkBuddy 午报 12:05 定时任务为 PAUSED，日报实际只有早 07:00 / 晚 19:05 两次（12-24、12-25 各 2 期），但页面仍写着每天 3 次 07:00 / 12:00 / 19:00。
+- **处理**：确认保持每天 2 更，全站文案统一改为「每天 07:00 / 19:05」：`index.html`（5 处）、`aiy.html`（5 处 + meta description）、`friday-room.html`（8 处）、`intro.html`（3 处）、`product-assets.json`、`dev-status.json`、`scripts/site_evolve.py`、`scripts/update_money_notes.py` 注释、`automation-status.json`。
+- **未做**：没有恢复午报定时任务（按选择保持暂停），也没有改 GitHub Actions 工作流。
+- **测试**：`test_site_v710.py` 新增一条静态断言（页面不再出现「每日 3 次 / 12:00 / 19:00」旧口径），本地与线上通过；`check_site.py` HEALTHY。

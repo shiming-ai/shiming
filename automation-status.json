@@ -104,7 +104,7 @@
     }
   },
   "schedule": {
-    "primary": "WorkBuddy 定时任务：每日 07:00 / 12:05 / 19:05（北京时间）",
+    "primary": "WorkBuddy 定时任务：每日 07:00 / 19:05（北京时间）",
     "fallback": "GitHub Actions site-evolve.yml：支持手动 workflow_dispatch；schedule 曾实测未触发，不作为唯一依赖",
     "note": "本脚本不会自行建立定时调度；是否按时运行以外部调度器的真实执行记录为准。"
   }
