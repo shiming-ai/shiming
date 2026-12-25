@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "generated_by": "scripts/build_signals.py",
-  "generated_at": "2026-12-25 02:18:35 +08:00",
+  "generated_at": "2026-12-25 10:51:11 +08:00",
   "note": "由站内已核实公开数据生成；不包含访客数据、未公开经营数据或预测。",
   "sources": {
     "product-assets.json": "2026-12-18",
-    "ai-money-notes.json": "2026-12-25 01:31",
-    "aiy-pro-daily.json": "2026-12-25 01:31",
+    "ai-money-notes.json": "2026-12-25 07:02",
+    "aiy-pro-daily.json": "2026-12-25 10:51",
     "future-lab.json": "2026-12-19"
   },
   "warnings": [],
@@ -15,8 +15,8 @@
       "date": "2026-12-25",
       "kind": "brief",
       "kicker": "商业情报",
-      "title": "AI 变现日报 · 第 38 期",
-      "summary": "今日 AI 一线动态（早报，自动抓取）",
+      "title": "AI 变现日报 · 第 39 期",
+      "summary": "Agent 工具链向开源工作台与云端执行收敛，个体变现靠交付与迁移服务",
       "href": "index.html#notes",
       "source": "ai-money-notes.json"
     },
