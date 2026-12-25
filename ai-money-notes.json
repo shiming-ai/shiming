@@ -1,65 +1,108 @@
 {
   "schema": 2,
-  "issue": 41,
+  "issue": 42,
   "slot": "早报",
-  "mode": "rules",
+  "mode": "draft",
   "date": "2026-12-26",
-  "updated_at": "2026-12-26 01:28",
-  "lead": "今日 AI 一线动态（早报，自动抓取）",
+  "updated_at": "2026-12-26 07:02",
+  "lead": "编程智能体进入「送额度+开源工具」红利期，个人可低成本搭起 AI 交付流水线",
   "hot": [
     {
       "no": "01",
-      "title": "AI 数据中心扩张引发争议：日本印西市数据中心遭居民起诉，距离公寓楼仅 11 米",
-      "detail": "IT之家 12 月 25 日消息，据路透社 11 月 25 日报道，日本千叶县印西市一座正在建设的数据中心引发周边居民反对。 由于项目建筑高",
-      "chance": "",
+      "title": "Perplexity 向付费用户送约 1000 美元编程智能体额度",
+      "detail": "IT之家 12 月 25 日消息，Perplexity 为付费用户送出 10 万点编程智能体额外额度，价值约 1,000 美元（约合 6,689 元人民币），独立于常规套餐，2027 年 1 月 2 日到期。",
+      "chance": "独立开发者可白拿这笔额度试水编程智能体接单，先把交付流程跑通再算成本",
       "source": "IT之家",
-      "url": "https://www.ithome.com/1/047/762.htm"
+      "url": "https://www.ithome.com/1/047/753.htm"
     },
     {
       "no": "02",
-      "title": "dsh-Go",
-      "detail": "dsh-go — DeepSeek Harness Claude Code Codex Antigravity等Agent装进口袋：手机本机",
-      "chance": "",
+      "title": "dsh-Go 把 Claude Code 等 Agent 装进口袋，今日 +2,386 ",
+      "detail": "GitHub Trending 今日 +2,386 stars，dsh-Go 支持把 DeepSeek Harness、Claude Code、Codex、Antigravity 等 Agent 装进手机本机运行，也能遥控电脑。",
+      "chance": "移动端随身调度 Agent 成真，接单修代码不再守着电脑，个人交付响应更快",
       "source": "GitHub Trending",
       "url": "https://github.com/ccch1mneyyy/dsh-Go"
     },
     {
       "no": "03",
-      "title": "花5美元就能抄走别人5年心血，AI正在催生一种廉价的优越感",
-      "detail": "「我用 ChatGPT 20 分钟就做出来了，你为什么要浪费五年时间？」 这是一位独立游戏开发者，在分享自己最新的游戏开发进展后，收到的一条",
-      "chance": "",
-      "source": "爱范儿",
-      "url": "https://www.ifanr.com/1704388?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
+      "title": "腾讯混元发布 Hy4.1 flash，智谱开源 GLM-5.4",
+      "detail": "少数派派早报提到，腾讯混元发布 Hy4.1 flash 模型，智谱开源 GLM-5.4 AI 模型，OpenAI 升级 ChatGPT 与 Codex 声音生成能力。",
+      "chance": "新模型与声音能力同日上线，内容工作室可快速比价选型，做配音与对话产品小样",
+      "source": "少数派",
+      "url": "https://sspai.com/post/121513"
     },
     {
       "no": "04",
-      "title": "腾讯云联合MiniMax完成20余项沙箱优化，为大模型强化学习提速",
-      "detail": "",
-      "chance": "",
-      "source": "量子位",
-      "url": "https://www.qbitai.com/2026/12/519501.html"
+      "title": "中国智能硬件出海：要说服消费者，还要说服 AI",
+      "detail": "爱范儿指出，IDC 数据显示 2025 年全球扫地机器人出货量达 2412.4 万台，同比增长 17.1%，中国品牌出海的推荐入口正转向 AI。",
+      "chance": "出海硬件品牌需要面向 AI 的结构化产品资料，信息整理与推荐优化可做成服务",
+      "source": "爱范儿",
+      "url": "https://www.ifanr.com/1704530?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
     },
     {
       "no": "05",
-      "title": "Anthropic took $265.62, locked my account 48",
-      "detail": "",
-      "chance": "",
+      "title": "OpenAI Codex 拒绝用 MIDI、乐谱与代码创作原创音乐",
+      "detail": "Hacker News 热议，该 issue 收获 ▲515、231 条评论，OpenAI Codex 现拒绝通过 MIDI、记谱和代码方式创作原创音乐。",
+      "chance": "AI 音乐生成边界收紧，独立音乐人可主打「人工原创」授权卖点服务内容方",
       "source": "Hacker News",
-      "url": "https://rockdesk.io/Evidence_Packet_TS-01a2a3d0.pdf"
+      "url": "https://github.com/openai/codex/issues/70477"
     }
   ],
-  "plays": [],
+  "plays": [
+    {
+      "no": "01",
+      "level": "轻量 · 当天可做",
+      "title": "领 Perplexity 编程额度试交付",
+      "body": "以付费账号领取 10 万点额外编程智能体额度，用它完成一个可售卖的小工具或网站；额度独立于常规套餐，不占原有权益。",
+      "cost": "赠送额度约值 1,000 美元，2027 年 1 月 2 日到期",
+      "source": "IT之家",
+      "url": "https://www.ithome.com/1/047/753.htm"
+    },
+    {
+      "no": "02",
+      "level": "轻量 · 当天可做",
+      "title": "手机遥控 Agent 接单",
+      "body": "部署 dsh-Go，把 DeepSeek Harness、Claude Code、Codex 等 Agent 装进手机本机运行，并遥控电脑，随时处理编程需求。",
+      "cost": "开源免费，今日 +2,386 stars，支持手机本机运行",
+      "source": "GitHub Trending",
+      "url": "https://github.com/ccch1mneyyy/dsh-Go"
+    },
+    {
+      "no": "03",
+      "level": "轻量 · 当天可做",
+      "title": "用 Horizon 卖双语日报",
+      "body": "克隆 Horizon 搭自己的 AI 新闻雷达，生成中英文每日简报，先跑通选题，再把垂直领域日报做成订阅制内容。",
+      "cost": "开源免费，今日 +1,026 stars，生成中英文日报",
+      "source": "GitHub Trending",
+      "url": "https://github.com/Thysrael/Horizon"
+    },
+    {
+      "no": "04",
+      "level": "需要一点积累",
+      "title": "包装开源代码审查服务",
+      "body": "基于阿里开源的 open-code-review，用确定性流水线加 LLM Agent 的逐行评论能力，为中小团队搭建代码审查流程并按项目收费。",
+      "cost": "开源免费，今日 +455 stars，已在阿里规模验证",
+      "source": "GitHub Trending",
+      "url": "https://github.com/alibaba/open-code-review"
+    },
+    {
+      "no": "05",
+      "level": "轻量 · 当天可做",
+      "title": "复刻 Gemini 演示做模板",
+      "body": "用 Google 官方 demolab 的 skills、prompts 和脚本复现 Gemini 演示，改成客户演示模板或付费教程售卖。",
+      "cost": "开源免费，今日 +882 stars，含 skills、prompts 与脚本",
+      "source": "GitHub Trending",
+      "url": "https://github.com/google-gemini/demolab"
+    }
+  ],
   "sources": [
     "IT之家",
     "GitHub Trending",
+    "少数派",
     "爱范儿",
-    "量子位",
     "Hacker News"
   ],
   "seen": [
-    "https://github.com/commaai/openpilot",
-    "https://www.ithome.com/1/044/341.htm",
-    "https://www.ifanr.com/1702652?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
     "https://github.com/Leonxlnx/cinetic",
     "https://hamel.dev/blog/posts/benchmarks/",
     "https://sspai.com/post/120954",
@@ -216,6 +259,9 @@
     "https://github.com/mlflow/mlflow",
     "https://www.ithome.com/1/047/762.htm",
     "https://github.com/ccch1mneyyy/dsh-Go",
-    "https://www.qbitai.com/2026/12/519501.html"
+    "https://www.qbitai.com/2026/12/519501.html",
+    "https://www.ithome.com/1/047/753.htm",
+    "https://www.ifanr.com/1704530?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
+    "https://github.com/openai/codex/issues/70477"
   ]
 }
