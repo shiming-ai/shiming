@@ -108,6 +108,10 @@ def main() -> int:
           and "2 次 / 天" in cadence_pages["friday-room.html"]
           and "每天 07:00 / 19:05" in cadence_pages["intro.html"],
           str(stale_hits))
+    check("static: homepage daily strip shows precise relative time (昨天/今日 HH:MM, no coarse '天前')",
+          "天前" not in cadence_pages["index.html"]
+          and "'昨天 ' + hm + ' 更新'" in cadence_pages["index.html"]
+          and "'今日 ' + hm + ' 更新'" in cadence_pages["index.html"])
 
     hrefs = re.findall(r'href="([^"]+)"', html)
     local_hrefs = [h for h in hrefs if not h.startswith(("#", "http", "mailto:", "tel:"))]

@@ -456,5 +456,6 @@
 
 - **起因**：2026-12-24 起 WorkBuddy 午报 12:05 定时任务为 PAUSED，日报实际只有早 07:00 / 晚 19:05 两次（12-24、12-25 各 2 期），但页面仍写着每天 3 次 07:00 / 12:00 / 19:00。
 - **处理**：确认保持每天 2 更，全站文案统一改为「每天 07:00 / 19:05」：`index.html`（5 处）、`aiy.html`（5 处 + meta description）、`friday-room.html`（8 处）、`intro.html`（3 处）、`product-assets.json`、`dev-status.json`、`scripts/site_evolve.py`、`scripts/update_money_notes.py` 注释、`automation-status.json`。
+- **顺带修首页感知**：`index.html` 日报折叠条原按自然日算「更新于 1 天前」（19:06 的晚报到次日 00:30 就被显示成 1 天前），改为按 `updated_at` 精确显示「今日 HH:MM / 昨天 HH:MM / M月D日 HH:MM 更新」。
 - **未做**：没有恢复午报定时任务（按选择保持暂停），也没有改 GitHub Actions 工作流。
 - **测试**：`test_site_v710.py` 新增一条静态断言（页面不再出现「每日 3 次 / 12:00 / 19:00」旧口径），本地与线上通过；`check_site.py` HEALTHY。

@@ -1372,13 +1372,6 @@ copy.addEventListener('click',async()=>{try{if(navigator.clipboard&&window.isSec
     a.rel = 'noopener noreferrer';
     return a;
   }
-  function daysAgo(dateStr) {
-    var d = new Date(dateStr + 'T00:00:00+08:00');
-    if (isNaN(d)) return null;
-    var now = new Date();
-    var diff = Math.floor((now - d) / 86400000);
-    return diff >= 0 ? diff : null;
-  }
   function arrow(url) {
     var a = el('a', 'notes-arrow', '↗');
     a.href = url;
@@ -1390,11 +1383,19 @@ copy.addEventListener('click',async()=>{try{if(navigator.clipboard&&window.isSec
   }
   function setDate(data) {
     var d = String(data.date || '');
-    var ago = daysAgo(d);
-    var hm = String(data.updated_at || '').slice(11, 16);
-    if (ago === 0) dateEl.textContent = hm ? '今日 ' + hm + ' 更新' : '今日更新';
-    else if (ago && ago <= 30) dateEl.textContent = '更新于 ' + ago + ' 天前';
-    else if (d.length === 10) dateEl.textContent = '更新于 ' + d.slice(5);
+    var upd = String(data.updated_at || '');
+    var hm = upd.length >= 16 ? upd.slice(11, 16) : '';
+    var dt = upd ? new Date(upd.replace(' ', 'T') + '+08:00') : new Date(d + 'T00:00:00+08:00');
+    if (isNaN(dt)) {
+      dateEl.textContent = d.length === 10 ? '更新于 ' + d.slice(5) : '';
+    } else {
+      var c = new Date(dt.getTime() + 8 * 3600000), n = new Date(Date.now() + 8 * 3600000);
+      var dayDiff = Math.round((Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate()) - Date.UTC(c.getUTCFullYear(), c.getUTCMonth(), c.getUTCDate())) / 86400000);
+      if (dayDiff <= 0) dateEl.textContent = hm ? '今日 ' + hm + ' 更新' : '今日更新';
+      else if (dayDiff === 1) dateEl.textContent = hm ? '昨天 ' + hm + ' 更新' : '昨天更新';
+      else if (dayDiff <= 30) dateEl.textContent = (c.getUTCMonth() + 1) + '月' + c.getUTCDate() + '日' + (hm ? ' ' + hm : '') + ' 更新';
+      else dateEl.textContent = '更新于 ' + (d.length === 10 ? d.slice(5) : upd.slice(5, 16));
+    }
     if (data.issue) issueEl.textContent = '第 ' + data.issue + ' 期' + (data.slot ? ' · ' + data.slot : '');
     if (footEl && data.updated_at) footEl.title = '最近更新 ' + data.updated_at;
   }
