@@ -1,113 +1,62 @@
 {
   "schema": 2,
-  "issue": 40,
-  "slot": "晚报",
-  "mode": "draft",
-  "date": "2026-12-25",
-  "updated_at": "2026-12-25 19:06",
-  "lead": "AI 把「做出来」打成白菜价，变现转向交付能力与被 AI 检索到的分发。",
+  "issue": 41,
+  "slot": "早报",
+  "mode": "rules",
+  "date": "2026-12-26",
+  "updated_at": "2026-12-26 01:28",
+  "lead": "今日 AI 一线动态（早报，自动抓取）",
   "hot": [
     {
       "no": "01",
-      "title": "花5美元就能抄走别人5年心血，AI 催生廉价优越感",
-      "detail": "12月14日，独立开发者 Rozz Games 分享耗时5年制作的复古赛车游戏《SPGP Super Polygon Grand Prix》后，收到「用 ChatGPT 20分钟就做出来」的质疑。",
-      "chance": "→ 独立开发者别再拿「能做出来」当护城河，把品牌、分发与持续运营做成付费卖点。",
+      "title": "AI 数据中心扩张引发争议：日本印西市数据中心遭居民起诉，距离公寓楼仅 11 米",
+      "detail": "IT之家 12 月 25 日消息，据路透社 11 月 25 日报道，日本千叶县印西市一座正在建设的数据中心引发周边居民反对。 由于项目建筑高",
+      "chance": "",
+      "source": "IT之家",
+      "url": "https://www.ithome.com/1/047/762.htm"
+    },
+    {
+      "no": "02",
+      "title": "dsh-Go",
+      "detail": "dsh-go — DeepSeek Harness Claude Code Codex Antigravity等Agent装进口袋：手机本机",
+      "chance": "",
+      "source": "GitHub Trending",
+      "url": "https://github.com/ccch1mneyyy/dsh-Go"
+    },
+    {
+      "no": "03",
+      "title": "花5美元就能抄走别人5年心血，AI正在催生一种廉价的优越感",
+      "detail": "「我用 ChatGPT 20 分钟就做出来了，你为什么要浪费五年时间？」 这是一位独立游戏开发者，在分享自己最新的游戏开发进展后，收到的一条",
+      "chance": "",
       "source": "爱范儿",
       "url": "https://www.ifanr.com/1704388?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
     },
     {
-      "no": "02",
-      "title": "Plaud 回应中国区生变：称全面退出与事实不符",
-      "detail": "12月25日，Plaud 合伙人、全球销售与增长营销负责人孙驰向华尔街见闻·全天候科技回应，近期对中国大陆业务作战略调整、优化资源配置，「已全面退出中国市场」与目前事实不符。",
-      "chance": "→ AI 录音硬件在华渠道可能调整，做存量用户的数据导出、本地替代与迁移陪跑服务。",
-      "source": "IT之家",
-      "url": "https://www.ithome.com/1/047/633.htm"
-    },
-    {
-      "no": "03",
-      "title": "国家算力互联互通科研行业节点在成都启动建设",
-      "detail": "12月25日，该节点在四川成都启动，将通过统一标准接口、资源管理和协同调度机制，实现科研算力资源跨区域、跨机构、跨架构高效互联，打造自主可控算力枢纽。",
-      "chance": "→ 面向科研团队做算力接入适配、数据治理与跨架构调度工具集成，按项目收实施费。",
-      "source": "IT之家",
-      "url": "https://www.ithome.com/1/047/612.htm"
-    },
-    {
       "no": "04",
-      "title": "腾讯云 AI 网关新版本：模型、MCP、Agent 三大网关合一",
-      "detail": "腾讯云发布 AI 网关新版本，将模型、MCP、Agent 三大网关合一，云原生服务治理能力延伸至 Agent 时代。",
-      "chance": "→ 帮已有云原生业务的企业把模型与 MCP 工具迁到统一网关，收迁移与治理实施费。",
+      "title": "腾讯云联合MiniMax完成20余项沙箱优化，为大模型强化学习提速",
+      "detail": "",
+      "chance": "",
       "source": "量子位",
-      "url": "https://www.qbitai.com/2026/12/519436.html"
+      "url": "https://www.qbitai.com/2026/12/519501.html"
     },
     {
       "no": "05",
-      "title": "用户称被 Anthropic 扣 265.62 美元后锁号 48 小时拒退",
-      "detail": "Hacker News 上一份 PDF 证据包称，Anthropic 收取 265.62 美元后 48 小时锁定账号，并拒绝任何退款。",
-      "chance": "→ 重度 AI 用户需要多供应商备份与账单风控，可做账号容灾配置和用量审计服务。",
+      "title": "Anthropic took $265.62, locked my account 48",
+      "detail": "",
+      "chance": "",
       "source": "Hacker News",
       "url": "https://rockdesk.io/Evidence_Packet_TS-01a2a3d0.pdf"
     }
   ],
-  "plays": [
-    {
-      "no": "01",
-      "level": "轻量 · 当天可做",
-      "title": "部署新闻雷达做订阅报",
-      "body": "用 Horizon 搭专属 AI 新闻雷达，按赛道生成中英双语每日简报，包装成行业早报发给订阅用户或社群。",
-      "cost": "开源免费，成本在部署与每日选题维护",
-      "source": "GitHub Trending",
-      "url": "https://github.com/Thysrael/Horizon"
-    },
-    {
-      "no": "02",
-      "level": "轻量 · 当天可做",
-      "title": "给 Agent 配持久文件存储",
-      "body": "用 Vercel Drives 为 AI Agent 加上不带沙箱的持久文件存储，做成可复用的流程模板交付给小团队。",
-      "cost": "按 Vercel 用量付费，先小范围试跑再报价",
-      "source": "Product Hunt",
-      "url": "https://www.producthunt.com/products/vercel"
-    },
-    {
-      "no": "03",
-      "level": "轻量 · 当天可做",
-      "title": "试新模型做语音内容单",
-      "body": "围绕派早报提到的腾讯混元 Hy4.1 flash、智谱开源 GLM-5.4 与 OpenAI 声音生成升级，用低成本模型批量试产配音与有声短内容。",
-      "cost": "开源模型可自部署，声音生成按订阅计费",
-      "source": "少数派",
-      "url": "https://sspai.com/post/121513"
-    },
-    {
-      "no": "04",
-      "level": "需要一点积累",
-      "title": "接团队代码审查部署",
-      "body": "用阿里规模验证的 open-code-review 搭确定性流水线加 LLM Agent 混合审查，输出行级评论，按仓库接入代运维。",
-      "cost": "开源免费，投入在 CI 接入与规则调优",
-      "source": "GitHub Trending",
-      "url": "https://github.com/alibaba/open-code-review"
-    },
-    {
-      "no": "05",
-      "level": "有门槛",
-      "title": "给生产 Agent 做评测监控",
-      "body": "用 mlflow 为团队的生产级 Agent、LLM 与模型搭调试、评估、监控和优化流水线，按项目收实施与运维费。",
-      "cost": "开源免费，投入在工程接入与指标设计",
-      "source": "GitHub Trending",
-      "url": "https://github.com/mlflow/mlflow"
-    }
-  ],
+  "plays": [],
   "sources": [
-    "爱范儿",
     "IT之家",
-    "量子位",
-    "Hacker News",
     "GitHub Trending",
-    "Product Hunt",
-    "少数派"
+    "爱范儿",
+    "量子位",
+    "Hacker News"
   ],
   "seen": [
-    "https://www.producthunt.com/products/nanocorp",
-    "https://www.producthunt.com/products/neural-canvas-3",
-    "https://www.producthunt.com/products/tinysearch",
     "https://github.com/commaai/openpilot",
     "https://www.ithome.com/1/044/341.htm",
     "https://www.ifanr.com/1702652?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
@@ -264,6 +213,9 @@
     "https://www.producthunt.com/products/vercel",
     "https://sspai.com/post/121513",
     "https://github.com/alibaba/open-code-review",
-    "https://github.com/mlflow/mlflow"
+    "https://github.com/mlflow/mlflow",
+    "https://www.ithome.com/1/047/762.htm",
+    "https://github.com/ccch1mneyyy/dsh-Go",
+    "https://www.qbitai.com/2026/12/519501.html"
   ]
 }

@@ -1,31 +1,31 @@
 {
   "schema": 1,
   "generated_by": "scripts/build_signals.py",
-  "generated_at": "2026-12-25 19:15:42 +08:00",
+  "generated_at": "2026-12-26 01:29:09 +08:00",
   "note": "由站内已核实公开数据生成；不包含访客数据、未公开经营数据或预测。",
   "sources": {
     "product-assets.json": "2026-12-18",
-    "ai-money-notes.json": "2026-12-25 19:06",
-    "aiy-pro-daily.json": "2026-12-25 19:15",
+    "ai-money-notes.json": "2026-12-26 01:28",
+    "aiy-pro-daily.json": "2026-12-26 01:29",
     "future-lab.json": "2026-12-19"
   },
   "warnings": [],
   "items": [
     {
-      "date": "2026-12-25",
+      "date": "2026-12-26",
       "kind": "brief",
       "kicker": "商业情报",
-      "title": "AI 变现日报 · 第 40 期",
-      "summary": "AI 把「做出来」打成白菜价，变现转向交付能力与被 AI 检索到的分发。",
+      "title": "AI 变现日报 · 第 41 期",
+      "summary": "今日 AI 一线动态（早报，自动抓取）",
       "href": "index.html#notes",
       "source": "ai-money-notes.json"
     },
     {
-      "date": "2026-12-25",
+      "date": "2026-12-26",
       "kind": "daily",
       "kicker": "AI营 每日更新",
-      "title": "今日推荐玩法：出海打印品",
-      "summary": "做可下载的计划表、壁纸与儿童学习卡，在Etsy卖给海外买家赚美元。",
+      "title": "今日推荐玩法：起名解说服务",
+      "summary": "给宝宝或店铺起名字并配字义出处解说卡，按方案数量收费。",
       "href": "index.html#pro",
       "source": "aiy-pro-daily.json"
     },
