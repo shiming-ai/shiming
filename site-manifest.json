@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "generated_by": "scripts/sync_manifest.py",
-  "generated_at": "2026-12-25 10:51:11 +08:00",
+  "generated_at": "2026-12-25 19:15:42 +08:00",
   "site": {
     "name": "SHIMING",
     "owner": "时铭",
@@ -20,9 +20,9 @@
   "sources": {
     "product-assets.json": "2026-12-18",
     "dev-status.json": "2026-12-24 00:45",
-    "aiy-pro-daily.json": "2026-12-25 10:51",
+    "aiy-pro-daily.json": "2026-12-25 19:15",
     "future-lab.json": "2026-12-19",
-    "aiy-pro-feed.json": "2026-12-25 10:51"
+    "aiy-pro-feed.json": "2026-12-25 19:15"
   },
   "products": [
     {
