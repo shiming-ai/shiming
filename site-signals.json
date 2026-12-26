@@ -1,31 +1,31 @@
 {
   "schema": 1,
   "generated_by": "scripts/build_signals.py",
-  "generated_at": "2026-12-26 18:45:44 +08:00",
+  "generated_at": "2026-12-27 00:45:41 +08:00",
   "note": "由站内已核实公开数据生成；不包含访客数据、未公开经营数据或预测。",
   "sources": {
     "product-assets.json": "2026-12-18",
-    "ai-money-notes.json": "2026-12-26 07:02",
-    "aiy-pro-daily.json": "2026-12-26 18:45",
+    "ai-money-notes.json": "2026-12-27 00:45",
+    "aiy-pro-daily.json": "2026-12-27 00:45",
     "future-lab.json": "2026-12-19"
   },
   "warnings": [],
   "items": [
     {
-      "date": "2026-12-26",
+      "date": "2026-12-27",
       "kind": "brief",
       "kicker": "商业情报",
-      "title": "AI 变现日报 · 第 42 期",
-      "summary": "编程智能体进入「送额度+开源工具」红利期，个人可低成本搭起 AI 交付流水线",
+      "title": "AI 变现日报 · 第 43 期",
+      "summary": "今日 AI 一线动态（早报，自动抓取）",
       "href": "index.html#notes",
       "source": "ai-money-notes.json"
     },
     {
-      "date": "2026-12-26",
+      "date": "2026-12-27",
       "kind": "daily",
       "kicker": "AI营 每日更新",
-      "title": "今日推荐玩法：起名解说服务",
-      "summary": "给宝宝或店铺起名字并配字义出处解说卡，按方案数量收费。",
+      "title": "今日推荐玩法：家族纪念册定制",
+      "summary": "把老照片、口述与音乐剪成家族纪念视频与纪念册，向子女收费。",
       "href": "index.html#pro",
       "source": "aiy-pro-daily.json"
     },
