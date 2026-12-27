@@ -1,31 +1,31 @@
 {
   "schema": 1,
   "generated_by": "scripts/build_signals.py",
-  "generated_at": "2026-12-27 18:51:40 +08:00",
+  "generated_at": "2026-12-28 01:15:44 +08:00",
   "note": "由站内已核实公开数据生成；不包含访客数据、未公开经营数据或预测。",
   "sources": {
     "product-assets.json": "2026-12-18",
-    "ai-money-notes.json": "2026-12-27 18:51",
-    "aiy-pro-daily.json": "2026-12-27 18:51",
+    "ai-money-notes.json": "2026-12-28 01:15",
+    "aiy-pro-daily.json": "2026-12-28 01:15",
     "future-lab.json": "2026-12-19"
   },
   "warnings": [],
   "items": [
     {
-      "date": "2026-12-27",
+      "date": "2026-12-28",
       "kind": "brief",
       "kicker": "商业情报",
-      "title": "AI 变现日报 · 第 45 期",
-      "summary": "今日 AI 一线动态（晚报，自动抓取）",
+      "title": "AI 变现日报 · 第 46 期",
+      "summary": "今日 AI 一线动态（早报，自动抓取）",
       "href": "index.html#notes",
       "source": "ai-money-notes.json"
     },
     {
-      "date": "2026-12-27",
+      "date": "2026-12-28",
       "kind": "daily",
       "kicker": "AI营 每日更新",
-      "title": "今日推荐玩法：家族纪念册定制",
-      "summary": "把老照片、口述与音乐剪成家族纪念视频与纪念册，向子女收费。",
+      "title": "今日推荐玩法：相亲资料包装",
+      "summary": "给相亲人群写自我介绍、开场白与朋友圈内容建议，按套收费。",
       "href": "index.html#pro",
       "source": "aiy-pro-daily.json"
     },
