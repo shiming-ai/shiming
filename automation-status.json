@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "generated_by": "scripts/site_evolve.py",
-  "ran_at": "2026-12-27 01:19:10 +08:00",
+  "ran_at": "2026-12-28 01:47:07 +08:00",
   "mode": "site_evolve",
   "offline_health_check": false,
   "overall": "healthy",
@@ -13,12 +13,12 @@
       "command": "python3 scripts/build_signals.py",
       "ok": true,
       "attempts": 1,
-      "duration_ms": 49,
+      "duration_ms": 55,
       "log": [
         {
           "attempt": 1,
           "returncode": 0,
-          "duration_ms": 49,
+          "duration_ms": 55,
           "stdout": "OK site-signals.json items=8 warnings=0",
           "stderr": ""
         }
@@ -29,12 +29,12 @@
       "command": "python3 scripts/sync_manifest.py",
       "ok": true,
       "attempts": 1,
-      "duration_ms": 37,
+      "duration_ms": 39,
       "log": [
         {
           "attempt": 1,
           "returncode": 0,
-          "duration_ms": 37,
+          "duration_ms": 39,
           "stdout": "manifest updated: 4 products, 0 reconciled, 0 conflicts",
           "stderr": ""
         }
@@ -45,13 +45,13 @@
       "command": "python3 scripts/build_intel_briefs.py",
       "ok": true,
       "attempts": 1,
-      "duration_ms": 40,
+      "duration_ms": 48,
       "log": [
         {
           "attempt": 1,
           "returncode": 0,
-          "duration_ms": 40,
-          "stdout": "intel briefs: 8 items, 0 skipped, updated_at=2026-12-27 00:45, editorial=8",
+          "duration_ms": 48,
+          "stdout": "intel briefs: 8 items, 0 skipped, updated_at=2026-12-28 01:15, editorial=8",
           "stderr": ""
         }
       ]
@@ -61,12 +61,12 @@
       "command": "python3 scripts/check_site.py",
       "ok": true,
       "attempts": 1,
-      "duration_ms": 8706,
+      "duration_ms": 5953,
       "log": [
         {
           "attempt": 1,
           "returncode": 0,
-          "duration_ms": 8706,
+          "duration_ms": 5953,
           "stdout": "HEALTHY failures=0 warnings=0 local_links=172 external=9",
           "stderr": ""
         }
@@ -76,19 +76,19 @@
   "outputs": {
     "site-signals.json": {
       "exists": true,
-      "sha256_16": "7c429013386bac27"
+      "sha256_16": "fbc7318f42895300"
     },
     "site-manifest.json": {
       "exists": true,
-      "sha256_16": "70b523eee040dc9e"
+      "sha256_16": "af4b10df0c02f108"
     },
     "intel-briefs.json": {
       "exists": true,
-      "sha256_16": "a0943c3fd979715d"
+      "sha256_16": "7f279f939c7d3730"
     },
     "site-health.json": {
       "exists": true,
-      "sha256_16": "b0ff73e525abf289"
+      "sha256_16": "d3a895067f51872a"
     },
     "public-products.json": {
       "exists": true,
@@ -100,7 +100,7 @@
     },
     "aiy-pro-daily.json": {
       "exists": true,
-      "sha256_16": "91c1eba109b6bc09"
+      "sha256_16": "4fcee2ec49d5ce82"
     }
   },
   "schedule": {
