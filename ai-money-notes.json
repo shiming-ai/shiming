@@ -1,22 +1,30 @@
 {
   "schema": 2,
-  "issue": 44,
-  "slot": "早报",
+  "issue": 45,
+  "slot": "晚报",
   "mode": "rules",
   "date": "2026-12-27",
-  "updated_at": "2026-12-27 10:06",
-  "lead": "今日 AI 一线动态（早报，自动抓取）",
+  "updated_at": "2026-12-27 18:51",
+  "lead": "今日 AI 一线动态（晚报，自动抓取）",
   "hot": [
     {
       "no": "01",
-      "title": "索尼 PlayStation 更新隐私政策：可使用玩家个人信息训练 AI，未提供退出选项",
-      "detail": "IT之家 12 月 27 日消息，索尼近日通过邮件通知用户更新 PlayStation 隐私政策，明确表示可能使用玩家个人信息训练 AI 和",
+      "title": "圣诞假期黑客借 AI 发起大规模网络攻击，英国网安团队不堪重负",
+      "detail": "IT之家 12 月 27 日消息，据英国《星期日泰晤士报》报道，在新一代人工智能工具的助推下，黑客正趁圣诞假期对企业发起大规模网络攻击，英国",
       "chance": "",
       "source": "IT之家",
-      "url": "https://www.ithome.com/1/048/017.htm"
+      "url": "https://www.ithome.com/1/048/215.htm"
     },
     {
       "no": "02",
+      "title": "都在劝你「睡大觉」等更强的 AI，年轻人真能躺平吗？",
+      "detail": "AI 会变成一个越来越大的乘数；而决定这道乘法最终能把你带向何方的，终究是乘号另一边的那个你自己 查看全文",
+      "chance": "",
+      "source": "少数派",
+      "url": "https://sspai.com/post/121442"
+    },
+    {
+      "no": "03",
       "title": "Horizon",
       "detail": "📡 Your own AI-powered news radar. Generates daily briefings in English",
       "chance": "",
@@ -24,43 +32,31 @@
       "url": "https://github.com/Thysrael/Horizon"
     },
     {
-      "no": "03",
-      "title": "Frontier AI arrives in laptop-sized open mod",
-      "detail": "",
-      "chance": "",
-      "source": "Hacker News",
-      "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap"
-    },
-    {
       "no": "04",
-      "title": "“2027年AI+芯片会像Vibe Coding一样爆发” | 对话北坡",
-      "detail": "探讨AI在芯片设计全链路的应用、数据壁垒及行业竞争格局。",
+      "title": "模幻2026，鹈鹕只用一年从四肢乱飞到拍上公路大片了",
+      "detail": "AI正式进入许愿创作时代",
       "chance": "",
       "source": "量子位",
-      "url": "https://www.qbitai.com/2026/12/519644.html"
+      "url": "https://www.qbitai.com/2026/12/519794.html"
     },
     {
       "no": "05",
-      "title": "早报｜京东公布年终奖，采销平均26薪/苹果专利探索电致变色实现可变光圈/Plaud否认退",
-      "detail": "京东公布 2026 年年终奖计划，采销全年平均 26 薪 OpenAI 招聘「AI 转型学院」负责人，年薪最高 40.5 万美元 马斯克：2",
+      "title": "鸿蒙的第一个 1 亿，属于谁？",
+      "detail": "12 月 5 日晚，深圳湾体育中心。 这座形似蚕茧的体育场，有个富于诗意的名字：「春茧」。 一根丝织不成茧，千丝万缕相互交织，才有了孕育新生",
       "chance": "",
       "source": "爱范儿",
-      "url": "https://www.ifanr.com/1704652?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
+      "url": "https://www.ifanr.com/1704626?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
     }
   ],
   "plays": [],
   "sources": [
     "IT之家",
+    "少数派",
     "GitHub Trending",
-    "Hacker News",
     "量子位",
     "爱范儿"
   ],
   "seen": [
-    "https://www.ithome.com/1/044/412.htm",
-    "https://www.ifanr.com/1702691?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
-    "https://apnews.com/article/toys-artificial-intelligence-chatbots-amazon-walmart-136f07eec327f3bedce3e30873ad2bfc",
-    "https://www.ifanr.com/1702630?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
     "https://www.qbitai.com/2026/12/517873.html",
     "https://www.ithome.com/1/044/405.htm",
     "https://www.producthunt.com/products/tinytoken",
@@ -216,6 +212,10 @@
     "https://www.ifanr.com/1704652?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
     "https://www.ithome.com/1/048/017.htm",
     "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
-    "https://www.qbitai.com/2026/12/519644.html"
+    "https://www.qbitai.com/2026/12/519644.html",
+    "https://www.ithome.com/1/048/215.htm",
+    "https://sspai.com/post/121442",
+    "https://www.qbitai.com/2026/12/519794.html",
+    "https://www.ifanr.com/1704626?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
   ]
 }
