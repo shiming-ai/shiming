@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "generated_by": "scripts/build_signals.py",
-  "generated_at": "2026-12-27 01:19:01 +08:00",
+  "generated_at": "2026-12-27 10:06:40 +08:00",
   "note": "由站内已核实公开数据生成；不包含访客数据、未公开经营数据或预测。",
   "sources": {
     "product-assets.json": "2026-12-18",
-    "ai-money-notes.json": "2026-12-27 00:45",
-    "aiy-pro-daily.json": "2026-12-27 00:45",
+    "ai-money-notes.json": "2026-12-27 10:06",
+    "aiy-pro-daily.json": "2026-12-27 10:06",
     "future-lab.json": "2026-12-19"
   },
   "warnings": [],
@@ -15,7 +15,7 @@
       "date": "2026-12-27",
       "kind": "brief",
       "kicker": "商业情报",
-      "title": "AI 变现日报 · 第 43 期",
+      "title": "AI 变现日报 · 第 44 期",
       "summary": "今日 AI 一线动态（早报，自动抓取）",
       "href": "index.html#notes",
       "source": "ai-money-notes.json"

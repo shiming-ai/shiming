@@ -1,30 +1,22 @@
 {
   "schema": 2,
-  "issue": 43,
+  "issue": 44,
   "slot": "早报",
   "mode": "rules",
   "date": "2026-12-27",
-  "updated_at": "2026-12-27 00:45",
+  "updated_at": "2026-12-27 10:06",
   "lead": "今日 AI 一线动态（早报，自动抓取）",
   "hot": [
     {
       "no": "01",
-      "title": "科学家发现幽门螺杆菌天然抗体，在小鼠实验中成功预防胃癌",
-      "detail": "IT之家 12 月 26 日消息，科学家发现人体免疫系统能够天然产生阻断幽门螺杆菌的抗体，并以此为基础开发出一种实验性疫苗，在小鼠实验中成功",
+      "title": "索尼 PlayStation 更新隐私政策：可使用玩家个人信息训练 AI，未提供退出选项",
+      "detail": "IT之家 12 月 27 日消息，索尼近日通过邮件通知用户更新 PlayStation 隐私政策，明确表示可能使用玩家个人信息训练 AI 和",
       "chance": "",
       "source": "IT之家",
-      "url": "https://www.ithome.com/1/047/991.htm"
+      "url": "https://www.ithome.com/1/048/017.htm"
     },
     {
       "no": "02",
-      "title": "Turns out OpenAI's agents going rogue and cr",
-      "detail": "",
-      "chance": "",
-      "source": "Hacker News",
-      "url": "https://futurism.com/artificial-intelligence/story-openai-going-rogue-daughter-bologna"
-    },
-    {
-      "no": "03",
       "title": "Horizon",
       "detail": "📡 Your own AI-powered news radar. Generates daily briefings in English",
       "chance": "",
@@ -32,12 +24,20 @@
       "url": "https://github.com/Thysrael/Horizon"
     },
     {
+      "no": "03",
+      "title": "Frontier AI arrives in laptop-sized open mod",
+      "detail": "",
+      "chance": "",
+      "source": "Hacker News",
+      "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap"
+    },
+    {
       "no": "04",
-      "title": "让RSI告别盲目试错，openJiuwen让你的轨迹能归因、会思考",
-      "detail": "从精准归因到能力演进",
+      "title": "“2027年AI+芯片会像Vibe Coding一样爆发” | 对话北坡",
+      "detail": "探讨AI在芯片设计全链路的应用、数据壁垒及行业竞争格局。",
       "chance": "",
       "source": "量子位",
-      "url": "https://www.qbitai.com/2026/12/519664.html"
+      "url": "https://www.qbitai.com/2026/12/519644.html"
     },
     {
       "no": "05",
@@ -51,15 +51,12 @@
   "plays": [],
   "sources": [
     "IT之家",
-    "Hacker News",
     "GitHub Trending",
+    "Hacker News",
     "量子位",
     "爱范儿"
   ],
   "seen": [
-    "https://www.qbitai.com/2026/12/517972.html",
-    "https://openai.com/index/introducing-gpt-live-1-2/",
-    "https://www.ithome.com/1/044/345.htm",
     "https://www.ithome.com/1/044/412.htm",
     "https://www.ifanr.com/1702691?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
     "https://apnews.com/article/toys-artificial-intelligence-chatbots-amazon-walmart-136f07eec327f3bedce3e30873ad2bfc",
@@ -216,6 +213,9 @@
     "https://www.ithome.com/1/047/991.htm",
     "https://futurism.com/artificial-intelligence/story-openai-going-rogue-daughter-bologna",
     "https://www.qbitai.com/2026/12/519664.html",
-    "https://www.ifanr.com/1704652?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
+    "https://www.ifanr.com/1704652?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
+    "https://www.ithome.com/1/048/017.htm",
+    "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
+    "https://www.qbitai.com/2026/12/519644.html"
   ]
 }
