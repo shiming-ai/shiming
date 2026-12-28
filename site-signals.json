@@ -1,31 +1,31 @@
 {
   "schema": 1,
   "generated_by": "scripts/build_signals.py",
-  "generated_at": "2026-12-28 20:42:35 +08:00",
+  "generated_at": "2026-12-29 05:20:38 +08:00",
   "note": "由站内已核实公开数据生成；不包含访客数据、未公开经营数据或预测。",
   "sources": {
     "product-assets.json": "2026-12-18",
-    "ai-money-notes.json": "2026-12-28 20:42",
-    "aiy-pro-daily.json": "2026-12-28 20:42",
+    "ai-money-notes.json": "2026-12-29 05:20",
+    "aiy-pro-daily.json": "2026-12-29 05:20",
     "future-lab.json": "2026-12-19"
   },
   "warnings": [],
   "items": [
     {
-      "date": "2026-12-28",
+      "date": "2026-12-29",
       "kind": "brief",
       "kicker": "商业情报",
-      "title": "AI 变现日报 · 第 48 期",
-      "summary": "今日 AI 一线动态（晚报，自动抓取）",
+      "title": "AI 变现日报 · 第 49 期",
+      "summary": "今日 AI 一线动态（早报，自动抓取）",
       "href": "index.html#notes",
       "source": "ai-money-notes.json"
     },
     {
-      "date": "2026-12-28",
+      "date": "2026-12-29",
       "kind": "daily",
       "kicker": "AI营 每日更新",
-      "title": "今日推荐玩法：相亲资料包装",
-      "summary": "给相亲人群写自我介绍、开场白与朋友圈内容建议，按套收费。",
+      "title": "今日推荐玩法：游戏陪练资料包",
+      "summary": "把游戏上分攻略、接单话术与防骗指南做成资料包，卖给新手陪练。",
       "href": "index.html#pro",
       "source": "aiy-pro-daily.json"
     },

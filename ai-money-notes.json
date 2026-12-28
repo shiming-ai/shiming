@@ -1,14 +1,38 @@
 {
   "schema": 2,
-  "issue": 48,
-  "slot": "晚报",
+  "issue": 49,
+  "slot": "早报",
   "mode": "rules",
-  "date": "2026-12-28",
-  "updated_at": "2026-12-28 20:42",
-  "lead": "今日 AI 一线动态（晚报，自动抓取）",
+  "date": "2026-12-29",
+  "updated_at": "2026-12-29 05:20",
+  "lead": "今日 AI 一线动态（早报，自动抓取）",
   "hot": [
     {
       "no": "01",
+      "title": "Time to DeClaude",
+      "detail": "",
+      "chance": "",
+      "source": "Hacker News",
+      "url": "https://de-claude.net/"
+    },
+    {
+      "no": "02",
+      "title": "Horizon",
+      "detail": "📡 Your personal AI news radar. Less noise, more signal. | 用 AI 构建你专属的新",
+      "chance": "",
+      "source": "GitHub Trending",
+      "url": "https://github.com/Thysrael/Horizon"
+    },
+    {
+      "no": "03",
+      "title": "LG Innotek 将在 CES 2027 展出约 40 款物理 AI 产品，含人形机",
+      "detail": "IT之家 12 月 28 日消息，据美通社（PR Newswire）于美国东部时间 12 月 28 日发布的官方新闻稿，LG Innotek",
+      "chance": "",
+      "source": "IT之家",
+      "url": "https://www.ithome.com/1/048/808.htm"
+    },
+    {
+      "no": "04",
       "title": "一手实测 Claude Opus 5.6，我让它拍了一条史上「AI 味」最冲的视频",
       "detail": "从昨晚到现在，AI 圈已经「瘫坐」一整天了。 OpenAI 突袭发布 GPT-Ada， Claude Opus 5.6 和 Sonnet 5",
       "chance": "",
@@ -16,50 +40,23 @@
       "url": "https://www.ifanr.com/1704965?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
     },
     {
-      "no": "02",
-      "title": "调查：2027 年韩国大企业研发招聘将收缩，IT 行业受 AI 影响最为明显",
-      "detail": "IT之家 12 月 28 日消息，据韩联社韩国时间 12 月 28 日报道，韩国产业技术振兴协会（简称“产技协”）当天发布了《2027 年研",
-      "chance": "",
-      "source": "IT之家",
-      "url": "https://www.ithome.com/1/048/722.htm"
-    },
-    {
-      "no": "03",
-      "title": "国产算力筑基低空经济：太初元碁助力三大低空技术成果在深发布",
-      "detail": "",
+      "no": "05",
+      "title": "突发！谷歌给Gemini数学能力上锁，碰这三条红线直接拒答",
+      "detail": "巨头集体拉闸",
       "chance": "",
       "source": "量子位",
-      "url": "https://www.qbitai.com/2026/12/519961.html"
-    },
-    {
-      "no": "04",
-      "title": "agent-sprite-forge",
-      "detail": "Agent skills that turn a request into 2D game art: characters, moves, ",
-      "chance": "",
-      "source": "GitHub Trending",
-      "url": "https://github.com/0x0funky/agent-sprite-forge"
-    },
-    {
-      "no": "05",
-      "title": "Anthropic engineer confirms putting a trojan",
-      "detail": "",
-      "chance": "",
-      "source": "Hacker News",
-      "url": "https://twitter.com/addyosmani/status/2137276318526148657"
+      "url": "https://www.qbitai.com/2026/12/519945.html"
     }
   ],
   "plays": [],
   "sources": [
-    "爱范儿",
-    "IT之家",
-    "量子位",
+    "Hacker News",
     "GitHub Trending",
-    "Hacker News"
+    "IT之家",
+    "爱范儿",
+    "量子位"
   ],
   "seen": [
-    "https://github.com/HiveForensics-AI/knolo-core",
-    "https://www.ithome.com/1/044/632.htm",
-    "https://github.com/the-shop/mitnc",
     "https://www.qbitai.com/2026/12/517995.html",
     "https://www.ithome.com/1/044/691.htm",
     "https://www.ithome.com/1/044/675.htm",
@@ -216,6 +213,9 @@
     "https://www.ithome.com/1/048/722.htm",
     "https://www.qbitai.com/2026/12/519961.html",
     "https://github.com/0x0funky/agent-sprite-forge",
-    "https://twitter.com/addyosmani/status/2137276318526148657"
+    "https://twitter.com/addyosmani/status/2137276318526148657",
+    "https://de-claude.net/",
+    "https://www.ithome.com/1/048/808.htm",
+    "https://www.qbitai.com/2026/12/519945.html"
   ]
 }
