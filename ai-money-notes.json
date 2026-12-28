@@ -1,67 +1,62 @@
 {
   "schema": 2,
-  "issue": 47,
-  "slot": "早报",
+  "issue": 48,
+  "slot": "晚报",
   "mode": "rules",
   "date": "2026-12-28",
-  "updated_at": "2026-12-28 10:30",
-  "lead": "今日 AI 一线动态（早报，自动抓取）",
+  "updated_at": "2026-12-28 20:42",
+  "lead": "今日 AI 一线动态（晚报，自动抓取）",
   "hot": [
     {
       "no": "01",
-      "title": "荣耀官宣首款7英寸阔屏手机，定档1月4日发布",
-      "detail": "IT之家 12 月 28 日消息，荣耀正式官宣首款 7 英寸阔屏手机 —— 荣耀X90 Pro Max。作为荣耀首款 7 英寸超窄边框大阔屏",
+      "title": "一手实测 Claude Opus 5.6，我让它拍了一条史上「AI 味」最冲的视频",
+      "detail": "从昨晚到现在，AI 圈已经「瘫坐」一整天了。 OpenAI 突袭发布 GPT-Ada， Claude Opus 5.6 和 Sonnet 5",
       "chance": "",
-      "source": "IT之家",
-      "url": "https://www.ithome.com/1/048/319.htm"
+      "source": "爱范儿",
+      "url": "https://www.ifanr.com/1704965?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
     },
     {
       "no": "02",
-      "title": "当 AI 视频模型卷起排行榜，筷子科技开起了「人才市场」",
-      "detail": "年底想给 AI 视频模型充个会员，还真有点选择困难症。 短短九天，阿里的 HappyWan、快手的可灵 4.5 Preview、字节的 Se",
+      "title": "调查：2027 年韩国大企业研发招聘将收缩，IT 行业受 AI 影响最为明显",
+      "detail": "IT之家 12 月 28 日消息，据韩联社韩国时间 12 月 28 日报道，韩国产业技术振兴协会（简称“产技协”）当天发布了《2027 年研",
       "chance": "",
-      "source": "爱范儿",
-      "url": "https://www.ifanr.com/1704707?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
+      "source": "IT之家",
+      "url": "https://www.ithome.com/1/048/722.htm"
     },
     {
       "no": "03",
-      "title": "Anthropic Employee: Claude 'Should Be Allowe",
+      "title": "国产算力筑基低空经济：太初元碁助力三大低空技术成果在深发布",
       "detail": "",
       "chance": "",
-      "source": "Hacker News",
-      "url": "https://kotaku.com/anthropic-employee-says-that-claude-should-be-allowed-to-kill-in-some-circumstances-2001013934"
+      "source": "量子位",
+      "url": "https://www.qbitai.com/2026/12/519961.html"
     },
     {
       "no": "04",
-      "title": "派早报：国补带动销售超 2.4 万亿，将优化实施机制",
-      "detail": "国补带动销售超 2.4 万亿，将优化实施机制 黄仁勋称英伟达将成为前沿模型公司 北京移动默认关闭境外来电与短信接收功能 黑客借 AI 攻击银",
+      "title": "agent-sprite-forge",
+      "detail": "Agent skills that turn a request into 2D game art: characters, moves, ",
       "chance": "",
-      "source": "少数派",
-      "url": "https://sspai.com/post/121734"
+      "source": "GitHub Trending",
+      "url": "https://github.com/0x0funky/agent-sprite-forge"
     },
     {
       "no": "05",
-      "title": "Horizon",
-      "detail": "📡 Your own AI-powered news radar. Generates daily briefings in English",
+      "title": "Anthropic engineer confirms putting a trojan",
+      "detail": "",
       "chance": "",
-      "source": "GitHub Trending",
-      "url": "https://github.com/Thysrael/Horizon"
+      "source": "Hacker News",
+      "url": "https://twitter.com/addyosmani/status/2137276318526148657"
     }
   ],
   "plays": [],
   "sources": [
-    "IT之家",
     "爱范儿",
-    "Hacker News",
-    "少数派",
-    "GitHub Trending"
+    "IT之家",
+    "量子位",
+    "GitHub Trending",
+    "Hacker News"
   ],
   "seen": [
-    "https://www.ithome.com/1/044/567.htm",
-    "https://www.anthropic.com/news/expanding-safeguards-ai-research",
-    "https://github.com/sickn33/agentic-awesome-skills",
-    "https://github.com/google/GNM",
-    "https://www.producthunt.com/products/heygen",
     "https://github.com/HiveForensics-AI/knolo-core",
     "https://www.ithome.com/1/044/632.htm",
     "https://github.com/the-shop/mitnc",
@@ -216,6 +211,11 @@
     "https://www.ithome.com/1/048/319.htm",
     "https://www.ifanr.com/1704707?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
     "https://kotaku.com/anthropic-employee-says-that-claude-should-be-allowed-to-kill-in-some-circumstances-2001013934",
-    "https://sspai.com/post/121734"
+    "https://sspai.com/post/121734",
+    "https://www.ifanr.com/1704965?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
+    "https://www.ithome.com/1/048/722.htm",
+    "https://www.qbitai.com/2026/12/519961.html",
+    "https://github.com/0x0funky/agent-sprite-forge",
+    "https://twitter.com/addyosmani/status/2137276318526148657"
   ]
 }
