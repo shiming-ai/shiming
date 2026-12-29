@@ -1,22 +1,30 @@
 {
   "schema": 2,
-  "issue": 49,
-  "slot": "早报",
+  "issue": 50,
+  "slot": "午报",
   "mode": "rules",
   "date": "2026-12-29",
-  "updated_at": "2026-12-29 05:20",
-  "lead": "今日 AI 一线动态（早报，自动抓取）",
+  "updated_at": "2026-12-29 12:30",
+  "lead": "今日 AI 一线动态（午报，自动抓取）",
   "hot": [
     {
       "no": "01",
-      "title": "Time to DeClaude",
-      "detail": "",
+      "title": "当 AI 成为密码学「破壁人」，手机安全的底牌是什么？",
+      "detail": "密码学正在迎来一场自公钥密码体系诞生以来规模空前的技术迁移。 Cloudflare 表示，自 12 月 1 日以来，其 REACT 网络安全",
       "chance": "",
-      "source": "Hacker News",
-      "url": "https://de-claude.net/"
+      "source": "爱范儿",
+      "url": "https://www.ifanr.com/1704864?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
     },
     {
       "no": "02",
+      "title": "不止 Claude Desktop：Anthropic 承认 Claude 移动版曾收集",
+      "detail": "IT之家 12 月 29 日消息，近日，多名用户发现 Anthropic 在 Claude Desktop 应用程序中收集大量个人数据，该公",
+      "chance": "",
+      "source": "IT之家",
+      "url": "https://www.ithome.com/1/048/978.htm"
+    },
+    {
+      "no": "03",
       "title": "Horizon",
       "detail": "📡 Your personal AI news radar. Less noise, more signal. | 用 AI 构建你专属的新",
       "chance": "",
@@ -24,43 +32,31 @@
       "url": "https://github.com/Thysrael/Horizon"
     },
     {
-      "no": "03",
-      "title": "LG Innotek 将在 CES 2027 展出约 40 款物理 AI 产品，含人形机",
-      "detail": "IT之家 12 月 28 日消息，据美通社（PR Newswire）于美国东部时间 12 月 28 日发布的官方新闻稿，LG Innotek",
-      "chance": "",
-      "source": "IT之家",
-      "url": "https://www.ithome.com/1/048/808.htm"
-    },
-    {
       "no": "04",
-      "title": "一手实测 Claude Opus 5.6，我让它拍了一条史上「AI 味」最冲的视频",
-      "detail": "从昨晚到现在，AI 圈已经「瘫坐」一整天了。 OpenAI 突袭发布 GPT-Ada， Claude Opus 5.6 和 Sonnet 5",
+      "title": "派早报：Anthropic 被发现在 Claude 客户端中内置设备扫描模组等",
+      "detail": "少数派的近期动态给Apple的2026打分，请你一起参与。立刻前往兼顾随身阅读与自主开发的4.7英寸墨水屏设备小纸Pico现货上架少数派。前",
       "chance": "",
-      "source": "爱范儿",
-      "url": "https://www.ifanr.com/1704965?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
+      "source": "少数派",
+      "url": "https://sspai.com/post/121835"
     },
     {
       "no": "05",
-      "title": "突发！谷歌给Gemini数学能力上锁，碰这三条红线直接拒答",
-      "detail": "巨头集体拉闸",
+      "title": "Fraude – Anthropic Wall of Shame",
+      "detail": "",
       "chance": "",
-      "source": "量子位",
-      "url": "https://www.qbitai.com/2026/12/519945.html"
+      "source": "Hacker News",
+      "url": "https://edison-land.github.io/fraude/?lang=en"
     }
   ],
   "plays": [],
   "sources": [
-    "Hacker News",
-    "GitHub Trending",
-    "IT之家",
     "爱范儿",
-    "量子位"
+    "IT之家",
+    "GitHub Trending",
+    "少数派",
+    "Hacker News"
   ],
   "seen": [
-    "https://www.qbitai.com/2026/12/517995.html",
-    "https://www.ithome.com/1/044/691.htm",
-    "https://www.ithome.com/1/044/675.htm",
-    "https://www.ithome.com/1/044/694.htm",
     "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
     "https://www.ithome.com/1/044/681.htm",
     "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html",
@@ -216,6 +212,10 @@
     "https://twitter.com/addyosmani/status/2137276318526148657",
     "https://de-claude.net/",
     "https://www.ithome.com/1/048/808.htm",
-    "https://www.qbitai.com/2026/12/519945.html"
+    "https://www.qbitai.com/2026/12/519945.html",
+    "https://www.ifanr.com/1704864?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
+    "https://www.ithome.com/1/048/978.htm",
+    "https://sspai.com/post/121835",
+    "https://edison-land.github.io/fraude/?lang=en"
   ]
 }

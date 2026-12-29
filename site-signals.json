@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "generated_by": "scripts/build_signals.py",
-  "generated_at": "2026-12-29 05:58:21 +08:00",
+  "generated_at": "2026-12-29 12:30:32 +08:00",
   "note": "由站内已核实公开数据生成；不包含访客数据、未公开经营数据或预测。",
   "sources": {
     "product-assets.json": "2026-12-18",
-    "ai-money-notes.json": "2026-12-29 05:20",
-    "aiy-pro-daily.json": "2026-12-29 05:20",
+    "ai-money-notes.json": "2026-12-29 12:30",
+    "aiy-pro-daily.json": "2026-12-29 12:30",
     "future-lab.json": "2026-12-19"
   },
   "warnings": [],
@@ -15,8 +15,8 @@
       "date": "2026-12-29",
       "kind": "brief",
       "kicker": "商业情报",
-      "title": "AI 变现日报 · 第 49 期",
-      "summary": "今日 AI 一线动态（早报，自动抓取）",
+      "title": "AI 变现日报 · 第 50 期",
+      "summary": "今日 AI 一线动态（午报，自动抓取）",
       "href": "index.html#notes",
       "source": "ai-money-notes.json"
     },
