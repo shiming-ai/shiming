@@ -1,35 +1,35 @@
 {
   "schema": 2,
-  "issue": 51,
-  "slot": "晚报",
+  "issue": 52,
+  "slot": "早报",
   "mode": "rules",
-  "date": "2026-12-29",
-  "updated_at": "2026-12-29 19:52",
-  "lead": "今日 AI 一线动态（晚报，自动抓取）",
+  "date": "2026-12-30",
+  "updated_at": "2026-12-30 02:29",
+  "lead": "今日 AI 一线动态（早报，自动抓取）",
   "hot": [
     {
       "no": "01",
-      "title": "英国最大招聘公司掌门人：AI 正“吞噬”就业岗位，毕业生岗位四年暴跌近八成",
-      "detail": "IT之家 12 月 29 日消息，据英国《卫报》当地时间 12 月 29 日报道，英国最大招聘公司 Reed 掌门人警告称，随着人工智能（A",
+      "title": "2027 国补最全解读：买手机的抓紧，买车的再等等！",
+      "detail": "朋友们，如果你最近正打算买手机、换电脑，或者给出租屋更换冰箱洗衣机，那么接下来的这两天，可能就是近期最值得出手的时间点。 但如果你正准备购买",
       "chance": "",
-      "source": "IT之家",
-      "url": "https://www.ithome.com/1/049/359.htm"
+      "source": "爱范儿",
+      "url": "https://www.ifanr.com/1705229?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
     },
     {
       "no": "02",
-      "title": "刚刚，Codex 要颠覆 iPhone 应用开发，实测发现苹果还留了一手",
-      "detail": "「苹果花了 18 年时间把 iOS 开发锁死在 Mac 和 Xcode 上，而 OpenAI 刚刚把实时的 iPhone 应用预览直接放进了",
+      "title": "华为 MatePad Pro 13.2 2023 等平板获 HarmonyOS 7.0.",
+      "detail": "IT之家 12 月 29 日消息，华为 MatePad Pro 13.2 2023 等旧款平板现已开启鸿蒙 HarmonyOS 7.0.0.",
       "chance": "",
-      "source": "爱范儿",
-      "url": "https://www.ifanr.com/1705161?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
+      "source": "IT之家",
+      "url": "https://www.ithome.com/1/049/437.htm"
     },
     {
       "no": "03",
-      "title": "社区速递 172｜徕卡 Q2 Monochrom、国行 Apple 智能与派友 AI 账",
-      "detail": "除了首页时间流和侧栏的精选展位，少数派 Matrix 社区还有很多优秀内容因条件所限无法得到有效曝光，因此我们决定重启 Matrix 周报，",
+      "title": "Marlin-4B, 2.6 GB model beating Mistral 24B ",
+      "detail": "",
       "chance": "",
-      "source": "少数派",
-      "url": "https://sspai.com/post/121846"
+      "source": "Hacker News",
+      "url": "https://github.com/simeronAI/marlin"
     },
     {
       "no": "04",
@@ -41,26 +41,22 @@
     },
     {
       "no": "05",
-      "title": "视频模型新源神来了！Sand.ai开源MAGI-2，放出全套代码权重",
-      "detail": "国产算力快速适配",
+      "title": "Nuko",
+      "detail": "AI-friendly browser-based motion design tool Discussion | Link",
       "chance": "",
-      "source": "量子位",
-      "url": "https://www.qbitai.com/2026/12/520025.html"
+      "source": "Product Hunt",
+      "url": "https://www.producthunt.com/products/nuko"
     }
   ],
   "plays": [],
   "sources": [
-    "IT之家",
     "爱范儿",
-    "少数派",
+    "IT之家",
+    "Hacker News",
     "GitHub Trending",
-    "量子位"
+    "Product Hunt"
   ],
   "seen": [
-    "https://www.qbitai.com/2026/12/517993.html",
-    "https://www.qbitai.com/2026/12/517999.html",
-    "https://www.ithome.com/1/044/790.htm",
-    "https://compute.cheap/models/deepseek-v4-1-flash",
     "https://www.ithome.com/1/044/796.htm",
     "https://www.ithome.com/1/044/803.htm",
     "https://www.ifanr.com/1702743?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
@@ -216,6 +212,10 @@
     "https://www.ifanr.com/1705161?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
     "https://sspai.com/post/121846",
     "https://github.com/BitterSecurity/Decepticon",
-    "https://www.qbitai.com/2026/12/520025.html"
+    "https://www.qbitai.com/2026/12/520025.html",
+    "https://www.ifanr.com/1705229?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
+    "https://www.ithome.com/1/049/437.htm",
+    "https://github.com/simeronAI/marlin",
+    "https://www.producthunt.com/products/nuko"
   ]
 }
