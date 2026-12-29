@@ -1,67 +1,62 @@
 {
   "schema": 2,
-  "issue": 50,
-  "slot": "午报",
+  "issue": 51,
+  "slot": "晚报",
   "mode": "rules",
   "date": "2026-12-29",
-  "updated_at": "2026-12-29 12:30",
-  "lead": "今日 AI 一线动态（午报，自动抓取）",
+  "updated_at": "2026-12-29 19:52",
+  "lead": "今日 AI 一线动态（晚报，自动抓取）",
   "hot": [
     {
       "no": "01",
-      "title": "当 AI 成为密码学「破壁人」，手机安全的底牌是什么？",
-      "detail": "密码学正在迎来一场自公钥密码体系诞生以来规模空前的技术迁移。 Cloudflare 表示，自 12 月 1 日以来，其 REACT 网络安全",
+      "title": "英国最大招聘公司掌门人：AI 正“吞噬”就业岗位，毕业生岗位四年暴跌近八成",
+      "detail": "IT之家 12 月 29 日消息，据英国《卫报》当地时间 12 月 29 日报道，英国最大招聘公司 Reed 掌门人警告称，随着人工智能（A",
       "chance": "",
-      "source": "爱范儿",
-      "url": "https://www.ifanr.com/1704864?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
+      "source": "IT之家",
+      "url": "https://www.ithome.com/1/049/359.htm"
     },
     {
       "no": "02",
-      "title": "不止 Claude Desktop：Anthropic 承认 Claude 移动版曾收集",
-      "detail": "IT之家 12 月 29 日消息，近日，多名用户发现 Anthropic 在 Claude Desktop 应用程序中收集大量个人数据，该公",
+      "title": "刚刚，Codex 要颠覆 iPhone 应用开发，实测发现苹果还留了一手",
+      "detail": "「苹果花了 18 年时间把 iOS 开发锁死在 Mac 和 Xcode 上，而 OpenAI 刚刚把实时的 iPhone 应用预览直接放进了",
       "chance": "",
-      "source": "IT之家",
-      "url": "https://www.ithome.com/1/048/978.htm"
+      "source": "爱范儿",
+      "url": "https://www.ifanr.com/1705161?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
     },
     {
       "no": "03",
-      "title": "Horizon",
-      "detail": "📡 Your personal AI news radar. Less noise, more signal. | 用 AI 构建你专属的新",
+      "title": "社区速递 172｜徕卡 Q2 Monochrom、国行 Apple 智能与派友 AI 账",
+      "detail": "除了首页时间流和侧栏的精选展位，少数派 Matrix 社区还有很多优秀内容因条件所限无法得到有效曝光，因此我们决定重启 Matrix 周报，",
       "chance": "",
-      "source": "GitHub Trending",
-      "url": "https://github.com/Thysrael/Horizon"
+      "source": "少数派",
+      "url": "https://sspai.com/post/121846"
     },
     {
       "no": "04",
-      "title": "派早报：Anthropic 被发现在 Claude 客户端中内置设备扫描模组等",
-      "detail": "少数派的近期动态给Apple的2026打分，请你一起参与。立刻前往兼顾随身阅读与自主开发的4.7英寸墨水屏设备小纸Pico现货上架少数派。前",
+      "title": "Decepticon",
+      "detail": "Autonomous Hacking Agent for Red Team",
       "chance": "",
-      "source": "少数派",
-      "url": "https://sspai.com/post/121835"
+      "source": "GitHub Trending",
+      "url": "https://github.com/BitterSecurity/Decepticon"
     },
     {
       "no": "05",
-      "title": "Fraude – Anthropic Wall of Shame",
-      "detail": "",
+      "title": "视频模型新源神来了！Sand.ai开源MAGI-2，放出全套代码权重",
+      "detail": "国产算力快速适配",
       "chance": "",
-      "source": "Hacker News",
-      "url": "https://edison-land.github.io/fraude/?lang=en"
+      "source": "量子位",
+      "url": "https://www.qbitai.com/2026/12/520025.html"
     }
   ],
   "plays": [],
   "sources": [
-    "爱范儿",
     "IT之家",
-    "GitHub Trending",
+    "爱范儿",
     "少数派",
-    "Hacker News"
+    "GitHub Trending",
+    "量子位"
   ],
   "seen": [
-    "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
-    "https://www.ithome.com/1/044/681.htm",
-    "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html",
-    "https://www.ithome.com/1/044/686.htm",
-    "https://www.qbitai.com/2026/12/518011.html",
     "https://www.qbitai.com/2026/12/517993.html",
     "https://www.qbitai.com/2026/12/517999.html",
     "https://www.ithome.com/1/044/790.htm",
@@ -216,6 +211,11 @@
     "https://www.ifanr.com/1704864?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
     "https://www.ithome.com/1/048/978.htm",
     "https://sspai.com/post/121835",
-    "https://edison-land.github.io/fraude/?lang=en"
+    "https://edison-land.github.io/fraude/?lang=en",
+    "https://www.ithome.com/1/049/359.htm",
+    "https://www.ifanr.com/1705161?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
+    "https://sspai.com/post/121846",
+    "https://github.com/BitterSecurity/Decepticon",
+    "https://www.qbitai.com/2026/12/520025.html"
   ]
 }
