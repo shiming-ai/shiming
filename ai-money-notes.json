@@ -1,35 +1,35 @@
 {
   "schema": 2,
-  "issue": 52,
-  "slot": "早报",
+  "issue": 53,
+  "slot": "午报",
   "mode": "rules",
   "date": "2026-12-30",
-  "updated_at": "2026-12-30 02:29",
-  "lead": "今日 AI 一线动态（早报，自动抓取）",
+  "updated_at": "2026-12-30 11:08",
+  "lead": "今日 AI 一线动态（午报，自动抓取）",
   "hot": [
     {
       "no": "01",
-      "title": "2027 国补最全解读：买手机的抓紧，买车的再等等！",
-      "detail": "朋友们，如果你最近正打算买手机、换电脑，或者给出租屋更换冰箱洗衣机，那么接下来的这两天，可能就是近期最值得出手的时间点。 但如果你正准备购买",
+      "title": "技嘉发布 7 款 CES 2027 电竞显示器新品：6 款 OLED + 1 款 IPS",
+      "detail": "IT之家 12 月 30 日消息，技嘉 (GIGABYTE) 提前发布了 7 款将于 CES 2027 正式亮相的电竞显示器新品，包括 6 ",
       "chance": "",
-      "source": "爱范儿",
-      "url": "https://www.ifanr.com/1705229?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
+      "source": "IT之家",
+      "url": "https://www.ithome.com/1/049/518.htm"
     },
     {
       "no": "02",
-      "title": "华为 MatePad Pro 13.2 2023 等平板获 HarmonyOS 7.0.",
-      "detail": "IT之家 12 月 29 日消息，华为 MatePad Pro 13.2 2023 等旧款平板现已开启鸿蒙 HarmonyOS 7.0.0.",
+      "title": "真闹心！最强 Gemini 被「零元购」了，2026 年 AI 圈迎来荒诞收尾",
+      "detail": "圣诞节期间，有黑客给自己准备了一份来自谷歌的「圣诞礼物」——两款 Gemini 模型的代码。 谷歌昨晚发布公告，证实其托管 Gemini 模",
       "chance": "",
-      "source": "IT之家",
-      "url": "https://www.ithome.com/1/049/437.htm"
+      "source": "爱范儿",
+      "url": "https://www.ifanr.com/1705335?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
     },
     {
       "no": "03",
-      "title": "Marlin-4B, 2.6 GB model beating Mistral 24B ",
-      "detail": "",
+      "title": "派早报：摩尔线程发布 MTT S180 显卡等多款新品、2027 年两新政策公布等",
+      "detail": "腾讯推出个人 AI 助手小元，腾势 Z 纯电跑车正式上市等。 查看全文",
       "chance": "",
-      "source": "Hacker News",
-      "url": "https://github.com/simeronAI/marlin"
+      "source": "少数派",
+      "url": "https://sspai.com/post/121914"
     },
     {
       "no": "04",
@@ -41,26 +41,22 @@
     },
     {
       "no": "05",
-      "title": "Nuko",
-      "detail": "AI-friendly browser-based motion design tool Discussion | Link",
+      "title": "Why Anthropic is a bad company",
+      "detail": "",
       "chance": "",
-      "source": "Product Hunt",
-      "url": "https://www.producthunt.com/products/nuko"
+      "source": "Hacker News",
+      "url": "https://osano.ai/words/anthropic-is-evil"
     }
   ],
   "plays": [],
   "sources": [
-    "爱范儿",
     "IT之家",
-    "Hacker News",
+    "爱范儿",
+    "少数派",
     "GitHub Trending",
-    "Product Hunt"
+    "Hacker News"
   ],
   "seen": [
-    "https://www.ithome.com/1/044/796.htm",
-    "https://www.ithome.com/1/044/803.htm",
-    "https://www.ifanr.com/1702743?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
-    "https://www.producthunt.com/products/tarry",
     "https://www.qbitai.com/2026/12/518009.html",
     "https://dumpclaude.com/",
     "https://www.ithome.com/1/044/804.htm",
@@ -216,6 +212,10 @@
     "https://www.ifanr.com/1705229?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
     "https://www.ithome.com/1/049/437.htm",
     "https://github.com/simeronAI/marlin",
-    "https://www.producthunt.com/products/nuko"
+    "https://www.producthunt.com/products/nuko",
+    "https://www.ithome.com/1/049/518.htm",
+    "https://www.ifanr.com/1705335?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
+    "https://sspai.com/post/121914",
+    "https://osano.ai/words/anthropic-is-evil"
   ]
 }
