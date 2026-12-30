@@ -1,67 +1,62 @@
 {
   "schema": 2,
-  "issue": 53,
-  "slot": "午报",
+  "issue": 54,
+  "slot": "晚报",
   "mode": "rules",
   "date": "2026-12-30",
-  "updated_at": "2026-12-30 11:08",
-  "lead": "今日 AI 一线动态（午报，自动抓取）",
+  "updated_at": "2026-12-30 19:27",
+  "lead": "今日 AI 一线动态（晚报，自动抓取）",
   "hot": [
     {
       "no": "01",
-      "title": "技嘉发布 7 款 CES 2027 电竞显示器新品：6 款 OLED + 1 款 IPS",
-      "detail": "IT之家 12 月 30 日消息，技嘉 (GIGABYTE) 提前发布了 7 款将于 CES 2027 正式亮相的电竞显示器新品，包括 6 ",
+      "title": "雷军宣布小米计划近期全面开源 Xiaomi-Robotics-2，号称国内首个“真实场景",
+      "detail": "IT之家 12 月 30 日消息， 小米今天正式发布新一代通用机器人基座模型 Xiaomi-Robotics-2 ，号称国内首个“真实场景开",
       "chance": "",
       "source": "IT之家",
-      "url": "https://www.ithome.com/1/049/518.htm"
+      "url": "https://www.ithome.com/1/049/986.htm"
     },
     {
       "no": "02",
-      "title": "真闹心！最强 Gemini 被「零元购」了，2026 年 AI 圈迎来荒诞收尾",
-      "detail": "圣诞节期间，有黑客给自己准备了一份来自谷歌的「圣诞礼物」——两款 Gemini 模型的代码。 谷歌昨晚发布公告，证实其托管 Gemini 模",
+      "title": "投降还是重生，2027 年具身行业要回答的 7 个问题",
+      "detail": "具身智能 现在太吵了。 行业里的人各自笃定，声音大的先被听见。最响的那些声音，往往离真实的进展最远。 真正在往前推的人，看的是谁在践行非共识",
       "chance": "",
-      "source": "爱范儿",
-      "url": "https://www.ifanr.com/1705335?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
+      "source": "极客公园",
+      "url": "http://www.geekpark.net/news/376172"
     },
     {
       "no": "03",
-      "title": "派早报：摩尔线程发布 MTT S180 显卡等多款新品、2027 年两新政策公布等",
-      "detail": "腾讯推出个人 AI 助手小元，腾势 Z 纯电跑车正式上市等。 查看全文",
+      "title": "边看、边听、边说，还能边干活，实时交互 AI 又有了新玩法｜实测面壁智能 MiniCPM",
+      "detail": "如果把 OpenAI 最新发布的 Skydive 和 GPT-Live-1.2 合在一起，再装进一部手机里，会是什么体验？ 我们可以像给朋友",
       "chance": "",
-      "source": "少数派",
-      "url": "https://sspai.com/post/121914"
+      "source": "爱范儿",
+      "url": "https://www.ifanr.com/1705424?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
     },
     {
       "no": "04",
-      "title": "Decepticon",
-      "detail": "Autonomous Hacking Agent for Red Team",
+      "title": "高德发布具身仿真平台ABot-Sim 0，打通具身仿真训练全链路，真机补拣货成功率超90",
+      "detail": "近日，阿里巴巴旗下高德正式发布具身仿真平台ABot-Sim 0",
       "chance": "",
-      "source": "GitHub Trending",
-      "url": "https://github.com/BitterSecurity/Decepticon"
+      "source": "量子位",
+      "url": "https://www.qbitai.com/2026/12/520106.html"
     },
     {
       "no": "05",
-      "title": "Why Anthropic is a bad company",
-      "detail": "",
+      "title": "plugins",
+      "detail": "Cursor plugin specification and official plugins",
       "chance": "",
-      "source": "Hacker News",
-      "url": "https://osano.ai/words/anthropic-is-evil"
+      "source": "GitHub Trending",
+      "url": "https://github.com/cursor/plugins"
     }
   ],
   "plays": [],
   "sources": [
     "IT之家",
+    "极客公园",
     "爱范儿",
-    "少数派",
-    "GitHub Trending",
-    "Hacker News"
+    "量子位",
+    "GitHub Trending"
   ],
   "seen": [
-    "https://www.qbitai.com/2026/12/518009.html",
-    "https://dumpclaude.com/",
-    "https://www.ithome.com/1/044/804.htm",
-    "https://www.qbitai.com/2026/12/518024.html",
-    "https://www.ithome.com/1/044/835.htm",
     "https://www.qbitai.com/2026/12/518186.html",
     "https://github.com/ag-ui-protocol/ag-ui",
     "https://www.ithome.com/1/044/931.htm",
@@ -216,6 +211,11 @@
     "https://www.ithome.com/1/049/518.htm",
     "https://www.ifanr.com/1705335?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
     "https://sspai.com/post/121914",
-    "https://osano.ai/words/anthropic-is-evil"
+    "https://osano.ai/words/anthropic-is-evil",
+    "https://www.ithome.com/1/049/986.htm",
+    "http://www.geekpark.net/news/376172",
+    "https://www.ifanr.com/1705424?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
+    "https://www.qbitai.com/2026/12/520106.html",
+    "https://github.com/cursor/plugins"
   ]
 }
