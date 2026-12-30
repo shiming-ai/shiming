@@ -1,31 +1,31 @@
 {
   "schema": 1,
   "generated_by": "scripts/build_signals.py",
-  "generated_at": "2026-12-30 19:28:19 +08:00",
+  "generated_at": "2026-12-31 02:15:47 +08:00",
   "note": "由站内已核实公开数据生成；不包含访客数据、未公开经营数据或预测。",
   "sources": {
     "product-assets.json": "2026-12-18",
-    "ai-money-notes.json": "2026-12-30 19:27",
-    "aiy-pro-daily.json": "2026-12-30 19:28",
+    "ai-money-notes.json": "2026-12-31 02:14",
+    "aiy-pro-daily.json": "2026-12-31 02:15",
     "future-lab.json": "2026-12-19"
   },
   "warnings": [],
   "items": [
     {
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "kind": "brief",
       "kicker": "商业情报",
-      "title": "AI 变现日报 · 第 54 期",
-      "summary": "今日 AI 一线动态（晚报，自动抓取）",
+      "title": "AI 变现日报 · 第 55 期",
+      "summary": "今日 AI 一线动态（早报，自动抓取）",
       "href": "index.html#notes",
       "source": "ai-money-notes.json"
     },
     {
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "kind": "daily",
       "kicker": "AI营 每日更新",
-      "title": "今日推荐玩法：视频号小店选品",
-      "summary": "开微信小店只做一个细分品类，靠视频号短视频挂车赚商品佣金。",
+      "title": "今日推荐玩法：公众号流量主",
+      "summary": "做一个细分领域的公众号，靠文中和文末广告的点击与曝光分成赚钱。",
       "href": "index.html#pro",
       "source": "aiy-pro-daily.json"
     },

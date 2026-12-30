@@ -1,67 +1,62 @@
 {
   "schema": 2,
-  "issue": 54,
-  "slot": "晚报",
+  "issue": 55,
+  "slot": "早报",
   "mode": "rules",
-  "date": "2026-12-30",
-  "updated_at": "2026-12-30 19:27",
-  "lead": "今日 AI 一线动态（晚报，自动抓取）",
+  "date": "2026-12-31",
+  "updated_at": "2026-12-31 02:14",
+  "lead": "今日 AI 一线动态（早报，自动抓取）",
   "hot": [
     {
       "no": "01",
-      "title": "雷军宣布小米计划近期全面开源 Xiaomi-Robotics-2，号称国内首个“真实场景",
-      "detail": "IT之家 12 月 30 日消息， 小米今天正式发布新一代通用机器人基座模型 Xiaomi-Robotics-2 ，号称国内首个“真实场景开",
+      "title": "iPhone 上五分钟自制 App，OpenAI 想让你告别应用商店",
+      "detail": "一直以来，关于 AI 手机的构想有很多，但其中有一个非常经典的，也是最古老的构想是，现有的应用商店，这套范式将不复存在，取而代之的是， AI",
       "chance": "",
-      "source": "IT之家",
-      "url": "https://www.ithome.com/1/049/986.htm"
+      "source": "极客公园",
+      "url": "http://www.geekpark.net/news/376182"
     },
     {
       "no": "02",
-      "title": "投降还是重生，2027 年具身行业要回答的 7 个问题",
-      "detail": "具身智能 现在太吵了。 行业里的人各自笃定，声音大的先被听见。最响的那些声音，往往离真实的进展最远。 真正在往前推的人，看的是谁在践行非共识",
+      "title": "How LLMs work, an intuitive and visual guide",
+      "detail": "",
       "chance": "",
-      "source": "极客公园",
-      "url": "http://www.geekpark.net/news/376172"
+      "source": "Hacker News",
+      "url": "https://www.jonathanlhuang.com/llms/"
     },
     {
       "no": "03",
-      "title": "边看、边听、边说，还能边干活，实时交互 AI 又有了新玩法｜实测面壁智能 MiniCPM",
-      "detail": "如果把 OpenAI 最新发布的 Skydive 和 GPT-Live-1.2 合在一起，再装进一部手机里，会是什么体验？ 我们可以像给朋友",
+      "title": "马斯克被曝利用 Anthropic 模型训练 Grok 遭封禁，SpaceX 相关员工被",
+      "detail": "IT之家 12 月 30 日消息，据《纽约时报》报道，马斯克旗下 SpaceX 工程师秘密利用 Anthropic 的人工智能模型训练自家 ",
       "chance": "",
-      "source": "爱范儿",
-      "url": "https://www.ifanr.com/1705424?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
+      "source": "IT之家",
+      "url": "https://www.ithome.com/1/050/061.htm"
     },
     {
       "no": "04",
-      "title": "高德发布具身仿真平台ABot-Sim 0，打通具身仿真训练全链路，真机补拣货成功率超90",
-      "detail": "近日，阿里巴巴旗下高德正式发布具身仿真平台ABot-Sim 0",
+      "title": "skills",
+      "detail": "Skills for Real Engineers. Straight from my .agents directory.",
       "chance": "",
-      "source": "量子位",
-      "url": "https://www.qbitai.com/2026/12/520106.html"
+      "source": "GitHub Trending",
+      "url": "https://github.com/mattpocock/skills"
     },
     {
       "no": "05",
-      "title": "plugins",
-      "detail": "Cursor plugin specification and official plugins",
+      "title": "这款空间相机抢先打入硅谷供应链，数据荒有解了！",
+      "detail": "鸡蛋大小，5毫米精度，30米测距不衰减",
       "chance": "",
-      "source": "GitHub Trending",
-      "url": "https://github.com/cursor/plugins"
+      "source": "量子位",
+      "url": "https://www.qbitai.com/2026/12/520243.html"
     }
   ],
   "plays": [],
   "sources": [
-    "IT之家",
     "极客公园",
-    "爱范儿",
-    "量子位",
-    "GitHub Trending"
+    "Hacker News",
+    "IT之家",
+    "GitHub Trending",
+    "量子位"
   ],
   "seen": [
-    "https://www.qbitai.com/2026/12/518186.html",
-    "https://github.com/ag-ui-protocol/ag-ui",
-    "https://www.ithome.com/1/044/931.htm",
-    "https://www.ithome.com/1/044/927.htm",
-    "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html",
     "https://www.ifanr.com/1702764?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
     "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/",
     "https://github.com/1jehuang/jcode",
@@ -216,6 +211,11 @@
     "http://www.geekpark.net/news/376172",
     "https://www.ifanr.com/1705424?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
     "https://www.qbitai.com/2026/12/520106.html",
-    "https://github.com/cursor/plugins"
+    "https://github.com/cursor/plugins",
+    "http://www.geekpark.net/news/376182",
+    "https://www.jonathanlhuang.com/llms/",
+    "https://www.ithome.com/1/050/061.htm",
+    "https://github.com/mattpocock/skills",
+    "https://www.qbitai.com/2026/12/520243.html"
   ]
 }
