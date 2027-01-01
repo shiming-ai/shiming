@@ -1,30 +1,38 @@
 {
   "schema": 2,
-  "issue": 59,
-  "slot": "午报",
+  "issue": 60,
+  "slot": "晚报",
   "mode": "rules",
   "date": "2027-01-01",
-  "updated_at": "2027-01-01 11:23",
-  "lead": "今日 AI 一线动态（午报，自动抓取）",
+  "updated_at": "2027-01-01 19:59",
+  "lead": "今日 AI 一线动态（晚报，自动抓取）",
   "hot": [
     {
       "no": "01",
-      "title": "Anthropic 工程负责人就 Claude 收集用户数据公开致歉，承诺加强隐私保护",
-      "detail": "IT之家 1 月 1 日消息，Anthropic 工程负责人拉胡尔 · 帕蒂尔就旗下 Claude 系列 AI 产品涉及的隐私事件公开道歉，",
+      "title": "新年第一天扫地机器人“罢工”，科沃斯回应称正在处理",
+      "detail": "IT之家 1 月 1 日消息，今天（1 月 1 日），有多位网友在社交平台发文称，科沃斯扫地机器人长时间离线，无法正常工作。 根据用户分享的",
       "chance": "",
       "source": "IT之家",
-      "url": "https://www.ithome.com/1/050/716.htm"
+      "url": "https://www.ithome.com/1/050/811.htm"
     },
     {
       "no": "02",
-      "title": "SpaceX 推出 Grok 5，媲美友商旗舰模型；腾讯发全员信：所有业务站上 AI 前",
-      "detail": "SpaceX 推出 Grok 5 测试版 Grok Bot，首次回复速度提升约六成 SpaceX 已向 Ultra 订阅用户和受邀测试者开放",
+      "title": "nv-uefi-unlocker",
+      "detail": "UEFI pre-driver NVIDIA GPU unlocker ( SS+rebar+GPC/TPC etc.) for Windo",
       "chance": "",
-      "source": "极客公园",
-      "url": "http://www.geekpark.net/news/376244"
+      "source": "GitHub Trending",
+      "url": "https://github.com/physicsdolphin/nv-uefi-unlocker"
     },
     {
       "no": "03",
+      "title": "AI isn't out of control. Its CEOs are",
+      "detail": "",
+      "chance": "",
+      "source": "Hacker News",
+      "url": "https://broligarchy.substack.com/p/ai-isnt-out-of-control-its-ceos-are"
+    },
+    {
+      "no": "04",
       "title": "早报｜手机国补退出部分机型降千元/曝苹果接受三星内存涨价30%/国际航协新规限带两个充电",
       "detail": "Grok 5 开放测试，用 2.9 万个 AI 智能体重建曼哈顿 曝苹果接受三星手机内存涨价约 30% 飞书 CEO 谢欣将转岗，继续兼任飞",
       "chance": "",
@@ -32,35 +40,23 @@
       "url": "https://www.ifanr.com/1706118?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
     },
     {
-      "no": "04",
-      "title": "shannon",
-      "detail": "Shannon is an AI pentester for web applications and APIs. It analyzes ",
-      "chance": "",
-      "source": "GitHub Trending",
-      "url": "https://github.com/KeygraphHQ/shannon"
-    },
-    {
       "no": "05",
-      "title": "Honest errors or fraud? AI audits of scienti",
-      "detail": "",
+      "title": "DoTell",
+      "detail": "An endless canvas where AI maps out your ideas Discussion | Link",
       "chance": "",
-      "source": "Hacker News",
-      "url": "https://www.science.org/content/article/honest-errors-or-fraud-ai-audits-scientific-papers-raise-host-questions"
+      "source": "Product Hunt",
+      "url": "https://www.producthunt.com/products/dotell"
     }
   ],
   "plays": [],
   "sources": [
     "IT之家",
-    "极客公园",
-    "爱范儿",
     "GitHub Trending",
-    "Hacker News"
+    "Hacker News",
+    "爱范儿",
+    "Product Hunt"
   ],
   "seen": [
-    "https://www.ithome.com/1/045/424.htm",
-    "https://www.qbitai.com/2026/12/518444.html",
-    "https://nitter.ip6arpa.uk/coldniko/status/2134318279757865235",
-    "https://www.ifanr.com/1703355?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
     "https://www.ifanr.com/1703387?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
     "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
     "https://www.ithome.com/1/045/423.htm",
@@ -216,6 +212,10 @@
     "https://www.ithome.com/1/050/716.htm",
     "http://www.geekpark.net/news/376244",
     "https://www.ifanr.com/1706118?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
-    "https://www.science.org/content/article/honest-errors-or-fraud-ai-audits-scientific-papers-raise-host-questions"
+    "https://www.science.org/content/article/honest-errors-or-fraud-ai-audits-scientific-papers-raise-host-questions",
+    "https://www.ithome.com/1/050/811.htm",
+    "https://github.com/physicsdolphin/nv-uefi-unlocker",
+    "https://broligarchy.substack.com/p/ai-isnt-out-of-control-its-ceos-are",
+    "https://www.producthunt.com/products/dotell"
   ]
 }
