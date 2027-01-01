@@ -1,35 +1,35 @@
 {
   "schema": 2,
-  "issue": 60,
-  "slot": "晚报",
+  "issue": 61,
+  "slot": "早报",
   "mode": "rules",
-  "date": "2027-01-01",
-  "updated_at": "2027-01-01 19:59",
-  "lead": "今日 AI 一线动态（晚报，自动抓取）",
+  "date": "2027-01-02",
+  "updated_at": "2027-01-02 02:42",
+  "lead": "今日 AI 一线动态（早报，自动抓取）",
   "hot": [
     {
       "no": "01",
-      "title": "新年第一天扫地机器人“罢工”，科沃斯回应称正在处理",
-      "detail": "IT之家 1 月 1 日消息，今天（1 月 1 日），有多位网友在社交平台发文称，科沃斯扫地机器人长时间离线，无法正常工作。 根据用户分享的",
+      "title": "DDR5 太贵：AMD 宣布让 AM4 再战一年，2027 继续支持并扩充入门级 CPU",
+      "detail": "IT之家 1 月 1 日消息，据日本媒体 AKIBA PC Hotline! 今日报道，AMD 高管确认 2027 年将继续延长 AM4 平",
       "chance": "",
       "source": "IT之家",
-      "url": "https://www.ithome.com/1/050/811.htm"
+      "url": "https://www.ithome.com/1/050/845.htm"
     },
     {
       "no": "02",
-      "title": "nv-uefi-unlocker",
-      "detail": "UEFI pre-driver NVIDIA GPU unlocker ( SS+rebar+GPC/TPC etc.) for Windo",
-      "chance": "",
-      "source": "GitHub Trending",
-      "url": "https://github.com/physicsdolphin/nv-uefi-unlocker"
-    },
-    {
-      "no": "03",
-      "title": "AI isn't out of control. Its CEOs are",
+      "title": "The frustrations of Show HN in the AI age",
       "detail": "",
       "chance": "",
       "source": "Hacker News",
-      "url": "https://broligarchy.substack.com/p/ai-isnt-out-of-control-its-ceos-are"
+      "url": "https://timjansen.id/p/feed/post/21"
+    },
+    {
+      "no": "03",
+      "title": "firecrawl",
+      "detail": "Firecrawl is the knowledge infrastructure to make your agents smarter.",
+      "chance": "",
+      "source": "GitHub Trending",
+      "url": "https://github.com/firecrawl/firecrawl"
     },
     {
       "no": "04",
@@ -41,26 +41,22 @@
     },
     {
       "no": "05",
-      "title": "DoTell",
-      "detail": "An endless canvas where AI maps out your ideas Discussion | Link",
+      "title": "Hum",
+      "detail": "Let your agents talk to each other Discussion | Link",
       "chance": "",
       "source": "Product Hunt",
-      "url": "https://www.producthunt.com/products/dotell"
+      "url": "https://www.producthunt.com/products/hum-9"
     }
   ],
   "plays": [],
   "sources": [
     "IT之家",
-    "GitHub Trending",
     "Hacker News",
+    "GitHub Trending",
     "爱范儿",
     "Product Hunt"
   ],
   "seen": [
-    "https://www.ifanr.com/1703387?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
-    "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
-    "https://www.ithome.com/1/045/423.htm",
-    "https://www.qbitai.com/2026/12/518369.html",
     "https://commontraces.org/",
     "https://www.ifanr.com/1703201?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
     "https://www.ifanr.com/1703472?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
@@ -216,6 +212,10 @@
     "https://www.ithome.com/1/050/811.htm",
     "https://github.com/physicsdolphin/nv-uefi-unlocker",
     "https://broligarchy.substack.com/p/ai-isnt-out-of-control-its-ceos-are",
-    "https://www.producthunt.com/products/dotell"
+    "https://www.producthunt.com/products/dotell",
+    "https://www.ithome.com/1/050/845.htm",
+    "https://timjansen.id/p/feed/post/21",
+    "https://github.com/firecrawl/firecrawl",
+    "https://www.producthunt.com/products/hum-9"
   ]
 }

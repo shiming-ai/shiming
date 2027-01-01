@@ -1,31 +1,31 @@
 {
   "schema": 1,
   "generated_by": "scripts/build_signals.py",
-  "generated_at": "2027-01-01 20:00:18 +08:00",
+  "generated_at": "2027-01-02 02:42:14 +08:00",
   "note": "由站内已核实公开数据生成；不包含访客数据、未公开经营数据或预测。",
   "sources": {
     "product-assets.json": "2026-12-18",
-    "ai-money-notes.json": "2027-01-01 19:59",
-    "aiy-pro-daily.json": "2027-01-01 20:00",
+    "ai-money-notes.json": "2027-01-02 02:42",
+    "aiy-pro-daily.json": "2027-01-02 02:42",
     "future-lab.json": "2026-12-19"
   },
   "warnings": [],
   "items": [
     {
-      "date": "2027-01-01",
+      "date": "2027-01-02",
       "kind": "brief",
       "kicker": "商业情报",
-      "title": "AI 变现日报 · 第 60 期",
-      "summary": "今日 AI 一线动态（晚报，自动抓取）",
+      "title": "AI 变现日报 · 第 61 期",
+      "summary": "今日 AI 一线动态（早报，自动抓取）",
       "href": "index.html#notes",
       "source": "ai-money-notes.json"
     },
     {
-      "date": "2027-01-01",
+      "date": "2027-01-02",
       "kind": "daily",
       "kicker": "AI营 每日更新",
-      "title": "今日推荐玩法：知乎好物带货",
-      "summary": "在知乎回答里插入商品卡片，有人通过链接下单就赚电商佣金。",
+      "title": "今日推荐玩法：得物种草赏金",
+      "summary": "在得物发平价潮品种草笔记挂商品链接，按点击与成交拿种草赏金。",
       "href": "index.html#pro",
       "source": "aiy-pro-daily.json"
     },
