@@ -1,30 +1,38 @@
 {
   "schema": 2,
-  "issue": 58,
-  "slot": "早报",
+  "issue": 59,
+  "slot": "午报",
   "mode": "rules",
   "date": "2027-01-01",
-  "updated_at": "2027-01-01 02:23",
-  "lead": "今日 AI 一线动态（早报，自动抓取）",
+  "updated_at": "2027-01-01 11:23",
+  "lead": "今日 AI 一线动态（午报，自动抓取）",
   "hot": [
     {
       "no": "01",
-      "title": "华为昇腾 Atlas 650E 推理提速：DeepSeek-V4.1-Flash 单卡解",
-      "detail": "IT之家 12 月 31 日消息，华为计算官微今日发文，宣布 Atlas 650E 深度适配 DeepInfer 算子库，完成 DeepSe",
+      "title": "Anthropic 工程负责人就 Claude 收集用户数据公开致歉，承诺加强隐私保护",
+      "detail": "IT之家 1 月 1 日消息，Anthropic 工程负责人拉胡尔 · 帕蒂尔就旗下 Claude 系列 AI 产品涉及的隐私事件公开道歉，",
       "chance": "",
       "source": "IT之家",
-      "url": "https://www.ithome.com/1/050/668.htm"
+      "url": "https://www.ithome.com/1/050/716.htm"
     },
     {
       "no": "02",
-      "title": "OpenAI Lost More Money in 3 Months Than Anth",
-      "detail": "",
+      "title": "SpaceX 推出 Grok 5，媲美友商旗舰模型；腾讯发全员信：所有业务站上 AI 前",
+      "detail": "SpaceX 推出 Grok 5 测试版 Grok Bot，首次回复速度提升约六成 SpaceX 已向 Ultra 订阅用户和受邀测试者开放",
       "chance": "",
-      "source": "Hacker News",
-      "url": "https://247wallst.com/investing/2026/12/30/openai-lost-more-money-in-3-months-than-anthropic-has-in-its-entire-history-and-it-still-wants-to-go-public/"
+      "source": "极客公园",
+      "url": "http://www.geekpark.net/news/376244"
     },
     {
       "no": "03",
+      "title": "早报｜手机国补退出部分机型降千元/曝苹果接受三星内存涨价30%/国际航协新规限带两个充电",
+      "detail": "Grok 5 开放测试，用 2.9 万个 AI 智能体重建曼哈顿 曝苹果接受三星手机内存涨价约 30% 飞书 CEO 谢欣将转岗，继续兼任飞",
+      "chance": "",
+      "source": "爱范儿",
+      "url": "https://www.ifanr.com/1706118?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
+    },
+    {
+      "no": "04",
       "title": "shannon",
       "detail": "Shannon is an AI pentester for web applications and APIs. It analyzes ",
       "chance": "",
@@ -32,35 +40,23 @@
       "url": "https://github.com/KeygraphHQ/shannon"
     },
     {
-      "no": "04",
-      "title": "当辅助驾驶越来越普及，我们该如何衡量它的进步？",
-      "detail": "一脚紧急刹车，或许能让人记住一项技术。但一次提前减速，让一切平安如常，又该如何衡量它的价值？ 2026 年，当辅助驾驶逐渐成为新车的基础配置",
-      "chance": "",
-      "source": "极客公园",
-      "url": "http://www.geekpark.net/news/376242"
-    },
-    {
       "no": "05",
-      "title": "AI 时代最靠谱的离线备份，藏在 100 年前的老胶片里",
-      "detail": "广东省立中山图书馆里，保存着一批特殊的历史档案：解放前的旧报纸、民国期刊，以及古籍善本。 早在 1986 年，为了抢救这些日渐脆弱的文献，馆",
+      "title": "Honest errors or fraud? AI audits of scienti",
+      "detail": "",
       "chance": "",
-      "source": "爱范儿",
-      "url": "https://www.ifanr.com/1706048?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
+      "source": "Hacker News",
+      "url": "https://www.science.org/content/article/honest-errors-or-fraud-ai-audits-scientific-papers-raise-host-questions"
     }
   ],
   "plays": [],
   "sources": [
     "IT之家",
-    "Hacker News",
-    "GitHub Trending",
     "极客公园",
-    "爱范儿"
+    "爱范儿",
+    "GitHub Trending",
+    "Hacker News"
   ],
   "seen": [
-    "https://github.com/fastrepl/anarlog",
-    "https://github.com/HKUDS/Vibe-Trading",
-    "https://www.producthunt.com/products/lomra",
-    "https://www.qbitai.com/2026/12/518337.html",
     "https://www.ithome.com/1/045/424.htm",
     "https://www.qbitai.com/2026/12/518444.html",
     "https://nitter.ip6arpa.uk/coldniko/status/2134318279757865235",
@@ -216,6 +212,10 @@
     "https://www.producthunt.com/products/unsloth",
     "https://www.ithome.com/1/050/668.htm",
     "https://247wallst.com/investing/2026/12/30/openai-lost-more-money-in-3-months-than-anthropic-has-in-its-entire-history-and-it-still-wants-to-go-public/",
-    "http://www.geekpark.net/news/376242"
+    "http://www.geekpark.net/news/376242",
+    "https://www.ithome.com/1/050/716.htm",
+    "http://www.geekpark.net/news/376244",
+    "https://www.ifanr.com/1706118?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
+    "https://www.science.org/content/article/honest-errors-or-fraud-ai-audits-scientific-papers-raise-host-questions"
   ]
 }
