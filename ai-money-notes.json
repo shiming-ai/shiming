@@ -1,66 +1,62 @@
 {
   "schema": 2,
-  "issue": 61,
+  "issue": 62,
   "slot": "早报",
   "mode": "rules",
   "date": "2027-01-02",
-  "updated_at": "2027-01-02 02:42",
+  "updated_at": "2027-01-02 10:58",
   "lead": "今日 AI 一线动态（早报，自动抓取）",
   "hot": [
     {
       "no": "01",
-      "title": "DDR5 太贵：AMD 宣布让 AM4 再战一年，2027 继续支持并扩充入门级 CPU",
-      "detail": "IT之家 1 月 1 日消息，据日本媒体 AKIBA PC Hotline! 今日报道，AMD 高管确认 2027 年将继续延长 AM4 平",
+      "title": "1985 年的 40MHz “386 处理器”成功跑起 WinXP，光是装系统就要 12",
+      "detail": "IT之家 1 月 2 日消息，复古 Windows 爱好者 Bob Pony 于去年 12 月 19 日宣布，借助自制开源补丁 WINNT3",
       "chance": "",
       "source": "IT之家",
-      "url": "https://www.ithome.com/1/050/845.htm"
+      "url": "https://www.ithome.com/1/050/880.htm"
     },
     {
       "no": "02",
-      "title": "The frustrations of Show HN in the AI age",
-      "detail": "",
+      "title": "苹果 iPhone 18 标准版曝光；华强北二手 DDR4 内存价格跳水；马斯克称 Gr",
+      "detail": "马斯克开年放话：Grok 5 几乎每天都在进化，通往全球第一 AI 的路已清晰 1 月 1 日，伊隆 · 马斯克（Elon Musk）在 X",
       "chance": "",
-      "source": "Hacker News",
-      "url": "https://timjansen.id/p/feed/post/21"
+      "source": "极客公园",
+      "url": "http://www.geekpark.net/news/376246"
     },
     {
       "no": "03",
-      "title": "firecrawl",
-      "detail": "Firecrawl is the knowledge infrastructure to make your agents smarter.",
+      "title": "motty",
+      "detail": "SSH, SFTP, port forwarding, VNC/RDP, AI assistant and MCP in one nativ",
       "chance": "",
       "source": "GitHub Trending",
-      "url": "https://github.com/firecrawl/firecrawl"
+      "url": "https://github.com/t8y2/motty"
     },
     {
       "no": "04",
+      "title": "Detecting speech without AI in just 18 KiB o",
+      "detail": "",
+      "chance": "",
+      "source": "Hacker News",
+      "url": "https://arxiv.org/abs/2612.49265"
+    },
+    {
+      "no": "05",
       "title": "早报｜手机国补退出部分机型降千元/曝苹果接受三星内存涨价30%/国际航协新规限带两个充电",
       "detail": "Grok 5 开放测试，用 2.9 万个 AI 智能体重建曼哈顿 曝苹果接受三星手机内存涨价约 30% 飞书 CEO 谢欣将转岗，继续兼任飞",
       "chance": "",
       "source": "爱范儿",
       "url": "https://www.ifanr.com/1706118?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
-    },
-    {
-      "no": "05",
-      "title": "Hum",
-      "detail": "Let your agents talk to each other Discussion | Link",
-      "chance": "",
-      "source": "Product Hunt",
-      "url": "https://www.producthunt.com/products/hum-9"
     }
   ],
   "plays": [],
   "sources": [
     "IT之家",
-    "Hacker News",
+    "极客公园",
     "GitHub Trending",
-    "爱范儿",
-    "Product Hunt"
+    "Hacker News",
+    "爱范儿"
   ],
   "seen": [
-    "https://commontraces.org/",
-    "https://www.ifanr.com/1703201?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
-    "https://www.ifanr.com/1703472?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
-    "https://www.ifanr.com/1703424?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
     "https://www.ithome.com/1/045/544.htm",
     "https://www.ithome.com/1/045/542.htm",
     "https://www.qbitai.com/2026/12/518393.html",
@@ -216,6 +212,10 @@
     "https://www.ithome.com/1/050/845.htm",
     "https://timjansen.id/p/feed/post/21",
     "https://github.com/firecrawl/firecrawl",
-    "https://www.producthunt.com/products/hum-9"
+    "https://www.producthunt.com/products/hum-9",
+    "https://www.ithome.com/1/050/880.htm",
+    "http://www.geekpark.net/news/376246",
+    "https://github.com/t8y2/motty",
+    "https://arxiv.org/abs/2612.49265"
   ]
 }
