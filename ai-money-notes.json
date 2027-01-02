@@ -1,67 +1,62 @@
 {
   "schema": 2,
-  "issue": 62,
-  "slot": "早报",
+  "issue": 63,
+  "slot": "晚报",
   "mode": "rules",
   "date": "2027-01-02",
-  "updated_at": "2027-01-02 10:58",
-  "lead": "今日 AI 一线动态（早报，自动抓取）",
+  "updated_at": "2027-01-02 18:59",
+  "lead": "今日 AI 一线动态（晚报，自动抓取）",
   "hot": [
     {
       "no": "01",
-      "title": "1985 年的 40MHz “386 处理器”成功跑起 WinXP，光是装系统就要 12",
-      "detail": "IT之家 1 月 2 日消息，复古 Windows 爱好者 Bob Pony 于去年 12 月 19 日宣布，借助自制开源补丁 WINNT3",
+      "title": "无限套娃：玩家成功在《GTA 6》里玩上《GTA 6》，用的是杰森家的电视",
+      "detail": "IT之家 1 月 2 日消息，据 Notebookcheck 今日报道，玩家 Dieison Play 借助一款名为 ViceBox 的 M",
       "chance": "",
       "source": "IT之家",
-      "url": "https://www.ithome.com/1/050/880.htm"
+      "url": "https://www.ithome.com/1/050/984.htm"
     },
     {
       "no": "02",
-      "title": "苹果 iPhone 18 标准版曝光；华强北二手 DDR4 内存价格跳水；马斯克称 Gr",
-      "detail": "马斯克开年放话：Grok 5 几乎每天都在进化，通往全球第一 AI 的路已清晰 1 月 1 日，伊隆 · 马斯克（Elon Musk）在 X",
+      "title": "SkillEvaluator",
+      "detail": "Multi-tier framework for evaluating AI agent skills and plugins with q",
       "chance": "",
-      "source": "极客公园",
-      "url": "http://www.geekpark.net/news/376246"
+      "source": "GitHub Trending",
+      "url": "https://github.com/NVIDIA/SkillEvaluator"
     },
     {
       "no": "03",
-      "title": "motty",
-      "detail": "SSH, SFTP, port forwarding, VNC/RDP, AI assistant and MCP in one nativ",
+      "title": "iClare Mail",
+      "detail": "Open-source email client with an AI agent you control Discussion | Lin",
       "chance": "",
-      "source": "GitHub Trending",
-      "url": "https://github.com/t8y2/motty"
+      "source": "Product Hunt",
+      "url": "https://www.producthunt.com/products/iclare-mail"
     },
     {
       "no": "04",
-      "title": "Detecting speech without AI in just 18 KiB o",
+      "title": "2026 in LLMs: The year of tools in a loop",
       "detail": "",
       "chance": "",
       "source": "Hacker News",
-      "url": "https://arxiv.org/abs/2612.49265"
+      "url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/"
     },
     {
       "no": "05",
-      "title": "早报｜手机国补退出部分机型降千元/曝苹果接受三星内存涨价30%/国际航协新规限带两个充电",
-      "detail": "Grok 5 开放测试，用 2.9 万个 AI 智能体重建曼哈顿 曝苹果接受三星手机内存涨价约 30% 飞书 CEO 谢欣将转岗，继续兼任飞",
+      "title": "爱思科技发布Agnes 3.1系列大模型，全面提升3D建模、许愿式编程与长程编程能力",
+      "detail": "全模态大模型企业爱思科技（Agnes AI）正式发布 Agnes 3.1 系列大模型",
       "chance": "",
-      "source": "爱范儿",
-      "url": "https://www.ifanr.com/1706118?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign"
+      "source": "量子位",
+      "url": "https://www.qbitai.com/2027/01/520632.html"
     }
   ],
   "plays": [],
   "sources": [
     "IT之家",
-    "极客公园",
     "GitHub Trending",
+    "Product Hunt",
     "Hacker News",
-    "爱范儿"
+    "量子位"
   ],
   "seen": [
-    "https://www.ithome.com/1/045/544.htm",
-    "https://www.ithome.com/1/045/542.htm",
-    "https://www.qbitai.com/2026/12/518393.html",
-    "https://www.qbitai.com/2026/12/518477.html",
-    "https://www.ithome.com/1/045/545.htm",
     "https://www.ifanr.com/1703418?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign",
     "https://sspai.com/post/121121",
     "https://simonwillison.net/2026/Dec/21/claude-5-6/",
@@ -216,6 +211,11 @@
     "https://www.ithome.com/1/050/880.htm",
     "http://www.geekpark.net/news/376246",
     "https://github.com/t8y2/motty",
-    "https://arxiv.org/abs/2612.49265"
+    "https://arxiv.org/abs/2612.49265",
+    "https://www.ithome.com/1/050/984.htm",
+    "https://github.com/NVIDIA/SkillEvaluator",
+    "https://www.producthunt.com/products/iclare-mail",
+    "https://simonwillison.net/2027/Jan/1/2026-in-llms/",
+    "https://www.qbitai.com/2027/01/520632.html"
   ]
 }
